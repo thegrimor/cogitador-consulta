@@ -9,7 +9,7 @@ import { datasheetPath } from '@/core/constants/routes'
 import {
   compareByRolePriority, resolveCostsForUnitIndex, resolveCostsForFactionContext,
   unitIndexInRoster, maxCopiesAllowed, roleCategoryLabel, groupByRoleCategory,
-  ROLE_CATEGORY_LABELS, resolveWeaponQuantities,
+  ROLE_CATEGORY_LABELS, resolveWeaponQuantities, resolveSquadWeaponSplit,
 } from '@/core/utils/roster'
 
 const linkClass =
@@ -19,6 +19,10 @@ const linkClass =
 // the same way a roster entry would right after adding it.
 function defaultQuantities(ds: Datasheet) {
   return resolveWeaponQuantities(ds, { id: '', datasheetId: ds.id, modelCount: ds.modelCountMin })
+}
+
+function defaultSplit(ds: Datasheet) {
+  return resolveSquadWeaponSplit(ds, { id: '', datasheetId: ds.id, modelCount: ds.modelCountMin })
 }
 
 function modelCountLabel(ds: Datasheet): string {
@@ -324,7 +328,7 @@ export function AddUnitModal({
                             )}
 
                             <StatsBar models={ds.models} />
-                            <WeaponSelector weapons={ds.weapons} quantities={defaultQuantities(ds)} />
+                            <WeaponSelector weapons={ds.weapons} quantities={defaultQuantities(ds)} split={defaultSplit(ds)} />
                             <AbilityList abilities={ds.abilities} />
 
                             <div className="flex flex-wrap gap-2 pt-1">

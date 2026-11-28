@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import type { Ability, Datasheet, RosterEntry, PointsCost, Enhancement, Detachment, WargearCost } from '@/types'
 import {
-  resolveModelCount, resolveWeaponQuantities, resolveEntryPoints, resolveEntryWargearSurcharge, attachmentKind, isCharacterDatasheet,
+  resolveModelCount, resolveWeaponQuantities, resolveSquadWeaponSplit, resolveEntryPoints, resolveEntryWargearSurcharge, attachmentKind, isCharacterDatasheet,
 } from '@/core/utils/roster'
 import { datasheetPath, mathhammerAttackerPath } from '@/core/constants/routes'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
@@ -277,7 +277,11 @@ export function RosterEntryRow({
 
           <CoreAbilityBadges abilities={datasheet.abilities} />
 
-          <WeaponSelector weapons={datasheet.weapons} quantities={weaponQuantities} />
+          <WeaponSelector
+            weapons={datasheet.weapons}
+            quantities={weaponQuantities}
+            split={resolveSquadWeaponSplit(datasheet, entry)}
+          />
 
           <WeaponOptionsEditor
             datasheet={datasheet}
