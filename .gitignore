@@ -19,6 +19,10 @@ dist-ssr
 public/pdf/
 public/data/pdf/
 
+# Unit portraits (served from a Railway volume, never committed)
+server/data/
+unit-images-source/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

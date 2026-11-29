@@ -34,6 +34,22 @@ Ver `.env.example`. Resumen:
   [console.anthropic.com](https://console.anthropic.com/settings/keys). Opcional: sin ella el
   resto del backend funciona igual y el chat responde `503`.
 
+## Imágenes de unidades
+
+Las miniaturas viven **fuera de git**, en un directorio que el backend sirve en
+`/img/units/<datasheetId>.webp` (lectura pública, caché 7 días; 404 si no existe). En Railway:
+crea un *Volume* en el servicio del backend (p. ej. montado en `/data`) y define
+`UNIT_IMAGES_DIR=/data/unit-images` y `UNIT_IMAGES_UPLOAD_TOKEN` (cualquier cadena larga
+aleatoria). Para rellenarlo, desde tu máquina:
+
+```bash
+npm run import-unit-images -- <carpeta-con-imagenes> --upload=https://<backend> --token=<UNIT_IMAGES_UPLOAD_TOKEN>
+```
+
+El script empareja cada archivo con un datasheet por nombre (ver cabecera de
+`scripts/import-unit-images.mjs`), lo reduce a webp de 240×320 y lo sube por
+`PUT /api/unit-images/:id`. En local, sin `--upload`, escribe en `server/data/unit-images`.
+
 ## Despliegue: backend en Railway, frontend en Netlify
 
 1. **Base de datos** (Railway): añade un plugin Postgres al proyecto.

@@ -13,7 +13,8 @@
     "server:start": "npm start --prefix server",
     "extract-pdf:install": "pip install -r scripts/pdf-codex-tools/requirements.txt",
     "extract-pdf": "python3 scripts/pdf-codex-tools/extract-text.py",
-    "mfm-sync": "node scripts/mfm-sync/sync.mjs"
+    "mfm-sync": "node scripts/mfm-sync/sync.mjs",
+    "import-unit-images": "node scripts/import-unit-images.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.12.0",
@@ -37,6 +38,7 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
     "puppeteer": "^25.3.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.61.0",

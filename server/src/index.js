@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { authRouter } from './routes/auth.js'
 import { rostersRouter } from './routes/rosters.js'
 import { chatRouter } from './routes/chat.js'
+import { unitImagesRouter, unitImagesStatic, unitImagesNotFound } from './routes/unitImages.js'
 import { requireAuth } from './middleware/requireAuth.js'
 import { ready as dbReady, ping as dbPing } from './db.js'
 import { asyncHandler } from './asyncHandler.js'
@@ -63,6 +64,9 @@ app.use('/api/auth', authRouter)
 app.use('/api/rosters', requireAuth, rostersRouter)
 // Public — stateless rules lookup, nothing user- or roster-scoped (see chat.js).
 app.use('/api/chat', chatRouter)
+// Unit portraits: files from a volume outside git (see unitImages.js). Upload is token-gated.
+app.use('/api/unit-images', unitImagesRouter)
+app.use('/img/units', unitImagesStatic, unitImagesNotFound)
 
 // In production the same process CAN serve the built frontend too, if dist/ is present
 // (e.g. a single Railway service building the whole repo). When the frontend is deployed

@@ -801,6 +801,18 @@ per device until an explicit logout rather than silently expiring.
 
 Implemented: create/edit/list rosters with points limits, detachment selection (with Detachment Points cost), enhancements, wargear-option legality enforcement and per-weapon surcharges, multi-tier unit costs, leader attachment, allies for Imperium factions, and import/export in Munitorum text format (plus BattleScribe/Listhammer and newrecruit.eu import) plus QR (scan or photo upload).
 
+### Unit images (portraits)
+
+Not in git, on purpose (they're not ours to publish). The backend serves a directory at `/img/units/<datasheet-id>.webp`
+(`server/src/routes/unitImages.js`; `UNIT_IMAGES_DIR`, a Railway volume in production, `server/data/unit-images` locally,
+gitignored) and a token-gated `PUT /api/unit-images/:id` (`UNIT_IMAGES_UPLOAD_TOKEN`; unset = 404). `scripts/import-unit-images.mjs`
+(`npm run import-unit-images -- <folder> [--out=dir | --upload=URL --token=T] [--dry]`, needs the `sharp` devDependency) matches
+file names to datasheet ids/names, converts to 240x320 webp and writes or uploads them; a name shared by several factions is applied
+to all of them unless the file sits in a `<faction-id>/` subfolder. The frontend's `UnitImage` (`src/shared/components/UnitImage`)
+renders it in `RosterEntryRow`, `AddUnitModal` and the `DatasheetDetailPage` header, and renders **nothing** when the file is missing
+(the volume fills gradually). Workbox caches `/img/units/*` `CacheFirst`; Vite's dev proxy forwards it to the backend. The base
+URL follows `VITE_API_BASE_URL`, like the API. Not yet shown in Mathhammer's unit panel or the roster list cards.
+
 ### Theme system
 
 29 faction themes defined in `src/themes/themes.ts` (the 24 factions plus the five Space Marines chapter factions). Each theme is a set of CSS custom property values. `useTheme` (in `src/shared/hooks/useTheme.ts`) writes them to `data-theme` on `<html>`, which activates overrides defined in `src/index.css` under `[data-theme="<id>"]` blocks. Colors referenced in Tailwind classes (`bg-crimson`, `text-parchment-dim`, etc.) are CSS variables defined in `@theme` in `index.css` — they update automatically when the theme changes. Persisted to localStorage via `ThemePicker`.

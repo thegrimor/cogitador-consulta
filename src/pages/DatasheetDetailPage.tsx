@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { UnitImage } from '@/shared/components/UnitImage'
 import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { datasheetPath, factionDatasheetsPath, mathhammerAttackerPath, readCatalogBackState, type CatalogBackState } from '@/core/constants/routes'
@@ -353,8 +354,9 @@ export function DatasheetDetailPage() {
 
       {/* Header */}
       <div className="border border-rim-bright mb-3">
-        <div className="bg-crimson px-3 py-2 flex items-baseline justify-between gap-2">
-          <h1 className="text-[17px] font-display uppercase tracking-[2px] text-parchment leading-tight">
+        <div className="bg-crimson px-3 py-2 flex items-center justify-between gap-2">
+          <UnitImage key={ds.id} datasheetId={ds.id} size="md" className="border-parchment/40" />
+          <h1 className="min-w-0 flex-1 text-[17px] font-display uppercase tracking-[2px] text-parchment leading-tight">
             {ds.name}
           </h1>
           <span className="text-[11px] font-mono uppercase tracking-widest text-parchment shrink-0">
