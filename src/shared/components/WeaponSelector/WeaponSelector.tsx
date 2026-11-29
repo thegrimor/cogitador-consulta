@@ -1,9 +1,12 @@
 import type { Weapon } from '@/types'
-import { weaponBaseName } from '@/core/utils/roster'
+import { weaponBaseName, type SquadWeaponSplit } from '@/core/utils/roster'
 
 interface Props {
   weapons: Weapon[]
   quantities: Map<string, number>
+  /** Unit with a boss model: show "Jefe" and "Normales" as separate tables, each listing only the
+   * weapons that group actually carries (`quantities` is ignored). */
+  split?: SquadWeaponSplit | null
 }
 
 function Badge({ label }: { label: string }) {
@@ -95,16 +98,43 @@ function WeaponGroup({ title, weapons, quantities }: { title: string; weapons: W
   )
 }
 
-export function WeaponSelector({ weapons, quantities }: Props) {
-  if (weapons.length === 0) return null
+function RoleBlock({ title, weapons, quantities }: { title: string; weapons: Weapon[]; quantities: Map<string, number> }) {
+  const carried = weapons.filter(w => (quantities.get(weaponBaseName(w.name)) ?? 0) > 0)
+  if (carried.length === 0) return null
+  return (
+    <div className="space-y-2">
+      <p className="text-[10px] font-mono uppercase tracking-widest text-crimson-bright">{title}</p>
+      <WeaponTables weapons={carried} quantities={quantities} />
+    </div>
+  )
+}
 
+function WeaponTables({ weapons, quantities }: { weapons: Weapon[]; quantities: Map<string, number> }) {
   const ranged = weapons.filter(w => w.range.toLowerCase() !== 'melee')
   const melee = weapons.filter(w => w.range.toLowerCase() === 'melee')
-
   return (
     <div className="space-y-2">
       <WeaponGroup title="A Distancia" weapons={ranged} quantities={quantities} />
       <WeaponGroup title="Cuerpo a Cuerpo" weapons={melee} quantities={quantities} />
     </div>
   )
+}
+
+export function WeaponSelector({ weapons, quantities, split }: Props) {
+  if (weapons.length === 0) return null
+
+  if (split) {
+    return (
+      <div className="space-y-4">
+        <RoleBlock title={`Jefe · ${split.bossRole}`} weapons={weapons} quantities={split.boss} />
+        <RoleBlock
+          title={`Normales · ${split.normalRoles.join(' / ')}${split.normalCount > 0 ? ` ×${split.normalCount}` : ''}`}
+          weapons={weapons}
+          quantities={split.normal}
+        />
+      </div>
+    )
+  }
+
+  return <WeaponTables weapons={weapons} quantities={quantities} />
 }

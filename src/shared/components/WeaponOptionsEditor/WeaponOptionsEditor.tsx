@@ -6,6 +6,10 @@ import {
   ruleChoiceMax,
   ruleSelectionCap,
   ruleSelectionTotal,
+  wargearRuleCoverage,
+  squadBossRole,
+  resolveSquadWeaponSplit,
+  weaponKeyResolver,
 } from '@/core/utils/roster'
 
 interface Props {
@@ -24,12 +28,23 @@ function stepperButtonClass(disabled: boolean): string {
   }`
 }
 
+/** Points a pick of `choice` adds: the paid-wargear items (`wargearCosts`) whose weapon it grants. */
+function choicePrice(choice: string[], wargearCosts: WargearCost[]): number {
+  const probe = (name: string): boolean => choice.some(w => w.toLowerCase().replace(/s$/, '') === name)
+  return wargearCosts.reduce((sum, wc) => {
+    const core = wc.name.replace(/^per\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '').toLowerCase().replace(/s$/, '')
+    return probe(core) ? sum + wc.points : sum
+  }, 0)
+}
+
 function RuleEditor({
   rule,
   allRules,
   roleCounts,
   modelCount,
   entry,
+  wargearCosts,
+  baseCount,
   onChange,
 }: {
   rule: WeaponOptionRule
@@ -37,6 +52,9 @@ function RuleEditor({
   roleCounts: Record<string, number>
   modelCount: number
   entry: RosterEntry
+  wargearCosts: WargearCost[]
+  /** Base weapons still unswapped in the group this rule belongs to (boss / normal models). */
+  baseCount?: number
   onChange: (selection: number[]) => void
 }) {
   const eligible = ruleEligibleCount(rule, roleCounts, modelCount)
@@ -63,7 +81,7 @@ function RuleEditor({
       ? `${rule.fromWeapons.join(' / ')} → (${cap} disponible${cap === 1 ? '' : 's'})`
       : addLabel
 
-  const baseRemaining = replaceWeaponRemaining(rule, allRules, entry, modelCount)
+  const baseRemaining = baseCount ?? replaceWeaponRemaining(rule, allRules, entry, modelCount)
 
   return (
     <div className="border border-rim-bright px-2 py-1.5">
@@ -82,7 +100,12 @@ function RuleEditor({
           const qty = selection[i]
           return (
             <div key={i} className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-mono text-parchment truncate">{choice.join(' + ')}</span>
+              <span className="text-[11px] font-mono text-parchment truncate">
+                {choice.join(' + ')}
+                {choicePrice(choice, wargearCosts) > 0 && (
+                  <span className="text-parchment-dim"> (+{choicePrice(choice, wargearCosts)}pts)</span>
+                )}
+              </span>
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
@@ -183,38 +206,84 @@ export function WeaponOptionsEditor({ datasheet, entry, wargearCosts, onChangeSe
     r => r.scope === 'unparsed' && !wargearCoreNames.some(name => stripHtml(r.raw).toLowerCase().includes(name)),
   )
   const wargearSelections = entry.wargearSelections ?? {}
+  // A paid weapon that a swap/add rule grants is priced by that rule's pick (see
+  // `wargearRuleCoverage`), so it gets no control of its own — only the rest do.
+  const standaloneWargear = wargearCosts.filter(wc => !wargearRuleCoverage(wc, datasheet, entry).covered)
 
-  if (parsedRules.length === 0 && unparsedRules.length === 0 && wargearCosts.length === 0) return null
+  if (parsedRules.length === 0 && unparsedRules.length === 0 && standaloneWargear.length === 0) return null
+
+  // A unit with a boss model ("jefe") lists its options per group: the boss's own, the other
+  // models', and what applies to the squad as a whole (rules naming no role, standalone wargear).
+  const bossRole = squadBossRole(datasheet.unitSlots)
+  const normalRoles = datasheet.unitSlots.map(sl => sl.role).filter(r => r !== bossRole)
+  const sections = bossRole
+    ? [
+        { title: `Jefe · ${bossRole}`, wargear: [] as WargearCost[], rules: parsedRules.filter(r => r.roleName === bossRole) },
+        {
+          title: `Normales · ${normalRoles.join(' / ')}`,
+          wargear: [] as WargearCost[],
+          rules: parsedRules.filter(r => r.roleName !== undefined && r.roleName !== bossRole),
+        },
+        { title: 'Todo el escuadr\u00f3n', wargear: standaloneWargear, rules: parsedRules.filter(r => r.roleName === undefined) },
+      ].filter(sec => sec.wargear.length > 0 || sec.rules.length > 0)
+    : []
+
+  // What the group the rule belongs to still carries of the weapon it swaps out (so a boss's
+  // "base" reads x1, not the whole squad's count).
+  const split = bossRole ? resolveSquadWeaponSplit(datasheet, entry) : null
+  const keyOf = weaponKeyResolver(datasheet)
+  const groupBaseCount = (rule: WeaponOptionRule): number | undefined => {
+    if (!split || rule.kind !== 'replace' || rule.roleName === undefined || rule.fromWeapons.length === 0) return undefined
+    const group = rule.roleName === bossRole ? split.boss : split.normal
+    return Math.min(...rule.fromWeapons.map(w => group.get(keyOf(w)) ?? 0))
+  }
+
+  const renderWargear = (wc: WargearCost) => (
+    <WargearCostBox
+      key={wc.name}
+      wc={wc}
+      modelCount={entry.modelCount}
+      current={wargearSelections[wc.name] ?? 0}
+      onChange={qty => onChangeWargearSelections({ ...wargearSelections, [wc.name]: qty })}
+    />
+  )
+  const renderRule = (rule: WeaponOptionRule) => (
+    <RuleEditor
+      key={rule.id}
+      rule={rule}
+      allRules={datasheet.weaponOptionRules}
+      roleCounts={roleCounts}
+      modelCount={entry.modelCount}
+      entry={entry}
+      wargearCosts={wargearCosts}
+      baseCount={groupBaseCount(rule)}
+      onChange={selection => onChangeSelection(rule.id, selection)}
+    />
+  )
 
   return (
     <div className="space-y-2">
-      {(parsedRules.length > 0 || wargearCosts.length > 0) && (
+      {(parsedRules.length > 0 || standaloneWargear.length > 0) && (
         <div>
           <p className="text-[10px] font-mono uppercase tracking-widest text-parchment-dim mb-1">
             Opciones de Equipo
           </p>
-          <div className="flex flex-col gap-1.5">
-            {wargearCosts.map(wc => (
-              <WargearCostBox
-                key={wc.name}
-                wc={wc}
-                modelCount={entry.modelCount}
-                current={wargearSelections[wc.name] ?? 0}
-                onChange={qty => onChangeWargearSelections({ ...wargearSelections, [wc.name]: qty })}
-              />
-            ))}
-            {parsedRules.map(rule => (
-              <RuleEditor
-                key={rule.id}
-                rule={rule}
-                allRules={datasheet.weaponOptionRules}
-                roleCounts={roleCounts}
-                modelCount={entry.modelCount}
-                entry={entry}
-                onChange={selection => onChangeSelection(rule.id, selection)}
-              />
-            ))}
-          </div>
+          {bossRole ? (
+            <div className="flex flex-col gap-3">
+              {sections.map(sec => (
+                <div key={sec.title} className="flex flex-col gap-1.5">
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-crimson-bright">{sec.title}</p>
+                  {sec.wargear.map(renderWargear)}
+                  {sec.rules.map(renderRule)}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-1.5">
+              {standaloneWargear.map(renderWargear)}
+              {parsedRules.map(renderRule)}
+            </div>
+          )}
         </div>
       )}
       {unparsedRules.length > 0 && (

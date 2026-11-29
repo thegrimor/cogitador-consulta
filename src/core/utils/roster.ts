@@ -277,16 +277,53 @@ export function resolveEntryBaseCost(
   return (next ?? sorted[sorted.length - 1]).points
 }
 
-/** Points surcharge from `entry`'s paid wargear selections, resolved fresh against the
- * current `wargearCosts` rather than a stored total. A selection above its item's `max` (or
- * above `entry.modelCount`, for an unbounded item) is clamped rather than trusted verbatim, in
- * case a `max` was added/lowered after the selection was saved, or the model count since shrank. */
-export function resolveEntryWargearSurcharge(entry: RosterEntry, wargearCosts: WargearCost[]): number {
-  if (!entry.wargearSelections) return 0
-  const byName = new Map(wargearCosts.map(w => [w.name, w]))
-  return Object.entries(entry.wargearSelections).reduce((sum, [name, count]) => {
-    const wc = byName.get(name)
-    if (!wc) return sum
+/** Name of the weapon a `wargearCosts` item prices: no leading "per", no trailing "(...)"
+ * annotation, no firing-mode suffix, singular. */
+function wargearWeaponKey(name: string): string {
+  return weaponBaseName(name.replace(/^per\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '')).replace(/s$/, '')
+}
+
+/** How many of the weapon `wc` prices are granted by `entry`'s weapon-option picks, plus whether
+ * any weapon-option rule can grant it at all. A paid weapon that a swap/add rule hands out is
+ * priced *from that pick* — there is no separate "equipped" control for it — so the cost and the
+ * loadout can never disagree. A `wargearCosts` item no rule grants (a named character upgrade
+ * like Chapter Ancient) is not covered and keeps its own selection in `wargearSelections`. */
+export function wargearRuleCoverage(
+  wc: WargearCost,
+  datasheet: Datasheet,
+  entry: RosterEntry,
+): { covered: boolean; count: number } {
+  const key = wargearWeaponKey(wc.name)
+  let covered = false
+  let count = 0
+  for (const rule of datasheet.weaponOptionRules) {
+    if (rule.scope === 'unparsed' || rule.choices.length === 0) continue
+    const selection = getRuleSelection(entry, rule)
+    rule.choices.forEach((choice, i) => {
+      choice.forEach((w, wi) => {
+        if (wargearWeaponKey(w) !== key) return
+        covered = true
+        count += selection[i] * (rule.choiceQty?.[i]?.[wi] ?? 1)
+      })
+    })
+  }
+  return { covered, count }
+}
+
+/** Points surcharge from `entry`'s paid wargear, resolved fresh against the current
+ * `wargearCosts` rather than a stored total. An item a weapon-option rule can grant is counted
+ * from that rule's pick (see `wargearRuleCoverage`); any other item comes from the entry's
+ * `wargearSelections`. A count above the item's `max` (or above `entry.modelCount`, for an
+ * unbounded item) is clamped rather than trusted verbatim, in case a `max` was added/lowered
+ * after the selection was saved, or the model count since shrank. */
+export function resolveEntryWargearSurcharge(
+  entry: RosterEntry,
+  datasheet: Datasheet,
+  wargearCosts: WargearCost[],
+): number {
+  return wargearCosts.reduce((sum, wc) => {
+    const { covered, count: ruleCount } = wargearRuleCoverage(wc, datasheet, entry)
+    const count = covered ? ruleCount : entry.wargearSelections?.[wc.name] ?? 0
     const effectiveMax = wc.max !== undefined ? Math.min(wc.max, entry.modelCount) : entry.modelCount
     return sum + wc.points * Math.min(count, effectiveMax)
   }, 0)
@@ -306,7 +343,7 @@ export function resolveEntryPoints(
   costsForTier: PointsCost[],
   wargearCosts: WargearCost[],
 ): number {
-  return resolveEntryBaseCost(entry, datasheet, costsForTier) + resolveEntryWargearSurcharge(entry, wargearCosts)
+  return resolveEntryBaseCost(entry, datasheet, costsForTier) + resolveEntryWargearSurcharge(entry, datasheet, wargearCosts)
 }
 
 /** Full points cost of `entry` — base + wargear + enhancement — for contexts (export text,
@@ -445,23 +482,27 @@ export function weaponBaseName(name: string): string {
   return name.trim().toLowerCase().replace(/\s+[-–—]\s+\S.*$/, '')
 }
 
+/** Free-text loadout/option descriptions pluralize a weapon's name when a model carries more than
+ * one (e.g. "2 twin bolt cannons"), but the datasheet's own weapon profile is always named in the
+ * singular ("Twin bolt cannon"). Resolves a name to whichever form actually matches a real profile
+ * so counts land on the same key WeaponSelector looks up. */
+export function weaponKeyResolver(datasheet: Datasheet): (name: string) => string {
+  const profileBases = new Set(datasheet.weapons.map(w => weaponBaseName(w.name)))
+  return name => {
+    const base = weaponBaseName(name)
+    if (profileBases.has(base)) return base
+    const singular = base.replace(/s$/, '')
+    return profileBases.has(singular) ? singular : base
+  }
+}
+
 /** Resolves the unit's actual weapon loadout as instance counts, decrementing replaced weapons
  * by however many picks were made rather than dropping them entirely (other models in the unit
  * may still carry the unmodified weapon). */
 export function resolveWeaponQuantities(datasheet: Datasheet, entry: RosterEntry): Map<string, number> {
   const counts = new Map<string, number>()
 
-  // Free-text loadout/option descriptions pluralize a weapon's name when a model carries
-  // more than one (e.g. "2 twin bolt cannons"), but the datasheet's own weapon profile is
-  // always named in the singular ("Twin bolt cannon"). Resolve to whichever form actually
-  // matches a real profile so counts land on the same key WeaponSelector looks up.
-  const profileBases = new Set(datasheet.weapons.map(w => weaponBaseName(w.name)))
-  const canonicalKey = (name: string): string => {
-    const base = weaponBaseName(name)
-    if (profileBases.has(base)) return base
-    const singular = base.replace(/s$/, '')
-    return profileBases.has(singular) ? singular : base
-  }
+  const canonicalKey = weaponKeyResolver(datasheet)
 
   // A mixed-role unit (e.g. Deathwing Knights: 1 Knight Master with a great weapon, 4 Deathwing
   // Knights with a mace) can't have every default weapon multiplied by the unit's whole
@@ -510,4 +551,90 @@ export function resolveWeaponQuantities(datasheet: Datasheet, entry: RosterEntry
   }
 
   return counts
+}
+
+/** The squad's boss model ("jefe": Princeps, Sister Superior, Nob, Knight Master...): the one
+ * single-model slot of a unit that also fields other, larger slots. Units without exactly one such
+ * slot (a lone character, a uniform squad, several named singles) have none and aren't split. */
+export function squadBossRole(slots: Datasheet['unitSlots']): string | undefined {
+  if (slots.length < 2) return undefined
+  const singles = slots.filter(sl => sl.min === 1 && sl.max === 1)
+  if (singles.length !== 1 || slots.length === singles.length) return undefined
+  return singles[0].role
+}
+
+export interface SquadWeaponSplit {
+  bossRole: string
+  /** Roles of every other model, in composition order ("normales"). */
+  normalRoles: string[]
+  bossCount: number
+  normalCount: number
+  boss: Map<string, number>
+  normal: Map<string, number>
+}
+
+/** Same loadout as `resolveWeaponQuantities`, split between the squad's boss model and its other
+ * models (the two maps always add up to that function's result). A rule that names a role goes to
+ * that role; a rule that doesn't ("every model", "for every 5 models", "1 model in this unit")
+ * goes to the normal models, or to the boss only when they don't carry the weapon it swaps out.
+ * Returns null for a unit with no boss slot. */
+export function resolveSquadWeaponSplit(datasheet: Datasheet, entry: RosterEntry): SquadWeaponSplit | null {
+  const bossRole = squadBossRole(datasheet.unitSlots)
+  if (!bossRole) return null
+  const key = weaponKeyResolver(datasheet)
+  const roleCounts = resolveRoleCounts(datasheet.unitSlots, entry.modelCount)
+  const bossCount = roleCounts[bossRole] ?? 0
+  const normalRoles = datasheet.unitSlots.map(sl => sl.role).filter(r => r !== bossRole)
+  const normalCount = normalRoles.reduce((sum, r) => sum + (roleCounts[r] ?? 0), 0)
+  const boss = new Map<string, number>()
+  const normal = new Map<string, number>()
+  const bump = (m: Map<string, number>, k: string, n: number) => m.set(k, (m.get(k) ?? 0) + n)
+
+  if (datasheet.defaultWeaponGroups.length > 0) {
+    // A group with neither role nor boss-named sibling is a named individual (Saint Celestine).
+    const bossHasGroup = datasheet.defaultWeaponGroups.some(g => g.role === bossRole)
+    for (const g of datasheet.defaultWeaponGroups) {
+      const models = g.role !== undefined ? roleCounts[g.role] ?? 0 : g.fixedCount ?? 0
+      const toBoss = g.role === bossRole || (g.role === undefined && !bossHasGroup)
+      for (const { name, count } of g.weapons) bump(toBoss ? boss : normal, key(name), count * models)
+    }
+  } else {
+    for (const { name, count } of datasheet.defaultWeaponNames) {
+      bump(boss, key(name), count * bossCount)
+      bump(normal, key(name), count * normalCount)
+    }
+  }
+
+  const take = (from: Map<string, number>, other: Map<string, number>, k: string, n: number) => {
+    const fromHas = from.get(k) ?? 0
+    const taken = Math.min(fromHas, n)
+    if (taken > 0) from.set(k, fromHas - taken)
+    const rest = n - taken
+    if (rest > 0) other.set(k, Math.max(0, (other.get(k) ?? 0) - rest))
+  }
+
+  for (const rule of datasheet.weaponOptionRules) {
+    if (rule.scope === 'unparsed' || rule.choices.length === 0) continue
+    const selection = getRuleSelection(entry, rule)
+    const total = ruleSelectionTotal(selection)
+    if (total === 0) continue
+
+    let toBoss: boolean
+    if (rule.roleName !== undefined) toBoss = rule.roleName === bossRole
+    else if (rule.kind === 'replace') toBoss = !rule.fromWeapons.some(w => (normal.get(key(w)) ?? 0) > 0)
+    else toBoss = false
+    const target = toBoss ? boss : normal
+    const other = toBoss ? normal : boss
+
+    if (rule.kind === 'replace') {
+      rule.fromWeapons.forEach((w, wi) => take(target, other, key(w), total * (rule.fromQty?.[wi] ?? 1)))
+    }
+    selection.forEach((qty, i) => {
+      if (qty <= 0) return
+      rule.choices[i].forEach((w, wi) => bump(target, key(w), qty * (rule.choiceQty?.[i]?.[wi] ?? 1)))
+    })
+  }
+
+  for (const m of [boss, normal]) for (const [k, v] of m) if (v <= 0) m.delete(k)
+  return { bossRole, normalRoles, bossCount, normalCount, boss, normal }
 }
