@@ -7,6 +7,7 @@ import {
 import { datasheetPath, mathhammerAttackerPath } from '@/core/constants/routes'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { CostVariantPicker } from '@/shared/components/CostVariantPicker'
+import { UnitImage } from '@/shared/components/UnitImage'
 import { StatsBar } from '@/shared/components/StatsBar'
 import { WeaponSelector } from '@/shared/components/WeaponSelector'
 import { WeaponOptionsEditor } from '@/shared/components/WeaponOptionsEditor'
@@ -118,6 +119,7 @@ export function RosterEntryRow({
           className="min-w-0 flex-1 text-left flex items-center gap-2"
         >
           <span className="text-[10px] text-crimson-bright w-2.5 shrink-0">{expanded ? '▾' : '▸'}</span>
+          <UnitImage key={datasheet.id} datasheetId={datasheet.id} size="sm" />
           <span className="min-w-0 flex-1">
             <span className="block text-[13px] font-display uppercase tracking-widest text-parchment truncate">
               {datasheet.name}

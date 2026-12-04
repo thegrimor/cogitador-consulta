@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { UnitImage } from '@/shared/components/UnitImage'
 import { NavLink } from 'react-router-dom'
 import type { Datasheet, PointsCost, RosterEntry } from '@/types'
 import { CostVariantPicker } from '@/shared/components/CostVariantPicker'
@@ -253,6 +254,7 @@ export function AddUnitModal({
                               <span className="text-[10px] text-crimson-bright w-2.5 shrink-0 mt-0.5">
                                 {isExpanded ? '▾' : '▸'}
                               </span>
+                              <UnitImage datasheetId={ds.id} size="sm" />
                               <span className="min-w-0 flex-1">
                                 <span className="text-[12px] font-display uppercase tracking-widest text-parchment flex items-center gap-1.5 flex-wrap">
                                   <span className="min-w-0">{ds.name}</span>

@@ -78,6 +78,8 @@ export const api = {
 
   me: (token: string) => request<{ user: AuthUser }>('/auth/me', { token }),
 
+  unitImageToken: (token: string) => request<{ token: string }>('/unit-images/token', { token }),
+
   listRosters: (token: string) => request<{ rosters: RosterList[] }>('/rosters', { token }),
 
   putRoster: (token: string, roster: RosterList) =>

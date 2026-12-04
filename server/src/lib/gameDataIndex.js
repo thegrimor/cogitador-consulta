@@ -84,7 +84,7 @@ function* allDatasheetEntries(factionId) {
 }
 
 export function listFactions() {
-  return factionsIndex
+  return factionsIndex.map(({ id, name }) => ({ id, name }))
 }
 
 export function searchDatasheets(query, factionId, limit = 20) {

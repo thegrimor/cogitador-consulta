@@ -52,6 +52,19 @@ export default defineConfig({
             },
           },
           {
+            // Unit portraits (served by the backend from a volume, possibly cross-origin): cached after
+            // the first view so lists stay illustrated offline. Status 0 = opaque cross-origin response.
+            urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/img/units/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'unit-images',
+              expiration: { maxEntries: 1500, maxAgeSeconds: 60 * 60 * 24 * 90 },
+              cacheableResponse: { statuses: [0, 200] },
+              // The URL carries a rotating ?t=<image token>: match the cached copy whatever it was.
+              matchOptions: { ignoreSearch: true },
+            },
+          },
+          {
             // Auth/roster/chat calls are user-scoped and dynamic — never serve them from cache.
             urlPattern: ({ url }: { url: URL }) => url.pathname.startsWith('/api/'),
             handler: 'NetworkOnly',
@@ -69,6 +82,10 @@ export default defineConfig({
     // Backend lives in server/ (`npm run dev` there) and isn't started by Vite — proxy
     // /api so the frontend can call it with same-origin relative paths in dev too.
     proxy: {
+      '/img/units': {
+        target: process.env.VITE_API_PROXY_TARGET || 'http://localhost:8787',
+        changeOrigin: true,
+      },
       '/api': {
         target: process.env.VITE_API_PROXY_TARGET || 'http://localhost:8787',
         changeOrigin: true,
