@@ -56,9 +56,12 @@ const SIZES = {
   lg: 'w-28 h-[148px]',
 } as const
 
+// Served from the same volume as the real portraits (uploaded by scripts/import-unit-images.mjs from "anonimus.png").
+const PLACEHOLDER_ID = 'anonymous'
+
 /**
- * A unit's portrait, or nothing when that datasheet has no image yet (the volume is filled gradually, so a
- * missing file is the normal case and must not leave an empty box) or the visitor is not logged in. Render it
+ * A unit's portrait; the generic one when that datasheet has no image yet (the volume is filled gradually, so a
+ * missing file is the normal case); nothing when not even that exists or the visitor is not logged in. Render it
  * with `key={datasheet.id}` where the datasheet can change under the same instance.
  */
 export function UnitImage({
@@ -71,16 +74,17 @@ export function UnitImage({
   className?: string
 }) {
   const token = useImageToken()
-  const [failed, setFailed] = useState(false)
-  if (token === null || failed) return null
+  // 0 = the datasheet's own portrait, 1 = the generic one (it has none), 2 = nothing to show (not even that).
+  const [stage, setStage] = useState<0 | 1 | 2>(0)
+  if (token === null || stage === 2) return null
   const query = token ? `?t=${encodeURIComponent(token)}` : ''
   return (
     <img
-      src={`${UNIT_IMAGE_BASE}/${encodeURIComponent(datasheetId)}.webp${query}`}
+      src={`${UNIT_IMAGE_BASE}/${stage === 0 ? encodeURIComponent(datasheetId) : PLACEHOLDER_ID}.webp${query}`}
       alt=""
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => setStage(s => (s === 0 ? 1 : 2))}
       className={`${SIZES[size]} shrink-0 object-cover object-top border border-rim-bright bg-surface-3 ${className}`}
     />
   )

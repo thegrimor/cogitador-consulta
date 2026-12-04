@@ -3,6 +3,10 @@
 export interface Faction {
   id: string
   name: string
+  /** Other factions whose unit pictures this one may use when a datasheet has none of its own
+   * (allied copies: Genestealer Cults -> Astra Militarum, Tyranids). Read by
+   * scripts/import-unit-images.mjs only; the app itself never looks at it. */
+  imageSources?: string[]
 }
 
 export interface Detachment {

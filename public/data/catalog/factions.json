@@ -25,27 +25,48 @@
   },
   {
     "id": "black-templars",
-    "name": "Black Templars"
+    "name": "Black Templars",
+    "imageSources": [
+      "space-marines"
+    ]
   },
   {
     "id": "blood-angels",
-    "name": "Blood Angels"
+    "name": "Blood Angels",
+    "imageSources": [
+      "space-marines"
+    ]
   },
   {
     "id": "chaos-daemons",
-    "name": "Chaos Daemons"
+    "name": "Chaos Daemons",
+    "imageSources": [
+      "chaos-space-marines"
+    ]
   },
   {
     "id": "chaos-knights",
-    "name": "Chaos Knights"
+    "name": "Chaos Knights",
+    "imageSources": [
+      "chaos-space-marines"
+    ]
   },
   {
     "id": "chaos-space-marines",
-    "name": "Chaos Space Marines"
+    "name": "Chaos Space Marines",
+    "imageSources": [
+      "world-eaters",
+      "thousand-sons",
+      "death-guard",
+      "emperors-children"
+    ]
   },
   {
     "id": "dark-angels",
-    "name": "Dark Angels"
+    "name": "Dark Angels",
+    "imageSources": [
+      "space-marines"
+    ]
   },
   {
     "id": "death-guard",
@@ -53,11 +74,17 @@
   },
   {
     "id": "deathwatch",
-    "name": "Deathwatch"
+    "name": "Deathwatch",
+    "imageSources": [
+      "space-marines"
+    ]
   },
   {
     "id": "drukhari",
-    "name": "Drukhari"
+    "name": "Drukhari",
+    "imageSources": [
+      "aeldari"
+    ]
   },
   {
     "id": "emperors-children",
@@ -65,7 +92,11 @@
   },
   {
     "id": "genestealer-cults",
-    "name": "Genestealer Cults"
+    "name": "Genestealer Cults",
+    "imageSources": [
+      "astra-militarum",
+      "tyranids"
+    ]
   },
   {
     "id": "grey-knights",
@@ -77,7 +108,10 @@
   },
   {
     "id": "imperial-knights",
-    "name": "Imperial Knights"
+    "name": "Imperial Knights",
+    "imageSources": [
+      "adeptus-mechanicus"
+    ]
   },
   {
     "id": "leagues-of-votann",
@@ -97,7 +131,10 @@
   },
   {
     "id": "space-wolves",
-    "name": "Space Wolves"
+    "name": "Space Wolves",
+    "imageSources": [
+      "space-marines"
+    ]
   },
   {
     "id": "tau-empire",

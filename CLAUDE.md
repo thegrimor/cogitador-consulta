@@ -811,9 +811,17 @@ scoped `img` and puts it in the URL as `?t=` (`requireImageToken`; a session tok
 session never ends up in a URL). Logged-out visitors (e.g. the public catalog) see no portraits. `scripts/import-unit-images.mjs`
 (`npm run import-unit-images -- <folder> [--out=dir | --upload=URL --token=T] [--dry]`, needs the `sharp` devDependency) matches
 file names to datasheet ids/names, converts to 240x320 webp and writes or uploads them; a name shared by several factions is applied
-to all of them unless the file sits in a `<faction-id>/` subfolder. The frontend's `UnitImage` (`src/shared/components/UnitImage`)
-renders it in `RosterEntryRow`, `AddUnitModal` and the `DatasheetDetailPage` header, and renders **nothing** when the file is missing
-(the volume fills gradually). Workbox caches `/img/units/*` `CacheFirst` (`matchOptions.ignoreSearch`, because `?t=` rotates; offline, a failed token fetch makes the `<img>` try the bare URL, which the cache answers); Vite's dev proxy forwards it to the backend. The base
+to all of them unless the file sits in a `<faction-id>/` subfolder. It also reads the Warhammer Community folder layout: `<Unit> - miniatura.png`
+is the one used, `- banner` files are skipped, and a `Codex - <Faction>` / `Codex Supplement - <Chapter>` folder restricts the match to that
+faction (Combat Patrol, Legends and Imperial Armour files mostly end up unmatched, since those units have no datasheet here).
+**Each faction can also draw pictures from other factions' folders** via `imageSources` on that faction's entry in `public/data/catalog/factions.json` (list of
+faction ids, priority order; typed on `Faction`, used only by the script — `listFactions` in `gameDataIndex.js` strips it from the chat tool's output): Genestealer Cults → Astra Militarum + Tyranids, Imperial Knights → Adeptus Mechanicus, Chaos Daemons/Chaos Knights →
+Chaos Space Marines, Drukhari → Aeldari, the five SM chapters → Space Marines, and so on. It is a second pass that only fills datasheets with no
+picture from their own faction's folder, matching the datasheet *name* against the file's unit name, and the run ends by listing what is still
+uncovered (those show the generic portrait). Add `imageSources` to a faction whenever it fields allied copies of another book's units. The frontend's `UnitImage` (`src/shared/components/UnitImage`)
+renders it in `RosterEntryRow`, `AddUnitModal`, the `DatasheetDetailPage` header and each row of `FactionDatasheetsPage`, and when the file is missing (the volume fills gradually)
+falls back to a generic portrait, `/img/units/anonymous.webp` (made by the import script from `anonimus.png` at the top of the source folder, white margin
+trimmed), rendering **nothing** only if that is missing too. Workbox caches `/img/units/*` `CacheFirst` (`matchOptions.ignoreSearch`, because `?t=` rotates; offline, a failed token fetch makes the `<img>` try the bare URL, which the cache answers); Vite's dev proxy forwards it to the backend. The base
 URL follows `VITE_API_BASE_URL`, like the API. Not yet shown in Mathhammer's unit panel or the roster list cards.
 
 ### Theme system
