@@ -60,6 +60,8 @@ export default defineConfig({
               cacheName: 'unit-images',
               expiration: { maxEntries: 1500, maxAgeSeconds: 60 * 60 * 24 * 90 },
               cacheableResponse: { statuses: [0, 200] },
+              // The URL carries a rotating ?t=<image token>: match the cached copy whatever it was.
+              matchOptions: { ignoreSearch: true },
             },
           },
           {

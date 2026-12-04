@@ -37,7 +37,7 @@ Ver `.env.example`. Resumen:
 ## Imágenes de unidades
 
 Las miniaturas viven **fuera de git**, en un directorio que el backend sirve en
-`/img/units/<datasheetId>.webp` (lectura pública, caché 7 días; 404 si no existe). En Railway:
+`/img/units/<datasheetId>.webp?t=<token>` (solo con sesión: la app pide un token de imagen de 12 h a `GET /api/unit-images/token`; 401 sin él, 404 si no existe). En Railway:
 crea un *Volume* en el servicio del backend (p. ej. montado en `/data`) y define
 `UNIT_IMAGES_DIR=/data/unit-images` y `UNIT_IMAGES_UPLOAD_TOKEN` (cualquier cadena larga
 aleatoria). Para rellenarlo, desde tu máquina:

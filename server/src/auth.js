@@ -13,8 +13,8 @@ function sign(body) {
   return crypto.createHmac('sha256', SECRET).update(body).digest('base64url')
 }
 
-export function signToken(payload) {
-  const body = Buffer.from(JSON.stringify({ ...payload, exp: Date.now() + TOKEN_TTL_MS })).toString(
+export function signToken(payload, ttlMs = TOKEN_TTL_MS) {
+  const body = Buffer.from(JSON.stringify({ ...payload, exp: Date.now() + ttlMs })).toString(
     'base64url',
   )
   return `${body}.${sign(body)}`

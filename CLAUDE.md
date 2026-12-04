@@ -805,12 +805,15 @@ Implemented: create/edit/list rosters with points limits, detachment selection (
 
 Not in git, on purpose (they're not ours to publish). The backend serves a directory at `/img/units/<datasheet-id>.webp`
 (`server/src/routes/unitImages.js`; `UNIT_IMAGES_DIR`, a Railway volume in production, `server/data/unit-images` locally,
-gitignored) and a token-gated `PUT /api/unit-images/:id` (`UNIT_IMAGES_UPLOAD_TOKEN`; unset = 404). `scripts/import-unit-images.mjs`
+gitignored) and a token-gated `PUT /api/unit-images/:id` (`UNIT_IMAGES_UPLOAD_TOKEN`; unset = 404). **Reading needs a login**:
+an `<img>` can't send a bearer header, so the app calls `GET /api/unit-images/token` (session-authenticated) for a 12h token
+scoped `img` and puts it in the URL as `?t=` (`requireImageToken`; a session token or a missing one is a 401, so the 1-year
+session never ends up in a URL). Logged-out visitors (e.g. the public catalog) see no portraits. `scripts/import-unit-images.mjs`
 (`npm run import-unit-images -- <folder> [--out=dir | --upload=URL --token=T] [--dry]`, needs the `sharp` devDependency) matches
 file names to datasheet ids/names, converts to 240x320 webp and writes or uploads them; a name shared by several factions is applied
 to all of them unless the file sits in a `<faction-id>/` subfolder. The frontend's `UnitImage` (`src/shared/components/UnitImage`)
 renders it in `RosterEntryRow`, `AddUnitModal` and the `DatasheetDetailPage` header, and renders **nothing** when the file is missing
-(the volume fills gradually). Workbox caches `/img/units/*` `CacheFirst`; Vite's dev proxy forwards it to the backend. The base
+(the volume fills gradually). Workbox caches `/img/units/*` `CacheFirst` (`matchOptions.ignoreSearch`, because `?t=` rotates; offline, a failed token fetch makes the `<img>` try the bare URL, which the cache answers); Vite's dev proxy forwards it to the backend. The base
 URL follows `VITE_API_BASE_URL`, like the API. Not yet shown in Mathhammer's unit panel or the roster list cards.
 
 ### Theme system

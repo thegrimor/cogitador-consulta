@@ -3,6 +3,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { timingSafeEqual } from 'node:crypto'
+import { signToken, verifyToken } from '../auth.js'
+import { requireAuth } from '../middleware/requireAuth.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -26,7 +28,17 @@ function tokenMatches(given) {
   return a.length === b.length && timingSafeEqual(a, b)
 }
 
-// Public read: <img> tags can't send a bearer header, and these are not user data.
+// Reading needs a login, but an <img> tag can't send a bearer header, so the app first trades its session
+// for a short-lived, image-only token (GET /api/unit-images/token) and puts it in the URL (?t=...). The
+// long-lived session token never goes into a URL, and an image token can't be used as a session.
+const IMAGE_TOKEN_TTL_MS = 12 * 60 * 60 * 1000
+
+export function requireImageToken(req, res, next) {
+  const payload = verifyToken(typeof req.query.t === 'string' ? req.query.t : '')
+  if (payload?.scope !== 'img') return res.status(401).end()
+  next()
+}
+
 export const unitImagesStatic = express.static(UNIT_IMAGES_DIR, {
   index: false,
   extensions: false,
@@ -40,6 +52,10 @@ export const unitImagesNotFound = (_req, res) => res.status(404).end()
 // Upload: `PUT /api/unit-images/:id` with the raw webp as body and `Authorization: Bearer
 // <UNIT_IMAGES_UPLOAD_TOKEN>`. Disabled (404) when the token env var is unset.
 export const unitImagesRouter = express.Router()
+
+unitImagesRouter.get('/token', requireAuth, (req, res) => {
+  res.json({ token: signToken({ sub: req.user.id, scope: 'img' }, IMAGE_TOKEN_TTL_MS) })
+})
 
 unitImagesRouter.put(
   '/:id',
