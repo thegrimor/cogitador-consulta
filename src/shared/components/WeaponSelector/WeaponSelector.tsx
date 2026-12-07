@@ -59,7 +59,7 @@ function WeaponRow({ weapon, qty, alt }: { weapon: Weapon; qty: number; alt: boo
   const badges = weaponBadges(weapon)
 
   return (
-    <div className={`px-2.5 py-1.5 ${alt ? 'bg-surface-3/50' : 'bg-surface-2'} ${active ? '' : 'opacity-50'}`}>
+    <div className={`px-2.5 py-1.5 ${alt ? 'bg-surface-3/50' : 'bg-surface-2'}`}>
       <p className={`text-[11px] font-display uppercase tracking-wide mb-1 flex items-center gap-1.5 ${active ? 'text-parchment' : 'text-parchment-dim/40'}`}>
         {active && <span className="text-crimson-bright font-bold text-[10px]">x{qty}</span>}
         {weapon.name}
@@ -73,7 +73,7 @@ function WeaponRow({ weapon, qty, alt }: { weapon: Weapon; qty: number; alt: boo
         <WeaponStatBox label="D"     value={weapon.D}     dim={!active} />
       </div>
       {badges.length > 0 && (
-        <div className="flex flex-wrap gap-1">
+        <div className={`flex flex-wrap gap-1 ${active ? '' : 'opacity-40'}`}>
           {badges.map(b => <Badge key={b} label={b} />)}
         </div>
       )}
