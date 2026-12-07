@@ -5,7 +5,7 @@ interface Props {
   weapons: Weapon[]
   quantities: Map<string, number>
   /** Unit with a boss model: show "Jefe" and "Normales" as separate tables, each listing only the
-   * weapons that group actually carries (`quantities` is ignored). */
+   * profile, dimmed when that group doesn't carry it (`quantities` is ignored). */
   split?: SquadWeaponSplit | null
 }
 
@@ -73,7 +73,7 @@ function WeaponRow({ weapon, qty, alt }: { weapon: Weapon; qty: number; alt: boo
         <WeaponStatBox label="D"     value={weapon.D}     dim={!active} />
       </div>
       {badges.length > 0 && (
-        <div className="flex flex-wrap gap-1">
+        <div className={`flex flex-wrap gap-1 ${active ? '' : 'opacity-40'}`}>
           {badges.map(b => <Badge key={b} label={b} />)}
         </div>
       )}
@@ -99,12 +99,11 @@ function WeaponGroup({ title, weapons, quantities }: { title: string; weapons: W
 }
 
 function RoleBlock({ title, weapons, quantities }: { title: string; weapons: Weapon[]; quantities: Map<string, number> }) {
-  const carried = weapons.filter(w => (quantities.get(weaponBaseName(w.name)) ?? 0) > 0)
-  if (carried.length === 0) return null
+  // Every profile is listed; the ones this group doesn't carry render dimmed ("apagado").
   return (
     <div className="space-y-2">
       <p className="text-[10px] font-mono uppercase tracking-widest text-crimson-bright">{title}</p>
-      <WeaponTables weapons={carried} quantities={quantities} />
+      <WeaponTables weapons={weapons} quantities={quantities} />
     </div>
   )
 }
