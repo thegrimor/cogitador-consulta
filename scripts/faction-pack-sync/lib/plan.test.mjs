@@ -91,3 +91,9 @@ test('real Death Guard data', () => {
   assert.equal(p.status, 'manual');
   assert.match(p.reason, /list|bullet/i);
 });
+
+test('replace-with is always manual: it replaces the whole ability, name included', () => {
+  const p = planEntry(entry({ context: 'DATASHEETS', datasheet: 'Mortarion', target: 'Inflamed Reprisal', targetKind: 'ability', instruction: { kind: 'replace-with' }, text: 'New Name (Once per turn): text' }), mk());
+  assert.equal(p.status, 'manual');
+  assert.match(p.reason, /whole/);
+});

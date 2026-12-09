@@ -59,3 +59,7 @@ test('applySections handles labelled multi-section text and refuses mismatches',
   assert.equal(applySections('not a stratagem', ['Effect'], 'x'), null);
   assert.equal(applySections(stinking, ['CP Cost'], 'x'), null);
 });
+
+test('toFieldText closes PDF spacing around minus signs and ranges', () => {
+  assert.equal(toFieldText('that use is - 1 CP, on a 2 - 5', 'x'), 'that use is -1 CP, on a 2-5');
+});

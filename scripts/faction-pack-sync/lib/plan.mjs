@@ -60,8 +60,9 @@ function newValue(entry, t) {
   const ins = entry.instruction;
   const strat = entry.targetKind === 'stratagem';
   switch (ins.kind) {
-    case 'change-to':
-    case 'replace-with': {
+    case 'replace-with':
+      return { reason: '"Replace with" swaps the whole rule (name included), edit by hand' };
+    case 'change-to': {
       if (BULLETS.test(entry.text ?? '')) return { reason: 'text contains a bullet list (stored lists are HTML)' };
       if (strat) {
         if (!entry.sections.length) return { reason: 'whole-stratagem replacement not supported' };

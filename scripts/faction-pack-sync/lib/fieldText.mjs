@@ -36,7 +36,7 @@ const titleCase = w => w[0] + w.slice(1).toLowerCase();
 export function toFieldText(newText, existing) {
   if (/[▪•]/.test(newText)) return null;
   let t = newText.replace(PG, '').replace(/\s*\n\s*/g, ' ').trim();
-  t = t.replace(/([A-Za-z])['‘]/g, '$1’').replace(/(\d)”/g, '$1"').replace(/(\d)“/g, '$1"');
+  t = t.replace(/(\d)\s-\s(\d)/g, '$1-$2').replace(/(^|\s)-\s(\d)/g, '$1-$2').replace(/([A-Za-z])['‘]/g, '$1’').replace(/(\d)”/g, '$1"').replace(/(\d)“/g, '$1"');
   return /class="kwb"/.test(existing)
     ? mapKeywords(t, w => `<span class="kwb">${w}</span>`)
     : mapKeywords(t, titleCase);
