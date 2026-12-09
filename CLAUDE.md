@@ -545,7 +545,7 @@ memory or an external lookup entirely.
 
 **Points values (`pointsCosts`/`wargearCosts`) must always be sourced from the official Munitorum
 Field Manual at https://mfm.warhammer-community.com/en** (GW's own canonical, actively-maintained
-points reference — v1.6 as of this writing, every faction synced on 2026-11-26) — never from a
+points reference — v1.7 as of this writing, 28 of 30 pages synced on 2026-12-09, see the v1.7 note below) — never from a
 third-party wiki (Wahapedia etc.) or
 from memory, and never trust one of those against the MFM without rechecking: doing exactly that
 during the Imperial Agents fix below (sourcing the "Assigned Agent" prices from Wahapedia instead
@@ -590,6 +590,29 @@ same price) — if no label matches, the tool reports it instead of taking the f
 price (305) was fixed by hand: the MFM lists its roles in a different order from our label. Known permanent
 "manual review" lines, checked and correct: Sir Hekhtur (no own price) and Tidewall Shieldline's
 "+ 1 Tidewall Defence Platform"; Crusader Squad is also reported, for the label order above.
+
+**v1.7 sync (2026-12-09), via `npm run mfm-update`.** 836 changes across 28 faction files (570 in the first pass,
+266 in the second; mostly points, plus some `dp`/`disposition`, enhancement costs and tier rebuilds). Things to know:
+- **`dump.mjs` can save a half-rendered page as complete.** `looksComplete` only requires `N pts` and `DETACHMENTS`,
+  and the detachment enhancements already satisfy both, so 10 factions (Adepta Sororitas, Custodes, Chaos Knights,
+  Death Guard, Emperor's Children, Grey Knights, Imperial Agents, Votann, Space Wolves, Thousand Sons) were dumped
+  with no `UNITS` section (1-2 KB instead of 6+ KB) on the first run with concurrency 3. Re-dumping them with
+  `--concurrency=1` fixed it. After any dump, check that every `dumps/*.txt` contains a `UNITS` line before syncing
+  (not yet enforced in `looksComplete` — the right fix is to require `UNITS` there). The sync is idempotent, so
+  re-running it after a re-dump only reports what the first pass missed.
+- **Adeptus Titanicus was not synced**: `titan-legions` and `chaos-titan-legions` fail `looksComplete` on every
+  attempt (their pages evidently have no `DETACHMENTS` section the script recognises). Their values are still v1.6-era.
+- **Overrides earlier hand-set values**: Custodes Shield-Captain `per Praesidium Shield` 25→35, Dark Angels Ravenwing
+  Command Squad back to 135 (1st) / 155 (2nd+) — i.e. the leaked 115/135 noted under the Dark Angels leak above is
+  gone — and Custodes tiers now follow the MFM (e.g. Wardens/Vertus/Telemon/Gyrfalcon/Pallas rebuilt as
+  1st-2nd / 3rd+). Lion El'Jonson 415→385.
+- **Structural rebuilds worth double-checking against the live MFM** (could be real v1.7 changes or a parser
+  misreading, not yet verified): Emperor's Children Chaos Terminators collapsed to a single `5 models` 155 (lost the
+  10-model and per-copy tiers), Emperor's Children Fiends and Astra Militarum Tempestus Scions lost their per-copy
+  tier, Genestealer Cults Atalan Jackals lost the 9-model tier.
+- **Manual review left (6):** Crusader Squad (two sizes, several prices fit), Sir Hekhtur and Tidewall Shieldline
+  (permanent, see v1.6), and enhancements "Periapt of Torments" (Drukhari Exhibition of Slaughter) and "Null Nodules"
+  (Tyranids Crusher Stampede), which the MFM doesn't list.
 
 **A full `pointsCosts` audit against the MFM (every non-Legends faction page, all 23 factions in
 `catalog/factions.json`) was run once, catching real bugs beyond the two above.** The recurring

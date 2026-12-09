@@ -1000,7 +1000,7 @@
       "pointsCosts": [
         {
           "description": "1 model (Detachment)",
-          "points": 110
+          "points": 100
         },
         {
           "description": "1 model (Assigned Agent)",
@@ -1171,7 +1171,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 100
+          "points": 90
         }
       ],
       "wargearCosts": [],
@@ -1345,7 +1345,7 @@
       "pointsCosts": [
         {
           "description": "1 model (Detachment)",
-          "points": 100
+          "points": 90
         },
         {
           "description": "1 model (Assigned Agent)",
@@ -1530,7 +1530,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 85
+          "points": 75
         }
       ],
       "wargearCosts": [],
@@ -2999,7 +2999,7 @@
       "pointsCosts": [
         {
           "description": "10 models",
-          "points": 90
+          "points": 80
         }
       ],
       "wargearCosts": [],
@@ -3325,7 +3325,7 @@
       "pointsCosts": [
         {
           "description": "11 models",
-          "points": 85
+          "points": 75
         }
       ],
       "wargearCosts": [],
@@ -3878,7 +3878,7 @@
       "pointsCosts": [
         {
           "description": "11 models (Detachment)",
-          "points": 90
+          "points": 80
         },
         {
           "description": "11 models (Assigned Agent)",
@@ -6472,7 +6472,7 @@
       "pointsCosts": [
         {
           "description": "10 models (Detachment)",
-          "points": 100
+          "points": 90
         },
         {
           "description": "10 models (Assigned Agent)",
@@ -6694,19 +6694,19 @@
       "pointsCosts": [
         {
           "description": "1 model (1st to 3rd units) (Detachment)",
-          "points": 90
-        },
-        {
-          "description": "1 model (4th + unit) (Detachment)",
           "points": 100
         },
         {
+          "description": "1 model (4th + unit) (Detachment)",
+          "points": 110
+        },
+        {
           "description": "1 model (1st to 3rd units) (Assigned Agent)",
-          "points": 105
+          "points": 115
         },
         {
           "description": "1 model (4th + unit) (Assigned Agent)",
-          "points": 115
+          "points": 125
         }
       ],
       "wargearCosts": [
