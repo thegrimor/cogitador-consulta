@@ -35,6 +35,9 @@ for (const slug of slugs) {
   fs.writeFileSync(path.join(dir, 'toc.json'), JSON.stringify(toc, null, 2) + '\n');
 
   // Rules Updates pages: from the TOC page up to (excluding) the Legends page.
+  // The TOC page number is occasionally off by one (Chaos/Imperial Knights): trust the page headed "RULES UPDATES".
+  const header = pages.find(p => pageLines(p)[1] === 'RULES UPDATES');
+  if (header && toc.rulesUpdates !== header.pageNumber) toc.rulesUpdates = header.pageNumber;
   if (toc.rulesUpdates) {
     const end = toc.legends ?? pages.length + 1;
     const ru = pages.filter(p => p.pageNumber >= toc.rulesUpdates && p.pageNumber < end).flatMap(pageLines);
