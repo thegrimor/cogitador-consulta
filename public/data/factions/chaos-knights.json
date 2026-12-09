@@ -30,11 +30,6 @@
       "id": "super-heavy-walker",
       "name": "Super-heavy Walker",
       "description": "Each time a unit with this ability makes a normal, advance or fall-back move:<br><ul><li>Models in that unit can move through enemy models (including <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> models, but excluding <span class=\"kwb\">TITANIC</span> models) and can move horizontally through sections of terrain features that are 4\" or less in height.</li><li>Before moving that unit, you can select for all models in that unit to have the <span class=\"kwb\">MOBILE</span> keyword until that move ends. If you do, when that move ends, roll one D6: on a 1, that unit suffers D3 mortal wounds.</li></ul>"
-    },
-    {
-      "id": "strategic-commander",
-      "name": "Strategic Commander",
-      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
