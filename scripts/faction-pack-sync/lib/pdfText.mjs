@@ -39,7 +39,7 @@ export async function extractPages(pdfPath) {
     const items = tc.items
       .filter(i => i.str.trim())
       .map(i => ({ s: i.str, x: i.transform[4], y: vp.height - i.transform[5] }));
-    const half = vp.width / 2;
+    const half = vp.width * 0.49; // right columns start at ~0.4994 of the width on some packs
     pages.push({
       pageNumber: n,
       columns: [toLines(items.filter(i => i.x < half)), toLines(items.filter(i => i.x >= half))],
