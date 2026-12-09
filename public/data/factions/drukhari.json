@@ -21,11 +21,6 @@
       "id": "aerialist-reactions",
       "name": "Aerialist Reactions",
       "description": "Experienced Commorrite raiders possess heightened athleticism and exceptional reactions. Coupled with their transports’ open decks, chain-snare rigging and the hooked spool lines many warriors carry, it is rare for them to be trapped aboard anti-grav transports that are destroyed by the foe.<br><br>Friendly <span class=\"kwb\">DRUKHARI</span> units that make hazard rolls as a result of disembarking from a <span class=\"kwb\">TRANSPORT</span> (e.g. before making an emergency disembark move) have +1 to those hazard rolls."
-    },
-    {
-      "id": "strategic-commander",
-      "name": "Strategic Commander",
-      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -1364,7 +1359,7 @@
         {
           "id": "strategic-commander",
           "name": "Strategic Commander",
-          "type": "Faction",
+          "type": "Datasheet",
           "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
@@ -5860,7 +5855,7 @@
         {
           "id": "strategic-commander",
           "name": "Strategic Commander",
-          "type": "Faction",
+          "type": "Datasheet",
           "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],

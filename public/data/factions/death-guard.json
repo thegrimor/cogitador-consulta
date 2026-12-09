@@ -48,11 +48,6 @@
       "id": "pact-of-decay",
       "name": "Pact of Decay",
       "description": "When mustering your army, unless specifically stated otherwise, you cannot select Plague Legions as your Army Faction."
-    },
-    {
-      "id": "strategic-commander",
-      "name": "Strategic Commander",
-      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -2687,7 +2682,7 @@
         {
           "id": "strategic-commander",
           "name": "Strategic Commander",
-          "type": "Faction",
+          "type": "Datasheet",
           "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
@@ -2860,7 +2855,7 @@
         {
           "id": "strategic-commander",
           "name": "Strategic Commander",
-          "type": "Faction",
+          "type": "Datasheet",
           "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
@@ -3031,7 +3026,7 @@
         {
           "id": "strategic-commander",
           "name": "Strategic Commander",
-          "type": "Faction",
+          "type": "Datasheet",
           "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
@@ -5680,7 +5675,7 @@
         {
           "id": "strategic-commander",
           "name": "Strategic Commander",
-          "type": "Faction",
+          "type": "Datasheet",
           "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
@@ -5858,7 +5853,7 @@
         {
           "id": "strategic-commander",
           "name": "Strategic Commander",
-          "type": "Faction",
+          "type": "Datasheet",
           "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
@@ -6433,7 +6428,7 @@
         {
           "id": "strategic-commander",
           "name": "Strategic Commander",
-          "type": "Faction",
+          "type": "Datasheet",
           "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
@@ -6769,7 +6764,7 @@
         {
           "id": "strategic-commander",
           "name": "Strategic Commander",
-          "type": "Faction",
+          "type": "Datasheet",
           "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
