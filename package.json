@@ -16,6 +16,11 @@
     "mfm-sync": "node scripts/mfm-sync/sync.mjs",
     "mfm-dump": "node scripts/mfm-sync/dump.mjs",
     "mfm-update": "node scripts/mfm-sync/dump.mjs && node scripts/mfm-sync/sync.mjs --dumps=scripts/mfm-sync/dumps",
+    "fp-test": "node --test \"scripts/faction-pack-sync/**/*.test.mjs\"",
+    "fp-fetch": "node scripts/faction-pack-sync/fetch.mjs",
+    "fp-extract": "node scripts/faction-pack-sync/extract.mjs",
+    "fp-apply": "node scripts/faction-pack-sync/apply.mjs",
+    "fp-update": "node scripts/faction-pack-sync/fetch.mjs && node scripts/faction-pack-sync/extract.mjs && node scripts/faction-pack-sync/apply.mjs",
     "import-unit-images": "node scripts/import-unit-images.mjs"
   },
   "dependencies": {
@@ -39,6 +44,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "pdfjs-dist": "^4.10.38",
     "puppeteer": "^25.3.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.0",

@@ -164,7 +164,7 @@
       "type": "Auxiliary Cadre – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase, when a friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit is selected to make an advance move.<br><br><b>TARGET:</b> That <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit.<br><br><b>EFFECT:</b> That move does not prevent your unit from being eligible to declare a charge."
+      "description": "<b>WHEN:</b> Your Movement phase, when a friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID</span> <span class=\"kwb\">STINGWINGS</span> unit ends an advance move.<br><br><b>TARGET:</b> That <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit.<br><br><b>EFFECT:</b> That move does not prevent your unit from being eligible to declare a charge."
     },
     {
       "id": "guided-by-unity",
@@ -192,7 +192,7 @@
       "type": "Auxiliary Cadre – Battle Tactic Stratagem",
       "turn": "Either player's turn",
       "phase": "Shooting or Fight phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit.<br><br><b>EFFECT:</b> Your unit's attacks have +1 AP.",
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit.<br><br><b>EFFECT:</b> Your unit’s attacks have +1 AP and S.",
       "effect": {
         "effects": {
           "apMod": 1
@@ -844,7 +844,7 @@
       "cost": 45,
       "detachmentId": "montka",
       "detachmentName": "Mont’ka",
-      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only. In the Resolve Pre-battle Abilities step, you can select up to two friendly <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> units within 6\" of this model that do not have the Scouts ability. Until the end of the battle, all models in the selected units have the Scouts 6\" ability."
+      "description": "In the Resolve Pre-battle Abilities step, you can select up to two friendly <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> units within 6\" of this model that do not have the Scouts ability. Until the end of the battle, all models in the selected units have the Scouts 6\" ability."
     },
     {
       "id": "root-carved-weapons",

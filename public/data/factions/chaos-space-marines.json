@@ -2374,7 +2374,7 @@
       "cost": 10,
       "detachmentId": "chaos-cult",
       "detachmentName": "Chaos Cult",
-      "description": "DARK APOSTLE or DAMNED model only. While the bearer is leading a unit with the Scouts 6\" ability, every model in the bearer’s unit has the Scouts 6\" ability."
+      "description": "Dark Apostle or Damned model only. While the bearer is leading a unit with the Scouts 6\" ability, every model in the bearer’s unit has the Scouts 6\" ability. Deceptors Detachment Soul Link Enhancement Change to: ' Heretic Astartes Infantry model only. (Once per battle, per army) At the start of the first battle round, you can use this ability. If you do, select one other friendly Heretic Astartes Character model: that model is soul-linked until the end of the battle. When this model is destroyed, if a friendly soul-linked model is on the battlefield, at the end of the phase, set this model back up on the battlefield as close as possible to where it was destroyed, unengaged, with 3 wounds remaining, and that friendly model is no longer soul-linked."
     },
     {
       "id": "soul-link",
@@ -3076,7 +3076,7 @@
         {
           "id": "agent-of-discord",
           "name": "Agent of Discord",
-          "description": "Once per turn, when your opponent targets a unit from their army within 12\" of this model with a Stratagem, you can use this ability. If you do, increase the CP cost of that use of that Stratagem by 1CP.",
+          "description": "Once per turn, when your opponent targets a unit from their army within 12\" of this model with a stratagem, you can use this ability. If you do increase the CP cost of tht use of that stratagem by 1CP.",
           "type": "Datasheet"
         },
         {

@@ -87,7 +87,7 @@
         {
           "id": "hypermorphic-fury",
           "name": "Hypermorphic Fury",
-          "description": "Add 1 to Charge rolls made for AbERRANTS, BIOPHAgUS and PURESTRAIN GENESTEALERS units from your army. In addition, each time such a unit is selected to fight, if it made a Charge move this turn, until the end of the phase, add 1 to the Attacks characteristic of melee weapons equipped by models in that unit."
+          "description": "Add 1 to Charge rolls made for Aberrants, Biophagus and Purestrain Genestealers units from your army. In addition, each time such a unit is selected to fight, if it made a Charge move this turn, until the end of the phase, that unit’s melee attacks have [SUSTAINED HITS 1]."
         }
       ]
     },
@@ -101,7 +101,7 @@
         {
           "id": "rapid-takeover",
           "name": "Rapid Takeover",
-          "description": "While a Genestealer Cults Mounted or Genestealer Cults Vehicle model from your army is not Battle-shocked, add 1 to its Objective Control characteristic. In addition, at the end of your Command phase, if one or more Atalan Jackals units from your army are within range of an objective marker you control, that objective marker remains under your control until your opponent’s Level of Control over that objective marker is greater than yours at the end of a phase."
+          "description": "While a Genestealer Cults Mounted/Vehicle model from your army is not Battle-shocked, add 1 to its Objective Control characteristic. In addition, at the end of your Command phase, if one or more Atalan Jackals units from your army are within range of an objective you control, that objective remains under your control until your opponent’s Level of Control over that objective marker is greater than yours at the end of a phase."
         }
       ]
     },
@@ -4881,13 +4881,13 @@
         {
           "id": "spotter",
           "name": "Spotter",
-          "description": "The bearer’s ranged weapons have a Ballistic Skill characteristic of 3+.",
+          "description": "The bearer’s ranged weapons have a Ballistic Skill characteristic of 3+. In your Shooting phase, when this unit is selected to shoot, select up to one enemy unit within 24\" of this unit. That enemy unit has +6\" detection range until this unit has shot.",
           "type": "Datasheet"
         },
         {
           "id": "survey-augur",
           "name": "Survey Augur",
-          "description": "Each time the bearer’s unit has shot, select one enemy unit that was hit by one or more attacks made by the bearer this phase. Until the end of the phase, each time a friendly <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> model makes an attack against that unit, that attack has the [IGNORES COVER] ability.",
+          "description": "In your Shooting phase, after this unit has shot, select one enemy unit targeted by one or more ranged weapons this model has. Until the end of the phase, each time a friendly <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> model makes an attack against that unit, that attack has the [IGNORES COVER] ability.",
           "type": "Datasheet"
         }
       ],

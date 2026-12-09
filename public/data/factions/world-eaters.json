@@ -54,7 +54,7 @@
         {
           "id": "relentless-rage",
           "name": "Relentless Rage",
-          "description": "Each time a World Eaters unit from your army makes a Charge move, until the end of the turn, add 1 to the Attacks characteristic and add 2 to the Strength characteristic of melee weapons equipped by models in that unit.",
+          "description": "Friendly World Eaters units’ melee attacks have +1 A.",
           "effect": {
             "effects": {
               "attacksMod": 1,
@@ -504,7 +504,7 @@
       "type": "Goretrack Onslaught – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has shot.<br><br><b>TARGET:</b> One World Eaters Rhino model from your army that has one or more wounds remaining and was hit by one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> One Khorne Berzerkers unit embarked within your model can make a disembark move and then make a surge move of up to D6+2″.<br><br><b>RESTRICTIONS:</b> A unit cannot be targeted by this Stratagem and the Unrelenting Advance Stratagem in the same phase."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has shot.<br><br><b>TARGET:</b> One World Eaters Rhino model from your army that has one or more wounds remaining and was hit by one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> One Khorne Berzerkers unit embarked within your model can make a disembark move and then make a surge move of up to D6+2\".<br><br><b>RESTRICTIONS:</b> A unit cannot be targeted by this Stratagem and the Unrelenting Advance Stratagem in the same phase."
     },
     {
       "id": "endless-pursuit-of-violence",
@@ -623,7 +623,7 @@
       "type": "Khorne Daemonkin – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Command phase",
-      "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One World Eaters unit from your army.<br><br><b>EFFECT:</b> Select one friendly Blood Legions unit within 6\" of your unit. One destroyed Mounted model, up to D3 destroyed Beast models, or up to D6 destroyed Infantry models are returned to that <span class=\"kwb\">BLOOD</span> <span class=\"kwb\">LEGIONS</span> unit with their full wounds remaining.<br><br><b>RESTRICTIONS:</b> This Stratagem cannot be used to return destroyed Character models to Attached units."
+      "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One World Eaters unit from your army.<br><br><b>EFFECT:</b> Select one friendly <span class=\"kwb\">BLOOD</span> <span class=\"kwb\">LEGIONS</span> unit within 6\" of your unit. One destroyed <span class=\"kwb\">BLOODCRUSHERS</span> model, up to D3 destroyed <span class=\"kwb\">FLESH</span> <span class=\"kwb\">HOUNDS</span> models, or up to D6 destroyed <span class=\"kwb\">BLOODLETTERS</span> models are returned to that <span class=\"kwb\">BLOOD</span> <span class=\"kwb\">LEGIONS</span> unit with their full wounds remaining.<br><br><b>RESTRICTIONS:</b> This Stratagem cannot be used to return destroyed Character models to Attached units."
     },
     {
       "id": "daemonic-strength",
@@ -4745,7 +4745,7 @@
         {
           "id": "meet-any-challenge",
           "name": "Meet Any Challenge",
-          "description": "In your opponent’s Movement phase, each time an enemy unit is set up or ends a Normal, Advance or Fall Back move within 8\" of this model, any units embarked within it can disembark.",
+          "description": "In your opponent’s Movement phase, when an enemy unit ends a move within 8\" of this model, units embarked within this model can make a disembark move using the rapid disembark mode.",
           "type": "Datasheet"
         }
       ],

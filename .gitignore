@@ -40,3 +40,6 @@ unit-images-source/
 # scratch output of scripts/mfm-sync/sync.mjs
 /scripts/mfm-sync/reports/
 /scripts/mfm-sync/dumps/
+/scripts/faction-pack-sync/dumps/
+/scripts/faction-pack-sync/new-content/
+/scripts/faction-pack-sync/reports/
