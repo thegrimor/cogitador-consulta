@@ -1754,6 +1754,18 @@
         {
           "name": "per Demolisher battle cannon",
           "points": 15
+        },
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
         }
       ],
       "stratagemIds": [
@@ -4701,7 +4713,20 @@
           "points": 175
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "veteran-sharpshooters",
         "purging-fire",
@@ -5006,7 +5031,20 @@
           "points": 175
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "veteran-sharpshooters",
         "additional-armour",
@@ -13884,7 +13922,20 @@
           "points": 160
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "burst-of-speed",
         "final-hour",
@@ -14205,7 +14256,20 @@
           "points": 160
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "fire-and-relocate",
         "ablative-plating",
@@ -14512,7 +14576,20 @@
           "points": 175
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "stalwart-protector",
         "blazing-advance",
@@ -14815,7 +14892,20 @@
           "points": 145
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "furious-cannonade",
         "purging-fire",
@@ -15121,7 +15211,20 @@
           "points": 145
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "accuracy-under-pressure",
         "fire-and-relocate",

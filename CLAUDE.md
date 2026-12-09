@@ -628,6 +628,12 @@ Pack text can carry PDF spacing artefacts, so read the report's before/after bef
   (permanent, see v1.6), and enhancements "Periapt of Torments" (Drukhari Exhibition of Slaughter) and "Null Nodules"
   (Tyranids Crusher Stampede), which the MFM doesn't list.
 
+**Missing paid wargear (2026-12-09).** `mfm-sync` only ever patched `wargearCosts` entries the JSON already had, so an
+MFM item with no entry (Carnifexes' Heavy Venom Cannon +5, Hive Tyrant +10, the Leman Russ weapon swaps, Terminator
+Chainfists, ...) cost nothing in rosters. It now reports "MFM wargear ... is missing from wargearCosts" (never adds it),
+and the 47 items it found across 27 datasheets in 8 factions were added by hand at the MFM price. Run the sync dry after
+any codex import and read that line.
+
 **A full `pointsCosts` audit against the MFM (every non-Legends faction page, all 23 factions in
 `catalog/factions.json`) was run once, catching real bugs beyond the two above.** The recurring
 shapes, all worth checking for again on any future faction edit:

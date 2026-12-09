@@ -561,7 +561,20 @@
           "points": 100
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Bellicatus Missile Array",
+          "points": 5
+        },
+        {
+          "name": "per Multi-melta",
+          "points": 10
+        },
+        {
+          "name": "per Orbital Comms Array",
+          "points": 10
+        }
+      ],
       "stratagemIds": [
         "unbridled-ardour",
         "blitzing-fusillade",
@@ -970,7 +983,12 @@
           "points": 185
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 10
+        }
+      ],
       "stratagemIds": [
         "spear-thrust-and-sabre-swing",
         "armour-of-contempt-space-marines-15",
@@ -1316,7 +1334,12 @@
           "points": 165
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 10
+        }
+      ],
       "stratagemIds": [
         "armour-of-contempt-space-marines-12",
         "power-of-the-machine-spirit",
@@ -1678,7 +1701,12 @@
           "points": 185
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 10
+        }
+      ],
       "stratagemIds": [
         "marked-for-destruction",
         "scions-of-guilliman",
@@ -2147,6 +2175,10 @@
         {
           "name": "per Multi-melta",
           "points": 10
+        },
+        {
+          "name": "per Heavy Laser Destroyer",
+          "points": 10
         }
       ],
       "stratagemIds": [
@@ -2557,7 +2589,12 @@
           "points": 220
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 10
+        }
+      ],
       "stratagemIds": [
         "purgation-doctrine",
         "marching-ever-on",
@@ -7397,6 +7434,10 @@
         {
           "name": "per Cyclone Missile Launcher",
           "points": 10
+        },
+        {
+          "name": "per Chainfist",
+          "points": 5
         }
       ],
       "stratagemIds": [

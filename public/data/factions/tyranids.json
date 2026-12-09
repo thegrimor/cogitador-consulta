@@ -1692,7 +1692,12 @@
           "points": 195
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Heavy Venom Cannon",
+          "points": 10
+        }
+      ],
       "stratagemIds": [
         "swarm-guided-salvoes",
         "untrammelled-ferocity",

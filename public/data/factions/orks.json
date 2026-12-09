@@ -6685,6 +6685,10 @@
         {
           "name": "Killsaw",
           "points": 5
+        },
+        {
+          "name": "per Twin Killsaws",
+          "points": 5
         }
       ]
     },
@@ -6977,7 +6981,12 @@
           "points": 240
         }
       ],
-      "wargearCosts": []
+      "wargearCosts": [
+        {
+          "name": "per Paired Krumpas",
+          "points": 5
+        }
+      ]
     },
     {
       "id": "kommandos",
@@ -10631,7 +10640,12 @@
           "points": 160
         }
       ],
-      "wargearCosts": []
+      "wargearCosts": [
+        {
+          "name": "per Zzap Gun",
+          "points": 10
+        }
+      ]
     },
     {
       "id": "hunta-rig",
