@@ -85,3 +85,6 @@ export function applySections(html, sections, newText) {
   }
   return joinStratagem(parts);
 }
+
+/** True when `needle` (ignoring tags, quotes, case, page refs) is already part of `haystack`. */
+export const containsText = (haystack, needle) => normalise(haystack).includes(normalise(needle));
