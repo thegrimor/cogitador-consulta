@@ -890,7 +890,7 @@
       "type": "Deceptors – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Start of the Reinforcements step of your opponent’s Movement phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit from your army.<br><br><b>EFFECT:</b> Until the end of the phase, enemy units that are set up on the battlefield from Reserves cannot be set up within 12\" horizontally of your unit."
+      "description": "<b>WHEN:</b> Start of the Reinforcements step of your opponent’s Movement phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit from your army.<br><br><b>EFFECT:</b> Start of your opponent’s Movement phase."
     },
     {
       "id": "relentless-pursuit",
@@ -2374,7 +2374,7 @@
       "cost": 10,
       "detachmentId": "chaos-cult",
       "detachmentName": "Chaos Cult",
-      "description": "Dark Apostle or Damned model only. While the bearer is leading a unit with the Scouts 6\" ability, every model in the bearer’s unit has the Scouts 6\" ability. Deceptors Detachment Soul Link Enhancement Change to: ' Heretic Astartes Infantry model only. (Once per battle, per army) At the start of the first battle round, you can use this ability. If you do, select one other friendly Heretic Astartes Character model: that model is soul-linked until the end of the battle. When this model is destroyed, if a friendly soul-linked model is on the battlefield, at the end of the phase, set this model back up on the battlefield as close as possible to where it was destroyed, unengaged, with 3 wounds remaining, and that friendly model is no longer soul-linked."
+      "description": "DARK APOSTLE or DAMNED model only. While the bearer is leading a unit with the Scouts 6\" ability, every model in the bearer’s unit has the Scouts 6\" ability."
     },
     {
       "id": "soul-link",
@@ -2382,7 +2382,7 @@
       "cost": 5,
       "detachmentId": "deceptors",
       "detachmentName": "Deceptors",
-      "description": "HERETIC ASTARTES INFANTRY model only. At the start of your Command phase, you can select one other <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">INFANTRY</span> <span class=\"kwb\">CHARACTER</span> model from your army (excluding EPIC HEROES). Until the start of your next Command phase, the bearer gains the <span class=\"kwb\">PSYKER</span> keyword, and replace the bearer’s datasheet abilities with the datasheet abilities of the <span class=\"kwb\">CHARACTER</span> you selected."
+      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">INFANTRY</span> model only. (Once per battle, per army) At the start of the first battle round, you can use this ability. If you do, select one other friendly <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">CHARACTER</span> model: that model is soul-linked until the end of the battle. When this model is destroyed, if a friendly soul-linked model is on the battlefield, at the end of the phase, set this model back up on the battlefield as close as possible to where it was destroyed, unengaged, with 3 wounds remaining, and that friendly model is no longer soul-linked."
     },
     {
       "id": "soul-harvester",

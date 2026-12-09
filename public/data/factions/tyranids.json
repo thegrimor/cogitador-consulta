@@ -85,7 +85,7 @@
         {
           "id": "enraged-behemoths",
           "name": "Enraged Behemoths",
-          "description": "Each time a <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> model from your army makes an attack, add 1 to the Hit roll if that model’s unit is below its Starting Strength, and add 1 to the Wound roll as well if that model’s unit is Below Half-strength. In addition, while a <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> unit from your army (excluding Battle-shocked units) is at its Starting Strength, add 2 to the Objective Control characteristic of models in that unit. Enraged Reserves Enhancement Change to: ‘ <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> model only. If the bearer is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 2+, do not remove it from play. It can fight after the attacking model’s unit has finished making its attacks, and is then removed from play.",
+          "description": "Each time a Tyranids Monster model from your army makes an attack, add 1 to the Hit roll if that model’s unit is below its Starting Strength, and add 1 to the Wound roll as well if that model’s unit is Below Half-strength. In addition, while a <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> unit from your army (excluding Battle-shocked units) is at its Starting Strength, add 2 to the Objective Control characteristic of models in that unit.",
           "effect": {
             "effects": {
               "hitMod": 1,
@@ -1175,7 +1175,7 @@
       "cost": 20,
       "detachmentId": "crusher-stampede",
       "detachmentName": "Crusher Stampede",
-      "description": "Tyranids Monster model only. If the bearer is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 3+, do not remove it from play. It can fight after the attacking model’s unit has finished making its attacks, and is then removed from play."
+      "description": "Tyranids Monster model only. If the bearer is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 2+, do not remove it from play. It can fight after the attacking model’s unit has finished making its attacks, and is then removed from play."
     },
     {
       "id": "psychostatic-disruption",
@@ -2742,7 +2742,7 @@
         {
           "id": "skulking-horrors",
           "name": "Skulking Horrors",
-          "description": "In your opponent’s Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to D6\". Trygon, Subterranean Tunnels Ability Change to: ‘ In your Movement phase, when this model is set up on the battlefield using the Deep Strike ability, it can use a subterranean tunnel. If it does, this model can be set up anywhere on the battlefield that is more than 6\" horizontally away from all enemy units, but until the end of the turn, it is not eligible to declare a charge.",
+          "description": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to D6\".",
           "type": "Datasheet"
         }
       ],
