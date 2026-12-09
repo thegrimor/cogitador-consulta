@@ -94,7 +94,7 @@
         {
           "id": "assailed-from-every-angle",
           "name": "Assailed From Every Angle",
-          "description": "Leagues of Votann units from your army have the following ability:<br><br><b>Guerrilla Adepts:</b> In your Shooting phase, just after this unit is selected to shoot, this unit can use this ability. If it does, select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>). Until the end of the phase, attacks made by models in this unit can only target that enemy unit (and only if it is an eligible target) and, after resolving those attacks, if one or more of those attacks hit that enemy unit, until the start of your next Shooting phase, that enemy unit is assailed (this simply labels that unit for the purposes of this ability and some Enhancements and Stratagems). If that unit is already assailed, until the start of your next Shooting phase, it is also pinned. While a unit is pinned, subtract 2\" from its Move characteristic and subtract 2 from Charge rolls made for it."
+          "description": "Friendly <span class=\"kwb\">HERNKYN</span> units have the following ability:<br><br><b>Guerrilla Adepts:</b> In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed:<ul><li>Friendly <span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> units’ ranged attacks that target an assailed enemy unit have [IGNORES COVER].</li></ul>"
         }
       ]
     },
@@ -143,7 +143,7 @@
         {
           "id": "optimal-application",
           "name": "Optimal Application",
-          "description": "At the end of your Command phase, you gain 1YP for each objective marker you control that is not within your deployment zone and has one or more Iron-master and/or Memnyr Strategist models from your army within range of it (to a maximum of 2YP gained from this Detachment rule per turn).<br><br>In your Shooting phase, each time a Brôkhyr, Ironkin Steeljacks or Arkanyst Evaluator unit from your army is selected to shoot, you can spend 1YP. If you do, until the end of the phase, each time a model in that unit makes an attack, re-roll a Hit roll of 1.",
+          "description": "<ul><li>At the end of your Command phase, you gain 1YP for each objective marker you control that is not within your deployment zone and has one or more Iron-master and/or Memnyr Strategist models from your army within range of it (to a maximum of 2YP gained from this Detachment rule per turn).</li><li>Friendly BRÔ<span class=\"kwb\">KHYR</span>/<span class=\"kwb\">IRONKIN</span> <span class=\"kwb\">STEELJACKS</span> / <span class=\"kwb\">ARKANYST</span> <span class=\"kwb\">EVALUATOR</span> units’ attacks can re-roll hit rolls of 1.</li><li>In your Shooting phase, when a friendly <span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> unit is selected to shoot, you can spend 1YP. If you do, that unit’s attacks can re-roll hit rolls of 1.</li></ul>",
           "options": [
             {
               "name": "Brôkhyr",
@@ -324,7 +324,7 @@
       "type": "Brandfast Oathband – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> End of any of your phases.<br><br><b>TARGET:</b> One Leagues of Votann Transport unit from your army.<br><br><b>EFFECT:</b> One <span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> unit embarked within your <span class=\"kwb\">TRANSPORT</span> can disembark. When doing so, models in that unit can be set up anywhere on the battlefield wholly within 6\" of your <span class=\"kwb\">TRANSPORT</span>. That unit cannot declare a charge in the same turn, but can otherwise act normally in the remainder of the turn."
+      "description": "<b>WHEN:</b> End of any of your phases.<br><br><b>TARGET:</b> One <span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> <span class=\"kwb\">TRANSPORT</span> unit from your army.<br><br><b>EFFECT:</b> One <span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> unit embarked within your <span class=\"kwb\">TRANSPORT</span> can disembark. When doing so, models in that unit can be set up anywhere on the battlefield wholly within 6\" of your <span class=\"kwb\">TRANSPORT</span>. That unit cannot declare a charge in the same turn, but can otherwise act normally in the remainder of the turn."
     },
     {
       "id": "illuminated-priority",
@@ -544,11 +544,11 @@
       "id": "unwavering-accuracy",
       "name": "UNWAVERING ACCURACY",
       "detachmentId": "hearthfyre-arsenal",
-      "cpCost": 2,
+      "cpCost": 1,
       "type": "Hearthfyre Arsenal – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Brôkhyr Thunderkyn unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes an attack, you can ignore any or all modifiers to the following: that attack’s Ballistic Skill characteristic; the Hit roll; the Wound roll; that attack’s Armour Penetration characteristic.",
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly BRÔ<span class=\"kwb\">KHYR</span>/<span class=\"kwb\">IRONKIN</span> <span class=\"kwb\">STEELJACKS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That BRÔ<span class=\"kwb\">KHYR</span>/<span class=\"kwb\">IRONKIN</span> <span class=\"kwb\">STEELJACKS</span> unit.<br><br><b>EFFECT:</b> Your unit’s attacks can ignore modifiers to:<ul><li>BS.</li><li>Hit rolls.</li><li>If you spend 1YP, wound rolls.</li></ul>",
       "effect": {
         "combatType": "ranged",
         "isStratagem": true,
@@ -588,7 +588,7 @@
       "type": "Hearthfyre Arsenal – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, just after a Brôkhyr, Ironkin Steeljacks or Arkanyst Evaluator unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">BRÔKHYR</span>, <span class=\"kwb\">IRONKIN</span> <span class=\"kwb\">STEELJACKS</span> or <span class=\"kwb\">ARKANYST</span> <span class=\"kwb\">EVALUATOR</span> unit.<br><br><b>EFFECT:</b> If your unit Remained Stationary in your Movement phase this turn, it can make a Normal move."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly BRÔ<span class=\"kwb\">KHYR</span>/<span class=\"kwb\">IRONKIN</span> <span class=\"kwb\">STEELJACKS</span> unit has shot.<br><br><b>TARGET:</b> That BRÔ<span class=\"kwb\">KHYR</span>/<span class=\"kwb\">IRONKIN</span> <span class=\"kwb\">STEELJACKS</span> unit.<br><br><b>EFFECT:</b> <ul><li>If your unit is unengaged, your unit can make a normal move of up to 5\", and must end that move within range of an objective.</li><li>Your unit is not eligible to declare a charge or embark within a <span class=\"kwb\">TRANSPORT</span> until the end of the turn.</li></ul>"
     },
     {
       "id": "preventative-purge",
@@ -909,7 +909,7 @@
       "type": "Persecution Prospect – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Leagues of Votann Infantry or Leagues of Votann Mounted unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, your unit has the Stealth ability and each time a ranged attack targets your unit, models in your unit have the Benefit of Cover against that attack."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> unit has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> unit.<br><br><b>EFFECT:</b> Those attacks do not prevent your unit from being eligible to start an action."
     },
     {
       "id": "claimstaker-reflex",
@@ -1099,7 +1099,7 @@
       "cost": 25,
       "detachmentId": "delve-assault-shift",
       "detachmentName": "Dêlve Assault Shift",
-      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. In the Reinforcements step of your Movement phase, the bearer can use this Enhancement. If it does, select one friendly Cthonian Beserks unit visible to the bearer and then spend any number of YP. Return one destroyed model (excluding <span class=\"kwb\">CHARACTER</span> models) to that unit and then, for every 2YP you just spent, return up to one additional destroyed model (excluding <span class=\"kwb\">CHARACTER</span> models) to that unit."
+      "description": "<span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> model only. In the Reinforcements step of your Movement phase, the bearer can use this Enhancement. If it does, select one friendly Cthonian Beserks unit visible to the bearer and then spend any number of YP. Return one destroyed model (excluding <span class=\"kwb\">CHARACTER</span> models) to that unit and then, for every 2YP you just spent, return up to one additional destroyed model (excluding <span class=\"kwb\">CHARACTER</span> models) to that unit."
     },
     {
       "id": "tactical-alchemy",
@@ -1208,7 +1208,7 @@
       "cost": 15,
       "detachmentId": "hearthfyre-arsenal",
       "detachmentName": "Hearthfyre Arsenal",
-      "description": "Memnyr Strategist model only. Each time the bearer’s unit is selected to shoot, if you spend YP using the Optimal Application Detachment rule when doing so, you can roll one D6: on a 2+, you gain 1YP."
+      "description": "<span class=\"kwb\">IRON-MASTER</span>/<span class=\"kwb\">MEMNYR</span> <span class=\"kwb\">STRATEGIST</span> model only. This unit’s ranged attacks have [IGNORES COVER]."
     },
     {
       "id": "etacarn-sb9-targeting-implant",
@@ -1320,7 +1320,7 @@
       "cost": 10,
       "detachmentId": "hearthfyre-arsenal",
       "detachmentName": "Hearthfyre Arsenal",
-      "description": "Iron-master model only. In your Shooting phase, after the bearer has shot, and in the Fight phase, after the bearer has fought, select one enemy <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll."
+      "description": "<span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> model only. In any phase, when this unit has attacked, you can select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase:<ul><li>While a unit is suppressed, that unit has -1 to hit rolls.</li></ul>"
     },
     {
       "id": "ancestral-crest",
@@ -1481,16 +1481,22 @@
           "type": "Datasheet"
         },
         {
-          "id": "grim-efficiency",
-          "name": "Grim Efficiency",
-          "description": "Once per battle round, when a friendly Leagues of Votann unit within 12“ of this model is targeted with a Stratagem, this model can use this ability. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "rampart-crest",
           "name": "Rampart Crest",
           "description": "While the bearer is leading a unit, models in that unit have a 5+ invulnerable save.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1690,6 +1696,12 @@
           "name": "Teleport Crest",
           "description": "While the bearer is leading a unit, models in that unit have the Deep Strike ability.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -4829,6 +4841,12 @@
           "name": "Unhinged Vengeance",
           "description": "In your opponent’s Shooting phase, when an enemy unit has shot, if this model lost one or more wounds as a result of those attacks, this unit can make a surge move of up to D6+2\".",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -4973,7 +4991,7 @@
         {
           "id": "predictive-guidance",
           "name": "Predictive Guidance",
-          "description": "Once per battle round, when you target this unit with the Fire Overwatch/Heroic Interventionstratagem, you can use this ability. If you do, that use of that stratagem is -1 CP.",
+          "description": "Once per battle round, when you target this unit with the Fire Overwatch / Heroic Intervention stratagem, you can use this ability. If you do, that use of that stratagem is -1 CP.",
           "type": "Datasheet"
         }
       ],
@@ -6434,6 +6452,12 @@
           "name": "Relentless Avalanche",
           "description": "You can target this model’s unit with the Heroic Intervention Stratagem for 0CP, and can do so even if you have already targeted a different unit with that Stratagem this phase.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [

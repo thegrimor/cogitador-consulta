@@ -5,7 +5,7 @@
     {
       "id": "for-the-greater-good",
       "name": "For the Greater Good",
-      "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+      "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
       "effect": {
         "effects": {
           "bsMod": -1
@@ -25,7 +25,7 @@
         {
           "id": "patient-hunter",
           "name": "Patient Hunter",
-          "description": "During the third, fourth and fifth battle rounds, ranged weapons equipped by T’au Empire models from your army have the [SUSTAINED HITS 1] ability. During the third, fourth and fifth battle rounds, while a unit is a Guided unit (see For the Greater Good), each time a ranged attack is made by a model in that unit that targets a Spotted unit, you can ignore any or all modifiers to that attack’s Ballistic skill characteristics and/or all modifiers to the Hit roll.",
+          "description": "During the third, fourth and fifth battle rounds, ranged weapons equipped by <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> models from your army have the [SUSTAINED HITS 1] ability. During the third, fourth and fifth battle rounds, while a unit is a Guided unit (see For the Greater Good), each time a ranged attack is made by a model in that unit that targets a Spotted unit, you can ignore any or all modifiers to that attack’s Ballistic Skill characteristic and/or all modifiers to the Hit roll.",
           "effect": {
             "effects": {
               "sustainedHitsBonus": 1
@@ -71,7 +71,7 @@
         {
           "id": "bonded-heroes",
           "name": "Bonded Heroes",
-          "description": "Each time a T’au Empire Battlesuit model from your army makes a ranged attack that targets a unit within 12\", improve the Strength characteristic of that attack by 1. If that attack targets a unit within 8\", improve the Armour Penetration characteristic of that attack by 1 as well.",
+          "description": "Each time a <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> <span class=\"kwb\">BATTLESUIT</span> model from your army makes a ranged attack that targets a unit within 12\", improve the Strength characteristic of that attack by 1. If that attack targets a unit within 8\", improve the Armour Penetration characteristic of that attack by 1 as well.",
           "effect": {
             "effects": {
               "strengthMod": 1
@@ -122,7 +122,7 @@
         {
           "id": "integrated-command-structure",
           "name": "Integrated Command Structure",
-          "description": "Friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> units have the following ability:<br><br><b>Harnessed Alien Instincts:</b> In your Shooting phase, this unit can select one visible enemy unit within 12\". That enemy unit is prey-marked:<br><ul><li>While a unit is prey-marked, that unit has +3\" detection range.</li></ul>Friendly <span class=\"kwb\">GHOSTKEEL BATTLESUIT</span>/<span class=\"kwb\">STEALTH BATTLESUITS</span> units have the following ability:<br><br><b>Localised Stealth Projectors (Aura):</b> When a friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit within 6\" of this unit has shot, those attacks do not prevent that unit from being hidden.<br><br>This detachment has the <span class=\"kwb\">AUXILIARIES</span> tag and cannot be taken with another <span class=\"kwb\">AUXILIARIES</span> detachment."
+          "description": "Friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID</span> <span class=\"kwb\">STINGWINGS</span> units have the following ability:<br><br><b>Harnessed Alien Instincts:</b> In your Shooting phase, this unit can select one visible enemy unit within 24\". That enemy unit is prey-marked:<ul><li>While a unit is prey-marked, that unit has +3\" detection range.</li></ul>Friendly <span class=\"kwb\">GHOSTKEEL</span> <span class=\"kwb\">BATTLESUIT</span>/<span class=\"kwb\">PATHFINDER</span> <span class=\"kwb\">TEAM</span>/<span class=\"kwb\">STEALTH</span> <span class=\"kwb\">BATTLESUITS</span> units have the following ability:<br><br><b>Localised Stealth Projectors (Aura):</b> When a friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID</span> <span class=\"kwb\">STINGWINGS</span> unit within 9\" of this unit has shot, those attacks do not prevent that unit from being hidden.<br><br>This detachment has the AUXILIARIES tag and cannot be taken with another AUXILIARIES detachment."
         }
       ]
     },
@@ -297,7 +297,7 @@
       "type": "Kauyon – Wargear Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your opponent’s Charge phase, just after an enemy unit has selected its charge target.<br><br><b>TARGET:</b> One T’au Empire Grenades unit from your army that was selected as one of the targets of that charge.<br><br><b>EFFECT:</b> That enemy unit must immediately take a Battle-shock test, and until the end of the phase, subtract 2 from Charge rolls made for that enemy unit."
+      "description": "<b>WHEN:</b> Your opponent’s charge phase, just after an enemy unit has selected its charge target.<br><br><b>TARGET:</b> One T’au Empire Grenades unit from your army that was selected as one of the targets of that charge.<br><br><b>EFFECT:</b> That enemy unit must immediately take a Battle-shock test, and until the end of the phase, subtract 1 from Charge rolls made for that enemy unit."
     },
     {
       "id": "combat-embarkation",
@@ -655,7 +655,7 @@
       "cost": 30,
       "detachmentId": "montka",
       "detachmentName": "Mont’ka",
-      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding Kroot Shaper models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [SUSTAINED HITS 1] ability while targeting their Spotted unit.",
+      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [SUSTAINED HITS 1] ability while targeting their Spotted unit.",
       "effect": {
         "effects": {
           "sustainedHitsBonus": 1
@@ -798,7 +798,7 @@
       "cost": 15,
       "detachmentId": "retaliation-cadre",
       "detachmentName": "Retaliation Cadre",
-      "description": "T’au Empire Battlesuit model only. Each time you target the bearer’s unit with a Stratagem, roll one D6: on a 4+, you gain 1CP."
+      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> <span class=\"kwb\">BATTLESUIT</span> model only. Each time you target the bearer’s unit with a Stratagem, roll one D6: on a 4+, you gain 1CP."
     },
     {
       "id": "strategic-conqueror",
@@ -830,7 +830,7 @@
       "cost": 30,
       "detachmentId": "kauyon",
       "detachmentName": "Kauyon",
-      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding Kroot Shaper models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [LETHAL HITS] ability while targeting their Spotted unit.",
+      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [LETHAL HITS] ability while targeting their Spotted unit.",
       "effect": {
         "effects": {
           "lethalHitsBonus": true
@@ -1062,7 +1062,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -1101,6 +1101,12 @@
             "combatType": "ranged",
             "bearerOnly": true
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1248,7 +1254,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -1412,7 +1418,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -1589,7 +1595,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -1604,16 +1610,22 @@
           }
         },
         {
-          "id": "puretides-teachings",
-          "name": "Puretide's Teachings",
-          "description": "Once per battle round, you can target this model’s unit with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "independent-power",
           "name": "INDEPENDENT POWER",
           "description": "If your army includes <span class=\"kwb\">COMMANDER</span> <span class=\"kwb\">FARSIGHT</span>, it cannot include any Ethereal units. If your army includes any <span class=\"kwb\">ETHEREAL</span> units, it cannot include <span class=\"kwb\">COMMANDER</span> <span class=\"kwb\">FARSIGHT</span>.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1797,7 +1809,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -1836,6 +1848,12 @@
           "name": "SUPREME COMMANDER",
           "description": "If this model is in your army, it must be your Warlord.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1998,7 +2016,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -2178,7 +2196,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -2358,7 +2376,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -3085,7 +3103,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -3360,7 +3378,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -3609,7 +3627,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -3902,7 +3920,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -4134,7 +4152,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -4344,7 +4362,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -4452,7 +4470,7 @@
           "invSv": "-",
           "W": 12,
           "Ld": "7+",
-          "OC": 0,
+          "OC": "-",
           "baseSize": "120 x 92mm flying base"
         }
       ],
@@ -4553,7 +4571,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -4662,7 +4680,7 @@
           "invSv": "-",
           "W": 12,
           "Ld": "7+",
-          "OC": 0,
+          "OC": "-",
           "baseSize": "120 x 92mm flying base"
         }
       ],
@@ -4765,7 +4783,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -5129,7 +5147,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -5325,7 +5343,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -5565,7 +5583,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -5787,7 +5805,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -6118,7 +6136,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -6816,7 +6834,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -7123,7 +7141,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -7365,7 +7383,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -7597,7 +7615,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -7868,7 +7886,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -7908,6 +7926,12 @@
             "combatType": "ranged",
             "bearerOnly": true
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -8403,7 +8427,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -8572,7 +8596,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -8785,7 +8809,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {
@@ -8982,13 +9006,13 @@
         {
           "id": "trail-finding",
           "name": "Trail Finding",
-          "description": "Once per turn, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this model’s unit, if this model’s unit is not within Engagement Range of one or more enemy units, it can make a Normal move of up to D6\".",
+          "description": "In your opponent’s Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to D6\".",
           "type": "Datasheet"
         },
         {
           "id": "kroot-ambush",
           "name": "Kroot Ambush",
-          "description": "After both players have deployed their armies, you can redeploy this model’s unit and one other friendly Kroot unit. When doing so, any of those units can be placed into Strategic Reserves, regardless of how many units are already in Strategic Reserves.",
+          "description": "After both players have deployed their armies, you can redeploy this model’s unit and one other friendly <span class=\"kwb\">KROOT</span> unit. When doing so, any of those units can be placed into Strategic Reserves, regardless of how many units are already in Strategic Reserves.",
           "type": "Datasheet"
         }
       ],
@@ -9180,10 +9204,10 @@
           "type": "Core"
         },
         {
-          "id": "war-leader",
-          "name": "War Leader",
-          "description": "Once per battle round, one unit from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "root-of-honour",
@@ -10022,7 +10046,7 @@
         {
           "id": "for-the-greater-good",
           "name": "For the Greater Good",
-          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding Fortification and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+          "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
           "type": "Faction"
         },
         {

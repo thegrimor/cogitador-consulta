@@ -5,7 +5,7 @@
     {
       "id": "reanimation-protocols",
       "name": "Reanimation Protocols",
-      "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>"
+      "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>"
     }
   ],
   "detachments": [
@@ -41,7 +41,7 @@
         {
           "id": "annihilation-protocol",
           "name": "Annihilation Protocol",
-          "description": "Each time a DESTROYER CULT or FLAYED ONES unit from your army declares a charge, you can re-roll the Charge roll. If one or more targets of that charge are Below Half-strength, add 1 to the Charge roll as well.<br><br>Each time a <span class=\"kwb\">DESTROYER</span> <span class=\"kwb\">CULT</span> unit from your army makes a ranged attack that targets the closest eligible target, add 1 to the Armour Penetration characteristic of that attack.",
+          "description": "Each time a DESTROYER CULT or FLAYED ONES unit from your army declares a charge, you can re-roll the Charge roll. If one or more targets of that charge are Below Half-strength, add 1 to the Charge roll as well.<br><br>Friendly <span class=\"kwb\">NEKROSOR</span> <span class=\"kwb\">AMMENTAR</span> models have Strategic Commander.<br><br>Each time a <span class=\"kwb\">DESTROYER</span> <span class=\"kwb\">CULT</span> unit from your army makes a ranged attack that targets the closest eligible target, add 1 to the Armour Penetration characteristic of that attack.",
           "effect": {
             "effects": {
               "apMod": 1
@@ -314,7 +314,7 @@
       "type": "Annihilation Legion  – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, when an enemy unit that targeted a friendly unengaged DESTROYER CULT/FLAYED ONES unit this phase has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">DESTROYER CULT</span>/<span class=\"kwb\">FLAYED ONES</span> unit.<br><br><b>EFFECT:</b> Your unit can make a surge move of up to D6\"."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, when an enemy unit that targeted a friendly unengaged <span class=\"kwb\">DESTROYER</span> <span class=\"kwb\">CULT</span>/<span class=\"kwb\">FLAYED</span> <span class=\"kwb\">ONES</span> unit this phase has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">DESTROYER</span> <span class=\"kwb\">CULT</span>/<span class=\"kwb\">FLAYED</span> <span class=\"kwb\">ONES</span> unit.<br><br><b>EFFECT:</b> Your unit can make a surge move of up to D6\"."
     },
     {
       "id": "murderous-reanimation",
@@ -708,7 +708,7 @@
       "type": "Hypercrypt Legion – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">NECRONS</span> unit from your army (excluding Monster units) that is arriving using an ingress move this phase.<br><br><b>EFFECT:</b> Your unit can be set up anywhere on the battlefield that is more than 6\" horizontally away from all enemy models.<br><br><b>RESTRICTIONS:</b> A unit targeted with this Stratagem is not eligible to declare a charge in the same turn."
+      "description": "<b>WHEN:</b> Your Movement phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">NECRONS</span> unit from your army (excluding <span class=\"kwb\">MONSTER</span> units) that is arriving using an ingress move this phase.<br><br><b>EFFECT:</b> Your unit can be set up anywhere on the battlefield that is more than 6\" horizontally away from all enemy models.<br><br><b>RESTRICTIONS:</b> A unit targeted with this Stratagem is not eligible to declare a charge in the same turn."
     },
     {
       "id": "hyperphasic-recall",
@@ -831,7 +831,7 @@
       "type": "Obeisance Phalanx – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Command phase",
-      "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One Lychguard or Triarch unit from your army.<br><br><b>EFFECT:</b> Until the start of your next Command phase, add 1 to the Objective Control characteristic of models in your unit. If your unit has the VEHICLE keyword, add 3 to the Objective Control characteristic instead."
+      "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">LYCHGUARD</span> or <span class=\"kwb\">TRIARCH</span> unit from your army.<br><br><b>EFFECT:</b> Until the start of your next Command phase, add 1 to the Objective Control characteristic of models in your unit. If your unit has the VEHICLE keyword, add 3 to the Objective Control characteristic instead."
     },
     {
       "id": "chronodistortion",
@@ -1107,7 +1107,7 @@
       "cost": 20,
       "detachmentId": "awakened-dynasty",
       "detachmentName": "Awakened Dynasty",
-      "description": "<span class=\"kwb\">NECRONS</span> model only. (Once per battle, per army) At the end of your opponent’s turn, if this unit is unengaged, you can use this ability. If you do: place this unit in strategic reserves; this unit has Deep Strike until the start of your next Shooting phase; this unit must make an ingress move in your next Movement phase (including in your first turn)."
+      "description": "(Once per battle, per army) At the end of your opponent’s turn, if this unit is unengaged, you can use this ability. If you do:<ul><li>Place this unit in strategic reserves.</li><li>This unit has Deep Strike until the start of your next Shooting phase.</li><li>This unit must make an ingress move in your next Movement phase (including in your first turn).</li></ul>"
     },
     {
       "id": "dimensional-sanctum",
@@ -1650,20 +1650,26 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
-          "id": "grand-strategist",
-          "name": "Grand Strategist",
-          "description": "At the start of your Command phase, if this model is on the battlefield, you gain 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "lord-of-the-storm",
           "name": "Lord of the Storm",
           "description": "Once per battle, at the end of your Command phase, this model can use this ability. If it does, roll one D6 for each enemy unit within 12\" of this model: on a 2-5, that enemy unit suffers D3 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1841,20 +1847,20 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
           "id": "resurrection-orb",
           "name": "Resurrection Orb",
-          "description": "(Once per battle, per unit) At the end of any phase, you can use this ability. If you do, this unit resurrects: When a unit resurrects, that unit’s Reanimation Protocols activate, but that unit heals D6 wounds (instead of D3 wounds). You cannot resurrect more than one unit per turn.",
+          "description": "(Once per battle, per unit) At the end of any phase, you can use this ability. If you do, this unit resurrects:<ul><li>When a unit resurrects, that unit’s Reanimation Protocols activate, but that unit heals D6 wounds (instead of D3 wounds). You cannot resurrect more than one unit per turn.</li></ul>",
           "type": "Datasheet"
         },
         {
-          "id": "my-will-be-done",
-          "name": "My Will Be Done",
-          "description": "Once per battle round, one unit from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "implacable-resilience",
@@ -1873,6 +1879,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2024,7 +2036,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -2164,7 +2176,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -2178,6 +2190,12 @@
           "name": "Surrogate Hosts",
           "description": "At the start of your Command phase, if this model is on the battlefield, you can select one other friendly Necrons Infantry Character model on the battlefield (excluding Skorpekh Lord or Epic Hero models). The selected model is destroyed (ignoring any rules that are triggered when a model is destroyed) and this model is put in its place, with all of its wounds remaining (if the selected model was leading a unit, this model now attaches to that unit as its Leader).",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2351,13 +2369,13 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
           "id": "resurrection-orb",
           "name": "Resurrection Orb",
-          "description": "(Once per battle, per unit) At the end of any phase, you can use this ability. If you do, select up to one friendly Necrons Infantry/Necrons Mounted unit within 6\" of this unit. That unit resurrects: When a unit resurrects, that unit’s Reanimation Protocols activate, but that unit heals D6 wounds (instead of D3 wounds). You cannot resurrect more than one unit per turn.",
+          "description": "(Once per battle, per unit) At the end of any phase, you can use this ability. If you do, select up to one friendly <span class=\"kwb\">NECRONS</span> <span class=\"kwb\">INFANTRY</span>/<span class=\"kwb\">NECRONS</span> <span class=\"kwb\">MOUNTED</span> unit within 6\" of this unit. That unit resurrects:<ul><li>When a unit resurrects, that unit’s Reanimation Protocols activate, but that unit heals D6 wounds (instead of D3 wounds). You cannot resurrect more than one unit per turn.</li></ul>",
           "type": "Datasheet"
         },
         {
@@ -2377,6 +2395,12 @@
             },
             "target": "defender"
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2549,7 +2573,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -2715,7 +2739,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -2883,7 +2907,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -3044,7 +3068,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -3184,7 +3208,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -3352,7 +3376,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -3551,7 +3575,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -3729,7 +3753,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -3906,7 +3930,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -4053,7 +4077,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -4196,7 +4220,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -4358,7 +4382,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -4537,7 +4561,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -4729,7 +4753,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -4909,7 +4933,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -5120,13 +5144,13 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
           "id": "eternity-gate",
           "name": "Eternity Gate",
-          "description": "In your Movement phase (excluding the first battle round), you can select one friendly Necrons Infantry unit that is either in strategic reserves or on the battlefield (if you select a unit on the battlefield, remove that unit from the battlefield and place it into strategic reserves). That unit can make an ingress move, and while making that ingress move, that unit must be set up wholly within 6\" of this unit and unengaged (instead of more than 8\" horizontally from all enemy units), even if that is within your opponent's deployment zone. That unit cannot make a charge move this turn.",
+          "description": "In your Movement phase (excluding the first battle round), you can select one friendly <span class=\"kwb\">NECRONS</span> <span class=\"kwb\">INFANTRY</span> unit that is either in strategic reserves or on the battlefield (if you select a unit on the battlefield, remove that unit from the battlefield and place it into strategic reserves). That unit can make an ingress move, and while making that ingress move, that unit must be set up wholly within 6\" of this unit and unengaged (instead of more than 8\" horizontally from all enemy units), even if that is within your opponent’s deployment zone. That unit cannot make a charge move this turn.",
           "type": "Datasheet"
         }
       ],
@@ -5294,7 +5318,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -5454,7 +5478,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -5617,13 +5641,13 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
           "id": "transdimensional-displacement",
           "name": "Transdimensional Displacement",
-          "description": "In your Movement phase, when this unit is selected to make an Advance move, you can use this ability. If you do: that Advance move has no maximum distance; this unit can move through all types of model (including enemy models and Monster/Vehicle models); after moving, this unit must be more than 8\" horizontally from all enemy units.",
+          "description": "In your Movement phase, when this unit is selected to make an advance move, you can use this ability. If you do:<ul><li>That advance move has no maximum distance.</li><li>This unit can move through all types of model (including enemy models and <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> models).</li><li>After moving, this unit must be more than 8\" horizontally from all enemy units.</li></ul>",
           "type": "Datasheet"
         },
         {
@@ -5828,7 +5852,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -5973,7 +5997,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -6148,7 +6172,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -6311,7 +6335,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -6493,7 +6517,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -6686,7 +6710,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -6854,7 +6878,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -7031,7 +7055,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -7188,7 +7212,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -7308,7 +7332,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -7471,7 +7495,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -7632,7 +7656,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -7811,7 +7835,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -7985,7 +8009,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -7997,7 +8021,7 @@
         {
           "id": "resurrection-orb",
           "name": "Resurrection Orb",
-          "description": "(Once per battle, per unit) At the end of any phase, you can use this ability. If you do, this unit resurrects: When a unit resurrects, that unit’s Reanimation Protocols activate, but that unit heals D6 wounds (instead of D3 wounds). You cannot resurrect more than one unit per turn.",
+          "description": "(Once per battle, per unit) At the end of any phase, you can use this ability. If you do, this unit resurrects:<ul><li>When a unit resurrects, that unit’s Reanimation Protocols activate, but that unit heals D6 wounds (instead of D3 wounds). You cannot resurrect more than one unit per turn.</li></ul>",
           "type": "Datasheet"
         },
         {
@@ -8182,7 +8206,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -8359,7 +8383,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -8533,13 +8557,13 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
           "id": "timesplinter-mantle",
           "name": "Timesplinter Mantle",
-          "description": "This unit has Stealth. Melee attacks that target this unit have -1 to Hit rolls.",
+          "description": "<ul><li>This unit has Stealth.</li><li>Melee attacks that target this unit have -1 to hit rolls.</li></ul>",
           "type": "Datasheet",
           "effect": {
             "effects": {
@@ -8724,7 +8748,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -8978,7 +9002,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -9113,7 +9137,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -9131,7 +9155,7 @@
         {
           "id": "tunnelling-horrors",
           "name": "Tunnelling Horrors",
-          "description": "At the end of your opponent’s turn, if this unit is unengaged, you can use this ability. If you do: place this unit in strategic reserves; this unit must make an ingress move in your next Movement phase (including in your first turn).",
+          "description": "At the end of your opponent’s turn, if this unit is unengaged, you can use this ability. If you do:<ul><li>Place this unit in strategic reserves.</li><li>This unit must make an ingress move in your next Movement phase (including in your first turn).</li></ul>",
           "type": "Datasheet"
         }
       ],
@@ -9276,7 +9300,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -9527,7 +9551,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -9571,6 +9595,12 @@
           "name": "Relentless March (Aura)",
           "description": "While a friendly <span class=\"kwb\">NECRONS</span> unit is within 6\" of this unit’s Szarekh model, add 2\" to the Move characteristic of models in that unit.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -9729,7 +9759,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -9880,26 +9910,32 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
           "id": "resurrection-orb",
           "name": "Resurrection Orb",
-          "description": "(Once per battle, per unit) At the end of any phase, you can use this ability. If you do, this unit resurrects: When a unit resurrects, that unit’s Reanimation Protocols activate, but that unit heals D6 wounds (instead of D3 wounds). You cannot resurrect more than one unit per turn.",
+          "description": "(Once per battle, per unit) At the end of any phase, you can use this ability. If you do, this unit resurrects:<ul><li>When a unit resurrects, that unit’s Reanimation Protocols activate, but that unit heals D6 wounds (instead of D3 wounds). You cannot resurrect more than one unit per turn.</li></ul>",
           "type": "Datasheet"
         },
         {
-          "id": "my-will-be-done",
-          "name": "My Will Be Done",
-          "description": "Once per battle round, one unit from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "translocation-shroud",
           "name": "Translocation Shroud",
           "description": "Each time this model’s unit Advances, do not make an Advance roll for it. Instead, until the end of the phase, add 6\" to the Move characteristic of models in that unit. In addition, each time a model in that unit makes a Normal, Advance or Fall Back move, until that move is finished, it can move horizontally through models and terrain features (it cannot finish a move on top of another model or its base).",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -10085,7 +10121,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -10264,7 +10300,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -10437,7 +10473,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
@@ -10640,7 +10676,7 @@
         {
           "id": "reanimation-protocols",
           "name": "Reanimation Protocols",
-          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
+          "description": "If your Army Faction is <span class=\"kwb\">NECRONS</span>, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols:<br><ul><li>When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.</li></ul>",
           "type": "Faction"
         },
         {
