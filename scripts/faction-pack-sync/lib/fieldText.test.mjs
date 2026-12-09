@@ -63,3 +63,7 @@ test('applySections handles labelled multi-section text and refuses mismatches',
 test('toFieldText closes PDF spacing around minus signs and ranges', () => {
   assert.equal(toFieldText('that use is - 1 CP, on a 2 - 5', 'x'), 'that use is -1 CP, on a 2-5');
 });
+
+test('toFieldText tidies PDF spacing around slashes and hyphenated words', () => {
+  assert.equal(toFieldText('the Fire Overwatch / Heroic Intervention rule, Battle - shocked', 'x'), 'the Fire Overwatch/Heroic Intervention rule, Battle-shocked');
+});

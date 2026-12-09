@@ -28,7 +28,7 @@ test('enhancement change-to applies, touching only description', () => {
   const f = mk();
   const p = planEntry(entry({ context: 'TALLYBAND SUMMONERS DETACHMENT', target: 'Beckoning Blight', targetKind: 'enhancement', text: 'DEATH GUARD model only. 6" away.' }), f);
   assert.equal(p.status, 'apply');
-  assert.deepEqual(p.edits, [{ path: ['enhancements', 0, 'description'], value: 'Death Guard model only. 6" away.' }]);
+  assert.deepEqual(p.edits, [{ path: ["enhancements", 0, "description"], value: "Death Guard model only. 6\" away.", before: "Death Guard model only. 8\" away." }]);
   assert.equal(f.enhancements[0].description, 'Death Guard model only. 8" away.', 'planEntry must not mutate');
 });
 
@@ -96,4 +96,14 @@ test('replace-with is always manual: it replaces the whole ability, name include
   const p = planEntry(entry({ context: 'DATASHEETS', datasheet: 'Mortarion', target: 'Inflamed Reprisal', targetKind: 'ability', instruction: { kind: 'replace-with' }, text: 'New Name (Once per turn): text' }), mk());
   assert.equal(p.status, 'manual');
   assert.match(p.reason, /whole/);
+});
+
+test('a leading "<ability name>:" in the pack text is not copied into the description', () => {
+  const p = planEntry(entry({ context: 'DATASHEETS', datasheet: 'Mortarion', target: 'Inflamed Reprisal', targetKind: 'ability', text: 'Inflamed Reprisal: Once per turn, new text.' }), mk());
+  assert.equal(p.edits[0].value, 'Once per turn, new text.');
+});
+
+test('applied edits carry the previous value for the report', () => {
+  const p = planEntry(entry({ context: 'TALLYBAND SUMMONERS DETACHMENT', target: 'Beckoning Blight', targetKind: 'enhancement', text: 'DEATH GUARD model only. 6" away.' }), mk());
+  assert.equal(p.edits[0].before, 'Death Guard model only. 8" away.');
 });

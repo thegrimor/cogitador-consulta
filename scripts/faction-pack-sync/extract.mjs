@@ -7,17 +7,23 @@ import path from 'node:path';
 import { extractPages, pageLines } from './lib/pdfText.mjs';
 import { parseToc } from './lib/toc.mjs';
 import { normName } from './lib/names.mjs';
+import { loadCurrent } from './lib/current.mjs';
 import { PDF_DIR, FACTIONS_DIR, DUMPS_DIR, NEW_CONTENT_DIR } from './lib/paths.mjs';
 
 const only = process.argv.slice(2).find(a => a.startsWith('--faction='))?.slice(10).split(',');
 const stripDetachment = s => normName(s).replace(/detachment$/, '');
 const pad = n => String(n).padStart(2, '0');
 
+const current = loadCurrent();
 fs.mkdirSync(NEW_CONTENT_DIR, { recursive: true });
 const slugs = fs.readdirSync(PDF_DIR)
   .filter(f => f.endsWith('.pdf') && !f.endsWith('.prev.pdf'))
   .map(f => f.slice(0, -4))
-  .filter(s => fs.existsSync(path.join(FACTIONS_DIR, `${s}.json`)) && (!only || only.includes(s)));
+  .filter(s => current.includes(s) && fs.existsSync(path.join(FACTIONS_DIR, `${s}.json`)) && (!only || only.includes(s)));
+if (!only) {
+  // Drop dumps of packs the page no longer lists, so apply can never use them.
+  for (const d of fs.existsSync(DUMPS_DIR) ? fs.readdirSync(DUMPS_DIR) : []) if (!current.includes(d)) fs.rmSync(path.join(DUMPS_DIR, d), { recursive: true, force: true });
+}
 
 for (const slug of slugs) {
   const pages = await extractPages(path.join(PDF_DIR, `${slug}.pdf`));

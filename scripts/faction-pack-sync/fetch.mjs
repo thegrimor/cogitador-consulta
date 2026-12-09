@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { classifyLinks } from './lib/links.mjs';
 import { sha256File } from './lib/manifest.mjs';
+import { saveCurrent } from './lib/current.mjs';
 import { REPO_ROOT, PDF_DIR } from './lib/paths.mjs';
 
 const URL_PAGE = 'https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/';
@@ -37,6 +38,7 @@ try {
 
 const { packs, others } = classifyLinks(cards, factionIds);
 fs.mkdirSync(PDF_DIR, { recursive: true });
+saveCurrent(packs.map(p => p.factionId));
 
 let changed = 0;
 for (const p of packs) {

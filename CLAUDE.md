@@ -32,6 +32,9 @@ npm run extract-pdf -- "path/to/book.pdf" <first> <last> [outFile]  # cheap PDF 
 
 npm run mfm-update                                                   # render all MFM pages (headless Chromium) + sync, no AI
 npm run mfm-dump                                                     # only the render step -> scripts/mfm-sync/dumps/
+npm run fp-update                                                    # Faction Pack PDFs: fetch + extract + DRY-RUN apply (no AI), see
+                                                                     # scripts/faction-pack-sync/README.md; `npm run fp-apply -- --write`
+                                                                     # to write; also fp-fetch / fp-extract / fp-apply / fp-test
 npm run mfm-sync -- --dumps=<dir> [--faction=slug1,slug2] [--dry]   # sync points/DP/disposition/
                                                                      # canBeLedBy from rendered
                                                                      # MFM dumps, see scripts/mfm-sync/README.md
@@ -590,6 +593,17 @@ same price) — if no label matches, the tool reports it instead of taking the f
 price (305) was fixed by hand: the MFM lists its roles in a different order from our label. Known permanent
 "manual review" lines, checked and correct: Sir Hekhtur (no own price) and Tidewall Shieldline's
 "+ 1 Tidewall Defence Platform"; Crusader Squad is also reported, for the label order above.
+
+**Faction Pack errata: `npm run fp-update` (`scripts/faction-pack-sync/`, added 2026-12-09, README there).** The
+Faction Packs on the Warhammer Community downloads page carry rules errata (`Change to:` / `Add '…'` / `Change X to Y`),
+new detachments and datasheets, FAQs — no points. The script downloads the packs (page is client-rendered → Puppeteer),
+reads them with `pdfjs-dist` (the `pdftotext` on the dev machine is xpdf and cannot crop columns), parses the errata and
+applies only the unambiguous ones to the faction JSON; dry run by default, idempotent, with a report of everything it
+would not guess (replace-with, bullet lists, army rules, stat tables, ambiguous targets). It **never touches `effect`/
+`options`**: a changed entity that has one is listed under "Effect needs re-check". New detachments/datasheets are not
+imported — `new-content/<slug>.md` holds their extracted text for an agent. Only the packs the page lists today are
+processed (`public/data/pdf/fp-current.json`); older PDFs in that folder are superseded and must not be applied.
+Pack text can carry PDF spacing artefacts, so read the report's before/after before running `--write`.
 
 **A full `pointsCosts` audit against the MFM (every non-Legends faction page, all 23 factions in
 `catalog/factions.json`) was run once, catching real bugs beyond the two above.** The recurring

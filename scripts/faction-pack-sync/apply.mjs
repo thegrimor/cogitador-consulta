@@ -8,14 +8,16 @@ import { parseErrata } from './lib/errata.mjs';
 import { planEntry } from './lib/plan.mjs';
 import { applyEdits, renderReport } from './lib/report.mjs';
 import { loadManifest, saveManifest, sha256File } from './lib/manifest.mjs';
+import { loadCurrent } from './lib/current.mjs';
 import { FACTIONS_DIR, DUMPS_DIR, PDF_DIR, REPORTS_DIR } from './lib/paths.mjs';
 
 const args = process.argv.slice(2);
 const write = args.includes('--write');
 const only = args.find(a => a.startsWith('--faction='))?.slice(10).split(',');
 
+const current = loadCurrent();
 const slugs = fs.existsSync(DUMPS_DIR)
-  ? fs.readdirSync(DUMPS_DIR).filter(s => fs.existsSync(path.join(DUMPS_DIR, s, 'rules-updates.txt')) && (!only || only.includes(s)))
+  ? fs.readdirSync(DUMPS_DIR).filter(s => current.includes(s) && fs.existsSync(path.join(DUMPS_DIR, s, 'rules-updates.txt')) && (!only || only.includes(s)))
   : [];
 if (!slugs.length) { console.error('No dumps found: run fp-extract first.'); process.exit(1); }
 

@@ -9,6 +9,12 @@ import { sameText, containsText, toFieldText, applySections } from './fieldText.
 const BULLETS = /[▪•]/;
 const manual = (label, reason) => ({ status: 'manual', reason, label });
 
+/** Pack text sometimes opens with the rule's own name ("Agent of Discord: Once per turn…"); the JSON keeps the name apart. */
+const stripNamePrefix = (text, name) => {
+  const prefix = `${name}:`;
+  return name && text.toLowerCase().startsWith(prefix.toLowerCase()) ? text.slice(prefix.length).trim() : text;
+};
+
 function findOne(list, pick, what) {
   const idxs = list.map((_, i) => i).filter(i => pick(list[i]));
   if (!idxs.length) return { reason: `${what} not found` };
@@ -71,7 +77,7 @@ function newValue(entry, t) {
       }
       if (entry.sections.length) return { reason: `section "${entry.sections.join('+')}" not supported for ${entry.targetKind}` };
       if (/<div/.test(t.current)) return { reason: 'structured HTML field, edit by hand' };
-      const v = toFieldText(entry.text, t.current);
+      const v = toFieldText(stripNamePrefix(entry.text, t.entity.name), t.current);
       return v == null ? { reason: 'text cannot be converted safely' } : { value: v };
     }
     case 'add-inline': {
@@ -111,7 +117,7 @@ export function planEntry(entry, faction) {
   for (const t of loc.targets) {
     const v = newValue(entry, t);
     if (v.reason) return manual(label, v.reason);
-    if (!sameText(t.current, v.value) && t.current !== v.value) edits.push({ path: t.path, value: v.value });
+    if (!sameText(t.current, v.value) && t.current !== v.value) edits.push({ path: t.path, value: v.value, before: t.current });
   }
   if (!edits.length) return { status: 'already', label };
   const effectRecheck = loc.targets.some(t => t.entity.effect || t.entity.options);
