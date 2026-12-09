@@ -4320,7 +4320,12 @@
           "points": 425
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Storm Shield",
+          "points": 10
+        }
+      ],
       "stratagemIds": [
         "ruthless-butchery",
         "litanies-of-purgation",
@@ -4754,7 +4759,12 @@
           "points": 270
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Storm Shield",
+          "points": 10
+        }
+      ],
       "stratagemIds": [
         "armour-of-contempt-space-marines-6",
         "marching-ever-on",

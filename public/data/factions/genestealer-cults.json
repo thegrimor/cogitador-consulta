@@ -9866,6 +9866,18 @@
         {
           "name": "per Demolisher battle cannon",
           "points": 15
+        },
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
         }
       ],
       "stratagemIds": [
@@ -16769,7 +16781,20 @@
           "points": 175
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "symbiotic-destruction",
         "suppress-and-overwhelm",
@@ -17055,7 +17080,20 @@
           "points": 175
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "symbiotic-destruction",
         "in-the-shadow-of-iron",
@@ -17343,7 +17381,20 @@
           "points": 160
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "symbiotic-destruction",
         "in-the-shadow-of-iron",
@@ -17645,7 +17696,20 @@
           "points": 160
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "suppress-and-overwhelm",
         "symbiotic-destruction",
@@ -17934,7 +17998,20 @@
           "points": 175
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "symbiotic-destruction",
         "suppress-and-overwhelm",
@@ -18218,7 +18295,20 @@
           "points": 145
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "symbiotic-destruction",
         "in-the-shadow-of-iron",
@@ -18520,7 +18610,20 @@
           "points": 145
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Multi-melta",
+          "points": 5
+        },
+        {
+          "name": "per Lascannon",
+          "points": 5
+        },
+        {
+          "name": "per Plasma cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "in-the-shadow-of-iron",
         "symbiotic-destruction",

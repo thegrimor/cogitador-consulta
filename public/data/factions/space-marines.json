@@ -14036,7 +14036,12 @@
           "points": 95
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Las Fusil",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "responsive-tactics",
         "masterful-tactics",
@@ -15303,6 +15308,10 @@
         {
           "name": "per Cyclone Missile Launcher",
           "points": 10
+        },
+        {
+          "name": "per Chainfist",
+          "points": 5
         }
       ],
       "stratagemIds": [
@@ -16113,6 +16122,14 @@
           "name": "per Orbital Comms Array",
           "points": 10,
           "max": 1
+        },
+        {
+          "name": "per Bellicatus Missile Array",
+          "points": 5
+        },
+        {
+          "name": "per Ironhail Skytalon Array",
+          "points": 5
         }
       ],
       "stratagemIds": [
@@ -16823,7 +16840,12 @@
           "points": 290
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Heavy Laser Destroyer",
+          "points": 10
+        }
+      ],
       "stratagemIds": [
         "purgation-push",
         "aggressive-disembarkation-space-marines",
