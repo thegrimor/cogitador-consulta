@@ -502,6 +502,12 @@
             },
             "target": "defender"
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 7 <span class=\"kwb\">ADEPTUS ASTARTES INFANTRY</span> models. It cannot transport <span class=\"kwb\">TERMINATOR</span>/<span class=\"kwb\">JUMP PACK</span> models. Each <span class=\"kwb\">GRAVIS</span> model takes up the space of 2 models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -2062,6 +2068,12 @@
             },
             "combatType": "ranged"
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 7 <span class=\"kwb\">ADEPTUS ASTARTES INFANTRY</span> models. It cannot transport <span class=\"kwb\">JUMP PACK</span> models. Each <span class=\"kwb\">GRAVIS</span>/<span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -2473,6 +2485,12 @@
           "id": "one-shot",
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 14 <span class=\"kwb\">ADEPTUS ASTARTES INFANTRY</span> models. It cannot transport <span class=\"kwb\">JUMP PACK</span> models. Each <span class=\"kwb\">GRAVIS</span>/<span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
           "type": "Datasheet"
         }
       ],
@@ -7741,6 +7759,12 @@
           "id": "one-shot",
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 16 <span class=\"kwb\">ADEPTUS ASTARTES INFANTRY</span> models. It cannot transport <span class=\"kwb\">JUMP PACK</span> models. Each <span class=\"kwb\">GRAVIS</span>/<span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
           "type": "Datasheet"
         }
       ],

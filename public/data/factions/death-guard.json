@@ -48,6 +48,11 @@
       "id": "pact-of-decay",
       "name": "Pact of Decay",
       "description": "When mustering your army, unless specifically stated otherwise, you cannot select Plague Legions as your Army Faction."
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -464,7 +469,7 @@
       "type": "Shamblerot Vectorium – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Death Guard unit from your army that was selected as the target of one or more of the attacking unit’s attacks, and one friendly Poxwalkers unit within 3\" of your unit and visible to both your unit and the attacking unit.<br><br><b>EFFECT:</b> Until the end of the phase, each time you would allocate an attack to a model in your <span class=\"kwb\">DEATH</span> <span class=\"kwb\">GUARD</span> unit, if your <span class=\"kwb\">POXWALKERS</span> unit is visible to the attacking model and is an eligible target for that attack, no saving throw is made for that attack; instead a number of <span class=\"kwb\">POXWALKERS</span> from your <span class=\"kwb\">POXWALKERS</span> unit equal to the Damage characteristic of that attack are destroyed."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Death Guard unit from your army that was selected as the target of one or more of the attacking unit’s attacks, and one friendly Poxwalkers unit within 3\" of your unit and visible to both your unit and the attacking unit.<br><br><b>EFFECT:</b> When an enemy unit is making attacks, at the end of the Wound Rolls step, if those attacks target that <span class=\"kwb\">DEATH</span> <span class=\"kwb\">GUARD</span> unit and if your <span class=\"kwb\">POXWALKERS</span> unit is visible to the attacking unit, your opponent does the following:<br><ul><li>Select one wound.</li><li>End the attack sequence for that wound.</li><li>A number of models in your <span class=\"kwb\">POXWALKERS</span> unit equal to that attack’s D are destroyed.</li></ul>Your opponent repeats these steps until there are no wounds to resolve, or until your <span class=\"kwb\">POXWALKERS</span> unit is destroyed (whichever happens first). When your <span class=\"kwb\">POXWALKERS</span> unit is destroyed, the attack sequence continues for any remaining attacks."
     },
     {
       "id": "shock-and-horror",
@@ -1085,8 +1090,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true
@@ -1100,8 +1105,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true,
@@ -1268,8 +1273,8 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true
@@ -1459,8 +1464,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true,
@@ -1804,8 +1809,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true,
@@ -1820,8 +1825,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -1894,6 +1899,12 @@
             "combatType": "ranged",
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">DEATH GUARD INFANTRY</span> models. It cannot transport <span class=\"kwb\">TERMINATOR</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -2137,8 +2148,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true,
@@ -2153,8 +2164,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -2243,6 +2254,12 @@
           "id": "assault-ramp",
           "name": "Assault Ramp",
           "description": "Each time a unit disembarks from this model after it has made a Normal move, that unit is still eligible to declare a charge this turn.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 14 <span class=\"kwb\">DEATH GUARD INFANTRY</span> models. Each <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
           "type": "Datasheet"
         }
       ],
@@ -2361,8 +2378,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true,
@@ -2377,8 +2394,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -2656,16 +2673,22 @@
           "type": "Datasheet"
         },
         {
-          "id": "fevered-strategist",
-          "name": "Fevered Strategist",
-          "description": "Once per battle round, one model from your army with this ability can use it when a friendly Death Guard unit within 12\" of that model is targeted with a Stratagem. If it does, reduce the CP cost of that usage of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "miasma-of-pestilence-aura",
           "name": "Miasma of Pestilence (Aura)",
           "description": "While a friendly Death Guard unit is within 6\" of this model, each time a ranged attack targets that unit, models in that unit have the Benefit of Cover against that attack.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2833,6 +2856,12 @@
           "name": "Eater Plague (Psychic)",
           "description": "In your Shooting phase, you can select one enemy unit within 18\" of and visible to this <span class=\"kwb\">PSYKER</span> (excluding units with the Lone Operative ability that are not part of an Attached unit and are not within 12\" of this <span class=\"kwb\">PSYKER</span>) and roll one D6: on a 1, this <span class=\"kwb\">PSYKER</span>’s unit suffers D3 mortal wounds; on a 2-5, that enemy unit suffers D6 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2998,6 +3027,12 @@
           "name": "Unholy Resilience",
           "description": "(Once per battle, per unit) When a friendly model with this ability is destroyed, roll one D6 at the end of the phase. On a 2+, set that model back up on the battlefield, as close as possible to where it was destroyed, unengaged, with 3 wounds remaining. Each model can only be set up in this way once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -3116,8 +3151,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true,
@@ -3841,7 +3876,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -4021,8 +4056,8 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true
@@ -4182,8 +4217,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true,
@@ -4394,7 +4429,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -4767,8 +4802,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true,
@@ -4783,8 +4818,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -4858,7 +4893,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -5641,6 +5676,12 @@
           "name": "SUPREME COMMANDER",
           "description": "If this model is in your army, it must be your <span class=\"kwb\">WARLORD</span>.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -5813,6 +5854,12 @@
           "name": "Blight Bombardment",
           "description": "At the start of your Shooting phase, select one enemy unit within 30\" of and visible to this model. Until the end of the phase, each time a friendly Death Guard model makes a ranged attack that targets that unit, re-roll a Hit roll of 1 (if that attack is made with a Blast weapon, you can re-roll the Hit roll instead).",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -5935,8 +5982,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true,
@@ -5951,8 +5998,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -6382,6 +6429,12 @@
           "name": "Enfeebling Miasma (Aura)",
           "description": "While an enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) is within 6\" of this model, each time that unit is selected to Fall Back, models in that enemy unit must take Desperate Escape tests. When doing so, if that enemy unit is Battle-shocked, subtract 1 from each of those Desperate Escape tests.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -6490,8 +6543,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true
@@ -6505,8 +6558,8 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isLethalHits": true
@@ -6712,6 +6765,12 @@
           "name": "Shroud of Disease",
           "description": "While this model is leading a unit, that unit cannot be targeted by ranged attacks unless the attacking model is within 18\".",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [

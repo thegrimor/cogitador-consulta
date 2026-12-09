@@ -4,7 +4,7 @@
 const HEADINGS = new Set(['ARMY RULES', 'DATASHEETS', 'FAQS', 'UPDATES']);
 const isHeading = l => HEADINGS.has(l) || /^[A-Z][A-Z0-9’' &-]*\sDETACHMENT$/.test(l);
 const OPEN = /^[‘'`]\s*/;
-const CLOSE = /[’']\s*\.?\s*$/;
+const CLOSE = /[’‘']\s*\.?\s*$/;
 const STATS = /^(Strength|AP|Range|Attacks|Damage|Toughness|Save|Wounds|Leadership|OC|Move|Weapon Skill|Ballistic Skill|WS|BS)$/i;
 const KIND = { enhancement: 'enhancement', stratagem: 'stratagem', 'detachment rule': 'detachment-rule', ability: 'ability' };
 
@@ -33,6 +33,14 @@ function readQuoted(lines, i, first) {
     idx += 1;
     if (idx >= lines.length || buf.length > 40) return null;
     cur = lines[idx].trim();
+    // The pack sometimes omits the closing quote: never read into the next heading.
+    if (isHeading(cur)) return { lines: buf.filter(Boolean), next: idx, unclosed: true };
+    // ...or into the next entry: "<target line(s)>" followed by "Change to:" / "Add the following:".
+    if (/^(Change to|Replace with the following|Add the following):?(\s|$)/i.test(cur) && buf.length > 1) {
+      let cut = buf.length - 1; // buf[cut] is the target line (lines[i + cut])
+      while (cut > 1 && !/[.!?"”’)]\s*$/.test(buf[cut - 1])) cut -= 1; // wrapped target: keep walking up
+      return { lines: buf.slice(0, cut).filter(Boolean), next: i + cut, unclosed: true };
+    }
   }
 }
 
@@ -83,7 +91,7 @@ export function parseErrata(lines) {
   let pending = [];
   let afterTable = false;
 
-  const push = (instruction, text, extraRaw) => {
+  const push = (instruction, text, extraRaw, unclosed) => {
     const entry = {
       context,
       ...parseTarget(pending.join(' '), context),
@@ -91,6 +99,7 @@ export function parseErrata(lines) {
       text: text == null ? null : stripPg(text),
       raw: [...pending, ...extraRaw].join('\n'),
     };
+    if (unclosed) entry.unclosed = true;
     if (afterTable) { entry.tainted = true; afterTable = false; }
     out.push(entry);
     pending = [];
@@ -112,7 +121,7 @@ export function parseErrata(lines) {
     if (block) {
       const r = readQuoted(lines, i + 1, (lines[i + 1] ?? '').trim());
       if (r) {
-        push({ kind: block }, joinLines(r.lines, block === 'add-following'), [line, ...r.lines]);
+        push({ kind: block }, joinLines(r.lines, block === 'add-following'), [line, ...r.lines], r.unclosed);
         i = r.next - 1;
       } else push({ kind: 'unknown' }, null, [line]);
       continue;
@@ -122,7 +131,7 @@ export function parseErrata(lines) {
     if (inline) {
       const r = readQuoted(lines, i, inline[1]);
       if (r) {
-        push({ kind: 'add-inline' }, joinLines(r.lines, false).trim(), [line]);
+        push({ kind: 'add-inline' }, joinLines(r.lines, false).trim(), [line], r.unclosed);
         i = r.next - 1;
       } else push({ kind: 'unknown' }, null, [line]);
       continue;
@@ -131,7 +140,7 @@ export function parseErrata(lines) {
     const ci = /^Change to\s+([‘'`].*)$/i.exec(line);
     if (ci) {
       const r = readQuoted(lines, i, ci[1]);
-      if (r) { push({ kind: 'change-to' }, joinLines(r.lines, false), [line]); i = r.next - 1; }
+      if (r) { push({ kind: 'change-to' }, joinLines(r.lines, false), [line], r.unclosed); i = r.next - 1; }
       else push({ kind: 'unknown' }, null, [line]);
       continue;
     }

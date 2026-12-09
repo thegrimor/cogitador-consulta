@@ -65,6 +65,13 @@ test('manual cases: army-rule subpart, tainted, missing target', () => {
   assert.match(planEntry(entry({ context: 'TALLYBAND SUMMONERS DETACHMENT', target: 'Nope', targetKind: 'enhancement' }), mk()).reason, /not found/);
 });
 
+test('text that swallowed the next entry heading is never applied', () => {
+  const e = entry({ context: 'TALLYBAND SUMMONERS DETACHMENT', target: 'Beckoning Blight', targetKind: 'enhancement', instruction: { kind: 'change-to' }, text: 'Death Guard model only. Soul Link Enhancement Change to: Heretic model only.' });
+  const p = planEntry(e, mk());
+  assert.equal(p.status, 'manual');
+  assert.match(p.reason, /heading/);
+});
+
 test('add-inline appends once and is idempotent', () => {
   const e = entry({ context: 'TALLYBAND SUMMONERS DETACHMENT', target: 'Beckoning Blight', targetKind: 'enhancement', instruction: { kind: 'add-inline' }, text: 'Extra sentence.' });
   const p = planEntry(e, mk());

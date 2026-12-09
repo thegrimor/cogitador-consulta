@@ -17,6 +17,11 @@
         },
         "combatType": "melee"
       }
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -85,7 +90,7 @@
         {
           "id": "enraged-behemoths",
           "name": "Enraged Behemoths",
-          "description": "Each time a <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> model from your army makes an attack, add 1 to the Hit roll if that model’s unit is below its Starting Strength, and add 1 to the Wound roll as well if that model’s unit is Below Half-strength. In addition, while a <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> unit from your army (excluding Battle-shocked units) is at its Starting Strength, add 2 to the Objective Control characteristic of models in that unit. Enraged Reserves Enhancement Change to: ‘ <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> model only. If the bearer is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 2+, do not remove it from play. It can fight after the attacking model’s unit has finished making its attacks, and is then removed from play.",
+          "description": "Each time a Tyranids Monster model from your army makes an attack, add 1 to the Hit roll if that model’s unit is below its Starting Strength, and add 1 to the Wound roll as well if that model’s unit is Below Half-strength. In addition, while a <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> unit from your army (excluding Battle-shocked units) is at its Starting Strength, add 2 to the Objective Control characteristic of models in that unit.",
           "effect": {
             "effects": {
               "hitMod": 1,
@@ -444,14 +449,23 @@
       }
     },
     {
-      "id": "massive-impact",
-      "name": "MASSIVE IMPACT",
+      "id": "subdermal-cysts",
+      "name": "SUBDERMAL CYSTS",
       "detachmentId": "crusher-stampede",
-      "cpCost": 1,
-      "type": "Crusher Stampede – Epic Deed Stratagem",
-      "turn": "Your turn",
-      "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your Charge phase, just after a Tyranids Monster model from your army ends a Charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> model.<br><br><b>EFFECT:</b> Select one enemy unit within Engagement Range of your model and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound."
+      "cpCost": 2,
+      "type": "Crusher Stampede – Battle Tactic Stratagem",
+      "turn": "Opponent’s turn",
+      "phase": "Shooting or Fight phase",
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 D until that enemy unit has attacked.",
+      "effect": {
+        "effects": {
+          "damageReduction": 1
+        },
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 2,
+        "requiresTargetKeyword": "monster"
+      }
     },
     {
       "id": "untrammelled-ferocity",
@@ -461,7 +475,7 @@
       "type": "Crusher Stampede – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase.<br><br><b>TARGET:</b> One Tyranids Monster unit from your army that has not been selected to move this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes a Normal, Advance or Fall Back move, it can move through models (excluding <span class=\"kwb\">TITANIC</span> models) and sections of terrain features that are 4\" or less in height. When doing so: <br><ul><li>It can move within Engagement Range of enemy models, but cannot end that move within Engagement Range of them. </li><li>It can also move through sections of terrain features that are more than 4\" in height, but if it does, after its unit has moved, roll one D6: on a 1, your unit is Battle-shocked.</li></ul>"
+      "description": "<b>WHEN:</b> Your Movement/Charge phase, when a friendly <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> unit is selected to move or declares a charge.<br><br><b>TARGET:</b> That <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> unit.<br><br><b>EFFECT:</b> Your unit has MOBILE."
     },
     {
       "id": "corrosive-viscera",
@@ -1175,7 +1189,7 @@
       "cost": 20,
       "detachmentId": "crusher-stampede",
       "detachmentName": "Crusher Stampede",
-      "description": "Tyranids Monster model only. If the bearer is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 3+, do not remove it from play. It can fight after the attacking model’s unit has finished making its attacks, and is then removed from play."
+      "description": "Tyranids Monster model only. If the bearer is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 2+, do not remove it from play. It can fight after the attacking model’s unit has finished making its attacks, and is then removed from play."
     },
     {
       "id": "psychostatic-disruption",
@@ -1248,19 +1262,20 @@
       "description": "<span class=\"kwb\">TYRANIDS</span> model only. While a friendly <span class=\"kwb\">TYRANIDS</span> unit is within 9\" of the bearer, that unit is within Synapse Range of your army."
     },
     {
-      "id": "null-nodules",
-      "name": "Null Nodules",
+      "id": "enhanced-senses",
+      "name": "Enhanced Senses",
       "cost": 10,
       "detachmentId": "crusher-stampede",
       "detachmentName": "Crusher Stampede",
-      "description": "Tyranids Monster model only. Once per battle, when a Psychic Attack is allocated to the bearer, it can use this ability. If it does, until the end of the phase, the bearer has the Feel No Pain 5+ ability against Psychic Attacks.",
+      "description": "<span class=\"kwb\">CARNIFEXES</span> unit only. This unit has +1 BS.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 5
+          "bsMod": -1
         },
-        "target": "defender",
-        "bearerOnly": true
-      }
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "carnifexes"
+      },
+      "upgrade": true
     },
     {
       "id": "stalker",
@@ -1530,11 +1545,11 @@
           "description": "blast",
           "range": "36",
           "type": "Ranged",
-          "A": "D3",
+          "A": "2",
           "bsWs": "2",
-          "S": 9,
-          "AP": -2,
-          "D": "3",
+          "S": 12,
+          "AP": -3,
+          "D": "D3+3",
           "rules": {
             "isBlast": true
           }
@@ -1542,13 +1557,13 @@
         {
           "line": 2,
           "name": "Stranglethorn cannon",
-          "description": "blast",
+          "description": "blast 2",
           "range": "36",
           "type": "Ranged",
-          "A": "D6+1",
+          "A": "4",
           "bsWs": "2",
-          "S": 7,
-          "AP": -1,
+          "S": 8,
+          "AP": -2,
           "D": "2",
           "rules": {
             "isBlast": true
@@ -1628,6 +1643,12 @@
             "combatType": "ranged",
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1702,7 +1723,7 @@
         "tunnel-network",
         "imperative-dominance",
         "secure-biomass",
-        "massive-impact"
+        "subdermal-cysts"
       ],
       "enhancementIds": [
         "vanguard-intellect",
@@ -1719,7 +1740,7 @@
         "perfectly-adapted",
         "biophagic-flow-aura",
         "synaptic-linchpin",
-        "null-nodules",
+        "enhanced-senses",
         "adrenalised-onslaught",
         "monstrous-nemesis",
         "relentless-hunger",
@@ -1823,15 +1844,15 @@
           "type": "Faction"
         },
         {
-          "id": "hive-commander",
-          "name": "Hive Commander",
-          "description": "At the start of your Command phase, if this model is on the battlefield, you gain 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "malign-presence-aura",
           "name": "Malign Presence (Aura)",
-          "description": "Once per turn, when your opponent targets a unit from their army within 12\" of this model with a Stratagem, you can use this ability. If you do, increase the CP cost of that use of that Stratagem by 1CP.",
+          "description": "Once per turn, when your opponent targets a unit from their army within 12\" of this model with a stratagem, you can use this ability. If you do, increase the CP cost of that use of that stratagem by 1CP.",
           "type": "Datasheet"
         },
         {
@@ -1839,6 +1860,12 @@
           "name": "Domination of the Hive Mind (Aura)",
           "description": "While a friendly <span class=\"kwb\">TYRANIDS</span> unit is within 9\" of this model, that unit is within your army’s Synapse Range.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1883,7 +1910,7 @@
         "imperative-dominance",
         "replenishing-swarms",
         "override-instincts",
-        "massive-impact",
+        "subdermal-cysts",
         "untrammelled-ferocity",
         "seeded-broods",
         "rampaging-monstrosities",
@@ -1940,12 +1967,12 @@
       "weapons": [
         {
           "line": 1,
-          "name": "Old One Eye’s claws and talons – strike",
+          "name": "Old one eye’s claws and talons – strike",
           "description": "",
           "range": "Melee",
           "type": "Melee",
           "A": "6",
-          "bsWs": "3",
+          "bsWs": "2",
           "S": 14,
           "AP": -3,
           "D": "D6+1",
@@ -1953,15 +1980,15 @@
         },
         {
           "line": 2,
-          "name": "Old One Eye’s claws and talons – sweep",
+          "name": "Old one eye’s claws and talons – sweep",
           "description": "",
           "range": "Melee",
           "type": "Melee",
           "A": "12",
-          "bsWs": "3",
+          "bsWs": "2",
           "S": 6,
           "AP": -1,
-          "D": "1",
+          "D": "2",
           "rules": {}
         }
       ],
@@ -2052,7 +2079,7 @@
         "untrammelled-ferocity",
         "enfilading-emergence",
         "rapacious-hunger",
-        "massive-impact",
+        "subdermal-cysts",
         "rapid-regeneration",
         "death-frenzy",
         "seeded-broods",
@@ -2104,7 +2131,7 @@
           "bsWs": "2",
           "S": 6,
           "AP": -2,
-          "D": "2",
+          "D": "3",
           "rules": {
             "isDevastatingWounds": true,
             "isTwinLinked": true
@@ -2360,6 +2387,12 @@
             "appliesToNearby": true,
             "requiresAttackerKeyword": "termagants"
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2408,7 +2441,7 @@
         "imperative-dominance",
         "reinforced-hive-node",
         "rapid-regeneration",
-        "massive-impact",
+        "subdermal-cysts",
         "enfilading-emergence",
         "secure-biomass",
         "predatory-imperative",
@@ -2452,7 +2485,7 @@
         "neuronode",
         "psychostatic-disruption",
         "hunting-grounds",
-        "null-nodules",
+        "enhanced-senses",
         "synaptic-control",
         "synaptic-linchpin"
       ],
@@ -2497,7 +2530,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "2",
-          "S": 4,
+          "S": 6,
           "AP": -2,
           "D": "1",
           "rules": {}
@@ -2742,7 +2775,7 @@
         {
           "id": "skulking-horrors",
           "name": "Skulking Horrors",
-          "description": "In your opponent’s Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to D6\". Trygon, Subterranean Tunnels Ability Change to: ‘ In your Movement phase, when this model is set up on the battlefield using the Deep Strike ability, it can use a subterranean tunnel. If it does, this model can be set up anywhere on the battlefield that is more than 6\" horizontally away from all enemy units, but until the end of the turn, it is not eligible to declare a charge.",
+          "description": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to D6\".",
           "type": "Datasheet"
         }
       ],
@@ -3734,7 +3767,7 @@
         "retreat-below",
         "rapid-regeneration",
         "the-smothering-shadow",
-        "massive-impact",
+        "subdermal-cysts",
         "rapacious-hunger",
         "imperative-dominance",
         "overrun",
@@ -3997,7 +4030,7 @@
         {
           "id": "foul-spores",
           "name": "Foul Spores",
-          "description": "Friendly <span class=\"kwb\">TYRANIDS</span> units within 6\" of this unit have Stealth.",
+          "description": "While a friendly <span class=\"kwb\">TYRANIDS</span> unit is within 6\" of this unit, that unit is shrouded:<ul><li>While a unit is shrouded, when an enemy unit is selected to shoot, friendly shrouded units more than 12\" from that enemy unit have Stealth until that unit has shot.</li></ul>",
           "type": "Datasheet"
         }
       ],
@@ -4370,7 +4403,7 @@
         "retreat-below",
         "swarm-guided-salvoes",
         "rapid-regeneration",
-        "massive-impact",
+        "subdermal-cysts",
         "enfilading-emergence",
         "rampaging-monstrosities"
       ],
@@ -4831,7 +4864,7 @@
           "invSv": "-",
           "W": 12,
           "Ld": "8+",
-          "OC": 0,
+          "OC": "-",
           "baseSize": "120 x 92mm flying base"
         }
       ],
@@ -4851,15 +4884,15 @@
         },
         {
           "line": 2,
-          "name": "Twin heavy venom cannon",
+          "name": "Heavy venom cannon",
           "description": "blast, twin-linked",
           "range": "36",
           "type": "Ranged",
-          "A": "D3",
-          "bsWs": "3",
-          "S": 9,
-          "AP": -2,
-          "D": "3",
+          "A": "2",
+          "bsWs": "4",
+          "S": 12,
+          "AP": -3,
+          "D": "D3+3",
           "rules": {
             "isBlast": true,
             "isTwinLinked": true
@@ -4867,14 +4900,14 @@
         },
         {
           "line": 3,
-          "name": "Twin stranglethorn cannon",
-          "description": "blast, twin-linked",
+          "name": "Stranglethorn cannon",
+          "description": "blast 2, twin-linked",
           "range": "36",
           "type": "Ranged",
-          "A": "D6+1",
-          "bsWs": "2",
-          "S": 7,
-          "AP": -1,
+          "A": "4",
+          "bsWs": "4",
+          "S": 8,
+          "AP": -2,
           "D": "2",
           "rules": {
             "isBlast": true,
@@ -4973,7 +5006,7 @@
         "untrammelled-ferocity",
         "rapacious-hunger",
         "death-frenzy",
-        "massive-impact",
+        "subdermal-cysts",
         "rapid-regeneration",
         "imperative-dominance",
         "enfilading-emergence",
@@ -5014,7 +5047,7 @@
           "invSv": "-",
           "W": 12,
           "Ld": "8+",
-          "OC": 0,
+          "OC": "-",
           "baseSize": "120 x 92mm flying base"
         }
       ],
@@ -5188,7 +5221,7 @@
         "death-frenzy",
         "tunnel-network",
         "replenishing-swarms",
-        "massive-impact",
+        "subdermal-cysts",
         "rampaging-monstrosities",
         "seeded-broods",
         "retreat-below",
@@ -5530,6 +5563,12 @@
           "name": "Aerial Seeding",
           "description": "This model must start the battle in Reserves, but neither it nor any units embarked within it are counted towards any limits placed on the maximum number of Reserves units you can start the battle with. This model can be set up in the Reinforcements step of your first, second or third Movement phase, regardless of any mission rules. Any units embarked within this model must immediately disembark after it has been set up on the battlefield, and they must be set up more than 8\" away from all enemy models. After this model has been set up on the battlefield, no units can embark within it.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 20 <span class=\"kwb\">TYRANIDS INFANTRY</span> models, or 1 <span class=\"kwb\">TYRANIDS MONSTER</span> model with a Wounds characteristic of 12 or less. Each <span class=\"kwb\">INFANTRY</span> model with a Wounds characteristic of more than 1 takes up the space of 3 models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -5581,7 +5620,7 @@
         "predatory-imperative",
         "corrosive-viscera",
         "swarming-assault",
-        "massive-impact",
+        "subdermal-cysts",
         "invisible-hunter",
         "imperative-dominance",
         "swarm-guided-salvoes",
@@ -5680,11 +5719,11 @@
           "description": "blast",
           "range": "36",
           "type": "Ranged",
-          "A": "D3",
+          "A": "2",
           "bsWs": "4",
-          "S": 9,
-          "AP": -2,
-          "D": "3",
+          "S": 12,
+          "AP": -3,
+          "D": "D3+3",
           "rules": {
             "isBlast": true
           }
@@ -5707,13 +5746,13 @@
         {
           "line": 6,
           "name": "Stranglethorn cannon",
-          "description": "blast",
+          "description": "blast 2",
           "range": "36",
           "type": "Ranged",
-          "A": "D6+1",
+          "A": "4",
           "bsWs": "4",
-          "S": 7,
-          "AP": -1,
+          "S": 8,
+          "AP": -2,
           "D": "2",
           "rules": {
             "isBlast": true
@@ -5721,12 +5760,12 @@
         },
         {
           "line": 7,
-          "name": "Carnifex crushing claws",
+          "name": "Monstrous crushing claws",
           "description": "",
           "range": "Melee",
           "type": "Melee",
           "A": "4",
-          "bsWs": "4",
+          "bsWs": "3",
           "S": 12,
           "AP": -3,
           "D": "D6+1",
@@ -5739,7 +5778,7 @@
           "range": "Melee",
           "type": "Melee",
           "A": "2",
-          "bsWs": "4",
+          "bsWs": "3",
           "S": 9,
           "AP": -2,
           "D": "3",
@@ -5754,7 +5793,7 @@
           "range": "Melee",
           "type": "Melee",
           "A": "6",
-          "bsWs": "4",
+          "bsWs": "3",
           "S": 9,
           "AP": -2,
           "D": "3",
@@ -5860,7 +5899,7 @@
         "adrenal-surge",
         "rapacious-hunger",
         "rapid-regeneration",
-        "massive-impact",
+        "subdermal-cysts",
         "tunnel-network",
         "overrun",
         "enfilading-emergence",
@@ -6158,7 +6197,7 @@
         "replenishing-swarms",
         "rampaging-monstrosities",
         "surprise-assault",
-        "massive-impact",
+        "subdermal-cysts",
         "swarm-guided-salvoes"
       ],
       "enhancementIds": [
@@ -6294,7 +6333,7 @@
         "imperative-dominance",
         "tunnel-network",
         "enfilading-emergence",
-        "massive-impact",
+        "subdermal-cysts",
         "hypersensory-scillia",
         "rapid-regeneration",
         "corrosive-viscera",
@@ -6356,7 +6395,7 @@
           "type": "Ranged",
           "A": "D6+3",
           "bsWs": "3",
-          "S": 9,
+          "S": 10,
           "AP": -3,
           "D": "3",
           "rules": {
@@ -6453,7 +6492,7 @@
         "overrun",
         "override-instincts",
         "tunnel-network",
-        "massive-impact",
+        "subdermal-cysts",
         "replenishing-swarms",
         "retreat-below",
         "rapid-regeneration",
@@ -6654,7 +6693,7 @@
         "predatory-imperative",
         "override-instincts",
         "retreat-below",
-        "massive-impact",
+        "subdermal-cysts",
         "swarming-assault",
         "death-frenzy",
         "adrenal-surge",
@@ -6802,7 +6841,7 @@
         "predatory-imperative",
         "override-instincts",
         "death-frenzy",
-        "massive-impact",
+        "subdermal-cysts",
         "corrosive-viscera",
         "secure-biomass",
         "seeded-broods",
@@ -6940,7 +6979,7 @@
         "adrenal-surge",
         "savage-roar",
         "swarming-assault",
-        "massive-impact",
+        "subdermal-cysts",
         "corrosive-viscera",
         "rapacious-hunger",
         "seeded-broods",
@@ -7052,6 +7091,12 @@
             },
             "combatType": "ranged"
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 20 Gargoyles models and 1 Winged Tyranid Prime model.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -7098,7 +7143,7 @@
         "predatory-imperative",
         "seeded-broods",
         "replenishing-swarms",
-        "massive-impact",
+        "subdermal-cysts",
         "adrenal-surge",
         "rapacious-hunger",
         "untrammelled-ferocity",
@@ -7239,6 +7284,12 @@
           "name": "Stalking Forward",
           "description": "Each time this model makes a Normal, Advance or Fall Back move, it can move over models (excluding <span class=\"kwb\">TITANIC</span> models) and terrain features that are 4\" or less in height as if they were not there.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 20 <span class=\"kwb\">TYRANIDS INFANTRY</span> models. Each model with a Wounds characteristic of more than 1 takes up the space of 3 models. This model cannot transport models that can <span class=\"kwb\">FLY</span>.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -7297,7 +7348,7 @@
         "secure-biomass",
         "adrenal-surge",
         "rampaging-monstrosities",
-        "massive-impact",
+        "subdermal-cysts",
         "retreat-below",
         "swarm-guided-salvoes",
         "enfilading-emergence",
@@ -7350,11 +7401,11 @@
           "description": "blast",
           "range": "36",
           "type": "Ranged",
-          "A": "D3",
+          "A": "2",
           "bsWs": "2",
-          "S": 9,
-          "AP": -2,
-          "D": "3",
+          "S": 12,
+          "AP": -3,
+          "D": "D3+3",
           "rules": {
             "isBlast": true
           }
@@ -7362,13 +7413,13 @@
         {
           "line": 2,
           "name": "Stranglethorn cannon",
-          "description": "blast",
+          "description": "blast 2",
           "range": "36",
           "type": "Ranged",
-          "A": "D6+1",
+          "A": "4",
           "bsWs": "2",
-          "S": 7,
-          "AP": -1,
+          "S": 8,
+          "AP": -2,
           "D": "2",
           "rules": {
             "isBlast": true
@@ -7454,6 +7505,12 @@
           "name": "Paroxysm (Psychic)",
           "description": "At the start of the Fight phase, you can select one enemy unit within 12\" of and visible to this model and roll one D6: on a 1, this <span class=\"kwb\">PSYKER</span> suffers D3 mortal wounds; on a 2+, until the end of the phase, subtract 1 from the Attacks characteristic of weapons equipped by models in that unit.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -7503,7 +7560,7 @@
         "surprise-assault",
         "rampaging-monstrosities",
         "irresistible-will",
-        "massive-impact",
+        "subdermal-cysts",
         "replenishing-swarms",
         "death-frenzy",
         "savage-roar",
@@ -7552,7 +7609,7 @@
         "relentless-hunger",
         "naturalised-camouflage",
         "ominous-presence",
-        "null-nodules",
+        "enhanced-senses",
         "neuronode",
         "synaptic-linchpin",
         "parasitic-biomorphology",
@@ -8167,7 +8224,7 @@
         "synaptic-channelling",
         "enfilading-emergence",
         "imperative-dominance",
-        "massive-impact",
+        "subdermal-cysts",
         "replenishing-swarms",
         "death-frenzy",
         "corrosive-viscera",
@@ -8202,7 +8259,7 @@
         "psychostatic-disruption",
         "vanguard-intellect",
         "monstrous-nemesis",
-        "null-nodules",
+        "enhanced-senses",
         "relentless-hunger"
       ],
       "detachmentAbilityIds": [
@@ -8375,7 +8432,7 @@
         "savage-roar",
         "overrun",
         "imperative-dominance",
-        "massive-impact",
+        "subdermal-cysts",
         "ablative-carapace",
         "seeded-broods",
         "predatory-imperative",
@@ -8529,7 +8586,7 @@
         "adrenal-surge",
         "enfilading-emergence",
         "rapid-regeneration",
-        "massive-impact"
+        "subdermal-cysts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9405,7 +9462,7 @@
       "stratagemIds": [
         "swarm-guided-salvoes",
         "overrun",
-        "massive-impact",
+        "subdermal-cysts",
         "swarming-assault",
         "rapacious-hunger",
         "tunnel-network",
@@ -9563,7 +9620,7 @@
         {
           "id": "harpooned",
           "name": "Harpooned",
-          "description": "After the bearer has shot with this weapon, select one enemy <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit hit by one or more of those attacks. Until the end of the turn, each time the bearer selects that unit as a target of a charge, add 2 to the Charge roll.",
+          "description": "When this unit declares a charge, if an enemy <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit is within 12\" of this unit and was hit by an attack made by this weapon this turn, you can use this ability. If you do:<ul><li>This unit has +2 to charge rolls until the end of the phase.</li><li>This unit must end that charge move engaged with that <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit.</li></ul>",
           "type": "Datasheet"
         }
       ],
@@ -9631,7 +9688,7 @@
         "ablative-carapace",
         "corrosive-viscera",
         "retreat-below",
-        "massive-impact",
+        "subdermal-cysts",
         "death-frenzy",
         "rapacious-hunger"
       ],
@@ -10458,7 +10515,7 @@
       "wargearCosts": [],
       "stratagemIds": [
         "tunnel-network",
-        "massive-impact",
+        "subdermal-cysts",
         "surprise-assault",
         "rampaging-monstrosities",
         "rapacious-hunger",

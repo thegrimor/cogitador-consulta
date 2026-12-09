@@ -41,6 +41,11 @@
       "id": "pact-of-blood",
       "name": "Pact of Blood",
       "description": "When mustering your army, unless specifically stated otherwise, you cannot select Blood Legions as your Army Faction."
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -613,7 +618,7 @@
       "type": "Khorne Daemonkin – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Any phase, when the last model in a unit is destroyed, before removing it from play. (If that unit is a <span class=\"kwb\">TRANSPORT</span>, any units embarked within that <span class=\"kwb\">TRANSPORT</span> model must disembark first.)<br><br><b>TARGET:</b> One Bloodletters unit from your army that is in Reserves.<br><br><b>EFFECT:</b> Set your unit up anywhere on the battlefield wholly within 9\" of that destroyed model and more than 6\" horizontally away from all enemy units, then remove the destroyed model from play.<br><br><b>RESTRICTIONS:</b> You cannot use this Stratagem more than once per battle round."
+      "description": "<b>WHEN:</b> Any phase, when the last model in a unit is destroyed, before removing it from play. (If that unit is a <span class=\"kwb\">TRANSPORT</span>, any units embarked within that <span class=\"kwb\">TRANSPORT</span> model must disembark first).<br><br><b>TARGET:</b> One Bloodletters unit from your army that is in Reserves.<br><br><b>EFFECT:</b> Set your unit up anywhere on the battlefield wholly within 9\" of that destroyed model and more than 6\" horizontally away from all enemy units, then remove the destroyed model from play.<br><br><b>RESTRICTIONS:</b> You cannot use this Stratagem more than once per battle round."
     },
     {
       "id": "daemontide",
@@ -1256,16 +1261,38 @@
         {
           "id": "driven-by-ultimate-rage-aura",
           "name": "Driven by Ultimate Rage (Aura)",
-          "description": "While a friendly World Eaters unit is within 6\" of this model, you can ignore any or all modifiers to that unit’s Move characteristic and to Advance and Charge rolls made for it, and each time a model in that unit makes a melee attack, you can ignore any or all modifiers to that attack’s Weapon Skill characteristic and/or any or all modifiers to the Hit roll.",
+          "description": "While a friendly <span class=\"kwb\">WORLD</span> <span class=\"kwb\">EATERS</span> unit is within 6\" of this unit, that unit’s melee attacks can:<ul><li>Re-roll hit rolls of 1.</li><li>Re-roll wound rolls of 1.</li></ul>",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Re-roll hit rolls of 1",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "combatType": "melee",
+                "appliesToNearby": true,
+                "requiresAttackerKeyword": "world eaters"
+              }
             },
-            "combatType": "melee",
-            "appliesToNearby": true,
-            "requiresAttackerKeyword": "world eaters"
-          }
+            {
+              "name": "Re-roll wound rolls of 1",
+              "effect": {
+                "effects": {
+                  "rerollWoundsOf1": true
+                },
+                "combatType": "melee",
+                "appliesToNearby": true,
+                "requiresAttackerKeyword": "world eaters"
+              }
+            }
+          ]
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1335,7 +1362,7 @@
           "line": 1,
           "name": "Khârn The Betrayer",
           "M": "8\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -1419,7 +1446,7 @@
         {
           "id": "the-betrayer",
           "name": "The Betrayer",
-          "description": "At the end of your Charge phase, if this unit is on the battlefield, is unengaged, and contains a bodyguard model, this unit makes a leadership roll: if that leadership roll is failed, one bodyguard model in this unit is destroyed.",
+          "description": "At the end of your Charge phase, if this unit is on the battlefield, is unengaged, and contains a bodyguard model, this unit makes a leadership roll:<ul><li>If that leadership roll is failed, one bodyguard model in this unit is destroyed.</li></ul>",
           "type": "Datasheet"
         },
         {
@@ -1515,8 +1542,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -1590,6 +1617,12 @@
           "name": "Bloody Stampede",
           "description": "Each time this model’s unit ends a Charge move, select one enemy unit within Engagement Range of this model, then roll one D6: on a 2-3, that enemy unit suffers 1 mortal wound; on a 4-5, that enemy unit suffers D3 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1741,10 +1774,16 @@
           }
         },
         {
-          "id": "direct-the-slaughter",
-          "name": "Direct the Slaughter",
-          "description": "Once per battle round, one model from your army with this ability can use it when a friendly World Eaters unit within 12\" of that model is targeted with a Stratagem. If it does, reduce the CP cost of that usage of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1930,6 +1969,12 @@
           "name": "Crush All Who Stand Before Us",
           "description": "Each time this model’s unit is selected to fight, you can use this ability. When determining which models in this unit are eligible to fight, any models in it that are within 3\" of one or more enemy models are eligible to fight. When resolving those attacks, such models can target one of those enemy units that is within 3\" of them and within Engagement Range of their unit.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2015,7 +2060,7 @@
           "line": 1,
           "name": "Master of Executions",
           "M": "8\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 4,
@@ -2033,8 +2078,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -2173,7 +2218,7 @@
           "line": 1,
           "name": "Khorne Berzerkers",
           "M": "8\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 2,
@@ -2191,8 +2236,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -2237,7 +2282,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {}
@@ -2274,6 +2319,12 @@
           "name": "Icon of Khorne",
           "description": "If the bearer’s unit contains one or more Icons of Khorne, each time the bearer’s unit destroys an enemy unit, you gain 1 Bloodshed point. Each time you make a Blessings of Khorne roll, roll one additional D6 for each Bloodshed point you have, after which, all your Bloodshed points are lost.",
           "type": "Datasheet"
+        },
+        {
+          "id": "murderous-charge",
+          "name": "Murderous Charge",
+          "type": "Datasheet",
+          "description": "If this unit made a charge move this turn, this unit’s melee attacks have +1 S."
         }
       ],
       "keywords": [
@@ -2603,7 +2654,7 @@
           "line": 1,
           "name": "Chaos Terminators",
           "M": "7\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 3,
@@ -2621,8 +2672,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "4"
@@ -2636,8 +2687,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -3196,8 +3247,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "4"
@@ -3634,8 +3685,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "4"
@@ -3649,8 +3700,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -3741,6 +3792,12 @@
           "id": "assault-ramp",
           "name": "Assault Ramp",
           "description": "Each time a unit disembarks from this model after it has made a Normal move, that unit is still eligible to declare a charge this turn.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 14 <span class=\"kwb\">WORLD EATERS INFANTRY</span> models. Each <span class=\"kwb\">POSSESSED</span> and <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
           "type": "Datasheet"
         }
       ],
@@ -3847,8 +3904,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "4"
@@ -3862,8 +3919,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -4071,8 +4128,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "4"
@@ -4086,8 +4143,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -4553,7 +4610,7 @@
         {
           "id": "the-scent-of-blood",
           "name": "The Scent of Blood",
-          "description": "In the Charge phase, when this unit declares a charge:<ul><li>If an enemy unit below starting strength is within 9\" of this unit, this unit has +1 to Charge rolls.</li><li>Or: If an enemy unit below half strength is within 9\" of this unit, this unit has +2 to Charge rolls.</li></ul>",
+          "description": "In the Charge phase, when this unit declares a charge:<ul><li>If an enemy unit below starting strength is within 9\" of this unit, this unit has +1 to charge rolls.</li><li>Or: If an enemy unit below half strength is within 9\" of this unit, this unit has +2 to charge rolls.</li></ul>",
           "type": "Datasheet"
         },
         {
@@ -4665,8 +4722,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "4"
@@ -4680,8 +4737,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -4746,6 +4803,12 @@
           "id": "meet-any-challenge",
           "name": "Meet Any Challenge",
           "description": "In your opponent’s Movement phase, when an enemy unit ends a move within 8\" of this model, units embarked within this model can make a disembark move using the rapid disembark mode.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">WORLD EATERS INFANTRY</span> models. It cannot transport <span class=\"kwb\">POSSESSED</span> or <span class=\"kwb\">TERMINATOR</span> models.",
           "type": "Datasheet"
         }
       ],
@@ -5314,6 +5377,12 @@
           "name": "Swooping Predator",
           "description": "Each time this model ends a Normal or Advance move, you can select one enemy unit that it moved over during that move and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -5491,7 +5560,7 @@
         {
           "id": "loping-speed",
           "name": "Loping Speed",
-          "description": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to D6\".",
+          "description": "In your opponent’s Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to D6\".",
           "type": "Datasheet"
         }
       ],
@@ -6792,7 +6861,7 @@
         {
           "id": "unleash-wrath",
           "name": "Unleash Wrath",
-          "description": "At the end of your opponent’s Movement phase, you can select one enemy unit that was set up on the battlefield within 12\" of this model; this model can then either:<br><ul><li>Shoot at that unit, but only if it is an eligible target.</li><li>Declare a charge. This unit must end that charge move engaged with the enemy unit you selected (note that even if this charge is successful, this unit does not receive any Charge bonus this turn).</li></ul>",
+          "description": "At the end of your opponent’s Movement phase, you can select one enemy unit that was set up on the battlefield within 12\" of this model this phase; this model can then either:<ul><li>Shoot at that unit, but only if it is an eligible target.</li><li>Declare a charge. This unit must end that charge move engaged with the enemy unit you selected (note that even if this charge is successful, this unit does not receive any Charge bonus this turn).</li></ul>",
           "type": "Datasheet"
         }
       ],

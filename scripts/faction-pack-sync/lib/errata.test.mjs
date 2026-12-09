@@ -82,3 +82,60 @@ test('inline Change to, section without the word Section, datasheet list with ab
   assert.equal(b.target, 'Sacred Command');
   assert.equal(b.datasheet, 'Canoness, Canoness with Jump Pack');
 });
+
+test('a quoted block missing its closing quote stops at the next heading', () => {
+  const src = [
+    'DATASHEETS',
+    'Tanglefoot Grenades Stratagem, Effect Section',
+    'Change to:',
+    '\'Select one visible enemy unit within 12" of your unit. When that enemy',
+    'unit declares a charge, that enemy unit has -1 to charge rolls.',
+    'SIEGE REGIMENT DETACHMENT',
+    'Artillery Support Detachment Rule, Creeping Barrage',
+    'Change to:',
+    '‘Roll one D6 for each enemy unit.’',
+  ];
+  const es = parseErrata(src);
+  assert.equal(es.length, 2);
+  assert.equal(es[0].unclosed, true);
+  assert.doesNotMatch(es[0].text, /SIEGE|Detachment Rule|Change to/);
+  assert.equal(es[1].target, 'Artillery Support');
+  assert.deepEqual(es[1].sections, ['Creeping Barrage']);
+  assert.equal(es[1].context, 'SIEGE REGIMENT DETACHMENT');
+  assert.equal(es[1].text, 'Roll one D6 for each enemy unit.');
+});
+
+test('a closing quote typed as an opening one still closes the block', () => {
+  const es = parseErrata([
+    'DATASHEETS',
+    'Foo Stratagem, Effect Section',
+    'Change to:',
+    '‘Do the thing.‘',
+    'Bar Stratagem, Effect Section',
+    'Change to:',
+    '‘Other.’',
+  ]);
+  assert.equal(es.length, 2);
+  assert.equal(es[0].text, 'Do the thing.');
+  assert.equal(es[0].unclosed, undefined);
+});
+
+test('a block missing its closing quote stops before the next "<target> / Change to:"', () => {
+  const es = parseErrata([
+    'DATASHEETS',
+    'Termagants, Skulking Horrors Ability',
+    'Change to:',
+    "'In your opponent's Movement phase, this unit can make a Normal move",
+    'of up to D6".',
+    'Trygon, Subterranean Tunnels Ability',
+    'Change to:',
+    '‘ In your Movement phase, it can use a subterranean tunnel.’',
+  ]);
+  assert.equal(es.length, 2);
+  assert.equal(es[0].unclosed, true);
+  assert.doesNotMatch(es[0].text, /Trygon|Subterranean/);
+  assert.match(es[0].text, /up to D6"\.$/);
+  assert.equal(es[1].datasheet, 'Trygon');
+  assert.equal(es[1].target, 'Subterranean Tunnels');
+  assert.equal(es[1].text, 'In your Movement phase, it can use a subterranean tunnel.');
+});

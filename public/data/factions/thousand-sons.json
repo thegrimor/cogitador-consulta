@@ -49,6 +49,11 @@
       "id": "pact-of-sorcery",
       "name": "Pact of Sorcery",
       "description": "When mustering your army, unless specifically stated otherwise, you cannot select Scintillating Legions as your Army Faction."
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -466,7 +471,7 @@
       "type": "Rubricae Phalanx – Battle Tactic Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your opponent’s Charge phase, just after an enemy unit ends a Charge move.<br><br><b>TARGET:</b> One Rubric Marines unit from your army within Engagement Range of that enemy unit.<br><br><b>EFFECT:</b> Until the end of the turn, each time an attack targets your unit, subtract 1 from the Wound roll.",
+      "description": "<b>WHEN:</b> Your opponent’s Charge phase, just after an enemy unit ends a Charge move.<br><br><b>TARGET:</b> One Rubric Marines unit from your army within Engagement Range of that enemy unit.<br><br><b>EFFECT:</b> Until the end of the turn, attacks that target your unit with a Strength characteristic greater than your unit’s Toughness characteristic have -1 to Wound rolls.",
       "effect": {
         "effects": {
           "woundMod": -1
@@ -532,7 +537,7 @@
       "id": "infernal-fusillade",
       "name": "INFERNAL FUSILLADE",
       "detachmentId": "rubricae-phalanx",
-      "cpCost": 2,
+      "cpCost": 1,
       "type": "Rubricae Phalanx – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
@@ -938,7 +943,7 @@
       "cost": 15,
       "detachmentId": "warpmeld-pact",
       "detachmentName": "Warpmeld Pact",
-      "description": "Sorcerer or Infernal Master model only. The bearer has the Scouts 6\" ability. During the Declare Battle Formations step, the bearer can be attached to a Tzaangors unit."
+      "description": "<span class=\"kwb\">SORCERER</span> or <span class=\"kwb\">INFERNAL</span> <span class=\"kwb\">MASTER</span> model only. The bearer has the Scouts 6\" ability."
     },
     {
       "id": "biomechanical-mutation",
@@ -1141,7 +1146,7 @@
           "line": 1,
           "name": "Sorcerer",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "5",
           "W": 4,
@@ -1159,8 +1164,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": -1,
+          "S": 5,
+          "AP": -2,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -1356,7 +1361,7 @@
           "line": 1,
           "name": "Sorcerer In Terminator Armour",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 5,
@@ -1400,7 +1405,7 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -1415,7 +1420,7 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -1595,7 +1600,7 @@
           "line": 1,
           "name": "Rubric Marine",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "5",
           "W": 2,
@@ -1607,7 +1612,7 @@
           "line": 2,
           "name": "Aspiring Sorcerer",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "5",
           "W": 3,
@@ -1625,8 +1630,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": -1,
+          "S": 5,
+          "AP": -2,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -1640,7 +1645,7 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {}
@@ -1723,7 +1728,7 @@
           "type": "Melee",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -1999,7 +2004,7 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -2294,7 +2299,7 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -2309,7 +2314,7 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -2362,6 +2367,12 @@
             },
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">THOUSAND SONS INFANTRY</span> models (excluding <span class=\"kwb\">TERMINATOR</span> models).",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -2747,7 +2758,7 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -2762,7 +2773,7 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -2830,6 +2841,12 @@
           "id": "assault-ramp",
           "name": "Assault Ramp",
           "description": "Each time a unit disembarks from this <span class=\"kwb\">TRANSPORT</span> after it has made a Normal move, that unit is still eligible to declare a charge this turn.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 14 <span class=\"kwb\">THOUSAND SONS INFANTRY</span> models. Each <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
           "type": "Datasheet"
         }
       ],
@@ -2954,7 +2971,7 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -2969,7 +2986,7 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -3196,7 +3213,7 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -3211,7 +3228,7 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -3574,7 +3591,7 @@
         {
           "id": "snarling-protector",
           "name": "Snarling Protector",
-          "description": "You can target this unit with the Heroic Intervention Stratagem, regardless of any other uses of that Stratagem this phase. If you do, that use is -1 CP and does not prevent any uses of that Stratagem on other units this phase. When this unit declares a charge, if a friendly engaged Psyker unit is within 12\" of this unit, you can re-roll that Charge roll, but this unit must then end that charge move engaged with an enemy unit engaged with that friendly Psyker unit.",
+          "description": "You can target this unit with the Heroic Intervention stratagem, regardless of any other uses of that stratagem this phase. If you do:<ul><li>That use is -1 CP.</li><li>That use does not prevent any uses of that stratagem on other units this phase.</li><li>When this unit declares a charge, if a friendly engaged <span class=\"kwb\">PSYKER</span> unit is within 12\" of this unit, you can use this part of this ability. If you do:<ul><li>This unit can re-roll that charge roll.</li><li>This unit must end that charge move engaged with an enemy unit engaged with that friendly <span class=\"kwb\">PSYKER</span> unit.</li></ul></li></ul>",
           "type": "Datasheet"
         }
       ],
@@ -4109,6 +4126,12 @@
           "name": "SUPREME COMMANDER",
           "description": "If this model is in your army, it must be your <span class=\"kwb\">WARLORD</span>.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -4196,7 +4219,7 @@
           "line": 1,
           "name": "Ahriman",
           "M": "10\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 6,
@@ -4214,8 +4237,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": -1,
+          "S": 5,
+          "AP": -2,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -4277,6 +4300,12 @@
           "name": "Arch-Sorcerer of Tzeentch (Psychic)",
           "description": "Each time this model attempts a Ritual, add 1 to the Psychic test result.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -4364,7 +4393,7 @@
           "line": 1,
           "name": "Exalted Sorcerer",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -4399,8 +4428,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": -1,
+          "S": 5,
+          "AP": -2,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -4465,6 +4494,12 @@
           "name": "Rebind Rubricae (Psychic)",
           "description": "In your Command phase, if this model is leading a unit, you can roll one D6: on a 1, that unit suffers D3 mortal wounds; on a 2-5, you can return 1 destroyed Bodyguard model to that unit; on a 6, you can return up to 2 destroyed Bodyguard models to that unit.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -4740,7 +4775,7 @@
           "line": 1,
           "name": "Scarab Occult Terminator",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 3,
@@ -4752,7 +4787,7 @@
           "line": 2,
           "name": "Scarab Occult Sorcerer",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 4,
@@ -4799,7 +4834,7 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -5150,8 +5185,14 @@
         {
           "id": "glamour-of-tzeentch-aura-psychic",
           "name": "Glamour of Tzeentch (Aura, Psychic)",
-          "description": "While a friendly Thousand Sons Infantry unit is within 6\" of this model, models in that unit have the Stealth ability.",
+          "description": "While a friendly <span class=\"kwb\">THOUSAND</span> <span class=\"kwb\">SONS</span> <span class=\"kwb\">INFANTRY</span> unit is within 6\" of this unit, that unit is shrouded:<ul><li>When an enemy unit is selected to shoot, friendly shrouded units more than 12\" from that enemy unit have Stealth until that enemy unit has shot.</li></ul>",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -5767,7 +5808,7 @@
           "line": 1,
           "name": "Infernal Master",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "5",
           "W": 4,
@@ -5785,8 +5826,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": -1,
+          "S": 5,
+          "AP": -2,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -6009,7 +6050,7 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -6024,7 +6065,7 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "1",
           "rules": {
@@ -6220,7 +6261,7 @@
           "line": 1,
           "name": "Exalted Sorcerer on Disc of Tzeentch",
           "M": "10\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 6,
@@ -6255,8 +6296,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": -1,
+          "S": 5,
+          "AP": -2,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -6315,6 +6356,12 @@
           "name": "Binding Tendrils (Psychic)",
           "description": "In your Shooting phase, after this model has shot, select one enemy <span class=\"kwb\">INFANTRY</span> unit hit by one or more of those attacks made with Arcane Fire. Until the start of your next turn, that unit is ensnared. While a unit is ensnared, subtract 2\" from its Move characteristic and subtract 2 from Charge rolls made for it.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -6558,6 +6605,12 @@
               "sustainedHitsBonus": 2
             }
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [

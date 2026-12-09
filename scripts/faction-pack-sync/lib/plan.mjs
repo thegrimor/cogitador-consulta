@@ -98,10 +98,15 @@ function newValue(entry, t) {
   }
 }
 
+// A pack heading that leaked into the text: "<name> Enhancement/Stratagem/Ability/Detachment Rule[, section]" + "Change to", or a bare section heading.
+const CONTAMINATED = /\b(Enhancement|Stratagem|Ability|Detachment Rule)(,[^.]{0,40})?\s+(Change to|Replace with the following|Add the following)\b|\b(DATASHEETS|ARMY RULES)\b|\b[A-Z][A-Z’' -]+ DETACHMENT\b/;
+
 /** @returns {Plan} */
 export function planEntry(entry, faction) {
   const label = `${entry.context} / ${entry.datasheet ? entry.datasheet + ': ' : ''}${entry.target}${entry.sections.length ? ` [${entry.sections.join('+')}]` : ''}`;
   if (entry.tainted) return manual(label, 'follows a characteristic table (target text unreliable)');
+  if (entry.unclosed) return manual(label, 'quoted text has no closing quote in the pack (end of the text unreliable)');
+  if (entry.text && CONTAMINATED.test(entry.text)) return manual(label, 'extracted text contains another entry’s heading (parser cut is unreliable)');
 
   let detachment = null;
   const dm = /^(.*)\sDETACHMENT$/.exec(entry.context);

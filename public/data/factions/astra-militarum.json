@@ -44,6 +44,11 @@
           }
         }
       ]
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -782,7 +787,7 @@
       "type": "Recon Element – Wargear Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Start of your opponent’s Charge phase.<br><br><b>TARGET:</b> One Astra Militarum Grenades unit from your army.<br><br><b>EFFECT:</b> Select one visible enemy unit within 12\" of your unit. When that enemy unit declares a charge, that enemy unit has -1 to charge rolls. Siege Regiment Detachment Artillery Support Detachment Rule, Creeping Barrage Change to: ‘Roll one D6 for each enemy unit that is more than 12\" from every model from your army that is on the battlefield: On a 5+, until the end of the battle round, that unit is shaken. While a unit is shaken, subtract 2\" from its Move characteristic and subtract 2 from Charge rolls made for it. The maximum number of units that can be shaken by this rule in each battle round depends on the battle size, as shown below."
+      "description": "<b>WHEN:</b> Start of your opponent’s Charge phase.<br><br><b>TARGET:</b> One Astra Militarum Grenades unit from your army.<br><br><b>EFFECT:</b> Select one visible enemy unit within 12\" of your unit. When that enemy unit declares a charge, that enemy unit has -1 to Charge rolls."
     },
     {
       "id": "trench-fighters",
@@ -1145,13 +1150,7 @@
       "cost": 20,
       "detachmentId": "combined-arms",
       "detachmentName": "Combined Arms",
-      "description": "Officer model only. While the bearer is leading a unit, each time a model in that unit makes a ranged attack, if that unit Remained Stationary this turn, a Critical Hit is scored on a successful unmodified Hit roll of 5+.",
-      "effect": {
-        "effects": {
-          "critThreshold": 5
-        },
-        "combatType": "ranged"
-      }
+      "description": "<span class=\"kwb\">OFFICER</span> model only. Add 1 to the number of Orders this <span class=\"kwb\">OFFICER</span> can issue and this <span class=\"kwb\">OFFICER</span> can issue Orders to:<ul><li><span class=\"kwb\">REGIMENT</span> units.</li><li><span class=\"kwb\">SQUADRON</span> units.</li><li><span class=\"kwb\">TITANIC</span> units.</li></ul>"
     },
     {
       "id": "flash-grenades",
@@ -1684,6 +1683,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2837,6 +2842,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -3022,6 +3033,12 @@
           "id": "rapid-deployment",
           "name": "Rapid Deployment",
           "description": "Units can disembark from this <span class=\"kwb\">TRANSPORT</span> after it has Advanced. Units that do so count as having made a Normal move that phase, and cannot declare a charge in the same turn, but can otherwise act normally.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
           "type": "Datasheet"
         }
       ],
@@ -5398,6 +5415,12 @@
           "name": "Tremor Quake",
           "description": "In your Shooting phase, just after selecting a target for this model’s tremor cannon, the target unit and every other enemy <span class=\"kwb\">INFANTRY</span> unit within 3\" of that unit must take a Battle-shock test.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 26 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -5808,6 +5831,12 @@
           "id": "close-range-titan-killer",
           "name": "Close-range Titan Killer",
           "description": "Each time this model’s magma cannon targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, that target is always considered to be within half range of that weapon.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 26 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
           "type": "Datasheet"
         }
       ],
@@ -6494,6 +6523,12 @@
           "id": "mount-up",
           "name": "Mount Up!",
           "description": "At the end of your opponent’s Movement phase, if there are no models currently embarked within this <span class=\"kwb\">TRANSPORT</span>, you can select one friendly Astra Militarum Infantry unit (excluding Artillery units) that is wholly within 6\" of this <span class=\"kwb\">TRANSPORT</span>. Unless that unit is within Engagement Range of one or more enemy units, it can embark within this <span class=\"kwb\">TRANSPORT</span>.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 40 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
           "type": "Datasheet"
         }
       ],
@@ -7660,6 +7695,12 @@
             "combatType": "ranged",
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">MILITARUM TEMPESTUS INFANTRY</span> or <span class=\"kwb\">ASTRA MILITARUM INFANTRY CHARACTER</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -8458,7 +8499,7 @@
           "invSv": "-",
           "W": 14,
           "Ld": "7+",
-          "OC": 0,
+          "OC": "-",
           "baseSize": "120 x 92mm flying base"
         }
       ],
@@ -8570,6 +8611,12 @@
           "id": "airborne-insertion",
           "name": "Airborne Insertion",
           "description": "At the end of your opponent’s Movement phase, one or more units embarked within this <span class=\"kwb\">TRANSPORT</span> can disembark from it.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
           "type": "Datasheet"
         }
       ],
@@ -10363,10 +10410,10 @@
           "type": "Faction"
         },
         {
-          "id": "the-lord-solar",
-          "name": "The Lord Solar",
-          "description": "At the start of your Command phase, if this model is on the battlefield, you gain 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "the-collegiate-astrolex",
@@ -10385,6 +10432,12 @@
           "name": "ORDERS",
           "description": "This <span class=\"kwb\">OFFICER</span> can issue up to 3 Orders to:<br><ul><li>Regiment units</li><li>Squadron units</li><li>Titanic units</li></ul>",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -10523,16 +10576,22 @@
           "type": "Datasheet"
         },
         {
-          "id": "tactical-genius",
-          "name": "Tactical Genius",
-          "description": "Once per battle round, one friendly Regiment unit within 12\" of this model can be targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "orders",
           "name": "ORDERS",
           "description": "This <span class=\"kwb\">OFFICER</span> can issue up to 3 Orders to Regiment units.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -10795,6 +10854,12 @@
           "name": "ORDERS",
           "description": "This <span class=\"kwb\">OFFICER</span> can issue 2 Orders to Regiment units.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -11172,7 +11237,7 @@
         {
           "id": "cadia-stands",
           "name": "Cadia Stands!",
-          "description": "While this unit contains an <span class=\"kwb\">OFFICER</span> model and this unit is within range of an objective, this unit can re-roll Battle-shock tests.",
+          "description": "While this unit contains an <span class=\"kwb\">OFFICER</span> model and this unit is within range of an objective, this unit can re-roll Battle-shock rolls.",
           "type": "Datasheet"
         },
         {
@@ -16638,6 +16703,12 @@
           "name": "ORDERS",
           "description": "This <span class=\"kwb\">OFFICER</span> can issue up to 3 Orders to Regiment units.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -17444,6 +17515,12 @@
           "name": "ORDERS",
           "description": "This <span class=\"kwb\">OFFICER</span> can issue up to 2 Orders to Squadron units.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -18889,7 +18966,7 @@
         {
           "id": "screening-line",
           "name": "Screening Line",
-          "description": "Once per turn, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, it can make a Normal move of up to 6\".",
+          "description": "In your opponent’s Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to 6\".",
           "type": "Datasheet"
         }
       ],
@@ -19110,6 +19187,12 @@
           "name": "Inspiring Hero (Aura)",
           "description": "While a friendly <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit is within 6\" of this model, you can re-roll Battle-shock and Leadership tests taken for that unit.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -19887,6 +19970,12 @@
           "id": "rapid-strike-vehicle",
           "name": "Rapid Strike Vehicle",
           "description": "While one or more units are embarked within this model, unless this model is Battle-shocked, add 1 to this model’s Objective Control characteristic for every 3 models (rounding down) embarked within it.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
           "type": "Datasheet"
         }
       ],

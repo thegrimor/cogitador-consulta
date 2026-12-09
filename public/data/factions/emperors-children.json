@@ -11,6 +11,11 @@
       "id": "pact-of-excess",
       "name": "Pact of Excess",
       "description": "When mustering your army, unless specifically stated otherwise, you cannot select Legions of Excess as your Army Faction."
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -718,13 +723,13 @@
     },
     {
       "id": "onto-the-next",
-      "name": "ONTO THE NEXT",
+      "name": "ON TO THE NEXT",
       "detachmentId": "rapid-evisceration",
       "cpCost": 1,
       "type": "Rapid Evisceration – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> End of the Fight phase.<br><br><b>TARGET:</b> One Emperor’s Children unit from your army that destroyed an enemy unit this phase, and one friendly Transport it is able to embark within.<br><br><b>EFFECT:</b> If your <span class=\"kwb\">EMPEROR’S</span> <span class=\"kwb\">CHILDREN</span> unit is wholly within 6\" of that <span class=\"kwb\">TRANSPORT</span>, it can embark within it. Your unit can embark within that <span class=\"kwb\">TRANSPORT</span> in a turn it disembarked from a <span class=\"kwb\">TRANSPORT</span>."
+      "description": "<b>WHEN:</b> End of the Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">EMPEROR’S</span> <span class=\"kwb\">CHILDREN</span> unit from your army that destroyed an enemy unit this phase, and one friendly <span class=\"kwb\">TRANSPORT</span> it is able to embark within.<br><br><b>EFFECT:</b> If your <span class=\"kwb\">EMPEROR’S</span> <span class=\"kwb\">CHILDREN</span> unit is wholly within 6\" of that <span class=\"kwb\">TRANSPORT</span>, it can embark within it. Your unit can embark within that <span class=\"kwb\">TRANSPORT</span> in a turn it disembarked from a <span class=\"kwb\">TRANSPORT</span>."
     },
     {
       "id": "outflanking-strike",
@@ -821,7 +826,7 @@
       "type": "Slaanesh’s Chosen – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Emperor’s Children Character unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Your unit can make a surge move of up to D6\". If your unit is not your army’s Favoured Champions, you can re-roll the dice to determine the distance of that surge move."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, when an enemy unit that targeted a friendly unengaged <span class=\"kwb\">EMPEROR’S</span> <span class=\"kwb\">CHILDREN</span> <span class=\"kwb\">CHARACTER</span> unit this phase has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">EMPEROR’S</span> <span class=\"kwb\">CHILDREN</span> <span class=\"kwb\">CHARACTER</span> unit.<br><br><b>EFFECT:</b> Your unit can make a surge move of up to D6\". If your unit is not your army’s Favoured Champions, you can re-roll the dice to determine the distance of that surge move."
     },
     {
       "id": "delight-in-agony",
@@ -1448,6 +1453,12 @@
           "name": "SUPREME COMMANDER",
           "description": "If this model is in your army, it must be your <span class=\"kwb\">WARLORD</span>.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1550,7 +1561,7 @@
           "line": 1,
           "name": "Lord Exultant",
           "M": "7\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -1568,8 +1579,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -1630,7 +1641,7 @@
           "type": "Melee",
           "A": "6",
           "bsWs": "2",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -1729,6 +1740,12 @@
           "name": "LORD OF THE HOST",
           "description": "If this model is attached to an Emperor’s Children Battleline unit during the Declare Battle Formations step, this model has the Infiltrators and Scouts 6\" abilities.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1880,7 +1897,7 @@
           "line": 1,
           "name": "Tormentors",
           "M": "7\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 2,
@@ -1898,8 +1915,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true,
@@ -1914,8 +1931,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPrecision": true
@@ -2012,7 +2029,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -2226,7 +2243,7 @@
           "line": 1,
           "name": "Infractors",
           "M": "7\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 2,
@@ -2244,8 +2261,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -2290,7 +2307,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
@@ -2518,7 +2535,7 @@
           "line": 1,
           "name": "Terminator Squad",
           "M": "6\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 3,
@@ -2536,8 +2553,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -2551,8 +2568,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -2675,7 +2692,7 @@
         {
           "id": "lethal-obsession",
           "name": "Lethal Obsession",
-          "description": "In your Shooting phase, after this unit has shot, you can use this ability. If you do, select one enemy unit hit by those ranged attacks. Until the end of the turn, when this unit declares a charge:<ul><li>This unit can re-roll that Charge roll.</li><li>This unit must end that charge move engaged with that enemy unit.</li></ul>",
+          "description": "In your Shooting phase, after this unit has shot, you can use this ability. If you do, select one enemy unit hit by those ranged attacks. Until the end of the turn, when this unit declares a charge:<ul><li>This unit can re-roll that charge roll.</li><li>This unit must end that charge move engaged with that enemy unit.</li></ul>",
           "type": "Datasheet"
         }
       ],
@@ -2813,8 +2830,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -2828,8 +2845,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -2917,6 +2934,12 @@
           "id": "assault-ramp",
           "name": "Assault Ramp",
           "description": "Each time a unit disembarks from this model after it has made a Normal move, that unit is still eligible to declare a charge this turn.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 14 <span class=\"kwb\">EMPEROR’S CHILDREN INFANTRY</span> models. Each <span class=\"kwb\">TERMINATOR</span> and <span class=\"kwb\">FLAWLESS BLADE</span> model takes up the space of 2 models.",
           "type": "Datasheet"
         }
       ],
@@ -3025,7 +3048,7 @@
           "line": 1,
           "name": "Lucius the Eternal",
           "M": "8\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 6,
@@ -3140,6 +3163,12 @@
           "name": "Duellist’s Hubris",
           "description": "At the start of the Fight phase; if this model is not leading a unit, until the end of the phase, it has the Fights First ability.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -3240,7 +3269,7 @@
           "line": 1,
           "name": "Lord Kakophonist",
           "M": "6\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 6,
@@ -3274,7 +3303,7 @@
           "type": "Melee",
           "A": "6",
           "bsWs": "2",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -3455,7 +3484,7 @@
           "line": 1,
           "name": "Sorcerer",
           "M": "7\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 4,
@@ -3505,8 +3534,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -3772,6 +3801,12 @@
           "name": "Ecstatic Death",
           "description": "If this model is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 2+, do not remove it from play. This model can fight after the attacking unit has finished making its attacks, and is then removed from play.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -3978,6 +4013,12 @@
             },
             "target": "defender"
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -4101,7 +4142,7 @@
           "T": 5,
           "Sv": "3+",
           "invSv": "-",
-          "W": 2,
+          "W": 3,
           "Ld": "6+",
           "OC": 1,
           "baseSize": "40mm"
@@ -4177,7 +4218,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -4334,8 +4375,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -4517,7 +4558,7 @@
         {
           "id": "scuttling-horrors",
           "name": "Scuttling Horrors",
-          "description": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to 6\".",
+          "description": "In your opponent’s Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to 6\".",
           "type": "Datasheet"
         }
       ],
@@ -4967,8 +5008,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -4982,8 +5023,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -5048,6 +5089,12 @@
           "id": "assault-vehicle",
           "name": "Assault Vehicle",
           "description": "Units can disembark from this <span class=\"kwb\">TRANSPORT</span> after it has Advanced. Units that do so count as having made a Normal move that phase, and cannot declare a charge in the same turn, but can otherwise act normally.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">EMPEROR’S CHILDREN INFANTRY</span> models (excluding <span class=\"kwb\">TERMINATOR</span> and <span class=\"kwb\">FLAWLESS BLADE</span> models).",
           "type": "Datasheet"
         }
       ],
