@@ -7124,6 +7124,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">AGENTS OF THE IMPERIUM INFANTRY</span> models. It cannot transport <span class=\"kwb\">TERMINATOR</span> or <span class=\"kwb\">OFFICIO ASSASSINORUM</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [

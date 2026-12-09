@@ -7196,6 +7196,12 @@
             "combatType": "ranged",
             "target": "defender"
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">AELDARI INFANTRY</span> models. It cannot transport <span class=\"kwb\">JUMP PACK</span> models, and it cannot transport <span class=\"kwb\">YNNARI</span> models (excluding <span class=\"kwb\">ASURYANI</span> / <span class=\"kwb\">YVRAINE</span> / <span class=\"kwb\">THE VISARCH</span> models). Each <span class=\"kwb\">WRAITH CONSTRUCT</span> model takes the space of 2 models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -9059,6 +9065,12 @@
             },
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 6 <span class=\"kwb\">AELDARI INFANTRY</span> models. Each <span class=\"kwb\">WRAITH CONSTRUCT</span> model takes the space of 2 models. It cannot transport <span class=\"kwb\">JUMP PACK</span> models or <span class=\"kwb\">YNNARI</span> models (excluding <span class=\"kwb\">ASURYANI</span>, <span class=\"kwb\">YVRAINE</span> and <span class=\"kwb\">THE VISARCH</span> models).",
+          "type": "Datasheet"
         }
       ],
       "keywords": [

@@ -7270,6 +7270,12 @@
           "name": "Self Repair",
           "description": "At the start of your Command phase, this model regains 1 lost wound.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">HERETIC ASTARTES INFANTRY</span> models. It cannot transport <span class=\"kwb\">TERMINATOR</span>, <span class=\"kwb\">JUMP PACK</span>, <span class=\"kwb\">MUTILATORS</span>, <span class=\"kwb\">OBLITERATORS</span> or <span class=\"kwb\">POSSESSED</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -8837,6 +8843,12 @@
           "id": "assault-ramp",
           "name": "Assault Ramp",
           "description": "Each time a unit disembarks from this model after it has made a Normal move, that unit is still eligible to declare a charge this turn.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">HERETIC ASTARTES INFANTRY</span> models (excluding <span class=\"kwb\">OBLITERATOR</span> and <span class=\"kwb\">JUMP PACK</span> models). Each <span class=\"kwb\">POSSESSED</span>, <span class=\"kwb\">MUTILATORS</span> and <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
           "type": "Datasheet"
         }
       ],
