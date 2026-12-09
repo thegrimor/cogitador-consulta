@@ -13295,6 +13295,12 @@
           "name": "Acrobatic Escape",
           "type": "Datasheet",
           "description": "When a unit embarked within this unit is selected to make an emergency disembark move, +1 to those hazard rolls."
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 6 <span class=\"kwb\">HARLEQUINS INFANTRY</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [

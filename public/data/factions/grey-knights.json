@@ -4087,6 +4087,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">GREY KNIGHTS INFANTRY</span> models. Each <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -4298,6 +4304,12 @@
           "id": "one-shot",
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 16 <span class=\"kwb\">GREY KNIGHTS INFANTRY</span> models. Each <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
           "type": "Datasheet"
         }
       ],
@@ -4513,6 +4525,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 14 <span class=\"kwb\">GREY KNIGHTS INFANTRY</span> models. Each <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -4716,6 +4734,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 6 <span class=\"kwb\">GREY KNIGHTS INFANTRY</span> models. It cannot transport <span class=\"kwb\">TERMINATOR</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -4882,6 +4906,12 @@
           "id": "one-shot",
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">GREY KNIGHTS INFANTRY</span> models. It cannot transport <span class=\"kwb\">TERMINATOR</span> models.",
           "type": "Datasheet"
         }
       ],
@@ -5170,6 +5200,12 @@
             },
             "target": "defender"
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">GREY KNIGHTS INFANTRY</span> models and 1 <span class=\"kwb\">GREY KNIGHTS VENERABLE DREADNOUGHT</span> model. Each <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -5897,6 +5933,12 @@
           "id": "aerial-assault",
           "name": "Aerial Assault",
           "description": "Each time a unit with the Deep Strike ability disembarks from this model after it has made a Normal move, that unit is still eligible to declare a charge this turn.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 30 <span class=\"kwb\">GREY KNIGHTS INFANTRY</span> models. Each <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
           "type": "Datasheet"
         }
       ],

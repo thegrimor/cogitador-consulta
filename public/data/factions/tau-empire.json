@@ -4381,6 +4381,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">T’AU EMPIRE INFANTRY</span> models. It cannot transport <span class=\"kwb\">BATTLESUIT</span>, <span class=\"kwb\">KROOT</span> or <span class=\"kwb\">VESPID STINGWINGS</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -6338,6 +6344,12 @@
           "name": "Tidewall Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this Fortification, that model has the Benefit of Cover against that attack.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 11 <span class=\"kwb\">T’AU EMPIRE INFANTRY</span> models. It cannot transport <span class=\"kwb\">BATTLESUIT</span>, <span class=\"kwb\">KROOT</span> or <span class=\"kwb\">VESPID STINGWINGS</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -6466,6 +6478,12 @@
           "id": "tidewall-defence-platform",
           "name": "Tidewall Defence Platform",
           "description": "If equipped with a Tidewall defence platform, this <span class=\"kwb\">FORTIFICATION</span> has a Wounds characteristic of 15.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 11 <span class=\"kwb\">T’AU EMPIRE INFANTRY</span> models. It cannot transport <span class=\"kwb\">BATTLESUIT</span>, <span class=\"kwb\">KROOT</span> or <span class=\"kwb\">VESPID STINGWINGS</span> models. If this model is equipped with a Tidewall defence platform, it has a transport capacity of 22 T’au Infantry models instead.",
           "type": "Datasheet"
         }
       ],
@@ -6597,6 +6615,12 @@
           "id": "tidewall-cover",
           "name": "Tidewall Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 11 <span class=\"kwb\">T’AU EMPIRE INFANTRY</span> models. It cannot transport <span class=\"kwb\">BATTLESUIT</span>, <span class=\"kwb\">KROOT</span> or <span class=\"kwb\">VESPID STINGWINGS</span> models.",
           "type": "Datasheet"
         }
       ],
@@ -7646,6 +7670,12 @@
           "id": "one-shot",
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of all of the following:<ul><li>200 <span class=\"kwb\">T’AU EMPIRE INFANTRY</span> or <span class=\"kwb\">TACTICAL DRONE</span> models</li><li>4 <span class=\"kwb\">DEVILFISH</span>, <span class=\"kwb\">SKY RAY GUNSHIP</span> or <span class=\"kwb\">HAMMERHEAD</span> models</li><li>8 <span class=\"kwb\">BATTLESUIT</span> models with a Wounds characteristic of 9 or less</li></ul>",
           "type": "Datasheet"
         }
       ],

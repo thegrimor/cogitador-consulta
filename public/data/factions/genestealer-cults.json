@@ -3178,6 +3178,12 @@
             "combatType": "ranged",
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">GENESTEALER CULTS INFANTRY</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -3383,6 +3389,12 @@
           "name": "Grinding Line-breaker (Once per phase, per unit)",
           "type": "Datasheet",
           "description": "You can target this unit with the Crushing Impact stratagem, regardless of any other uses of that stratagem this phase. If you do:<ul><li>That use is -1 CP.</li><li>That use does not prevent any uses of that stratagem on other units this phase.</li></ul>"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 6 <span class=\"kwb\">GENESTEALER CULTS INFANTRY</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -6733,6 +6745,12 @@
           "id": "aerial-seeding",
           "name": "Aerial Seeding",
           "description": "This model must start the battle in Reserves, but neither it nor any units embarked within it are counted towards any limits placed on the maximum number of Reserves units you can start the battle with. This model can be set up in the Reinforcements step of your first, second or third Movement phase, regardless of any mission rules. Any units embarked within this model must immediately disembark after it has been set up on the battlefield, and they must be set up more than 8\" away from all enemy models. After this model has been set up on the battlefield, no units can embark within it.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 20 <span class=\"kwb\">TYRANIDS INFANTRY</span> models, or 1 <span class=\"kwb\">TYRANIDS MONSTER</span> model with a Wounds characteristic of 12 or less. Each <span class=\"kwb\">INFANTRY</span> model with a Wounds characteristic of more than 1 takes up the space of 3 models.",
           "type": "Datasheet"
         }
       ],
@@ -11506,6 +11524,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -11668,6 +11692,12 @@
           "id": "rapid-deployment",
           "name": "Rapid Deployment",
           "description": "Units can disembark from this <span class=\"kwb\">TRANSPORT</span> after it has Advanced. Units that do so count as having made a Normal move that phase, and cannot declare a charge in the same turn, but can otherwise act normally.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
           "type": "Datasheet"
         }
       ],
@@ -11892,6 +11922,12 @@
             "combatType": "ranged",
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">MILITARUM TEMPESTUS INFANTRY</span> or <span class=\"kwb\">ASTRA MILITARUM INFANTRY CHARACTER</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -13133,6 +13169,12 @@
           "id": "tremor-quake",
           "name": "Tremor Quake",
           "description": "In your Shooting phase, just after selecting a target for this model’s tremor cannon, the target unit and every other enemy <span class=\"kwb\">INFANTRY</span> unit within 3\" of that unit must take a Battle-shock test.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 26 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
           "type": "Datasheet"
         }
       ],
@@ -14522,6 +14564,12 @@
           "id": "close-range-titan-killer",
           "name": "Close-range Titan Killer",
           "description": "Each time this model’s magma cannon targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, that target is always considered to be within half range of that weapon.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 26 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
           "type": "Datasheet"
         }
       ],
@@ -19540,6 +19588,12 @@
           "name": "Mount Up!",
           "description": "At the end of your opponent’s Movement phase, if there are no models currently embarked within this <span class=\"kwb\">TRANSPORT</span>, you can select one friendly Astra Militarum Infantry unit (excluding Artillery units) that is wholly within 6\" of this <span class=\"kwb\">TRANSPORT</span>. Unless that unit is within Engagement Range of one or more enemy units, it can embark within this <span class=\"kwb\">TRANSPORT</span>.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 40 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -20405,6 +20459,12 @@
           "id": "rapid-strike-vehicle",
           "name": "Rapid Strike Vehicle",
           "description": "While one or more units are embarked within this model, unless this model is Battle-shocked, add 1 to this model’s Objective Control characteristic for every 3 models (rounding down) embarked within it.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">ASTRA MILITARUM INFANTRY</span> models. Each <span class=\"kwb\">OGRYN</span> model takes up the space of 3 models. It cannot transport <span class=\"kwb\">ARTILLERY</span> models.",
           "type": "Datasheet"
         }
       ],

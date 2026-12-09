@@ -277,6 +277,12 @@
           "name": "Infernum Halo-launcher",
           "description": "The bearer has the <span class=\"kwb\">SMOKE</span> keyword.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">ADEPTUS ASTARTES INFANTRY</span> or <span class=\"kwb\">KILL TEAM</span> models. Each <span class=\"kwb\">JUMP PACK</span>, <span class=\"kwb\">GRAVIS</span> or <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models and each <span class=\"kwb\">CENTURION</span> model takes up the space of 3 models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [

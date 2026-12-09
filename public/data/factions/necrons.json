@@ -4090,6 +4090,12 @@
           "name": "Repair Barge",
           "description": "Once per turn, just after an enemy unit finishes making its attacks, if one or more friendly NECRON WARRIORS units within 3\" of this model lost one or more wounds as a result of those attacks, this model can use this ability. If it does, select one of those <span class=\"kwb\">NECRON</span> <span class=\"kwb\">WARRIORS</span> units; that unit’s Reanimation Protocols activate. The same <span class=\"kwb\">NECRON</span> <span class=\"kwb\">WARRIORS</span> unit cannot be selected for this ability more than once per turn.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 10 <span class=\"kwb\">NECRON WARRIOR</span> models and 1 <span class=\"kwb\">NECRONS INFANTRY CHARACTER</span> model.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -4245,6 +4251,12 @@
           "name": "Hover",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">HOVER</div></div></div>Some <a href=\"/wh40k10ed/the-rules/core-rules/#Aircraft\"><span class=\"kwb\">AIRCRAFT</span></a> models have ‘Hover’ listed in their abilities. When you are instructed to <a href=\"/wh40k10ed/the-rules/core-rules/#Declare-Battle-Formations\">Declare Battle Formations</a>, before doing anything else, you must first declare which models from your army with this ability will be in Hover mode.<br><br>If a model is in Hover mode, then until the end of the battle, its Move characteristic is changed to 20\", it loses the <span class=\"kwb\">AIRCRAFT</span> keyword and it loses all associated rules for being an <span class=\"kwb\">AIRCRAFT</span> model. Models in Hover mode do not start the battle in <a href=\"/wh40k10ed/the-rules/core-rules/#2.-Reinforcements\">Reserves</a>, but you can choose to place them into <a href=\"/wh40k10ed/the-rules/core-rules/#Strategic-Reserves\">Strategic Reserves</a> following the normal rules if you wish.</div>",
           "type": "Core"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 1 <span class=\"kwb\">NECRONS INFANTRY</span> unit.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [

@@ -2367,6 +2367,12 @@
             },
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">THOUSAND SONS INFANTRY</span> models (excluding <span class=\"kwb\">TERMINATOR</span> models).",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -2835,6 +2841,12 @@
           "id": "assault-ramp",
           "name": "Assault Ramp",
           "description": "Each time a unit disembarks from this <span class=\"kwb\">TRANSPORT</span> after it has made a Normal move, that unit is still eligible to declare a charge this turn.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 14 <span class=\"kwb\">THOUSAND SONS INFANTRY</span> models. Each <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
           "type": "Datasheet"
         }
       ],

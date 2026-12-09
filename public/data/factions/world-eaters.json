@@ -3793,6 +3793,12 @@
           "name": "Assault Ramp",
           "description": "Each time a unit disembarks from this model after it has made a Normal move, that unit is still eligible to declare a charge this turn.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 14 <span class=\"kwb\">WORLD EATERS INFANTRY</span> models. Each <span class=\"kwb\">POSSESSED</span> and <span class=\"kwb\">TERMINATOR</span> model takes up the space of 2 models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -4797,6 +4803,12 @@
           "id": "meet-any-challenge",
           "name": "Meet Any Challenge",
           "description": "In your opponent’s Movement phase, when an enemy unit ends a move within 8\" of this model, units embarked within this model can make a disembark move using the rapid disembark mode.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">WORLD EATERS INFANTRY</span> models. It cannot transport <span class=\"kwb\">POSSESSED</span> or <span class=\"kwb\">TERMINATOR</span> models.",
           "type": "Datasheet"
         }
       ],

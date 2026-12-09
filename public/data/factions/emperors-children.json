@@ -2935,6 +2935,12 @@
           "name": "Assault Ramp",
           "description": "Each time a unit disembarks from this model after it has made a Normal move, that unit is still eligible to declare a charge this turn.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 14 <span class=\"kwb\">EMPEROR’S CHILDREN INFANTRY</span> models. Each <span class=\"kwb\">TERMINATOR</span> and <span class=\"kwb\">FLAWLESS BLADE</span> model takes up the space of 2 models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -5083,6 +5089,12 @@
           "id": "assault-vehicle",
           "name": "Assault Vehicle",
           "description": "Units can disembark from this <span class=\"kwb\">TRANSPORT</span> after it has Advanced. Units that do so count as having made a Normal move that phase, and cannot declare a charge in the same turn, but can otherwise act normally.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">EMPEROR’S CHILDREN INFANTRY</span> models (excluding <span class=\"kwb\">TERMINATOR</span> and <span class=\"kwb\">FLAWLESS BLADE</span> models).",
           "type": "Datasheet"
         }
       ],

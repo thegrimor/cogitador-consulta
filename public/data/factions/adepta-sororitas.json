@@ -4259,6 +4259,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">ADEPTA SORORITAS INFANTRY</span> models. It cannot transport <span class=\"kwb\">JUMP PACK</span> models or the <span class=\"kwb\">TRIUMPH OF SAINT KATHERINE</span>.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -4477,6 +4483,12 @@
           "id": "one-shot",
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 6 <span class=\"kwb\">ADEPTA SORORITAS INFANTRY</span> models. It cannot transport <span class=\"kwb\">JUMP PACK</span> models or the <span class=\"kwb\">TRIUMPH OF SAINT KATHERINE</span>.<br><br>At the start of the Declare Battle Formations step, you can select one <span class=\"kwb\">BATTLE SISTERS SQUAD</span>, <span class=\"kwb\">DOMINION SQUAD</span> or <span class=\"kwb\">SISTERS NOVITIATE SQUAD</span> from your army. If you do, that unit is split into two units, each containing as equal a number of models as possible (when splitting a unit in this way, make a note of which models form each of the two new units. If you are splitting a unit that has the Cherub ability, only one of the new units can use that ability during the battle – make a note of which of the new units this will be). One of these units must start the battle embarked within this <span class=\"kwb\">TRANSPORT</span>; the other can start the battle embarked within another <span class=\"kwb\">TRANSPORT</span>, or it can be deployed as a separate unit.",
           "type": "Datasheet"
         }
       ],

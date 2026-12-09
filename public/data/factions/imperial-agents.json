@@ -6058,6 +6058,12 @@
           "name": "Infernum Halo-launcher",
           "description": "The bearer has the Smoke keyword.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">DEATHWATCH INFANTRY</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -6689,6 +6695,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 6 <span class=\"kwb\">ORDO HERETICUS INFANTRY</span> models.<br><br>At the start of the Declare Battle Formations step, you can select one <span class=\"kwb\">SISTERS OF BATTLE SQUAD</span> from your army. If you do, that unit is split into two units, each containing as equal a number of models as possible (when splitting a unit in this way, make a note of which models form each of the two new units). One of these units must start the battle embarked within this <span class=\"kwb\">TRANSPORT</span>; the other can start the battle embarked within another <span class=\"kwb\">TRANSPORT</span>, or it can be deployed as a separate unit.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -6943,6 +6955,12 @@
           "id": "one-shot",
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 13 <span class=\"kwb\">INQUISITOR INFANTRY</span> and <span class=\"kwb\">INQUISITORIAL AGENT</span> models. It cannot transport <span class=\"kwb\">TERMINATOR</span> models.",
           "type": "Datasheet"
         }
       ],

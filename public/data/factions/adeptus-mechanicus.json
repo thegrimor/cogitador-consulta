@@ -5234,6 +5234,12 @@
             "combatType": "ranged",
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 12 <span class=\"kwb\">ADEPTUS MECHANICUS INFANTRY</span> models. It cannot transport <span class=\"kwb\">JUMP PACK</span>, <span class=\"kwb\">KATAPHRON</span> or <span class=\"kwb\">SYDONIAN SKATROS</span> models.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -6559,6 +6565,12 @@
           "id": "aerial-deployment",
           "name": "Aerial Deployment",
           "description": "In your first Movement phase, this unit can make an ingress move.",
+          "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 11 <span class=\"kwb\">SKITARII INFANTRY</span> or <span class=\"kwb\">TECH-PRIEST INFANTRY</span> models. It cannot transport <span class=\"kwb\">JUMP PACK</span> or <span class=\"kwb\">KATAPHRON</span> models.",
           "type": "Datasheet"
         }
       ],
