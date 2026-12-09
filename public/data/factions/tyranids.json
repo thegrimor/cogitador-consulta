@@ -1740,7 +1740,6 @@
         "perfectly-adapted",
         "biophagic-flow-aura",
         "synaptic-linchpin",
-        "enhanced-senses",
         "adrenalised-onslaught",
         "monstrous-nemesis",
         "relentless-hunger",
@@ -2485,7 +2484,6 @@
         "neuronode",
         "psychostatic-disruption",
         "hunting-grounds",
-        "enhanced-senses",
         "synaptic-control",
         "synaptic-linchpin"
       ],
@@ -5917,7 +5915,9 @@
         "swarm-guided-salvoes",
         "secure-biomass"
       ],
-      "enhancementIds": [],
+      "enhancementIds": [
+        "enhanced-senses"
+      ],
       "detachmentAbilityIds": [
         "questing-tendrils",
         "synaptic-imperatives",
@@ -7614,7 +7614,6 @@
         "relentless-hunger",
         "naturalised-camouflage",
         "ominous-presence",
-        "enhanced-senses",
         "neuronode",
         "synaptic-linchpin",
         "parasitic-biomorphology",
@@ -8264,7 +8263,6 @@
         "psychostatic-disruption",
         "vanguard-intellect",
         "monstrous-nemesis",
-        "enhanced-senses",
         "relentless-hunger"
       ],
       "detachmentAbilityIds": [

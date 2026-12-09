@@ -634,6 +634,14 @@ Chainfists, ...) cost nothing in rosters. It now reports "MFM wargear ... is mis
 and the 47 items it found across 27 datasheets in 8 factions were added by hand at the MFM price. Run the sync dry after
 any codex import and read that line.
 
+**Upgrade enhancements mapped to the wrong units (2026-12-09).** An Upgrade's "X unit only" clause must match its
+carriers in `enhancementIds`: a mapped enhancement turns the unmapped-fallback off, so a wrong mapping both gives it to
+units that cannot take it and hides it from the ones that can (Tyranids' Enhanced Senses was on four Monster characters,
+not on Carnifexes). Fixed for Enhanced Senses, Space Marines' Venerable Champion (now Dreadnoughts only, including the
+Blood Angels/Space Wolves ones; Epic Hero Dreadnoughts excluded), Death Guard's Insectile Murmuration (Plague Marines only)
+and Orks' Targetin' Gizmos/Boss Boomer (Wagons only). A script comparing each upgrade's clause with its carriers finds this
+shape in seconds; rerun it after importing a codex.
+
 **A full `pointsCosts` audit against the MFM (every non-Legends faction page, all 23 factions in
 `catalog/factions.json`) was run once, catching real bugs beyond the two above.** The recurring
 shapes, all worth checking for again on any future faction edit:
