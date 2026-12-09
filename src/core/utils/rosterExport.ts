@@ -269,6 +269,18 @@ export interface ParsedRosterText {
   detachmentNames: string[]
   pointsLimit: number | null
   units: ParsedUnit[]
+  /** Plain-text lines found before the first detachment/section/unit. Formats differ on where
+   * (and whether) the army name and faction appear, so the resolver scans these for a faction
+   * instead of relying on a fixed position. */
+  headerLines?: string[]
+}
+
+/** Splits a joined detachment line ("A and B", "A, B", "A + B", "A y B") into its parts. Callers
+ * must try the whole string first: some real detachment names contain "and". */
+const DETACHMENT_JOIN_RE = /\s*,\s*|\s+\+\s+|\s+(?:and|y)\s+/i
+
+function normalizeName(s: string): string {
+  return s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim()
 }
 
 // "Name (X Points)" or "Name (1.985 Points)" — European thousands separator. Also
@@ -331,6 +343,7 @@ function parseMunitorumRosterText(text: string): ParsedRosterText {
   const detachmentNames: string[] = []
   let pointsLimit: number | null = null
   const units: ParsedUnit[] = []
+  const headerLines: string[] = []
 
   let seenDetachment = false
   let seenSection = false
@@ -381,7 +394,9 @@ function parseMunitorumRosterText(text: string): ParsedRosterText {
     }
 
     // Weapon line: "◦ 2x Bolter", "1x Lance of Illumination"
-    const wMatch = line.match(WEAPON_RE)
+    // A line ending in "(N points)" is a unit/army header, never a weapon — an army called
+    // "1 destrus (1830 points)" would otherwise match as "1x destrus ..." and be swallowed.
+    const wMatch = UNIT_PTS_RE.test(line) ? null : line.match(WEAPON_RE)
     if (wMatch) {
       if (currentUnit) {
         currentUnit.weapons.push({ count: parseInt(wMatch[1], 10), name: wMatch[2].trim() })
@@ -454,6 +469,7 @@ function parseMunitorumRosterText(text: string): ParsedRosterText {
     if (!factionName && armyName && !seenDetachment) {
       factionName = line
     }
+    if (!seenDetachment && !seenSection && !currentUnit) headerLines.push(line)
   }
   flushUnit()
 
@@ -485,7 +501,7 @@ function parseMunitorumRosterText(text: string): ParsedRosterText {
     throw new Error('No se encontraron unidades ni destacamentos. Comprueba que el formato sea correcto.')
   }
 
-  return { name: armyName, factionName, detachmentNames, pointsLimit, units }
+  return { name: armyName, factionName, detachmentNames, pointsLimit, units, headerLines }
 }
 
 // ── Resolve ────────────────────────────────────────────────────────────────────
@@ -558,13 +574,38 @@ export function resolveImportedRoster(
 ): { roster: Omit<RosterList, 'id' | 'createdAt' | 'updatedAt'>; warnings: string[] } {
   const warnings: string[] = []
 
-  // Faction: match by name; if missing, infer from detachment
-  let faction = factions.find(f => f.name.toLowerCase() === parsed.factionName.toLowerCase())
+  // Faction. Formats disagree on where (or whether) it is printed, so try, in order:
+  // 1. the parsed faction line, 2. any header line before the first detachment/unit,
+  // 3. the detachments named (each part of "A and B"), 4. whichever faction the units' own
+  // datasheet names point at. Only the first match matters; later steps are fallbacks.
+  const factionByName = (n: string) => {
+    const key = normalizeName(n)
+    return key ? factions.find(f => normalizeName(f.name) === key) : undefined
+  }
+  let faction = factionByName(parsed.factionName)
+    ?? (parsed.headerLines ?? []).map(factionByName).find(Boolean)
   if (!faction && parsed.detachmentNames.length > 0) {
-    const firstDet = detachments.find(d =>
-      parsed.detachmentNames.some(n => d.name.toLowerCase() === n.toLowerCase()),
-    )
+    const detNameParts = new Set(parsed.detachmentNames
+      .flatMap(n => [n, ...n.split(DETACHMENT_JOIN_RE)])
+      .map(normalizeName))
+    const firstDet = detachments.find(d => detNameParts.has(normalizeName(d.name)))
     if (firstDet) faction = factions.find(f => f.id === firstDet.factionId)
+  }
+  if (!faction && parsed.units.length > 0) {
+    // Vote only with names that exist in exactly one faction — a Rhino or Land Raider says
+    // nothing about which army it belongs to.
+    const votes = new Map<string, number>()
+    for (const u of parsed.units) {
+      const owners = new Set(datasheets.filter(d => namesMatch(d.name, u.name)).map(d => d.factionId))
+      if (owners.size === 1) {
+        const [only] = owners
+        votes.set(only, (votes.get(only) ?? 0) + 1)
+      }
+    }
+    const ranked = [...votes.entries()].sort((x, y) => y[1] - x[1])
+    if (ranked.length > 0 && (ranked.length === 1 || ranked[0][1] > ranked[1][1])) {
+      faction = factions.find(f => f.id === ranked[0][0])
+    }
   }
   if (!faction && parsed.factionName) warnings.push(`Facción no encontrada: "${parsed.factionName}"`)
   const factionId = faction?.id ?? parsed.factionName
@@ -574,16 +615,21 @@ export function resolveImportedRoster(
   // the "and"/"+" joining it ("Martillazo de los Tharanatoi" for "Tharanatoi Hammerblow") —
   // scope the distinctive-word fallback to this faction's own detachments to keep it safe.
   const factionDetachmentsForMatch = faction ? forFaction(detachments, factionId) : detachments
+  // A name shared by several factions' detachments resolves to this faction's own first.
+  const findDetachmentByName = (name: string) => {
+    const key = normalizeName(name)
+    return factionDetachmentsForMatch.find(d => normalizeName(d.name) === key)
+      ?? detachments.find(d => normalizeName(d.name) === key)
+  }
   for (const detName of parsed.detachmentNames) {
-    const det = detachments.find(d => d.name.toLowerCase() === detName.toLowerCase())
+    const det = findDetachmentByName(detName)
     if (det) {
       detachmentIds.push(det.id)
     } else {
-      // BattleScribe sometimes joins multiple detachments with " and "/" y " instead of " + "
-      const parts = detName.split(/\s*,\s*|\s+(?:and|y)\s+/i).map(s => s.trim()).filter(Boolean)
+      // Exporters join several detachments with " and "/" y "/","/"+" in one line
+      const parts = detName.split(DETACHMENT_JOIN_RE).map(s => s.trim()).filter(Boolean)
       for (const part of parts.length > 1 ? parts : [detName]) {
-        const d = detachments.find(d2 => d2.name.toLowerCase() === part.toLowerCase())
-          ?? findByDistinctiveWord(part, factionDetachmentsForMatch)
+        const d = findDetachmentByName(part) ?? findByDistinctiveWord(part, factionDetachmentsForMatch)
         if (d) detachmentIds.push(d.id)
         else warnings.push(`Destacamento no encontrado: "${part}"`)
       }
