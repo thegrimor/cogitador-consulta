@@ -44,6 +44,11 @@
       "id": "thrill-seekers",
       "name": "Thrill Seekers",
       "description": "If your Army Faction is Emperor’s Children, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so:<br><ul><li>It cannot target a unit it was within Engagement Range of at the start of the turn.</li><li>It cannot target a unit that was the target of another units charge or attack this phase.</li></ul>"
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -890,7 +895,7 @@
       "type": "Deceptors – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Start of the Reinforcements step of your opponent’s Movement phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit from your army.<br><br><b>EFFECT:</b> Start of your opponent’s Movement phase."
+      "description": "<b>WHEN:</b> Start of your opponent’s Movement phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit from your army.<br><br><b>EFFECT:</b> Until the end of the phase, enemy units that are set up on the battlefield from Reserves cannot be set up within 12\" horizontally of your unit."
     },
     {
       "id": "relentless-pursuit",
@@ -1072,7 +1077,7 @@
       "type": "Fellhammer Siege-Host – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Start of your opponents Charge phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit from your army.<br><br><b>EFFECT:</b> Until the end of the phase, each time an enemy unit selects your unit as a target of a charge,  subtract 2 from the Charge roll (this is not cumulative with any other negative modifiers to that Charge roll)."
+      "description": "<b>WHEN:</b> Start of your opponents Charge phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit from your army.<br><br><b>EFFECT:</b> Until the end of the phase, each time an enemy unit selects your unit as a target of a charge, subtract 1 from the Charge roll (this is not cumulative with any other negative modifiers to that Charge roll)."
     },
     {
       "id": "hardened-killers",
@@ -2509,7 +2514,7 @@
           "line": 1,
           "name": "Abaddon The Despoiler",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 9,
@@ -2625,6 +2630,12 @@
           "name": "Lord of the Traitor Legions (Aura)",
           "description": "While a friendly <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit (excluding DAMNED units) is within 6\" of this model, you can re-roll Leadership and Battle-shock tests taken for that unit.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2766,7 +2777,7 @@
           "line": 1,
           "name": "Huron Blackheart",
           "M": "6\"",
-          "T": 5,
+          "T": 6,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -2849,6 +2860,12 @@
           "name": "Hamadrya’s Knowledge (Psychic)",
           "description": "Once per battle round, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this model’s unit, if this model’s unit is not within Engagement Range of one or more enemy units, it can make a Normal move of up to D3+3\".",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2985,7 +3002,7 @@
           "line": 1,
           "name": "Cypher",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -3003,7 +3020,7 @@
           "type": "Ranged",
           "A": "6",
           "bsWs": "2",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
@@ -3037,7 +3054,7 @@
           "type": "Melee",
           "A": "6",
           "bsWs": "2",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
@@ -3220,7 +3237,7 @@
           "line": 1,
           "name": "FABIUS BILE",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 5,
@@ -3232,7 +3249,7 @@
           "line": 2,
           "name": "SURGEON ACOLYTE",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "6+",
           "invSv": "-",
           "W": 1,
@@ -3526,7 +3543,7 @@
           "line": 1,
           "name": "Chaos Lord",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -3636,10 +3653,10 @@
           "type": "Faction"
         },
         {
-          "id": "lord-of-chaos",
-          "name": "Lord of Chaos",
-          "description": "Once per battle round, one unit from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "chance-for-glory",
@@ -3656,6 +3673,12 @@
             "combatType": "melee",
             "bearerOnly": true
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -3846,7 +3869,7 @@
           "line": 1,
           "name": "Chaos Lord In Terminator Armour",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 6,
@@ -3864,8 +3887,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -3879,8 +3902,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -3975,16 +3998,22 @@
           "type": "Faction"
         },
         {
-          "id": "lord-of-chaos",
-          "name": "Lord of Chaos",
-          "description": "Once per battle round, one unit from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "formidably-resilient",
           "name": "Formidably Resilient",
           "description": "Each time an attack is allocated to this model, halve the Damage characteristic of that attack.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -4183,7 +4212,7 @@
           "line": 1,
           "name": "DARK APOSTLE",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 4,
@@ -4195,7 +4224,7 @@
           "line": 2,
           "name": "DARK DISCIPLE",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "6+",
           "invSv": "4",
           "W": 1,
@@ -4213,8 +4242,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -4631,6 +4660,12 @@
           "name": "Slaanesh",
           "description": "Add 2\" to its Move characteristic.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -4774,7 +4809,7 @@
           "line": 1,
           "name": "Sorcerer",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 4,
@@ -4792,8 +4827,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -5059,7 +5094,7 @@
           "line": 1,
           "name": "Sorcerer In Terminator Armour",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 5,
@@ -5077,8 +5112,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -5092,8 +5127,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -5392,7 +5427,7 @@
           "line": 1,
           "name": "Warpsmith",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "2+",
           "invSv": "-",
           "W": 4,
@@ -5908,7 +5943,7 @@
           "line": 1,
           "name": "Chaos Terminator Squad",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 3,
@@ -5926,8 +5961,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -5941,8 +5976,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -6248,7 +6283,7 @@
           "line": 1,
           "name": "Chosen",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 3,
@@ -6266,8 +6301,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -6281,8 +6316,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {}
         },
@@ -6294,8 +6329,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -6599,7 +6634,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 5,
+          "S": 6,
           "AP": -1,
           "D": "2",
           "rules": {}
@@ -6794,8 +6829,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -7153,8 +7188,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -7168,8 +7203,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -7364,7 +7399,7 @@
           "line": 1,
           "name": "Chaos Bikers",
           "M": "12\"",
-          "T": 5,
+          "T": 6,
           "Sv": "3+",
           "invSv": "-",
           "W": 3,
@@ -7382,8 +7417,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -7397,8 +7432,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -7412,8 +7447,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -7528,7 +7563,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -7554,7 +7589,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {}
@@ -7738,7 +7773,7 @@
           "line": 1,
           "name": "Raptors",
           "M": "12\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 2,
@@ -7756,8 +7791,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -7878,7 +7913,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {}
@@ -7891,7 +7926,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -8127,7 +8162,7 @@
           "line": 1,
           "name": "Warp Talons",
           "M": "12\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "5",
           "W": 2,
@@ -8698,8 +8733,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -8713,8 +8748,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -8953,8 +8988,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -8968,8 +9003,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -9227,8 +9262,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -9242,8 +9277,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -9683,7 +9718,7 @@
           "T": 5,
           "Sv": "3+",
           "invSv": "-",
-          "W": 2,
+          "W": 3,
           "Ld": "6+",
           "OC": 1,
           "baseSize": "40mm"
@@ -9698,8 +9733,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {}
         },
@@ -9900,7 +9935,7 @@
           "type": "Melee",
           "A": "5",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {}
@@ -9913,7 +9948,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -11205,7 +11240,7 @@
           "line": 1,
           "name": "Haarken Worldclaimer",
           "M": "12\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -11294,6 +11329,12 @@
           "name": "Herald of the Apocalypse (Aura)",
           "description": "While an enemy unit is within 6\" of this model, in the Battle-shock step of your opponent’s Command phase, if that enemy unit is below its Starting Strength, it must take a Battle-shock test. This ability cannot cause a unit to take two Battle-shock tests in the same phase.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -11433,7 +11474,7 @@
           "line": 1,
           "name": "Master Of Possession",
           "M": "8\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "5",
           "W": 4,
@@ -11451,8 +11492,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -11773,8 +11814,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -11886,6 +11927,12 @@
             "requiresTargetKeyword": "vehicle",
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -12062,7 +12109,7 @@
           "line": 1,
           "name": "Master Of Executions",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 4,
@@ -12080,8 +12127,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -12106,9 +12153,9 @@
       ],
       "abilities": [
         {
-          "id": "leader",
-          "name": "Leader",
-          "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">LEADER</div></div></div>Some <span class=\"kwb\">CHARACTER</span> units have ‘Leader’ listed on their datasheets. Such <span class=\"kwb\">CHARACTER</span> units are known as Leaders, and the units they can lead – known as their Bodyguard units – are listed on their datasheet.<br><br>During the Declare Battle Formations step, for each Leader in your army, if your army also includes one or more of that Leader’s Bodyguard units, you can select one of those Bodyguard units. That Leader will then attach to that Bodyguard unit for the duration of the battle and is said to be leading that unit. Each Bodyguard unit can only have one Leader attached to it.<br><br>While a Bodyguard unit contains a Leader, it is known as an Attached unit and, with the exception of rules that are triggered when units are <span class=\"tooltip00006\" data-tooltip-content=\"#tooltip_content00006\"><span class=\"tt kwbu\">destroyed</span></span>, it is treated as a single unit for all rules purposes. Each time an attack targets an Attached unit, until the attacking unit has resolved all of its attacks, you must use the Toughness characteristic of the Bodyguard models in that unit, even if a Leader in that unit has a different Toughness characteristic. Each time an attack sucessfully wounds an Attached unit, that attack cannot be allocated to a <span class=\"kwb\">CHARACTER</span> model in that unit, even if that <span class=\"kwb\">CHARACTER</span> model has lost one or more wounds or has already had attacks allocated to it this phase. As soon as the last Bodyguard model in an Attached unit has been destroyed, any attacks made against that unit that have yet to be allocated can then be allocated to <span class=\"kwb\">CHARACTER</span> models in that unit.<br><br>Each time the last model in a Bodyguard unit is destroyed, each <span class=\"kwb\">CHARACTER</span> unit that is part of that Attached unit is no longer part of an Attached unit. It becomes a separate unit, with its original Starting Strength. If this happens as the result of an attack, they become separate units after the attacking unit has resolved all of its attacks.<br><br>Each time the last model in a <span class=\"kwb\">CHARACTER</span> unit that is attached to a Bodyguard unit is destroyed and there is not another <span class=\"kwb\">CHARACTER</span> unit attached, that Attached unit’s Bodyguard unit is no longer part of an Attached unit. It becomes a separate unit, with its original Starting Strength. If this happens as the result of an attack, they become separate units after the attacking unit has resolved all of its attacks. <br><br>Each time a unit that is part of an Attached unit is destroyed, it does not have the keywords of any other units that make up that Attached unit (unless it has those keywords on its own datasheet) for the purposes of any rules that would be triggered when that unit is destroyed.<br><br><div class=\"redExample\"><b>Example:</b> <i>If you only destroy the Bodyguard unit that is part of an Attached unit, you have not destroyed a <span class=\"kwb\">CHARACTER</span> unit. If you only destroy the <span class=\"kwb\">CHARACTER</span> unit that is part of an Attached unit, or if you destroy the whole Attached unit, you have destroyed one <span class=\"kwb\">CHARACTER</span> unit.</i></div><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li>Before the battle, <span class=\"kwb\">CHARACTER</span> units with the Leader ability can be attached to one of their Bodyguard units to form an Attached unit.</li><li>Attached units can only contain one Leader.</li><li>Attacks cannot be allocated to <span class=\"kwb\">CHARACTER</span> models in Attached units.</li></ul></div></div>",
+          "id": "support",
+          "name": "Support",
+          "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">SUPPORT</div></div></div>Some units have the Leader or Support ability listed on their datasheet. Such units are known as leader units and support units respectively. Both of these abilities allow such units to lead other friendly units (known as bodyguard units) to form Attached units. An Attached unit is a single unit for all rules purposes. Leader and support units can only lead specific bodyguard units, as listed on their datasheet.<br><br>Before the battle, in the Muster Armies step, for each leader and support unit in your army, you can select one friendly bodyguard unit that unit can lead. Unless otherwise stated, each bodyguard unit can only have one leader unit and one support unit attached to it.</div>",
           "type": "Core"
         },
         {
@@ -13365,7 +13412,7 @@
           "line": 1,
           "name": "Legionaries",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 2,
@@ -13398,8 +13445,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -13413,8 +13460,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {}
         },
@@ -13623,7 +13670,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {}
@@ -13636,7 +13683,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -14136,8 +14183,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -14151,8 +14198,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -15185,6 +15232,12 @@
           "name": "Indentured Daemon Engines",
           "description": "While this model is within 3\" of one or more friendly Daemon Vehicle units, this model has the Lone Operative ability.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -15424,6 +15477,12 @@
           "name": "Slaanesh",
           "description": "Add 2\" to its Move characteristic.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -16656,7 +16715,7 @@
           "line": 1,
           "name": "Chaos Lord",
           "M": "12\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -16674,8 +16733,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -16774,16 +16833,22 @@
           "type": "Faction"
         },
         {
-          "id": "lord-of-chaos",
-          "name": "Lord of Chaos",
-          "description": "Once per battle round, one unit from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "cruel-hunter",
           "name": "Cruel Hunter",
           "description": "While this model is leading a unit, each time that unit Piles In or Consolidates, each model in that unit can move up to 6\" instead of up to 3\".",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -17202,7 +17267,7 @@
           "line": 1,
           "name": "Legionaries",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 2,
@@ -17220,8 +17285,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -17235,8 +17300,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {}
         },
@@ -17402,7 +17467,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {}
@@ -17415,7 +17480,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -17428,7 +17493,7 @@
           "type": "Melee",
           "A": "5",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
@@ -17984,7 +18049,7 @@
           "line": 1,
           "name": "GARLON SOULEATER, GARREON THE CORPSEMASTER, KATAR GARRIX",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 4,
@@ -17996,7 +18061,7 @@
           "line": 2,
           "name": "CAPTAIN SARGOTTA, THE ENFORCER",
           "M": "6\"",
-          "T": 3,
+          "T": 5,
           "Sv": "4+",
           "invSv": "-",
           "W": 3,
@@ -18029,7 +18094,7 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
@@ -18430,7 +18495,7 @@
           "line": 1,
           "name": "",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 3,
@@ -18448,8 +18513,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -18463,8 +18528,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {}
         },
@@ -18721,7 +18786,7 @@
           "line": 1,
           "name": "",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -18739,8 +18804,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -18844,6 +18909,12 @@
           "name": "Raider’s Due",
           "description": "Each time this unit declares a Charge that targets one or more units that are within range of one or more objective markers, you can re-roll the Charge roll.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -19027,7 +19098,7 @@
           "line": 1,
           "name": "",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 6,
@@ -19061,8 +19132,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -19146,6 +19217,12 @@
             },
             "bearerOnly": true
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [

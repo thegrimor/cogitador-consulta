@@ -45,6 +45,11 @@
           }
         }
       ]
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -1624,6 +1629,12 @@
           "name": "Shroudpsalm (Aura)",
           "description": "While a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> unit is within 6\" of this model, that unit has the Stealth ability.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -1854,6 +1865,12 @@
           "name": "Data-spike",
           "description": "At the start of the Fight phase, you can select one enemy <span class=\"kwb\">VEHICLE</span> unit within Engagement Range of this model’s unit and roll one D6: on a 4+, that enemy unit suffers D6 mortal wounds and, until the end of the phase, the Weapon Skill characteristic of melee weapons equipped by that enemy unit is worsened by 1.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -4138,13 +4155,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true,
             "antiEntries": [
               {
                 "keyword": "infantry",
                 "threshold": 3
               }
             ],
+            "isDevastatingWounds": true,
             "isPrecision": true
           }
         },
@@ -4314,8 +4331,8 @@
           "AP": -1,
           "D": "3",
           "rules": {
-            "isTwinLinked": true,
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "isTwinLinked": true
           }
         },
         {
@@ -4330,8 +4347,8 @@
           "AP": -3,
           "D": "D6+1",
           "rules": {
-            "isTwinLinked": true,
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "isTwinLinked": true
           }
         },
         {
@@ -4776,7 +4793,7 @@
         },
         {
           "line": 7,
-          "name": "Twin Onager heavy phosphor blaster",
+          "name": "Twin onager heavy phosphor blaster",
           "description": "ignores cover, twin-linked",
           "range": "36",
           "type": "Ranged",
@@ -4786,8 +4803,8 @@
           "AP": -1,
           "D": "2",
           "rules": {
-            "isTwinLinked": true,
-            "isIgnoresCover": true
+            "isIgnoresCover": true,
+            "isTwinLinked": true
           }
         },
         {
@@ -5023,6 +5040,12 @@
           "name": "Defend the Divine Work",
           "description": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, all models in this model’s unit have a 4+ invulnerable save.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -5858,7 +5881,7 @@
         {
           "id": "tactica-obliqua",
           "name": "Tactica Obliqua",
-          "description": "Once per turn, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, it can do one of the following: <br><ul><li>Make a Normal move of up to D6\". </li><li>Make a Normal move of up to 6\", provided every model in this unit ends that move wholly within 6\" of one or more friendly Adeptus Mechanicus Battleline units.</li></ul>",
+          "description": "In your opponent’s Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, it can do one of the following:<ul><li>Make a Normal move of up to D6\"</li><li>Make a Normal move of up to 6\" provided every model in this unit ends that move wholly within 6\" of one or more friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> <span class=\"kwb\">BATTLELINE</span> units.</li></ul>",
           "type": "Datasheet"
         }
       ],
@@ -6635,7 +6658,7 @@
           "invSv": "-",
           "W": 10,
           "Ld": "7+",
-          "OC": 0,
+          "OC": "-",
           "baseSize": "170 x 109mm"
         }
       ],
@@ -6841,7 +6864,7 @@
           "invSv": "-",
           "W": 10,
           "Ld": "7+",
-          "OC": 0,
+          "OC": "-",
           "baseSize": "170 x 109mm"
         }
       ],
@@ -8227,6 +8250,12 @@
           "name": "The Fires of Mars",
           "description": "You can select one friendly Skitarii or <span class=\"kwb\">THULIA</span> <span class=\"kwb\">GHULD</span> unit within 6\" of this model; until the start of your next Command phase, the Conqueror Imperative and Protector Imperative are both active for that unit.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [

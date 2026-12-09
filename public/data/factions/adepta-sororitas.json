@@ -6,6 +6,11 @@
       "id": "acts-of-faith",
       "name": "Acts of Faith",
       "description": "If your Army Faction is <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span>, each unit from your army with this ability can perform one Act of Faith per phase. This is done using Miracle dice.<br><br><div class=\"Columns2\"><span class=\"hi_custom\">GAINING MIRACLE DICE</span><br>If your Army Faction is <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span>, you gain 1 Miracle dice:<br><ul><li>At the start of each turn.</li><li>Each time an <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> unit from your army is destroyed.</li></ul><br>Each time you gain a Miracle dice, roll one D6. The number you roll is the value of that Miracle dice. This value cannot be changed or re-rolled, unless a rule specifically states otherwise. Keep your Miracle dice to one side - this is your Miracle dice pool.<br>$FAQ$<br><span class=\"hi_custom\">PERFORMING AN ACT OF FAITH</span><br>Before making a dice roll for a model or unit from your army with the Acts of Faith ability, if you have one or more dice in your Miracle dice pool, that unit can perform an Act of Faith. If it does, select one of the dice from your Miracle dice pool to substitute that dice roll (if a roll involves more than one dice, e.g. a Charge roll or Battle-shock test, only a single dice can be substituted). The dice that is being substituted is not rolled; instead, the value of the selected Miracle dice is used as if it had been rolled ( this counts as an unmodified dice roll of that value for all rules purposes). Each Miracle dice can only be selected for substitution once. Once all Miracle dice substitutions have been made, remove the chosen Miracle dice from your Miracle dice pool, and roll all remaining, unsubstituted dice that are a part of the dice roll. You can use Miracle dice when a unit performs an Act of Faith for any of the following types of dice roll:<br><ul><li>Advance roll</li><li>Battle-shock test</li><li>Charge roll</li><li>Damage roll</li><li>Hit roll</li><li>Saving throw</li><li>Wound roll</li></ul><br><div class=\"redExample\"><b>Example:</b> <i>Instead of rolling 2D6 to take a unit’s Battle-shock test, you could use one dice from your Miracle dice pool. If the value of that dice was 4, the unit’s Battle-shock test would be determined by rolling one D6 and adding 4 to it (i.e. it would be D6+4).</i></div></div>"
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -41,7 +46,7 @@
         {
           "id": "desperate-for-redemption",
           "name": "Desperate for Redemption",
-          "description": "At the start of the battle round, you can select one of the following Vows of Atonement to be active for your army until the start of the next battle round. You can only select each Vow of Atonement once per battle.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">The Path of the Penitent</p><p>Add 3\" to the Move characteristic of <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> models from your army.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Absolution in Battle</p><p>Each time a unit from your army is selected to fight, if that unit made a <span class=\"tooltip00041\" data-tooltip-content=\"#tooltip_content00041\"><span class=\"tt kwbu\">Charge</span> <span class=\"tt kwbu\">move</span></span> this turn, until the end of the phase, add 1 to the Attacks and Strength characteristics of melee weapons equipped by <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> models in that unit.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Death Before Disgrace</p><p>Each time a <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> model from your army is <span class=\"tooltip00006\" data-tooltip-content=\"#tooltip_content00006\"><span class=\"tt kwbu\">destroyed</span></span> by a melee attack, if that model has not fought this phase, roll one D6. On a 2+, do not remove it from play; the destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.</p></td></tr></tbody></tbody></table></div>"
+          "description": "At the start of your Command phase, you can select one of the following Vows of Atonement to be active for your army until the start of your next Command phase. You can only select each Vow of Atonement once per battle.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">The Path of the Penitent</p><p>Add 3\" to the Move characteristic of <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> models from your army.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Absolution in Battle</p><p>Each time a unit from your army is selected to fight, if that unit made a <span class=\"tooltip00041\" data-tooltip-content=\"#tooltip_content00041\"><span class=\"tt kwbu\">Charge</span> <span class=\"tt kwbu\">move</span></span> this turn, until the end of the phase, add 1 to the Attacks and Strength characteristics of melee weapons equipped by <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> models in that unit.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Death Before Disgrace</p><p>Each time a <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> model from your army is <span class=\"tooltip00006\" data-tooltip-content=\"#tooltip_content00006\"><span class=\"tt kwbu\">destroyed</span></span> by a melee attack, if that model has not fought this phase, roll one D6. On a 2+, do not remove it from play; the destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.</p></td></tr></tbody></tbody></table></div>"
         }
       ]
     },
@@ -1785,10 +1790,10 @@
           "type": "Faction"
         },
         {
-          "id": "sacred-command",
-          "name": "Sacred Command",
-          "description": "Once per battle round, one unit from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "the-emperors-grace",
@@ -1813,6 +1818,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -3605,7 +3616,7 @@
         {
           "id": "storm-of-retribution",
           "name": "Storm of Retribution",
-          "description": "Each time a model in this unit makes a ranged attack, re-roll a Hit roll of 1 and re-roll a Wound roll of 1. If such an attack targets an enemy unit that has destroyed one or more Adepta Sororitas units from your army during the battle, add 1 to the Hit roll and add 1 to the Wound roll as well.",
+          "description": "Each time a model in this unit makes a ranged attack, that model can re-roll a Hit roll of 1 and re-roll a Wound roll of 1. If such an attack targets an enemy unit that has destroyed one or more <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> units from your army during the battle, add 1 to the Hit roll and add 1 to the Wound roll as well.",
           "type": "Datasheet",
           "effect": {
             "effects": {
@@ -5261,10 +5272,16 @@
           }
         },
         {
-          "id": "fiery-conviction",
-          "name": "Fiery Conviction",
-          "description": "If this model is on the battlefield at the start of your Command phase, you can choose one of the following:<br><ul><li>Discard 1 Miracle dice and gain 1CP.</li><li>Take a Leadership test for this model, if that test is passed, gain 1CP.</li></ul>",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -6148,6 +6165,12 @@
           "name": "SUPREME COMMANDER",
           "description": "If this model is in your army, it must be your Warlord.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -8058,10 +8081,10 @@
           "type": "Faction"
         },
         {
-          "id": "sacred-command",
-          "name": "Sacred Command",
-          "description": "Once per battle round, one unit from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "divine-deliverance",
@@ -8075,6 +8098,12 @@
             },
             "combatType": "melee"
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -9021,6 +9050,12 @@
             },
             "appliesToNearby": true
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [

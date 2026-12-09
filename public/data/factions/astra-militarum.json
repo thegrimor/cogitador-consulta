@@ -44,6 +44,11 @@
           }
         }
       ]
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -1145,13 +1150,7 @@
       "cost": 20,
       "detachmentId": "combined-arms",
       "detachmentName": "Combined Arms",
-      "description": "Officer model only. While the bearer is leading a unit, each time a model in that unit makes a ranged attack, if that unit Remained Stationary this turn, a Critical Hit is scored on a successful unmodified Hit roll of 5+.",
-      "effect": {
-        "effects": {
-          "critThreshold": 5
-        },
-        "combatType": "ranged"
-      }
+      "description": "<span class=\"kwb\">OFFICER</span> model only. Add 1 to the number of Orders this <span class=\"kwb\">OFFICER</span> can issue and this <span class=\"kwb\">OFFICER</span> can issue Orders to:<ul><li><span class=\"kwb\">REGIMENT</span> units.</li><li><span class=\"kwb\">SQUADRON</span> units.</li><li><span class=\"kwb\">TITANIC</span> units.</li></ul>"
     },
     {
       "id": "flash-grenades",
@@ -1684,6 +1683,12 @@
           "name": "One Shot",
           "description": "The bearer can only shoot with this weapon once per battle.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -8458,7 +8463,7 @@
           "invSv": "-",
           "W": 14,
           "Ld": "7+",
-          "OC": 0,
+          "OC": "-",
           "baseSize": "120 x 92mm flying base"
         }
       ],
@@ -10363,10 +10368,10 @@
           "type": "Faction"
         },
         {
-          "id": "the-lord-solar",
-          "name": "The Lord Solar",
-          "description": "At the start of your Command phase, if this model is on the battlefield, you gain 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "the-collegiate-astrolex",
@@ -10385,6 +10390,12 @@
           "name": "ORDERS",
           "description": "This <span class=\"kwb\">OFFICER</span> can issue up to 3 Orders to:<br><ul><li>Regiment units</li><li>Squadron units</li><li>Titanic units</li></ul>",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -10523,16 +10534,22 @@
           "type": "Datasheet"
         },
         {
-          "id": "tactical-genius",
-          "name": "Tactical Genius",
-          "description": "Once per battle round, one friendly Regiment unit within 12\" of this model can be targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "orders",
           "name": "ORDERS",
           "description": "This <span class=\"kwb\">OFFICER</span> can issue up to 3 Orders to Regiment units.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -10795,6 +10812,12 @@
           "name": "ORDERS",
           "description": "This <span class=\"kwb\">OFFICER</span> can issue 2 Orders to Regiment units.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -11172,7 +11195,7 @@
         {
           "id": "cadia-stands",
           "name": "Cadia Stands!",
-          "description": "While this unit contains an <span class=\"kwb\">OFFICER</span> model and this unit is within range of an objective, this unit can re-roll Battle-shock tests.",
+          "description": "While this unit contains an <span class=\"kwb\">OFFICER</span> model and this unit is within range of an objective, this unit can re-roll Battle-shock rolls.",
           "type": "Datasheet"
         },
         {
@@ -16638,6 +16661,12 @@
           "name": "ORDERS",
           "description": "This <span class=\"kwb\">OFFICER</span> can issue up to 3 Orders to Regiment units.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -17444,6 +17473,12 @@
           "name": "ORDERS",
           "description": "This <span class=\"kwb\">OFFICER</span> can issue up to 2 Orders to Squadron units.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -18889,7 +18924,7 @@
         {
           "id": "screening-line",
           "name": "Screening Line",
-          "description": "Once per turn, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, it can make a Normal move of up to 6\".",
+          "description": "In your opponent’s Movement phase, if an enemy unit ends a move within 8\" of this unit, if this unit is not within Engagement Range of one or more enemy units, this unit can make a Normal move of up to 6\".",
           "type": "Datasheet"
         }
       ],
@@ -19110,6 +19145,12 @@
           "name": "Inspiring Hero (Aura)",
           "description": "While a friendly <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit is within 6\" of this model, you can re-roll Battle-shock and Leadership tests taken for that unit.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [

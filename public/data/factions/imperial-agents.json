@@ -11,6 +11,11 @@
       "id": "kill-team",
       "name": "Kill Team",
       "description": "Each time an attack targets this unit, if it contains models with different Toughness characteristics, until the attacking unit has finished making its attacks, use the Toughness characteristic of the majority of the models in that unit when determining what roll is required for that attack to successfully wound. If two or more Toughness characteristics are tied for majority, use the highest value.<br><br>For the purposes of determining which models in this unit can embark within a Transport, Kill Team Terminator models, Kill Team Outrider models, Kill Team Biker models and models equipped with a jump pack each take up the space of 2 models, but can otherwise embark within any <span class=\"kwb\">TRANSPORT</span> their unit can embark within, even though similar models in other units have the Terminator, Mounted or Jump Pack keywords.<br><br>For the purposes of interacting with terrain features, all models in units with this ability are considered <span class=\"kwb\">INFANTRY</span> models, even though similar models in other units may have the <span class=\"kwb\">MOUNTED</span> or <span class=\"kwb\">JUMP</span> <span class=\"kwb\">PACK</span> keywords.<br><br><b>Designer’s Note:</b> <i>While the abstractions in the above rule cause some models to behave differently to similar models in other units, they are designed to minimise complicated movement, <span class=\"kwb\">TRANSPORT</span> and Benefit of Cover rules.</i>"
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
