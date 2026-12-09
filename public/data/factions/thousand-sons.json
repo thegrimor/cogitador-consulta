@@ -55,11 +55,8 @@
     {
       "id": "hexwarp-thrallband",
       "name": "Hexwarp Thrallband",
-      "disposition": [
-        "TAKE AND HOLD",
-        "RECONNAISSANCE"
-      ],
-      "dp": 3,
+      "disposition": "TAKE AND HOLD",
+      "dp": 2,
       "chapters": [],
       "abilities": [
         {
@@ -93,8 +90,8 @@
       "id": "grand-coven",
       "name": "Grand Coven",
       "disposition": [
-        "DISRUPTION",
-        "PRIORITY ASSETS"
+        "PRIORITY ASSETS",
+        "PURGE THE FOE"
       ],
       "dp": 3,
       "chapters": [],
@@ -178,11 +175,8 @@
     {
       "id": "rubricae-phalanx",
       "name": "Rubricae Phalanx",
-      "disposition": [
-        "TAKE AND HOLD",
-        "PRIORITY ASSETS"
-      ],
-      "dp": 3,
+      "disposition": "TAKE AND HOLD",
+      "dp": 2,
       "chapters": [],
       "abilities": [
         {
@@ -209,7 +203,7 @@
     {
       "id": "ritual-of-regeneration",
       "name": "Ritual of Regeneration",
-      "disposition": "TAKE AND HOLD",
+      "disposition": "PRIORITY ASSETS",
       "dp": 1,
       "chapters": [],
       "abilities": [
@@ -837,7 +831,7 @@
     {
       "id": "lord-of-forbidden-lore",
       "name": "Lord of Forbidden Lore",
-      "cost": 20,
+      "cost": 15,
       "detachmentId": "grand-coven",
       "detachmentName": "Grand Coven",
       "description": "<span class=\"kwb\">THOUSAND</span> <span class=\"kwb\">SONS</span> model only. Each time the bearer manifests a Ritual, while resolving that Ritual, add 6\" to its range."
@@ -879,7 +873,7 @@
     {
       "id": "diabolic-savant",
       "name": "Diabolic Savant",
-      "cost": 20,
+      "cost": 15,
       "detachmentId": "changehost-of-deceit",
       "detachmentName": "Changehost of Deceit",
       "description": "Thousand Sons Infantry model only. While the bearer is within 6\" of one or more friendly Scintillating Legions units, each time the bearer Channels the Warp, add 1 to the Psychic test result."
@@ -1047,7 +1041,7 @@
     {
       "id": "the-stave-abominus",
       "name": "The Stave Abominus",
-      "cost": 20,
+      "cost": 15,
       "detachmentId": "rubricae-phalanx",
       "detachmentName": "Rubricae Phalanx",
       "description": "Thousand Sons Infantry model only. The bearer’s melee weapons have the [sustained hits D3] and [devastating wounds] abilities.",
@@ -1079,7 +1073,7 @@
     {
       "id": "curse-of-life",
       "name": "Curse of Life",
-      "cost": 20,
+      "cost": 30,
       "detachmentId": "ritual-of-regeneration",
       "detachmentName": "Ritual of Regeneration",
       "description": "<span class=\"kwb\">INFANTRY/MOUNTED THOUSAND SONS PSYKER</span> model only. When this model heals as a result of the Sorcerous Invigoration detachment rule, you can add 3 to the number of wounds healed."
@@ -1289,11 +1283,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 100
+          "points": 95
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 110
+          "points": 105
         }
       ],
       "wargearCosts": [],
@@ -1852,19 +1846,19 @@
       "pointsCosts": [
         {
           "description": "5 models (1st to 3rd units)",
-          "points": 115
+          "points": 105
         },
         {
           "description": "10 models (1st to 3rd units)",
-          "points": 210
+          "points": 190
         },
         {
           "description": "5 models (4th + unit)",
-          "points": 125
+          "points": 115
         },
         {
           "description": "10 models (4th + unit)",
-          "points": 220
+          "points": 200
         }
       ],
       "wargearCosts": [],
@@ -2228,7 +2222,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 110
+          "points": 100
         }
       ],
       "wargearCosts": [],
@@ -2681,7 +2675,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 175
+          "points": 160
         }
       ],
       "wargearCosts": [],
@@ -3305,11 +3299,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 185
+          "points": 175
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 195
+          "points": 185
         }
       ],
       "wargearCosts": [],
@@ -3937,12 +3931,12 @@
       ],
       "wargearCosts": [
         {
-          "name": "per Hades lascannon",
+          "name": "per Heavy reaper autocannon",
           "points": 15
         },
         {
-          "name": "per Heavy reaper autocannon",
-          "points": 15
+          "name": "per Hades lascannon",
+          "points": 10
         }
       ],
       "stratagemIds": [
@@ -4156,7 +4150,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 455
+          "points": 440
         }
       ],
       "wargearCosts": [],
@@ -4323,7 +4317,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 105
+          "points": 95
         }
       ],
       "wargearCosts": [],
@@ -4958,7 +4952,7 @@
       "pointsCosts": [
         {
           "description": "5 models (1st-2nd units)",
-          "points": 200
+          "points": 190
         },
         {
           "description": "10 models (1st-2nd units)",
@@ -4966,7 +4960,7 @@
         },
         {
           "description": "5 models (3rd+ unit)",
-          "points": 240
+          "points": 230
         },
         {
           "description": "10 models (3rd+ unit)",
@@ -5196,7 +5190,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 170
+          "points": 185
         }
       ],
       "wargearCosts": [],
@@ -5914,7 +5908,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 105
+          "points": 100
         }
       ],
       "wargearCosts": [],
@@ -6366,7 +6360,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 95
+          "points": 85
         }
       ],
       "wargearCosts": [],
@@ -6602,11 +6596,11 @@
       "options": [],
       "pointsCosts": [
         {
-          "description": "1 model (1st unit)",
-          "points": 170
+          "description": "1 model (1st-2nd units)",
+          "points": 160
         },
         {
-          "description": "1 model (2nd+ unit)",
+          "description": "1 model (3rd+ unit)",
           "points": 180
         }
       ],
@@ -7136,7 +7130,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 305
+          "points": 285
         }
       ],
       "wargearCosts": [],
@@ -7332,11 +7326,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 320
+          "points": 310
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 340
+          "points": 330
         }
       ],
       "wargearCosts": [],
@@ -7824,7 +7818,7 @@
       "pointsCosts": [
         {
           "description": "10 models",
-          "points": 115
+          "points": 105
         }
       ],
       "wargearCosts": [],

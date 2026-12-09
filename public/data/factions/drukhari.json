@@ -36,11 +36,8 @@
     {
       "id": "reapers-wager",
       "name": "Reaper’s Wager",
-      "disposition": [
-        "PRIORITY ASSETS",
-        "PURGE THE FOE"
-      ],
-      "dp": 3,
+      "disposition": "PRIORITY ASSETS",
+      "dp": 2,
       "chapters": [],
       "abilities": [
         {
@@ -2081,7 +2078,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 85
+          "points": 80
         }
       ],
       "wargearCosts": [],
@@ -2410,7 +2407,7 @@
       "pointsCosts": [
         {
           "description": "10 models",
-          "points": 110
+          "points": 100
         }
       ],
       "wargearCosts": [],
@@ -2986,19 +2983,19 @@
       "pointsCosts": [
         {
           "description": "5 models (1st-2nd units)",
-          "points": 80
+          "points": 75
         },
         {
           "description": "10 models (1st-2nd units)",
-          "points": 160
+          "points": 150
         },
         {
           "description": "5 models (3rd+ unit)",
-          "points": 90
+          "points": 85
         },
         {
           "description": "10 models (3rd+ unit)",
-          "points": 170
+          "points": 160
         }
       ],
       "wargearCosts": [],
@@ -4447,7 +4444,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 170
+          "points": 155
         }
       ],
       "wargearCosts": [],
@@ -4638,7 +4635,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 245
+          "points": 225
         }
       ],
       "wargearCosts": [],
@@ -6294,7 +6291,7 @@
       "pointsCosts": [
         {
           "description": "10 models",
-          "points": 115
+          "points": 110
         }
       ],
       "wargearCosts": [],
@@ -6556,11 +6553,11 @@
       "pointsCosts": [
         {
           "description": "5 models (1st-2nd units)",
-          "points": 75
+          "points": 70
         },
         {
           "description": "5 models (3rd+ unit)",
-          "points": 85
+          "points": 80
         }
       ],
       "wargearCosts": [],
@@ -6742,7 +6739,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 65
+          "points": 60
         }
       ],
       "wargearCosts": [],
@@ -7082,7 +7079,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 105
+          "points": 95
         }
       ],
       "wargearCosts": [],
@@ -7634,11 +7631,11 @@
       "pointsCosts": [
         {
           "description": "2 models",
-          "points": 90
+          "points": 80
         },
         {
           "description": "4 models",
-          "points": 180
+          "points": 160
         }
       ],
       "wargearCosts": [],
@@ -7884,19 +7881,19 @@
       "pointsCosts": [
         {
           "description": "5 models",
-          "points": 85
+          "points": 75
         },
         {
           "description": "6 models",
-          "points": 100
+          "points": 90
         },
         {
           "description": "11 models",
-          "points": 190
+          "points": 175
         },
         {
           "description": "12 models",
-          "points": 205
+          "points": 180
         }
       ],
       "wargearCosts": [],
@@ -8089,7 +8086,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 115
+          "points": 105
         }
       ],
       "wargearCosts": [],
@@ -8802,7 +8799,7 @@
         },
         {
           "description": "10 models",
-          "points": 140
+          "points": 125
         }
       ],
       "wargearCosts": [],
@@ -9514,7 +9511,7 @@
       "pointsCosts": [
         {
           "description": "5 models",
-          "points": 75
+          "points": 70
         },
         {
           "description": "10 models",
