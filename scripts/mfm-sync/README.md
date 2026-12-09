@@ -175,6 +175,10 @@ It writes a Markdown report to `scripts/mfm-sync/reports/` (gitignored) listing 
 changed, plus a "needs manual review" section per faction for anything it couldn't safely match
 on its own — mainly:
 
+- **A paid wargear item the MFM lists but the datasheet's `wargearCosts` lacks** ("MFM wargear
+  "per X" (N pts) is missing from wargearCosts"). Patching only ever touched entries already in the
+  JSON, so these used to pass silently (Carnifexes' Heavy Venom Cannon had no cost at all). The
+  script reports them and never adds them; add `{ "name": "per X", "points": N }` by hand.
 - **A tier split added or removed since the last sync** (the JSON has one flat price where the
   MFM now shows two "YOUR ... COST" blocks, or vice versa) — the script only updates a price
   it can already find an equivalent entry for; it never adds or removes `pointsCosts` entries,

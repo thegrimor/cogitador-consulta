@@ -177,6 +177,14 @@ for (const slug of targetSlugs) {
     const unit = findUnitAcrossDumps(ds.name);
     if (!unit) { unmatched.points.push(`${ds.id}: no MFM unit named "${ds.name}"`); unmatchedDatasheetIds.add(ds.id); continue; }
 
+    // Reverse check: the loops below only patch wargearCosts the JSON already has, so a paid
+    // wargear item the MFM lists but the datasheet lacks (Carnifexes' "per Heavy Venom Cannon")
+    // would otherwise go unnoticed. Report it, never add it: some items are modelled elsewhere.
+    for (const dw of unit.wargear ?? []) {
+      const known = (ds.wargearCosts ?? []).some(w => norm(w.name) === norm(dw.name) || looseWargearName(w.name) === looseWargearName(dw.name));
+      if (!known) unmatched.points.push(`${ds.id}: MFM wargear "${dw.name}" (${dw.points} pts) is missing from wargearCosts`);
+    }
+
     // Imperial Agents: every unit's block appears TWICE in the dump — first pass is the native
     // "AGENTS OF THE IMPERIUM Detachment" price, second pass (further down) is the "Assigned
     // Agent" (ally) price, and the two can genuinely differ (see scripts/mfm-sync/README.md).
