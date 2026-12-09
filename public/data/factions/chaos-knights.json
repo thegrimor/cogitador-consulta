@@ -43,7 +43,7 @@
         {
           "id": "paragons-of-terror",
           "name": "Paragons of Terror",
-          "description": "At the start of the first battle round, after selecting one or more Dread abilities to be active for your army, you can select one additional Dread ability to be active for your army (this additional Dread ability cannot be randomly selected)."
+          "description": "Instead of selecting Dread abilities as part of the Harbingers of Dread army rule, at the start of the first battle round, all Dread abilities are active for your army."
         }
       ]
     },
@@ -550,7 +550,7 @@
       "type": "Lords of Dread – Epic Deed Stratagem",
       "turn": "Either player’s turn",
       "phase": "Command phase",
-      "description": "<b>WHEN:</b> Start of your Command phase.<br><br><b>TARGET:</b> One Chaos Knights Character unit from your army that is within range of one or more objective markers you control.<br><br><b>EFFECT:</b> Select one of those objective markers. That objective marker remains under your control, with a Level of Control of 5 (unless it would otherwise be higher), until your opponent’s Level of Control over that objective marker is greater than yours at the end of a phase."
+      "description": "<b>WHEN:</b> End of your Movement phase.<br><br><b>TARGET:</b> One Chaos Knights Character unit from your army that is within range of one or more objective markers you control.<br><br><b>EFFECT:</b> Select one of those objective markers. That objective marker remains under your control, with a Level of Control of 5 (unless it would otherwise be higher), until your opponent’s Level of Control over that objective marker is greater than yours at the end of a phase."
     },
     {
       "id": "crushed-like-vermin",
@@ -871,7 +871,7 @@
       "cost": 30,
       "detachmentId": "traitoris-lance",
       "detachmentName": "Traitoris Lance",
-      "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. Each time you roll dice to randomly select which Dread abilities are active for your army, if the bearer is on the battlefield, you can re-roll one or both results rolled."
+      "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. While an enemy unit is within 9\" of this unit, that enemy unit has -1 Ld."
     },
     {
       "id": "warp-borne-stalker",

@@ -1170,7 +1170,7 @@
       "cost": 10,
       "detachmentId": "persecution-prospect",
       "detachmentName": "Persecution Prospect",
-      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. In your Shooting phase, after the bearer’s unit has shot, you gain 1YP for each assailed enemy unit hit by one or more of those attacks (to a maximum of 3YP)."
+      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb\">OF</span> <span class=\"kwb\">VOTANN</span> model only. While your army is in Hostile Acquisition, this unit’s ranged attacks have [ASSAULT]."
     },
     {
       "id": "trivarg-cyber-implant",
@@ -1244,7 +1244,7 @@
       "cost": 10,
       "detachmentId": "persecution-prospect",
       "detachmentName": "Persecution Prospect",
-      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. In your Shooting phase, after the bearer’s unit has shot, select one <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit hit by one or more of those attacks; until the start of your next Shooting phase, that unit is pinned."
+      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb\">OF</span> <span class=\"kwb\">VOTANN</span> model only. In your Shooting phase, after the bearer’s unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed.‘ Dispersed Formation Stratagem Change to: ‘<span class=\"kwb\">WHEN</span>: Your Shooting phase,when a friendly <span class=\"kwb\">LEAGUES</span> <span class=\"kwb\">OF</span> <span class=\"kwb\">VOTANN</span> unit has shot. <span class=\"kwb\">TARGET</span>: That <span class=\"kwb\">LEAGUES</span> <span class=\"kwb\">OF</span> <span class=\"kwb\">VOTANN</span> unit. <span class=\"kwb\">EFFECT</span>: Those attacks do not prevent your unit from being eligible to start an action. ‘ Claimstaker Reflex Stratagem, Target Section Change 9\" to 8\". <span class=\"kwb\">DATASHEETS</span> Berehk Stornbröw, Buri Aegnirssen, Kâhl, Ûthar the Destined – Faction Abilities Add ‘Strategic Commander"
     },
     {
       "id": "iron-ambassador",
@@ -4973,7 +4973,7 @@
         {
           "id": "predictive-guidance",
           "name": "Predictive Guidance",
-          "description": "Once per battle round, when you target this unit with the Fire Overwatch/Heroic Intervention Stratagem, you can use this ability. If you do, that use of that Stratagem is -1 CP.",
+          "description": "Once per battle round, when you target this unit with the Fire Overwatch/Heroic Interventionstratagem, you can use this ability. If you do, that use of that stratagem is -1 CP.",
           "type": "Datasheet"
         }
       ],
