@@ -3451,6 +3451,12 @@
           "name": "Aethersails",
           "description": "While one or more Drukhari units are embarked within this model, you can re-roll Advance and Charge rolls made for this model.",
           "type": "Datasheet"
+        },
+        {
+          "id": "transport",
+          "name": "Transport",
+          "description": "This model has a transport capacity of 11 <span class=\"kwb\">DRUKHARI INFANTRY</span> models (excluding <span class=\"kwb\">JUMP PACK</span> models).",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
