@@ -996,7 +996,7 @@
     {
       "id": "necromechanic",
       "name": "Necromechanic",
-      "cost": 20,
+      "cost": 40,
       "detachmentId": "cohort-cybernetica",
       "detachmentName": "Cohort Cybernetica",
       "description": "TECH-PRIEST model only. Once per battle round, when a saving throw made for a friendly LEGIO CYBERNETICA or ADEPTUS MECHANICUS VEHICLE model within 12\" of the bearer is failed, the bearer can use this Enhancement. If they do, change the Damage characteristic of that attack to 0.",
@@ -1666,7 +1666,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 220
+          "points": 245
         }
       ],
       "wargearCosts": [],
@@ -2101,7 +2101,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 55
+          "points": 65
         }
       ],
       "wargearCosts": [],
@@ -2329,11 +2329,11 @@
       "pointsCosts": [
         {
           "description": "3 models",
-          "points": 140
+          "points": 130
         },
         {
           "description": "6 models",
-          "points": 290
+          "points": 260
         }
       ],
       "wargearCosts": [],
@@ -2692,11 +2692,11 @@
       "pointsCosts": [
         {
           "description": "5 models",
-          "points": 65
+          "points": 55
         },
         {
           "description": "10 models",
-          "points": 130
+          "points": 110
         }
       ],
       "wargearCosts": [],
@@ -2843,11 +2843,11 @@
       "pointsCosts": [
         {
           "description": "5 models",
-          "points": 60
+          "points": 50
         },
         {
           "description": "10 models",
-          "points": 120
+          "points": 100
         }
       ],
       "wargearCosts": [],
@@ -3089,7 +3089,7 @@
         },
         {
           "description": "4 models (1st-2nd units)",
-          "points": 300
+          "points": 320
         },
         {
           "description": "2 models (3rd+ unit)",
@@ -3097,7 +3097,7 @@
         },
         {
           "description": "4 models (3rd+ unit)",
-          "points": 330
+          "points": 350
         }
       ],
       "wargearCosts": [],
@@ -3836,7 +3836,7 @@
       "pointsCosts": [
         {
           "description": "10 models",
-          "points": 85
+          "points": 80
         }
       ],
       "wargearCosts": [],
@@ -4409,33 +4409,33 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 80
+          "points": 85
         },
         {
           "description": "2 models (1st-2nd units)",
-          "points": 160
+          "points": 170
         },
         {
           "description": "3 models (1st-2nd units)",
-          "points": 250
+          "points": 265
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 95
+          "points": 100
         },
         {
           "description": "2 models (3rd+ unit)",
-          "points": 175
+          "points": 185
         },
         {
           "description": "3 models (3rd+ unit)",
-          "points": 265
+          "points": 280
         }
       ],
       "wargearCosts": [
         {
           "name": "per Twin cognis lascannon",
-          "points": 10
+          "points": 5
         }
       ],
       "stratagemIds": [
@@ -4888,7 +4888,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 150
+          "points": 160
         }
       ],
       "wargearCosts": [],
@@ -5462,7 +5462,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 160
+          "points": 170
         }
       ],
       "wargearCosts": [
@@ -7274,7 +7274,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 35
+          "points": 30
         }
       ],
       "wargearCosts": [],
@@ -7474,15 +7474,15 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 55
+          "points": 50
         },
         {
           "description": "2 models",
-          "points": 95
+          "points": 90
         },
         {
           "description": "3 models",
-          "points": 140
+          "points": 130
         }
       ],
       "wargearCosts": [],
@@ -8261,7 +8261,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 180
+          "points": 205
         }
       ],
       "wargearCosts": [],
@@ -8471,11 +8471,11 @@
       "pointsCosts": [
         {
           "description": "5 models (1st-2nd units)",
-          "points": 100
+          "points": 90
         },
         {
           "description": "5 models (3rd+ unit)",
-          "points": 115
+          "points": 105
         }
       ],
       "wargearCosts": [],

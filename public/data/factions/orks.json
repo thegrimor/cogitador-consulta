@@ -1022,7 +1022,7 @@
     {
       "id": "kaptins-hat",
       "name": "Kaptin's Hat",
-      "cost": 25,
+      "cost": 35,
       "detachmentId": "wreckas",
       "detachmentName": "Wreckas",
       "description": "<span class=\"kwb\">BIG MEK/WARBOSS INFANTRY</span> model only. When both players have deployed their armies, you can redeploy up to three friendly <span class=\"kwb\">ORKS INFANTRY</span> units into strategic reserves, regardless of how many units are already in strategic reserves."
@@ -1097,7 +1097,7 @@
     {
       "id": "targetin-gizmos",
       "name": "Targetin' Gizmos",
-      "cost": 25,
+      "cost": 35,
       "upgrade": true,
       "detachmentId": "blitz-brigade",
       "detachmentName": "Blitz Brigade",
@@ -1681,7 +1681,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 165
+          "points": 175
         }
       ],
       "wargearCosts": []
@@ -2988,11 +2988,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 160
+          "points": 165
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 180
+          "points": 190
         }
       ],
       "wargearCosts": []
@@ -3151,7 +3151,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 55
+          "points": 65
         }
       ],
       "wargearCosts": []
@@ -4873,7 +4873,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 30
+          "points": 25
         }
       ],
       "wargearCosts": []
@@ -5496,7 +5496,7 @@
         },
         {
           "description": "20 Gretchin",
-          "points": 80
+          "points": 90
         }
       ],
       "wargearCosts": []
@@ -6962,19 +6962,19 @@
       "pointsCosts": [
         {
           "description": "5 models (1st-2nd units)",
-          "points": 115
+          "points": 110
         },
         {
           "description": "10 models (1st-2nd units)",
-          "points": 230
+          "points": 220
         },
         {
           "description": "5 models (3rd+ unit)",
-          "points": 145
+          "points": 130
         },
         {
           "description": "10 models (3rd+ unit)",
-          "points": 260
+          "points": 240
         }
       ],
       "wargearCosts": []
@@ -7291,7 +7291,7 @@
       "pointsCosts": [
         {
           "description": "10 models",
-          "points": 125
+          "points": 115
         }
       ],
       "wargearCosts": []
@@ -7697,11 +7697,11 @@
       "pointsCosts": [
         {
           "description": "5 models",
-          "points": 70
+          "points": 65
         },
         {
           "description": "10 models",
-          "points": 140
+          "points": 130
         }
       ],
       "wargearCosts": [],
@@ -7976,11 +7976,11 @@
       "pointsCosts": [
         {
           "description": "6 models (1st-2nd units)",
-          "points": 120
+          "points": 110
         },
         {
           "description": "6 models (3rd+ unit)",
-          "points": 130
+          "points": 120
         }
       ],
       "wargearCosts": [],
@@ -8499,11 +8499,11 @@
       "pointsCosts": [
         {
           "description": "6 models (1st-2nd units)",
-          "points": 160
+          "points": 170
         },
         {
           "description": "6 models (3rd+ unit)",
-          "points": 170
+          "points": 180
         }
       ],
       "wargearCosts": [],
@@ -9821,19 +9821,19 @@
       "pointsCosts": [
         {
           "description": "4 models (1st-2nd units)",
-          "points": 130
+          "points": 120
         },
         {
           "description": "8 models (1st-2nd units)",
-          "points": 260
+          "points": 240
         },
         {
           "description": "4 models (3rd+ unit)",
-          "points": 160
+          "points": 150
         },
         {
           "description": "8 models (3rd+ unit)",
-          "points": 290
+          "points": 270
         }
       ],
       "wargearCosts": [],
@@ -10097,11 +10097,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-3rd units)",
-          "points": 60
+          "points": 70
         },
         {
           "description": "1 model (4th+ unit)",
-          "points": 70
+          "points": 80
         }
       ],
       "wargearCosts": []
@@ -10312,11 +10312,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 160
+          "points": 170
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 180
+          "points": 190
         }
       ],
       "wargearCosts": []
@@ -11149,11 +11149,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 175
+          "points": 185
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 195
+          "points": 205
         }
       ],
       "wargearCosts": []
@@ -11334,7 +11334,7 @@
         },
         {
           "description": "6 models (1st-2nd units)",
-          "points": 275
+          "points": 285
         },
         {
           "description": "3 models (3rd+ unit)",
@@ -11342,7 +11342,7 @@
         },
         {
           "description": "6 models (3rd+ unit)",
-          "points": 315
+          "points": 325
         }
       ],
       "wargearCosts": []
@@ -11850,11 +11850,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 325
+          "points": 305
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 355
+          "points": 335
         }
       ],
       "wargearCosts": []
@@ -12102,11 +12102,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 345
+          "points": 325
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 375
+          "points": 355
         }
       ],
       "wargearCosts": []

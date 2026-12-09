@@ -100,7 +100,7 @@
       "id": "unending-swarm",
       "name": "Unending Swarm",
       "disposition": "TAKE AND HOLD",
-      "dp": 2,
+      "dp": 1,
       "chapters": [],
       "abilities": [
         {
@@ -2033,7 +2033,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 130
+          "points": 140
         }
       ],
       "wargearCosts": [],
@@ -2182,7 +2182,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 80
+          "points": 85
         }
       ],
       "wargearCosts": [],
@@ -2553,19 +2553,19 @@
       "pointsCosts": [
         {
           "description": "5 models (1st-2nd units)",
-          "points": 75
+          "points": 80
         },
         {
           "description": "10 models (1st-2nd units)",
-          "points": 140
+          "points": 150
         },
         {
           "description": "5 models (3rd+ unit)",
-          "points": 85
+          "points": 90
         },
         {
           "description": "10 models (3rd+ unit)",
-          "points": 150
+          "points": 160
         }
       ],
       "wargearCosts": [],
@@ -4025,11 +4025,11 @@
       "pointsCosts": [
         {
           "description": "3 models",
-          "points": 55
+          "points": 85
         },
         {
           "description": "6 models",
-          "points": 110
+          "points": 140
         }
       ],
       "wargearCosts": [],
@@ -4954,7 +4954,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 185
+          "points": 175
         }
       ],
       "wargearCosts": [],
@@ -6432,11 +6432,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 135
+          "points": 145
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 145
+          "points": 155
         }
       ],
       "wargearCosts": [],
@@ -9398,7 +9398,7 @@
         },
         {
           "description": "1 model (2nd+ unit)",
-          "points": 270
+          "points": 280
         }
       ],
       "wargearCosts": [],
@@ -9600,7 +9600,7 @@
         },
         {
           "description": "1 model (2nd+ unit)",
-          "points": 270
+          "points": 290
         }
       ],
       "wargearCosts": [],

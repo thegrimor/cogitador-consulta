@@ -950,7 +950,7 @@
     {
       "id": "cornucophagus",
       "name": "Cornucophagus",
-      "cost": 35,
+      "cost": 20,
       "detachmentId": "champions-of-contagion",
       "detachmentName": "Champions of Contagion",
       "description": "Lord of Poxes only. In the Declare Battle Formations step select one Plague. Until the end of the battle, while an enemy unit is within Contagion Range of the bearer, that enemy unit has the effect of that Plague in addition to any other."
@@ -1016,7 +1016,7 @@
     {
       "id": "rejuvenating-swarm",
       "name": "Rejuvenating Swarm",
-      "cost": 20,
+      "cost": 30,
       "detachmentId": "paragons-of-putrescence",
       "detachmentName": "Paragons of Putrescence",
       "description": "<span class=\"kwb\">DEATH GUARD INFANTRY</span> model only (excluding <span class=\"kwb\">TERMINATOR</span> models). Attacks that target this unit with a S greater than this unit’s T have -1 to wound rolls.",
@@ -1030,7 +1030,7 @@
     {
       "id": "host-of-the-hybridised-pox",
       "name": "Host of the Hybridised Pox",
-      "cost": 40,
+      "cost": 25,
       "detachmentId": "paragons-of-putrescence",
       "detachmentName": "Paragons of Putrescence",
       "description": "<span class=\"kwb\">DEATH GUARD INFANTRY</span> model only. (Once per battle, per army) In your Command phase, you can use this ability. If you do, select one of the Plagues listed in Nurgle’s Gift (see Codex: Death Guard). Enemy units within Contagion Range of this unit also have the effect of that Plague in addition to your army’s chosen Plague until the end of the battle."
@@ -1376,7 +1376,7 @@
       "pointsCosts": [
         {
           "description": "5 models",
-          "points": 90
+          "points": 100
         },
         {
           "description": "7 models",
@@ -1384,7 +1384,7 @@
         },
         {
           "description": "10 models",
-          "points": 175
+          "points": 190
         }
       ],
       "wargearCosts": [],
@@ -1938,11 +1938,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st to 3rd units)",
-          "points": 75
+          "points": 85
         },
         {
           "description": "1 model (4th + unit)",
-          "points": 85
+          "points": 95
         }
       ],
       "wargearCosts": [],
@@ -2699,7 +2699,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 185
+          "points": 170
         }
       ],
       "wargearCosts": [],
@@ -2864,7 +2864,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 90
+          "points": 105
         }
       ],
       "wargearCosts": [],
@@ -3239,8 +3239,12 @@
       "options": [],
       "pointsCosts": [
         {
-          "description": "1 model",
-          "points": 60
+          "description": "1 model (1st-2nd units)",
+          "points": 75
+        },
+        {
+          "description": "1 model (3rd+ unit)",
+          "points": 85
         }
       ],
       "wargearCosts": [],
@@ -3391,7 +3395,7 @@
         },
         {
           "description": "20 models",
-          "points": 130
+          "points": 140
         }
       ],
       "wargearCosts": [],
@@ -4966,7 +4970,7 @@
         },
         {
           "description": "10 models (1st-2nd units)",
-          "points": 370
+          "points": 390
         },
         {
           "description": "3 models (3rd+ unit)",
@@ -4978,7 +4982,7 @@
         },
         {
           "description": "10 models (3rd+ unit)",
-          "points": 400
+          "points": 420
         }
       ],
       "wargearCosts": [],
@@ -5204,12 +5208,20 @@
       "options": [],
       "pointsCosts": [
         {
-          "description": "1 model",
-          "points": 95
+          "description": "1 model (1st-2nd units)",
+          "points": 105
         },
         {
-          "description": "2 models",
+          "description": "2 models (1st-2nd units)",
           "points": 190
+        },
+        {
+          "description": "1 model (3rd+ unit)",
+          "points": 115
+        },
+        {
+          "description": "2 models (3rd+ unit)",
+          "points": 200
         }
       ],
       "wargearCosts": [],
@@ -5671,7 +5683,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 375
+          "points": 390
         }
       ],
       "wargearCosts": [],
@@ -7085,7 +7097,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 280
+          "points": 270
         }
       ],
       "wargearCosts": [],
@@ -7313,11 +7325,11 @@
       "pointsCosts": [
         {
           "description": "1 model (1st-2nd units)",
-          "points": 265
+          "points": 255
         },
         {
           "description": "1 model (3rd+ unit)",
-          "points": 280
+          "points": 270
         }
       ],
       "wargearCosts": [],
@@ -7446,7 +7458,7 @@
       "pointsCosts": [
         {
           "description": "10 models",
-          "points": 115
+          "points": 105
         }
       ],
       "wargearCosts": [],
@@ -7619,11 +7631,11 @@
       "pointsCosts": [
         {
           "description": "3 models",
-          "points": 110
+          "points": 100
         },
         {
           "description": "6 models",
-          "points": 220
+          "points": 200
         }
       ],
       "wargearCosts": [],
@@ -7859,7 +7871,7 @@
       "pointsCosts": [
         {
           "description": "3 models",
-          "points": 45
+          "points": 40
         },
         {
           "description": "6 models",
@@ -8194,7 +8206,7 @@
         },
         {
           "name": "per Hades lascannon",
-          "points": 15
+          "points": 10
         }
       ],
       "stratagemIds": [

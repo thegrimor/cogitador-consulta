@@ -1167,7 +1167,7 @@
     {
       "id": "writ-of-acquisition",
       "name": "Writ of Acquisition",
-      "cost": 10,
+      "cost": 20,
       "detachmentId": "persecution-prospect",
       "detachmentName": "Persecution Prospect",
       "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb\">OF</span> <span class=\"kwb\">VOTANN</span> model only. While your army is in Hostile Acquisition, this unit’s ranged attacks have [ASSAULT]."
@@ -1205,7 +1205,7 @@
     {
       "id": "mantle-of-elders",
       "name": "Mantle of Elders",
-      "cost": 10,
+      "cost": 15,
       "detachmentId": "hearthfyre-arsenal",
       "detachmentName": "Hearthfyre Arsenal",
       "description": "Memnyr Strategist model only. Each time the bearer’s unit is selected to shoot, if you spend YP using the Optimal Application Detachment rule when doing so, you can roll one D6: on a 2+, you gain 1YP."
@@ -1317,7 +1317,7 @@
     {
       "id": "graviton-vault",
       "name": "Graviton Vault",
-      "cost": 5,
+      "cost": 10,
       "detachmentId": "hearthfyre-arsenal",
       "detachmentName": "Hearthfyre Arsenal",
       "description": "Iron-master model only. In your Shooting phase, after the bearer has shot, and in the Fight phase, after the bearer has fought, select one enemy <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll."
@@ -1526,7 +1526,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 100
+          "points": 80
         }
       ],
       "wargearCosts": [],
@@ -1736,7 +1736,7 @@
       "pointsCosts": [
         {
           "description": "1 model",
-          "points": 65
+          "points": 75
         }
       ],
       "wargearCosts": [],
