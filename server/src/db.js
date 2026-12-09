@@ -77,6 +77,12 @@ export async function ping() {
   await pool.query('SELECT 1')
 }
 
+// Called on SIGTERM/SIGINT (see index.js) so the pool's connections are released instead of
+// being cut off when the container stops.
+export async function close() {
+  await pool.end()
+}
+
 export const store = {
   async findUserByUsername(username) {
     const { rows } = await pool.query(
