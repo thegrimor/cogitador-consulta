@@ -30,6 +30,8 @@ npm run server           # backend (Express) with reload, http://localhost:8787
 npm run extract-pdf:install                              # one-time: pip install pymupdf
 npm run extract-pdf -- "path/to/book.pdf" <first> <last> [outFile]  # cheap PDF text-layer dump
 
+npm run mfm-update                                                   # render all MFM pages (headless Chromium) + sync, no AI
+npm run mfm-dump                                                     # only the render step -> scripts/mfm-sync/dumps/
 npm run mfm-sync -- --dumps=<dir> [--faction=slug1,slug2] [--dry]   # sync points/DP/disposition/
                                                                      # canBeLedBy from rendered
                                                                      # MFM dumps, see scripts/mfm-sync/README.md

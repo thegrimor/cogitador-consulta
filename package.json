@@ -14,6 +14,8 @@
     "extract-pdf:install": "pip install -r scripts/pdf-codex-tools/requirements.txt",
     "extract-pdf": "python3 scripts/pdf-codex-tools/extract-text.py",
     "mfm-sync": "node scripts/mfm-sync/sync.mjs",
+    "mfm-dump": "node scripts/mfm-sync/dump.mjs",
+    "mfm-update": "node scripts/mfm-sync/dump.mjs && node scripts/mfm-sync/sync.mjs --dumps=scripts/mfm-sync/dumps",
     "import-unit-images": "node scripts/import-unit-images.mjs"
   },
   "dependencies": {

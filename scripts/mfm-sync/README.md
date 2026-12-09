@@ -15,6 +15,12 @@ around so the next sync doesn't start from zero.
 
 ## Step 1: Render the MFM (it's a client-rendered SPA)
 
+**Automated:** `npm run mfm-dump` (writes `scripts/mfm-sync/dumps/<slug>.txt` for every faction,
+retries half-rendered pages, prints the MFM version it saw, exits non-zero if any page failed;
+`--out=`, `--faction=`, `--concurrency=` supported; uses the `puppeteer` devDependency, or set
+`PUPPETEER_EXECUTABLE_PATH`). **`npm run mfm-update`** = dump + sync in one go, no AI involved.
+The manual recipe below is only the fallback if that script breaks.
+
 `curl`/`WebFetch` return an empty shell — no prices, no detachments, nothing. You must render
 it with a real browser. If a browser MCP tool is available in your session, use that. If not
 (no browser tools, or they're disconnected), install Playwright's Chromium into a scratch
