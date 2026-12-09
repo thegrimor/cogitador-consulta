@@ -5883,7 +5883,12 @@
           "points": 180
         }
       ],
-      "wargearCosts": [],
+      "wargearCosts": [
+        {
+          "name": "per Heavy venom cannon",
+          "points": 5
+        }
+      ],
       "stratagemIds": [
         "replenishing-swarms",
         "swarming-assault",
