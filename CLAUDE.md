@@ -175,6 +175,13 @@ Speartip enhancement costs were stale; Space Wolves' Champions of Fenris and Sag
 Beastslayer each had one outdated mechanic detail corrected. Dark Angels and Deathwatch needed
 no changes — already accurate from the prior pass.
 
+**Astra Militarum detachment rules re-stated from the GW app (2026-12-10, user screenshots).** Designation Force (Signal Flares range 12"→24", new
+*Enemy Position Identified*), Abhuman Auxiliaries (same ability for Commissar/Ratlings) and Bridgehead Strike (Fire Zone Purge rewritten: Warlord-Officer
+gives Tempestus Scions Battleline +1 OC, +1 to hit only if set up this turn, Command Squad gets Enemy Position Identified). **Bridgehead Strike's
+"Only the Best" was removed** — the app's rules page shows Fire Zone Purge as the only detachment rule — and its id dropped from the 32 datasheets
+that carried it. *Enemy Position Identified* is modelled as `bsMod: -1` ranged, `requiresAttackerKeyword: astra militarum` (the [IGNORES COVER]
+convention; a toggle, since it is once per phase per army). Not modelled: OC/Battleline, detection range, the designation itself.
+
 **Chapter files: stats and weapon profiles brought to 11th ed (2026-12-10).** In the five chapter files, model
 stats and the numbers/keywords of every weapon whose name matches were taken from Wahapedia 11th ed
 (unofficial; it agreed with the codex-derived `space-marines.json` on 243/246 stats and 185/190 weapon
