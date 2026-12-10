@@ -268,7 +268,8 @@ export function parseWeaponOptionRules(
   const known = weaponNames.map(n => n.toLowerCase().replace(/\s+[-–—]\s+\S.*$/, ''))
   const splitBundle = (text: string): string[] => splitBundleWith(text, known)
   const bundleQuantities = (text: string): number[] => bundleQuantitiesWith(text, known)
-  return options.map(opt => {
+  const footnoteLimit = options.map(o => parseChoiceLimit(stripHtml(o.description ?? ''))).find(l => l !== null) ?? null
+  const rules = options.map(opt => {
     const raw = opt.description ?? ''
     const list = extractListItems(raw)
     const head = list ? list.head : stripHtml(raw)
@@ -485,6 +486,42 @@ export function parseWeaponOptionRules(
       allowRepeatChoice: false,
     })
   })
+
+  // "You cannot select the same weapon more than twice per unit": a limit on how many times one
+  // choice of the list may be taken, stated once in a footnote and flagged on the rule by a lone "*".
+  // A limit written in the rule's own text (Raptors' "(you cannot select the same option more than
+  // once)") counts too.
+  options.forEach((opt, i) => {
+    const rule = rules[i]
+    if (rule.scope === 'unparsed' || rule.choices.length < 2) return
+    const head = stripHtml((extractListItems(opt.description ?? '')?.head ?? opt.description) ?? '')
+    const limit = (/(?<!\*)\*(?!\*)/.test(head) ? footnoteLimit : null) ?? parseChoiceLimit(head)
+    if (!limit) return
+    rule.maxPerChoice = limit.max
+    if (limit.from) rule.maxPerChoiceFrom = limit.from
+  })
+  return rules
+}
+
+const TIMES: Record<string, number> = { once: 1, twice: 2 }
+
+/** The footnote that bounds repeated picks of one choice ("* You cannot select the same weapon
+ * from this list more than twice per unit") — consumed by `parseWeaponOptionRules`, so it needs no
+ * "revisar manualmente" line of its own. */
+export function isChoiceLimitFootnote(raw: string): boolean {
+  return /^\*+\s*you cannot select the same (?:weapon|option)\b/i.test(stripHtml(raw))
+}
+
+/** "...the same weapon more than once per unit unless it contains 20 models, in which case ...
+ * more than twice per unit" → `{ max: 1, from: { models: 20, max: 2 } }`; no such wording → null. */
+function parseChoiceLimit(text: string): { max: number; from?: { models: number; max: number } } | null {
+  const base = text.match(/you cannot select the same (?:weapon|option)\b.*?more than (once|twice)/i)
+  if (!base) return null
+  const up = text.match(/contains (\d+) models?,?\s+in which case\b.*?more than (once|twice)/i)
+  return {
+    max: TIMES[base[1].toLowerCase()],
+    ...(up ? { from: { models: parseInt(up[1], 10), max: TIMES[up[2].toLowerCase()] } } : {}),
+  }
 }
 
 export function ruleEligibleCount(

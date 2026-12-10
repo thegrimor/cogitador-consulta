@@ -1076,6 +1076,14 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   Scouts) is merged by `parseUnitSlots` into one slot per role, **by position** (names differ in number), with
   `firstMax` = the max in the first size; `squadBossRole` uses it so a Sergeant that becomes two is still
   the boss. Mathhammer still gives every default weapon the whole unit's minimum size.
+  **"You cannot select the same weapon more than twice per unit" (2026-12-10).** That footnote (a separate `*` option on
+  15 datasheets: Kasrkin, Cadian, Krieg, Tempestus Scions/Command Squad, Catachan Command Squad, Corsair Skyreavers, Raptors, and
+  the Genestealer Cults/Drukhari/Chaos copies) used to be inert text, so one `exclusive` rule could hand all its slots to a single
+  weapon (4 meltaguns on a Kasrkin squad). `parseWeaponOptionRules` now reads it into `WeaponOptionRule.maxPerChoice` (+ `maxPerChoiceFrom`
+  for "...unless it contains 20 models, in which case twice") and applies it to every rule whose head carries a lone `*` (`**` is the
+  unrelated "a model can only take one of these options"), or whose own text says "(you cannot select the same option more than
+  once)". `ruleChoiceMax` (needs the model count) caps each choice's stepper with `ruleChoiceLimit`; the rule's total cap is unchanged.
+  The footnote no longer shows under "revisar manualmente" (`isChoiceLimitFootnote`). Import does not enforce it (the GW app's lists already do).
   **"can be equipped with 1 additional X" (2026-12-10).** `splitBundleWith` (`weaponOptions.ts`) now drops a leading "additional": the choice
   used to be named `additional cognis heavy stubber`, matched no weapon profile, and picking it changed neither the loadout nor the count
   (Onager Dunecrawler; same wording on 4 more datasheets in Aeldari, Death Guard, Orks and Grey Knights).

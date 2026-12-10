@@ -411,6 +411,13 @@ export interface WeaponOptionRule {
   maxStack: number
   /** Only meaningful when !exclusive and choices.length === 1: allows picking the same choice repeatedly up to maxStack. */
   allowRepeatChoice: boolean
+  /** "You cannot select the same weapon more than twice per unit": how many times ONE choice of the
+   * list can be picked across the unit (the choices together are still bound by the rule's own cap).
+   * Absent = no per-choice limit. */
+  maxPerChoice?: number
+  /** Raises `maxPerChoice` to `max` once the unit has at least `models` models ("...unless it contains
+   * 20 models, in which case ... more than twice"). */
+  maxPerChoiceFrom?: { models: number; max: number }
 }
 
 export interface Source {
