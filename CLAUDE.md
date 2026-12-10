@@ -1069,6 +1069,9 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   Scouts) is merged by `parseUnitSlots` into one slot per role, **by position** (names differ in number), with
   `firstMax` = the max in the first size; `squadBossRole` uses it so a Sergeant that becomes two is still
   the boss. Mathhammer still gives every default weapon the whole unit's minimum size.
+  **"can be equipped with 1 additional X" (2026-12-10).** `splitBundleWith` (`weaponOptions.ts`) now drops a leading "additional": the choice
+  used to be named `additional cognis heavy stubber`, matched no weapon profile, and picking it changed neither the loadout nor the count
+  (Onager Dunecrawler; same wording on 4 more datasheets in Aeldari, Death Guard, Orks and Grey Knights).
   **Squads with a boss model are shown split into "Jefe" and "Normales" (2026-11-28).** `squadBossRole(unitSlots)`
   (`roster.ts`) returns the one single-model slot (min=max=1) of a unit that also has larger slots — Princeps, Sister
   Superior, Ranger Alpha, Knight Master (233 datasheets). Units with none (lone characters, uniform squads) or with
