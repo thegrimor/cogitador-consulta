@@ -114,18 +114,30 @@ export function resolveWarlord(
   return { warlordId: picked?.id ?? null, mandatoryIds }
 }
 
-/** Bodyguard datasheets whose own rules raise the one-leader cap. T'au Kroot Carnivores'
- * BODYGUARD ability: "If this unit has a Starting Strength of 20, you can attach up to two
- * Leader units to it instead of one, provided those Leaders are not duplicates". The support
- * cap stays at one. */
-const EXTRA_LEADER_SLOTS: Record<string, { minModels: number; leaders: number }> = {
-  'kroot-carnivores': { minModels: 20, leaders: 2 },
+/** Bodyguard datasheets whose own rules raise the one-leader cap (the support cap stays at one).
+ * - T'au Kroot Carnivores: "If this unit has a Starting Strength of 20, you can attach up to two
+ *   Leader units to it instead of one, provided those Leaders are not duplicates".
+ * - Astra Militarum Battleline squads (and their Genestealer Cults copies) and Tempestus Scions:
+ *   "can have up to two Leader units attached to it, provided no more than one of those units is a
+ *   Command Squad unit" — duplicates are allowed, Command Squads are limited to one. */
+const EXTRA_LEADER_SLOTS: Record<
+  string,
+  { minModels: number; leaders: number; noDuplicates?: boolean; maxCommandSquads?: number }
+> = {
+  'kroot-carnivores': { minModels: 20, leaders: 2, noDuplicates: true },
+  'cadian-shock-troops': { minModels: 0, leaders: 2, maxCommandSquads: 1 },
+  'death-korps-of-krieg': { minModels: 0, leaders: 2, maxCommandSquads: 1 },
+  'catachan-jungle-fighters': { minModels: 0, leaders: 2, maxCommandSquads: 1 },
+  'tempestus-scions': { minModels: 0, leaders: 2, maxCommandSquads: 1 },
+  'cadian-shock-troops-genestealer-cults': { minModels: 0, leaders: 2, maxCommandSquads: 1 },
+  'death-korps-of-krieg-genestealer-cults': { minModels: 0, leaders: 2, maxCommandSquads: 1 },
+  'catachan-jungle-fighters-genestealer-cults': { minModels: 0, leaders: 2, maxCommandSquads: 1 },
 }
 
 /** True when `bodyguard` can't take `candidate` because its slot for the candidate's kind is
  * already full (ignoring `excludeEntryId`, the entry being attached). Where a bodyguard allows
- * more than one leader (EXTRA_LEADER_SLOTS), a second copy of an already-attached datasheet is
- * still refused. */
+ * more than one leader (EXTRA_LEADER_SLOTS), its own extra conditions apply: no duplicates, or
+ * at most N Command Squads. */
 export function isAttachmentSlotTaken(
   entries: RosterEntry[],
   bodyguard: RosterEntry,
@@ -141,8 +153,15 @@ export function isAttachmentSlotTaken(
   })
   const extra = kind === 'leader' ? EXTRA_LEADER_SLOTS[bodyguard.datasheetId] : undefined
   const capacity = extra && bodyguard.modelCount >= extra.minModels ? extra.leaders : 1
-  if (capacity > 1 && sameKind.some(other => other.datasheetId === candidate.id)) return true
-  return sameKind.length >= capacity
+  if (sameKind.length >= capacity) return true
+  if (capacity > 1 && extra) {
+    if (extra.noDuplicates && sameKind.some(other => other.datasheetId === candidate.id)) return true
+    if (extra.maxCommandSquads !== undefined && /command squad/i.test(candidate.name)) {
+      const commandSquads = sameKind.filter(other => /command squad/i.test(datasheetById.get(other.datasheetId)?.name ?? ''))
+      if (commandSquads.length >= extra.maxCommandSquads) return true
+    }
+  }
+  return false
 }
 
 function isBattlelineRole(role: string): boolean {

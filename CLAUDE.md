@@ -1154,8 +1154,10 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   is the single check: `RosterEditPage` uses it to grey out a target whose slot for that kind is
   already filled ("líder/apoyo ocupado"), and `resolveImportedRoster` uses it so an imported list
   never stacks two leaders (or two supports) on the same unit. `setEntryAttachment` in the slice does
-  not re-validate. The one "unless otherwise stated" exception in the data is T'au Kroot Carnivores
-  (two non-duplicate leaders at 20 models), kept in `EXTRA_LEADER_SLOTS` — add any future one there.
+  not re-validate. The "unless otherwise stated" exceptions live in `EXTRA_LEADER_SLOTS` (`roster.ts`) — add any future one there: T'au Kroot Carnivores
+  (two non-duplicate leaders at 20 models) and the Astra Militarum Battleline squads + Tempestus Scions (Cadian, Krieg, Catachan; also their 3 Genestealer
+  Cults copies): up to two leaders, duplicates allowed, at most one a Command Squad (matched by datasheet name; 2026-12-10, before this only 1 could attach).
+  The support cap stays at one.
   The GW app exports a support as `• Attached as: Support (Character)`; export writes the same
   label and the parser reads it (plus Spanish `Apoyo`) as `attachmentRole: 'Support'`. Mathhammer
   still models only one attached character (`?character=`).
