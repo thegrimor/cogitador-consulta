@@ -30,7 +30,13 @@ import { ROUTES } from '@/core/constants/routes'
 import { DECK_COLORS, dispositionDeckSlug, dispositionList } from '@/core/constants/missionDeckColors'
 import { forFaction, forFactionFromMap, datasheetsForFaction } from '@/core/constants/factionFamily'
 import { ENHANCEMENT_ATTACHMENTS } from '@/core/constants/enhancementAttachments'
-import { ALLY_FACTION_ID, canTakeImperialAgents } from '@/core/constants/allies'
+import {
+  ALLY_FACTION_ID, canTakeImperialAgents, canHostDeathwatchAllies, isDeathwatchAlly,
+  DEATHWATCH_FACTION_ID, DEATHWATCH_SUPPORT_DETACHMENT_ID, DEATHWATCH_ALLY_POINTS_CAP,
+} from '@/core/constants/allies'
+import {
+  deathwatchAllyProblems, isKillTeamAllyEntry, resolveDeathwatchAllyPoints,
+} from '@/core/utils/deathwatchAllies'
 import type { Datasheet, PointsCost, RosterEntry } from '@/types'
 import type { AttachableEntry } from '@/shared/components/RosterEntryRow'
 
@@ -88,12 +94,24 @@ export function RosterEditPage() {
   const faction = factions.find(f => f.id === roster.factionId)
   const factionDetachments = forFaction(detachments, roster.factionId)
   const factionDatasheets = datasheetsForFaction(datasheets, roster.factionId).filter(d => !d.isVirtual)
-  const canTakeAllies = canTakeImperialAgents(roster.factionId)
-  const allyDatasheets = canTakeAllies
-    ? datasheets.filter(d => d.factionId === ALLY_FACTION_ID && !d.isVirtual)
-    : []
+  const alliesOf = (factionId: string) => datasheets.filter(d => d.factionId === factionId && !d.isVirtual)
+  const hasDeathwatchSupport = canHostDeathwatchAllies(roster.factionId)
+    && roster.detachmentIds.includes(DEATHWATCH_SUPPORT_DETACHMENT_ID)
+  const deathwatchPoints = resolveDeathwatchAllyPoints(roster, datasheets, pointsCostMap, wargearCostMap, enhancements)
+  const deathwatchProblems = deathwatchAllyProblems(roster, datasheets, pointsCostMap, wargearCostMap, enhancements)
+  const allies = [
+    ...(canTakeImperialAgents(roster.factionId)
+      ? [{ key: 'agents', label: 'Agentes del Imperio', datasheets: alliesOf(ALLY_FACTION_ID) }]
+      : []),
+    ...(hasDeathwatchSupport
+      ? [{
+          key: 'deathwatch', label: 'Deathwatch', datasheets: alliesOf(DEATHWATCH_FACTION_ID),
+          budget: { cap: DEATHWATCH_ALLY_POINTS_CAP, used: deathwatchPoints },
+        }]
+      : []),
+  ]
   const datasheetById = new Map(datasheets.map(d => [d.id, d]))
-  const warlordState = resolveWarlord(roster?.entries ?? [], datasheetById)
+  const warlordState = resolveWarlord(roster.entries, datasheetById, roster.factionId)
   const selectedDetachments = factionDetachments.filter(d => roster.detachmentIds.includes(d.id))
   const selectedDetachmentIds = new Set(roster.detachmentIds)
   // Force Dispositions the selected detachments offer, each with the detachments that grant it.
@@ -288,6 +306,17 @@ export function RosterEditPage() {
                 )}
                 <span className="text-parchment-dim text-[11px]"> pts</span>
               </p>
+              {(hasDeathwatchSupport || deathwatchPoints > 0) && (
+                <span
+                  className={`text-[10px] font-mono font-bold uppercase tracking-widest border px-1.5 py-0.5 leading-none shrink-0 ${
+                    deathwatchPoints > DEATHWATCH_ALLY_POINTS_CAP
+                      ? 'border-crimson-bright text-crimson-bright'
+                      : 'border-rim-bright text-parchment-dim'
+                  }`}
+                >
+                  DW {deathwatchPoints} / {DEATHWATCH_ALLY_POINTS_CAP}
+                </span>
+              )}
               {detachmentDp > 0 && (
                 <span
                   className={`text-[10px] font-mono font-bold uppercase tracking-widest border px-1.5 py-0.5 leading-none shrink-0 ${
@@ -328,6 +357,14 @@ export function RosterEditPage() {
         )}
       </div>
 
+      {deathwatchProblems.length > 0 && (
+        <ul role="alert" className="border border-crimson-bright bg-crimson/10 px-3 py-2 mb-4 flex flex-col gap-1">
+          {deathwatchProblems.map((problem, i) => (
+            <li key={i} className="text-[11px] font-mono text-parchment">{problem}</li>
+          ))}
+        </ul>
+      )}
+
       {/* Unidades */}
       <div className="flex flex-col gap-4 mb-6">
         {roster.entries.length === 0 ? (
@@ -364,8 +401,10 @@ export function RosterEditPage() {
                 const validEnhancementIds = new Set(datasheetEnhancements[entry.datasheetId] ?? [])
                 // Epic Hero characters can never bear an Enhancement (the "unmapped => unrestricted"
                 // fallback below would otherwise offer them every unmapped one).
+                const killTeamOnly = isKillTeamAllyEntry(entry, roster.entries, datasheetById, roster.factionId)
                 const availableEnhancements = isBarredFromEnhancements(datasheet) ? [] : enhancements.filter(
                   e => selectedDetachmentIds.has(e.detachmentId) &&
+                    (!killTeamOnly || e.detachmentId === DEATHWATCH_SUPPORT_DETACHMENT_ID) &&
                     (validEnhancementIds.has(e.id) ||
                       (!mappedEnhancementIds.has(e.id) && canBearUnmappedEnhancement(e, datasheet))),
                 )
@@ -414,8 +453,10 @@ export function RosterEditPage() {
                     warlord={{
                       isWarlord: warlordState.warlordId === entry.id,
                       forced: warlordState.mandatoryIds.length === 1 && warlordState.mandatoryIds[0] === entry.id,
-                      // With a mandatory Warlord in the list, only those can be picked.
-                      allowed: warlordState.mandatoryIds.length === 0 || warlordState.mandatoryIds.includes(entry.id),
+                      // With a mandatory Warlord in the list, only those can be picked; an allied
+                      // Deathwatch model never can.
+                      allowed: !isDeathwatchAlly(datasheet, roster.factionId)
+                        && (warlordState.mandatoryIds.length === 0 || warlordState.mandatoryIds.includes(entry.id)),
                     }}
                     onChangeWarlord={isWarlord =>
                       dispatch(setEntryWarlord({ rosterId, entryId: entry.id, isWarlord }))
@@ -423,9 +464,16 @@ export function RosterEditPage() {
                     onChangeEnhancement={enhancementId =>
                       dispatch(setEntryEnhancement({ rosterId, entryId: entry.id, enhancementId }))
                     }
-                    onChangeAttachment={attachedToEntryId =>
+                    onChangeAttachment={attachedToEntryId => {
                       dispatch(setEntryAttachment({ rosterId, entryId: entry.id, attachedToEntryId }))
-                    }
+                      // Joining a Kill Team drops an Enhancement that unit may not carry.
+                      const joined = { ...entry, attachedToEntryId: attachedToEntryId ?? undefined }
+                      const enhancement = enhancements.find(e => e.id === entry.enhancementId)
+                      if (enhancement && enhancement.detachmentId !== DEATHWATCH_SUPPORT_DETACHMENT_ID
+                        && isKillTeamAllyEntry(joined, roster.entries, datasheetById, roster.factionId)) {
+                        dispatch(setEntryEnhancement({ rosterId, entryId: entry.id, enhancementId: null }))
+                      }
+                    }}
                     onChangeWeaponSelection={(ruleId, selection) =>
                       dispatch(setEntryWeaponSelection({ rosterId, entryId: entry.id, ruleId, selection }))
                     }
@@ -466,8 +514,7 @@ export function RosterEditPage() {
         <AddUnitModal
           factionDatasheets={factionDatasheets}
           factionLabel={faction?.name ?? roster.factionId}
-          allyDatasheets={allyDatasheets}
-          allyLabel="Agentes del Imperio"
+          allies={allies}
           pointsCostMap={pointsCostMap}
           entries={roster.entries}
           pointsLimit={roster.pointsLimit}

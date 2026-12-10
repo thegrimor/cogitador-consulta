@@ -175,6 +175,13 @@ Speartip enhancement costs were stale; Space Wolves' Champions of Fenris and Sag
 Beastslayer each had one outdated mechanic detail corrected. Dark Angels and Deathwatch needed
 no changes — already accurate from the prior pass.
 
+**Chapter files: stats and weapon profiles brought to 11th ed (2026-12-10).** In the five chapter files, model
+stats and the numbers/keywords of every weapon whose name matches were taken from Wahapedia 11th ed
+(unofficial; it agreed with the codex-derived `space-marines.json` on 243/246 stats and 185/190 weapon
+profiles). **Still previous-edition:** renamed/added/removed weapons (e.g. Combi-weapon and Chainfist
+profiles, bolt rifle fire modes, Hunter profiles), wargear options, composition and ability text. Doing
+those changes loadouts and weapon-option rules, so saved lists' picks need checking.
+
 **Two caveats future edits should know about:**
 - **This is preview/provisional data, not the final published rules.** The source articles
   themselves say points and rules are "subject to change until published on Warhammer Community
@@ -191,6 +198,16 @@ no changes — already accurate from the prior pass.
   these detachments' stratagems/enhancements/abilities, so none of this new content is yet
   playable in Mathhammer — that's a separate future pass following the "CombatEffect authoring
   convention" below, best done only once the rules are confirmed non-provisional.
+- **Saga of the Great Wolf restored (2026-12-10).** It had been deleted from `space-marines.json` on
+  2026-09-19 only because tabletopbattles.com's coverage-hub page did not link it; the MFM v1.7 lists
+  it (2 DP, Take and Hold). It now lives in `space-wolves.json`, with rule text taken from Wahapedia
+  (2.8.1, October 2026; not an official source). **The MFM's `DETACHMENTS` section is the authority on
+  which detachments exist** — never delete one for being absent from a third-party list. `mfm-sync`
+  only updates existing detachments, so compare the dump's names against the data to find missing ones
+  (a name mismatch looks the same as a gap: GSC's "Brood Brothers Auxilia" was only misnamed).
+  **Deathwatch Support** was restored the same day into `space-marines.json` (an ally detachment: the
+  MFM lists it for Space Marines and chapters but not Deathwatch, which still inherits it). Its
+  500-point Deathwatch allies are implemented, see "Deathwatch allies" under Army builder.
 - **Dark Angels points + two rule details from a leak (2026-09-22), not the MFM.** Per explicit
   user instruction, `dark-angels.json` carries leaked 11th-ed prices that break the MFM-only rule
   below: Azrael 150, Lazarus 80, Asmodai 80, Ezekiel 110, Belial 100, Sammael 120, Deathwing
@@ -1032,6 +1049,12 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   own weapon names (`useGameData.ts` passes them) and keeps any such name whole. 12 rules in 9 datasheets changed
   (Ruststalkers, Acolyte Hybrids, Hive/Winged Hive Tyrant, Tyrant Guard, Intercessor Squad, Kroot War Shaper, Jakhals);
   every new combined name is a real profile. Any other caller of the parser must pass the names too.
+  **Unit sizes (2026-12-10).** `modelCountMin`/`modelCountMax` are the smallest and largest size in the
+  datasheet's `pointsCosts` (17 datasheets held sums of every number in `unitComposition`, e.g. a 10-model
+  Kill Team stored as 34). A composition listed at two sizes ("… **OR** …", Cadians, Jakhals, Decimus, Wolf
+  Scouts) is merged by `parseUnitSlots` into one slot per role, **by position** (names differ in number), with
+  `firstMax` = the max in the first size; `squadBossRole` uses it so a Sergeant that becomes two is still
+  the boss. Mathhammer still gives every default weapon the whole unit's minimum size.
   **Squads with a boss model are shown split into "Jefe" and "Normales" (2026-11-28).** `squadBossRole(unitSlots)`
   (`roster.ts`) returns the one single-model slot (min=max=1) of a unit that also has larger slots — Princeps, Sister
   Superior, Ranger Alpha, Knight Master (233 datasheets). Units with none (lone characters, uniform squads) or with
@@ -1054,6 +1077,19 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   flag was permanently `false`, and the allied-Agents picker had never rendered for any faction at
   all. Same trap `factionColors.ts` already warns about — never match a `factionId` against
   anything in `themes.ts`.
+- **Deathwatch allies** (`deathwatch-support` detachment). A Space Marines or chapter roster (not Deathwatch,
+  which fields them natively) gets a "Deathwatch" source tab in `AddUnitModal` **only while that detachment is
+  selected**, next to "Agentes del Imperio" (the modal takes a list of `AllySource`s, each with an optional
+  points `budget`). Predicates and constants are in `core/constants/allies.ts`; points and validation in
+  `core/utils/deathwatchAllies.ts`. Rules: every Deathwatch *datasheet* counts towards 500 pts with wargear and
+  enhancement (a Marine character attached to a Kill Team does not); the modal blocks an add that would exceed
+  it, and later excess (enhancement, size, wargear) shows a warning on the page; no allied Deathwatch model can
+  be Warlord (`resolveWarlord` takes the roster's faction); a Kill Team, or a unit attached to one, only gets
+  Deathwatch Support enhancements, and attaching drops any other. Removing the detachment keeps the units and
+  warns. Mathhammer has no Deathwatch allies. Daemons have no such mechanism: each Chaos faction file carries
+  its own copies.
+  **`inferChapterFaction` (`authThunks.ts`) must not reassign these lists to Deathwatch**: it ignores the
+  Deathwatch signals for any roster updated on or after 2026-12-10.
 - Export to the GW-app plain-text format (`sectionHeader`, `battleSizeLabel`, `entryBody`, etc.) is in `src/core/utils/rosterExport.ts`: lowercase `points`, disposition line after the detachment, no Total/Limit footer, and every unit lists its full resolved loadout (`resolveWeaponQuantities`; squads nest weapons under each model role via `unitSlots`/`defaultWeaponGroups`). Text import (`RosterListPage`'s "Importar Lista" box) goes through `parseRosterText`, which dispatches by format: `parseMunitorumRosterText` (same file) handles the GW-app export plus its close cousins (Listhammer, BattleScribe, and their Spanish translations — all share one line grammar, distinguished by regex variants); `parseNewRecruitText` (`src/core/utils/parseNewRecruit.ts`, picked via `isNewRecruitText`) handles newrecruit.eu's export, a genuinely different line grammar (a "+"-bordered ALL-CAPS metadata banner, inline `: weapon, weapon` tails instead of separate weapon-bullet lines) kept in its own module for that reason. Both parsers funnel into the same `ParsedRosterText`/`ParsedUnit` shape, so `resolveImportedRoster` (datasheet/detachment/enhancement matching, wargear/weapon-option resolution, leader attachment) is format-agnostic and lives once in `rosterExport.ts`. Adding another source format means adding another `parseXText` producing that same shape, not touching `resolveImportedRoster`. The GW app joins several detachments as "A, B and C", so the detachment line is split on commas as well as "+"/"and"/"y". A bullet naming a priced wargear item (Banner of Macragge) is treated as wargear, never counted as a model. Imported points are ignored: totals are always recomputed from the data.
 - QR import/export (`RosterQrExportModal`, `RosterQrScanModal`) round-trips a compact roster payload through `lz-string` compression + `qrcode.react` (render) / `qr-scanner` (scan) in `src/core/utils/rosterQrCode.ts`. There's also a BCP-list text importer (`src/features/mathhammer/utils/parseBcpList.ts`) that parses copy-pasted army lists.
 - Enhancement-to-unit attachment rules are in `src/core/constants/enhancementAttachments.ts`.
@@ -1156,6 +1192,9 @@ Standalone feature folder at `src/features/mathhammer/`. Computes expected-value
   render itself — specifically so the restore-on-select logic further down can read
   `applicableRightRules` for the Cover-for-Stealth check; don't move it back below the restore
   blocks without re-threading that dependency.
+- **A weapon's `line` is not unique** inside a datasheet (plasma profiles share one; many copied datasheets are all
+  0). Identify a weapon with `weaponKey` (`utils/weaponKey.ts`, line + name + range); saved attacker selections go
+  through `restoreUnitWeapons`, which also reads the old `weaponLines` format. Never add nameless weapon rows.
 - **Sticky mobile tab bar**: on the `md:hidden` mobile layout, the Atacante/Resultado/Defensor tab
   switcher is `sticky` (`style={{ top: 'var(--header-h, 2.5rem)' }}`, same convention
   `RosterEditPage`'s sticky points bar already uses) so it stays reachable below the app header

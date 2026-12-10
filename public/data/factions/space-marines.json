@@ -435,6 +435,51 @@
           "description": "You can select the Assault Doctrine or the Tactical Doctrine an additional time per battle (subject to the normal once-per-battle-round restriction). Add 1 to Advance rolls for friendly MOUNTED and SPEEDER units. If your army includes a SUBODEN KHAN unit, that unit gains the following ability — <b>Wrath of the First Khan:</b> If this unit is Engaged at the end of the Fight phase, it can make a Fall Back move; otherwise, it can make a Normal move."
         }
       ]
+    },
+    {
+      "id": "deathwatch-support",
+      "name": "Deathwatch Support",
+      "disposition": "DISRUPTION",
+      "dp": 1,
+      "chapters": [
+        "Space Marines",
+        "Black Templars",
+        "Blood Angels",
+        "Dark Angels",
+        "Space Wolves"
+      ],
+      "abilities": [
+        {
+          "id": "mission-tactics-deathwatch-support",
+          "name": "Mission Tactics",
+          "description": "Friendly KILL TEAM units gain a bonus based on the active Combat Doctrine.<br><br><b>Furor Tactics:</b> while the Devastator Doctrine is active, attacks have [SUSTAINED HITS 1].<br><b>Malleus Tactics:</b> while the Tactical Doctrine is active, attacks have [LETHAL HITS].<br><b>Purgatus Tactics:</b> while the Assault Doctrine is active, attacks that target an enemy unit within 9\" have [PRECISION].",
+          "options": [
+            {
+              "name": "Furor Tactics (Doctrina Devastadora)",
+              "effect": {
+                "requiresAttackerKeyword": "kill team",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            },
+            {
+              "name": "Malleus Tactics (Doctrina Táctica)",
+              "effect": {
+                "requiresAttackerKeyword": "kill team",
+                "effects": {
+                  "lethalHitsBonus": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "deathwatch-allies",
+          "name": "Deathwatch Allies",
+          "description": "You can include DEATHWATCH units in your army even though their Chapter keyword differs from your other units, up to a combined 500 points. Unless otherwise stated, a DEATHWATCH model cannot be your WARLORD, and KILL TEAM units can only take Enhancements from this Detachment."
+        }
+      ]
     }
   ],
   "stratagems": [
@@ -1267,6 +1312,63 @@
       "turn": "Your turn",
       "phase": "Fight phase",
       "description": "WHEN: End of your opponent's Fight phase. TARGET: One unengaged friendly MOUNTED or SPEEDER unit. EFFECT: Remove that unit from the battlefield and place it into Strategic Reserves."
+    },
+    {
+      "id": "kraken-rounds-deathwatch-support",
+      "name": "KRAKEN ROUNDS",
+      "cpCost": 1,
+      "type": "Deathwatch Support – Battle Tactic Stratagem",
+      "turn": "Your turn",
+      "phase": "Shooting phase",
+      "description": "WHEN: Your Shooting phase, when a KILL TEAM unit is selected to shoot. EFFECT: That unit's ranged attacks have +6\" Range and +1 Strength.",
+      "detachmentId": "deathwatch-support",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "strengthMod": 1
+        }
+      }
+    },
+    {
+      "id": "dragonfire-rounds-deathwatch-support",
+      "name": "DRAGONFIRE ROUNDS",
+      "cpCost": 1,
+      "type": "Deathwatch Support – Battle Tactic Stratagem",
+      "turn": "Your turn",
+      "phase": "Shooting phase",
+      "description": "WHEN: Your Shooting phase, when a KILL TEAM unit is selected to shoot. EFFECT: That unit's ranged attacks can re-roll Wound rolls of 1 and have [IGNORES COVER].",
+      "detachmentId": "deathwatch-support",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "rerollWoundsOf1": true,
+          "bsMod": -1
+        }
+      }
+    },
+    {
+      "id": "hellfire-rounds-deathwatch-support",
+      "name": "HELLFIRE ROUNDS",
+      "cpCost": 1,
+      "type": "Deathwatch Support – Battle Tactic Stratagem",
+      "turn": "Your turn",
+      "phase": "Shooting phase",
+      "description": "WHEN: Your Shooting phase, when a KILL TEAM unit is selected to shoot. EFFECT: That unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+].",
+      "detachmentId": "deathwatch-support"
+    },
+    {
+      "id": "blackstar-extraction",
+      "name": "BLACKSTAR EXTRACTION",
+      "cpCost": 1,
+      "type": "Deathwatch Support – Strategic Ploy Stratagem",
+      "turn": "Opponent's turn",
+      "phase": "Fight phase",
+      "description": "WHEN: End of your opponent's Fight phase. TARGET: One friendly unengaged KILL TEAM unit. EFFECT: Place that unit in Strategic Reserves.",
+      "detachmentId": "deathwatch-support"
     }
   ],
   "enhancements": [
@@ -1670,6 +1772,13 @@
       "cost": 15,
       "detachmentId": "spearpoint-task-force",
       "description": "The bearer's unit can re-roll Advance rolls."
+    },
+    {
+      "id": "beacon-angelis-deathwatch-support",
+      "name": "Beacon Angelis",
+      "cost": 25,
+      "description": "ADEPTUS ASTARTES model only. If this unit is a KILL TEAM unit, it has Deep Strike, and when you target it with the Rapid Ingress Stratagem that use costs 1CP less.",
+      "detachmentId": "deathwatch-support"
     }
   ],
   "datasheets": [
@@ -3064,8 +3173,8 @@
         "0-1 Chapter Champion model",
         "1-6 Victrix Honour Guard models"
       ],
-      "modelCountMin": 1,
-      "modelCountMax": 8,
+      "modelCountMin": 3,
+      "modelCountMax": 6,
       "defaultWeaponNames": [
         {
           "name": "master-crafted bolt carbine",
@@ -5264,7 +5373,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -5319,7 +5433,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -5574,7 +5689,12 @@
         "point-blank-brutality",
         "duty-is-never-done",
         "might-of-the-machine-spirit",
-        "headhunter-doctrine"
+        "headhunter-doctrine",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -5633,7 +5753,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -5817,7 +5938,12 @@
         "strike-from-the-shadows-phobos-shock-force",
         "transhuman-reactions",
         "umbral-evasion",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -5874,7 +6000,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "shadow-masters",
@@ -6079,7 +6206,12 @@
         "tactical-dreadnought-fortitude",
         "merciless-veterans",
         "gunship-extraction",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -6133,7 +6265,9 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm",
+        "grimnars-mark"
       ],
       "detachmentAbilityIds": [
         "death-blow"
@@ -6348,7 +6482,12 @@
         "annihilating-force-gravis-siege-force",
         "stand-unyielding",
         "suppression-volleys",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -6404,7 +6543,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "walking-fortress",
@@ -6611,7 +6751,12 @@
         "masterful-tactics",
         "wind-swift-evasion",
         "sudden-onslaught",
-        "hurtling-targets"
+        "hurtling-targets",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "fenrisian-ferocity",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -6657,7 +6802,8 @@
         "the-thief-of-secrets",
         "the-tome-of-ectoclades-black-spear-task-force",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "lightning-fast-strike"
@@ -6917,7 +7063,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -6967,7 +7118,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -7140,7 +7292,12 @@
         "strike-from-the-shadows-phobos-shock-force",
         "transhuman-reactions",
         "umbral-evasion",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -7192,7 +7349,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "shadow-masters",
@@ -7360,7 +7518,12 @@
         "strike-from-the-shadows-phobos-shock-force",
         "transhuman-reactions",
         "umbral-evasion",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -7412,7 +7575,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "shadow-masters",
@@ -7543,7 +7707,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -7594,7 +7763,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -7736,7 +7906,12 @@
         "point-blank-brutality",
         "duty-is-never-done",
         "might-of-the-machine-spirit",
-        "headhunter-doctrine"
+        "headhunter-doctrine",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -7791,7 +7966,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -7936,7 +8112,12 @@
         "tactical-dreadnought-fortitude",
         "merciless-veterans",
         "gunship-extraction",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -7986,7 +8167,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "death-blow"
@@ -8136,7 +8318,12 @@
         "masterful-tactics",
         "wind-swift-evasion",
         "sudden-onslaught",
-        "hurtling-targets"
+        "hurtling-targets",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "fenrisian-ferocity",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "master-forged-firearms",
@@ -8177,7 +8364,8 @@
         "beacon-angelis-deathwatch-support",
         "beacon-angelis-black-spear-task-force",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "lightning-fast-strike"
@@ -8307,7 +8495,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -8358,7 +8551,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -8544,7 +8738,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -8594,7 +8793,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -8808,7 +9008,12 @@
         "strike-from-the-shadows-phobos-shock-force",
         "transhuman-reactions",
         "umbral-evasion",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -8860,7 +9065,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "shadow-masters",
@@ -9047,7 +9253,12 @@
         "tactical-dreadnought-fortitude",
         "merciless-veterans",
         "gunship-extraction",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -9057,7 +9268,9 @@
         "cyber-familiar",
         "venerable-champion",
         "linebreaker-onslaught",
-        "damocles-class-uplink"
+        "damocles-class-uplink",
+        "chariots-of-the-storm",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "death-blow"
@@ -9239,7 +9452,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "standard-of-the-emperor-ascendant",
@@ -9290,7 +9508,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -9420,7 +9639,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "standard-of-the-emperor-ascendant",
@@ -9471,7 +9695,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -9603,7 +9828,12 @@
         "tactical-dreadnought-fortitude",
         "merciless-veterans",
         "gunship-extraction",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "standard-of-the-emperor-ascendant",
@@ -9653,7 +9883,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "death-blow"
@@ -9807,7 +10038,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -9860,7 +10096,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -10001,7 +10238,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -10051,7 +10293,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -10174,7 +10417,12 @@
         "annihilating-force-gravis-siege-force",
         "stand-unyielding",
         "suppression-volleys",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -10226,7 +10474,8 @@
         "a-giant-amongst-giants",
         "preyslayer",
         "hunters-guile",
-        "wolf-touched"
+        "wolf-touched",
+        "chariots-of-the-storm"
       ],
       "detachmentAbilityIds": [
         "walking-fortress",
@@ -10418,7 +10667,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "standard-of-the-emperor-ascendant",
@@ -10430,7 +10684,9 @@
         "tempered-in-battle",
         "venerable-champion",
         "linebreaker-onslaught",
-        "damocles-class-uplink"
+        "damocles-class-uplink",
+        "chariots-of-the-storm",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "wrath-of-the-chapter",
@@ -10815,7 +11071,12 @@
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
         "duty-is-never-done",
-        "storm-and-secure"
+        "storm-and-secure",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -11077,7 +11338,12 @@
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
         "duty-is-never-done",
-        "storm-and-secure"
+        "storm-and-secure",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -11346,7 +11612,12 @@
         "point-blank-brutality",
         "duty-is-never-done",
         "might-of-the-machine-spirit",
-        "headhunter-doctrine"
+        "headhunter-doctrine",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -11529,7 +11800,12 @@
         "stand-unyielding",
         "suppression-volleys",
         "duty-is-never-done",
-        "storm-and-secure"
+        "storm-and-secure",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -11753,7 +12029,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -11986,7 +12267,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -12155,7 +12441,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -12347,7 +12638,12 @@
         "strike-from-the-shadows-phobos-shock-force",
         "transhuman-reactions",
         "umbral-evasion",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -12544,7 +12840,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -12842,7 +13143,12 @@
         "for-the-emperor",
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -13155,7 +13461,12 @@
         "point-blank-brutality",
         "duty-is-never-done",
         "might-of-the-machine-spirit",
-        "headhunter-doctrine"
+        "headhunter-doctrine",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -13365,7 +13676,12 @@
         "strike-from-the-shadows-phobos-shock-force",
         "transhuman-reactions",
         "umbral-evasion",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -13559,7 +13875,12 @@
         "strike-from-the-shadows-phobos-shock-force",
         "transhuman-reactions",
         "umbral-evasion",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -13835,7 +14156,12 @@
         "masterful-tactics",
         "mortis-snares",
         "tactical-withdrawal-space-marines",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -14046,7 +14372,12 @@
         "strike-from-the-shadows-phobos-shock-force",
         "transhuman-reactions",
         "umbral-evasion",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -14267,7 +14598,12 @@
         "masterful-tactics",
         "wind-swift-evasion",
         "sudden-onslaught",
-        "hurtling-targets"
+        "hurtling-targets",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "fenrisian-ferocity",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "master-forged-firearms",
@@ -14427,7 +14763,12 @@
         "annihilating-force-gravis-siege-force",
         "stand-unyielding",
         "suppression-volleys",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -14646,7 +14987,12 @@
         "annihilating-force-gravis-siege-force",
         "stand-unyielding",
         "suppression-volleys",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -14841,7 +15187,12 @@
         "annihilating-force-gravis-siege-force",
         "stand-unyielding",
         "suppression-volleys",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -15045,7 +15396,12 @@
         "suppression-volleys",
         "duty-is-never-done",
         "might-of-the-machine-spirit",
-        "headhunter-doctrine"
+        "headhunter-doctrine",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -15311,7 +15667,12 @@
         "tactical-dreadnought-fortitude",
         "merciless-veterans",
         "gunship-extraction",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -15480,7 +15841,12 @@
         "tactical-dreadnought-fortitude",
         "merciless-veterans",
         "gunship-extraction",
-        "duty-is-never-done"
+        "duty-is-never-done",
+        "eye-of-the-pack",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "grimnars-command",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -15691,7 +16057,11 @@
         "hurtling-targets",
         "layered-ceramite",
         "might-of-the-machine-spirit",
-        "headhunter-doctrine"
+        "headhunter-doctrine",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf",
+        "fenrisian-ferocity",
+        "battle-instincts"
       ],
       "enhancementIds": [
         "master-forged-firearms",
@@ -17768,7 +18138,8 @@
         "unstoppable-advance-space-marines",
         "layered-ceramite",
         "might-of-the-machine-spirit",
-        "headhunter-doctrine"
+        "headhunter-doctrine",
+        "fenrisian-ferocity"
       ],
       "enhancementIds": [
         "artificer-sarcophagus",
@@ -17946,7 +18317,8 @@
         "unstoppable-advance-space-marines",
         "layered-ceramite",
         "might-of-the-machine-spirit",
-        "headhunter-doctrine"
+        "headhunter-doctrine",
+        "fenrisian-ferocity"
       ],
       "enhancementIds": [
         "artificer-sarcophagus",
@@ -18167,7 +18539,8 @@
         "unstoppable-advance-space-marines",
         "layered-ceramite",
         "might-of-the-machine-spirit",
-        "headhunter-doctrine"
+        "headhunter-doctrine",
+        "fenrisian-ferocity"
       ],
       "enhancementIds": [
         "artificer-sarcophagus",
@@ -18384,7 +18757,8 @@
         "umbral-evasion",
         "layered-ceramite",
         "might-of-the-machine-spirit",
-        "headhunter-doctrine"
+        "headhunter-doctrine",
+        "fenrisian-ferocity"
       ],
       "enhancementIds": [
         "venator-omni-auspex-shadow",

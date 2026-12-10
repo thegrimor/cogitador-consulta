@@ -151,7 +151,7 @@ export function exportRosterToText(
     return [head, ...entryBody(entry, datasheet, enhancements, entry.id === warlordId)]
   }
 
-  const { warlordId } = resolveWarlord(roster.entries, new Map(datasheets.map(d => [d.id, d])))
+  const { warlordId } = resolveWarlord(roster.entries, new Map(datasheets.map(d => [d.id, d])), roster.factionId)
   const totalPoints = resolveRosterTotalPoints(roster, datasheets, pointsCostMap, wargearCostMap, enhancements)
   lines.push(`${roster.name} (${totalPoints} points)`)
   lines.push('')
@@ -783,7 +783,9 @@ export function resolveImportedRoster(
       }
       if (unit.isWarlord) entry.isWarlord = true
       if (unit.enhancementName) {
-        const enh = enhancements.find(e => namesMatch(e.name, unit.enhancementName!))
+        // The same name can exist in several detachments (Beacon Angelis): the list's own wins.
+        const named = enhancements.filter(e => namesMatch(e.name, unit.enhancementName!))
+        const enh = named.find(e => detachmentIds.includes(e.detachmentId)) ?? named[0]
         if (enh) {
           entry.enhancementId = enh.id
         } else {

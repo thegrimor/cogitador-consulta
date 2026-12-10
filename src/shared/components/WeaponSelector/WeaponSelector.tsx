@@ -91,7 +91,7 @@ function WeaponGroup({ title, weapons, quantities }: { title: string; weapons: W
       </p>
       <div className="divide-y divide-rim-bright/50">
         {weapons.map((w, i) => (
-          <WeaponRow key={w.line} weapon={w} qty={quantities.get(weaponBaseName(w.name)) ?? 0} alt={i % 2 === 1} />
+          <WeaponRow key={`${w.line}:${w.name}:${w.range}`} weapon={w} qty={quantities.get(weaponBaseName(w.name)) ?? 0} alt={i % 2 === 1} />
         ))}
       </div>
     </div>

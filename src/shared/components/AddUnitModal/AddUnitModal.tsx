@@ -34,12 +34,19 @@ function modelCountLabel(ds: Datasheet): string {
   return `${ds.modelCountMin}-${ds.modelCountMax} miniaturas`
 }
 
+export interface AllySource {
+  key: string
+  label: string
+  datasheets: Datasheet[]
+  /** Points cap shared by everything taken from this source, and how much of it is spent. */
+  budget?: { cap: number; used: number }
+}
+
 interface Props {
   factionDatasheets: Datasheet[]
   factionLabel: string
-  /** Empty when this roster's faction can't take allies — the source switcher then stays hidden. */
-  allyDatasheets: Datasheet[]
-  allyLabel: string
+  /** Empty when this roster can't take allies — the source switcher then stays hidden. */
+  allies: AllySource[]
   pointsCostMap: Record<string, PointsCost[]>
   entries: RosterEntry[]
   pointsLimit: number | null
@@ -52,8 +59,7 @@ interface Props {
 export function AddUnitModal({
   factionDatasheets,
   factionLabel,
-  allyDatasheets,
-  allyLabel,
+  allies,
   pointsCostMap,
   entries,
   pointsLimit,
@@ -62,7 +68,7 @@ export function AddUnitModal({
   onAdd,
   onClose,
 }: Props) {
-  const [source, setSource] = useState<'faction' | 'ally'>('faction')
+  const [source, setSource] = useState('faction')
   const [activeCategory, setActiveCategory] = useState('Todos')
   const [search, setSearch] = useState('')
   const searchRef = useRef<HTMLInputElement>(null)
@@ -76,8 +82,9 @@ export function AddUnitModal({
   const [entryCountOnOpen] = useState(entries.length)
   const addedCount = entries.length - entryCountOnOpen
 
-  const canSwitchSource = allyDatasheets.length > 0
-  const datasheets = source === 'ally' ? allyDatasheets : factionDatasheets
+  const canSwitchSource = allies.length > 0
+  const ally = allies.find(a => a.key === source)
+  const datasheets = ally?.datasheets ?? factionDatasheets
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -119,7 +126,7 @@ export function AddUnitModal({
   const totalShown = groups.reduce((sum, g) => sum + g.items.length, 0)
   const remaining = pointsLimit === null ? null : pointsLimit - currentPoints
 
-  function switchSource(next: 'faction' | 'ally') {
+  function switchSource(next: string) {
     setSource(next)
     setActiveCategory('Todos')
   }
@@ -151,6 +158,11 @@ export function AddUnitModal({
                   {remaining < 0 ? `${Math.abs(remaining)} de exceso` : `quedan ${remaining}`}
                 </span>
               )}
+              {ally?.budget && (
+                <span className={`block mt-0.5 ${ally.budget.used > ally.budget.cap ? 'text-crimson-bright' : 'text-gold'}`}>
+                  Aliados {ally.label} {ally.budget.used} / {ally.budget.cap} pts
+                </span>
+              )}
             </p>
           </div>
           <button
@@ -164,10 +176,7 @@ export function AddUnitModal({
 
         {canSwitchSource && (
           <div className="flex shrink-0 border-b border-rim-bright">
-            {([
-              ['faction', factionLabel] as const,
-              ['ally', allyLabel] as const,
-            ]).map(([key, label]) => (
+            {[{ key: 'faction', label: factionLabel }, ...allies].map(({ key, label }) => (
               <button
                 key={key}
                 onClick={() => switchSource(key)}
@@ -235,13 +244,17 @@ export function AddUnitModal({
                     const inRoster = entries.filter(e => e.datasheetId === ds.id).length
                     const cheapest = costs.length > 0 ? Math.min(...costs.map(c => c.points)) : 0
                     const overBudget = remaining !== null && cheapest > remaining
+                    // Unlike the roster's own limit (a warning), an ally cap blocks the add.
+                    const allyRoom = ally?.budget ? ally.budget.cap - ally.budget.used : Infinity
+                    const affordable = costs.filter(c => c.points <= allyRoom)
+                    const overAllyCap = costs.length > 0 && affordable.length === 0
                     const isExpanded = expandedId === ds.id
 
                     return (
                       <div
                         key={ds.id}
                         className={`bg-surface-3 border px-3 py-2 transition-colors ${
-                          atCap ? 'border-rim-bright/50 opacity-60' : 'border-rim-bright'
+                          atCap || overAllyCap ? 'border-rim-bright/50 opacity-60' : 'border-rim-bright'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-3">
@@ -280,6 +293,10 @@ export function AddUnitModal({
                               <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-1 border border-rim-bright text-parchment-dim/60 whitespace-nowrap">
                                 {cap === 1 ? 'Ya en la lista' : `Límite ${cap}`}
                               </span>
+                            ) : overAllyCap ? (
+                              <span className="text-[9px] font-mono uppercase tracking-widest px-2 py-1 border border-rim-bright text-parchment-dim/60 whitespace-nowrap">
+                                Supera {ally?.budget?.cap}
+                              </span>
                             ) : costs.length === 1 ? (
                               <button
                                 onClick={() => onAdd(ds, costs[0])}
@@ -298,9 +315,9 @@ export function AddUnitModal({
                           </div>
                         </div>
 
-                        {!atCap && costs.length > 1 && (
+                        {!atCap && !overAllyCap && costs.length > 1 && (
                           <div className="mt-1.5">
-                            <CostVariantPicker costs={costs} selectedDescription="" onSelect={cost => onAdd(ds, cost)} />
+                            <CostVariantPicker costs={affordable} selectedDescription="" onSelect={cost => onAdd(ds, cost)} />
                           </div>
                         )}
 

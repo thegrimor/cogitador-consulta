@@ -112,7 +112,7 @@
     },
     {
       "id": "brood-brother-auxilia",
-      "name": "Brood Brother Auxilia",
+      "name": "Brood Brothers Auxilia",
       "disposition": "TAKE AND HOLD",
       "dp": 2,
       "chapters": [],
@@ -314,7 +314,7 @@
       "name": "SYMBIOTIC DESTRUCTION",
       "detachmentId": "brood-brother-auxilia",
       "cpCost": 1,
-      "type": "Brood Brother Auxilia – Battle Tactic Stratagem",
+      "type": "Brood Brothers Auxilia – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Astra Militarum and one <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> unit from your army that have not been selected to shoot this phase.<br><br><b>EFFECT:</b> Select one enemy unit that is visible to both of those selected units and within range of at least one ranged weapon from each of those units. Until the end of the phase, models in those units can only make attacks that target that enemy unit (and only if it is an eligible target). When doing so, each time such a model makes an attack, re-roll a Wound roll of 1.",
@@ -332,7 +332,7 @@
       "name": "A DARK NETWORK",
       "detachmentId": "brood-brother-auxilia",
       "cpCost": 1,
-      "type": "Brood Brother Auxilia – Strategic Ploy Stratagem",
+      "type": "Brood Brothers Auxilia – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Movement phase",
       "description": "<b>WHEN:</b> Reinforcements step of your opponent’s Movement phase, just after an enemy unit is set up on the battlefield from Reserves.<br><br><b>TARGET:</b> One Astra Militarum or <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> unit from your army (excluding Monsters and Vehicles) within 12\" of that enemy unit.<br><br><b>EFFECT:</b> Your unit can make a Normal move of up to 6\"."
@@ -342,7 +342,7 @@
       "name": "ACCEPTABLE LOSSES",
       "detachmentId": "brood-brother-auxilia",
       "cpCost": 2,
-      "type": "Brood Brother Auxilia – Strategic Ploy Stratagem",
+      "type": "Brood Brothers Auxilia – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Astra Militarum unit from your army.<br><br><b>EFFECT:</b> Select one enemy unit within Engagement Range of one or more <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> units from your army. Until the end of the phase, your unit can make ranged attacks that target that enemy unit. If it does, after it has resolved those attacks, roll one D6 for each of those <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> units: on a 5+, the unit being rolled for suffers D3+1 mortal wounds."
@@ -352,7 +352,7 @@
       "name": "SUPPRESS AND OVERWHELM",
       "detachmentId": "brood-brother-auxilia",
       "cpCost": 1,
-      "type": "Brood Brother Auxilia – Strategic Ploy Stratagem",
+      "type": "Brood Brothers Auxilia – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "<b>WHEN:</b> Your Shooting phase, just after an Astra Militarum unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the turn, that enemy unit cannot be targeted with the Fire Overwatch Stratagem and each time a <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> unit from your army selects that enemy unit as a target of a charge, you can re-roll the Charge roll."
@@ -362,7 +362,7 @@
       "name": "REGIMENTAL REINFORCEMENTS",
       "detachmentId": "brood-brother-auxilia",
       "cpCost": 1,
-      "type": "Brood Brother Auxilia – Strategic Ploy Stratagem",
+      "type": "Brood Brothers Auxilia – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an Astra Militarum Infantry Regiment unit from your army (excluding Artillery and Character units) is destroyed.<br><br><b>TARGET:</b> That <span class=\"kwb\">INFANTRY</span> unit. You can use this Stratagem on that unit even though it was just destroyed.<br><br><b>EFFECT:</b> Roll one D6: on a 3+, place one Cult Ambush marker anywhere on the battlefield that is more than 8\" horizontally away from all enemy units (if this is not possible, no marker is placed) and add a new unit to your army identical to your destroyed unit, in Cult Ambush, at its Starting Strength, with all of its wounds remaining and any <span class=\"kwb2 bluefont\">[ONE SHOT]</span> weapons those models are equipped with considered as not having been shot.<br><br><b>RESTRICTIONS:</b> You can only use this Stratagem once per battle."
@@ -372,7 +372,7 @@
       "name": "IN THE SHADOW OF IRON",
       "detachmentId": "brood-brother-auxilia",
       "cpCost": 1,
-      "type": "Brood Brother Auxilia – Strategic Ploy Stratagem",
+      "type": "Brood Brothers Auxilia – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
       "description": "<b>WHEN:</b> Any phase, just after an enemy unit ends a move within 8” of one or more of your Cult Ambush markers.<br><br><b>TARGET:</b> One Astra Militarum Vehicle unit from your army.<br><br><b>EFFECT:</b> Select one of those Cult Ambush markers. You can set up that Cult Ambush marker anywhere on the battlefield that is more than 8\" horizontally away from all enemy units and wholly within 6\" of your unit."
@@ -879,7 +879,7 @@
       "name": "Martial Espionage",
       "cost": 25,
       "detachmentId": "brood-brother-auxilia",
-      "detachmentName": "Brood Brother Auxilia",
+      "detachmentName": "Brood Brothers Auxilia",
       "description": "GENESTEALER CULTS INFANTRy model only. Once per turn, when a friendly ASTRA MILITARUm INFANTRy or ASTRA MILITARUm MOUNTED unit within 9\" of the bearer is selected to shoot, the bearer can use this Enhancement. If it does, until the end of the phase, improve the Armour Penetration characteristic of ranged weapons equipped by models in that unit by 1.",
       "options": [
         {
@@ -1016,7 +1016,7 @@
       "name": "Adaptive Reprisal",
       "cost": 15,
       "detachmentId": "brood-brother-auxilia",
-      "detachmentName": "Brood Brother Auxilia",
+      "detachmentName": "Brood Brothers Auxilia",
       "description": "<span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> <span class=\"kwb\">INFANTRY</span> model only. When you target this unit with the Heroic Intervention stratagem, that use is -1 CP."
     },
     {
@@ -1037,7 +1037,7 @@
       "name": "The Hero Returned",
       "cost": 20,
       "detachmentId": "brood-brother-auxilia",
-      "detachmentName": "Brood Brother Auxilia",
+      "detachmentName": "Brood Brothers Auxilia",
       "description": "<span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> <span class=\"kwb\">INFANTRY</span> model only. Improve the Leadership and Objective Control characteristics of models in the bearer’s unit by 1."
     },
     {
@@ -1115,7 +1115,7 @@
       "name": "Fire-point Commander",
       "cost": 10,
       "detachmentId": "brood-brother-auxilia",
-      "detachmentName": "Brood Brother Auxilia",
+      "detachmentName": "Brood Brothers Auxilia",
       "description": "<span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> <span class=\"kwb\">INFANTRY</span> model only. Each time you target the bearer’s unit with the Fire Overwatch Stratagem, while resolving that Stratagem, hits are scored on unmodified Hit rolls of 5+.",
       "effect": {
         "effects": {
@@ -7690,19 +7690,6 @@
         },
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "3",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Chainsword",
           "description": "",
           "range": "Melee",
@@ -7942,19 +7929,6 @@
         },
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Power weapon",
           "description": "",
           "range": "Melee",
@@ -8011,19 +7985,6 @@
             "isHazardous": true,
             "rapidFireValue": "1"
           }
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
         },
         {
           "line": 0,
@@ -8364,19 +8325,6 @@
       "weapons": [
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Plasma gun – supercharge",
           "description": "hazardous, rapid fire 1",
           "range": "24",
@@ -8482,32 +8430,6 @@
         },
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Flamer",
           "description": "ignores cover, torrent",
           "range": "12",
@@ -8588,19 +8510,6 @@
           "S": 3,
           "AP": 0,
           "D": "1",
-          "rules": {}
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
           "rules": {}
         },
         {
@@ -8895,19 +8804,6 @@
         },
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Flamer",
           "description": "ignores cover, torrent",
           "range": "12",
@@ -9027,19 +8923,6 @@
         },
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Chainsword",
           "description": "",
           "range": "Melee",
@@ -9091,19 +8974,6 @@
           "rules": {
             "rapidFireValue": "1"
           }
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
         },
         {
           "line": 1,
@@ -9442,32 +9312,6 @@
       "weapons": [
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Heavy bolter",
           "description": "sustained hits 1",
           "range": "36",
@@ -9544,19 +9388,6 @@
         },
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Multi-melta",
           "description": "melta 2",
           "range": "18",
@@ -9573,32 +9404,6 @@
         },
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Storm bolter",
           "description": "rapid fire 2",
           "range": "24",
@@ -9611,19 +9416,6 @@
           "rules": {
             "rapidFireValue": "2"
           }
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
         },
         {
           "line": 0,
@@ -9649,19 +9441,6 @@
           "S": 12,
           "AP": -3,
           "D": "D6+1",
-          "rules": {}
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
           "rules": {}
         },
         {
@@ -10102,19 +9881,6 @@
           "rules": {
             "rapidFireValue": "3"
           }
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
         },
         {
           "line": 0,
@@ -10586,7 +10352,7 @@
         "2 Shock Trooper Sergeants and 18 Shock Troopers"
       ],
       "modelCountMin": 10,
-      "modelCountMax": 10,
+      "modelCountMax": 20,
       "defaultWeaponNames": [
         {
           "name": "laspistol",
@@ -10816,7 +10582,7 @@
         "2 Jungle Fighter Sergeants and 18 Jungle Fighters"
       ],
       "modelCountMin": 10,
-      "modelCountMax": 10,
+      "modelCountMax": 20,
       "defaultWeaponNames": [
         {
           "name": "laspistol",
@@ -10978,45 +10744,6 @@
             "isHazardous": true,
             "rapidFireValue": "1"
           }
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
         },
         {
           "line": 0,
@@ -11246,7 +10973,7 @@
         "2 Death Korps Watchmasters and 18 Death Korps Troopers"
       ],
       "modelCountMin": 10,
-      "modelCountMax": 10,
+      "modelCountMax": 20,
       "defaultWeaponNames": [
         {
           "name": "laspistol",
@@ -12021,21 +11748,7 @@
           "baseSize": "Use model"
         }
       ],
-      "weapons": [
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        }
-      ],
+      "weapons": [],
       "abilities": [
         {
           "id": "emplacement-platform",
@@ -15664,19 +15377,6 @@
         },
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "3",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Close combat weapon",
           "description": "",
           "range": "Melee",
@@ -15712,19 +15412,6 @@
           "S": 3,
           "AP": 0,
           "D": "1",
-          "rules": {}
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "3",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
           "rules": {}
         },
         {
@@ -15994,19 +15681,6 @@
         },
         {
           "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        },
-        {
-          "line": 0,
           "name": "Chainsword",
           "description": "",
           "range": "Melee",
@@ -16071,19 +15745,6 @@
           "rules": {
             "isPistol": true
           }
-        },
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
         },
         {
           "line": 0,
@@ -20065,21 +19726,7 @@
           "baseSize": "Use model"
         }
       ],
-      "weapons": [
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        }
-      ],
+      "weapons": [],
       "abilities": [
         {
           "id": "deadly-demise-1",

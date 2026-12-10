@@ -69,6 +69,8 @@ function WeaponSpecialBadges({ weapon }: { weapon: Weapon }) {
   const badges: React.ReactNode[] = []
 
   if (weapon.isPistol) badges.push(<RuleBadge key="pistol" label="Pistol" />)
+  if (weapon.isCloseQuarters) badges.push(<RuleBadge key="cq" label="Close-Quarters" />)
+  if (weapon.cleaveValue > 0) badges.push(<RuleBadge key="cleave" label={`Cleave ${weapon.cleaveValue}`} ruleKey="cleave" />)
   if (weapon.isAssault) badges.push(<RuleBadge key="assault" label="Assault" />)
   if (weapon.rapidFireValue) badges.push(<RuleBadge key="rf" label={`Rapid Fire ${weapon.rapidFireValue}`} ruleKey="rapid fire" />)
   if (weapon.isHeavy) badges.push(<RuleBadge key="heavy" label="Heavy" />)
@@ -116,7 +118,7 @@ function WeaponsTable({ weapons, title }: { weapons: Weapon[]; title: string }) 
       <div className="divide-y divide-rim-bright">
         {weapons.map((w, i) => (
           <div
-            key={w.line}
+            key={`${w.line}:${w.name}:${w.range}`}
             className={`px-3 py-2 ${i % 2 === 0 ? 'bg-surface-2' : 'bg-surface-3/50'}`}
           >
             <p className="font-display uppercase tracking-wide text-[11px] text-parchment mb-1.5">{w.name}</p>

@@ -135,8 +135,8 @@
         {
           "line": 1,
           "name": "Corvus Blackstar",
-          "M": "20+\"",
-          "T": 11,
+          "M": "14\"",
+          "T": 10,
           "Sv": "3+",
           "invSv": "-",
           "W": 14,
@@ -149,10 +149,10 @@
         {
           "line": 1,
           "name": "Blackstar rocket launcher",
-          "description": "blast",
+          "description": "blast 1",
           "range": "30",
           "type": "Ranged",
-          "A": "D6+1",
+          "A": "4",
           "bsWs": "3",
           "S": 5,
           "AP": 0,
@@ -193,17 +193,17 @@
         {
           "line": 4,
           "name": "Twin assault cannon",
-          "description": "devastating wounds, twin-linked",
+          "description": "twin-linked, sustained hits 1",
           "range": "24",
           "type": "Ranged",
           "A": "6",
           "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -2,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true,
-            "isTwinLinked": true
+            "isTwinLinked": true,
+            "sustainedHitsValue": 1
           }
         },
         {
@@ -216,7 +216,7 @@
           "bsWs": "3",
           "S": 12,
           "AP": -3,
-          "D": "D6+1",
+          "D": "D3+3",
           "rules": {
             "isTwinLinked": true
           }
@@ -532,16 +532,16 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -552,7 +552,7 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 5,
+          "S": 6,
           "AP": -2,
           "D": "3",
           "rules": {
@@ -612,16 +612,26 @@
         {
           "line": 6,
           "name": "Instigator bolt carbine",
-          "description": "heavy",
+          "description": "lethal hits: non-monster/vehicle, precision, rapid fire 2",
           "range": "24",
           "type": "Ranged",
-          "A": "1",
-          "bsWs": "3",
-          "S": 4,
+          "A": "2",
+          "bsWs": "2",
+          "S": 5,
           "AP": -2,
           "D": "2",
           "rules": {
-            "isHeavy": true
+            "isLethalHits": true,
+            "isPrecision": true,
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -632,9 +642,9 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 9,
+          "S": 10,
           "AP": -3,
-          "D": "D6",
+          "D": "D3+3",
           "rules": {
             "isHeavy": true
           }
@@ -642,16 +652,16 @@
         {
           "line": 8,
           "name": "Special-issue bolt pistol",
-          "description": "pistol, precision",
+          "description": "close-quarters, precision",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true,
+            "isCloseQuarters": true,
             "isPrecision": true
           }
         },
@@ -676,7 +686,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
@@ -691,7 +701,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
@@ -775,8 +785,8 @@
         "0‑4 Kill Team Infiltrators with Deathwatch occulus bolt carbines",
         "0‑4 Kill Team Infiltrators with combat knives"
       ],
-      "modelCountMin": 34,
-      "modelCountMax": 34,
+      "modelCountMin": 10,
+      "modelCountMax": 10,
       "defaultWeaponNames": [
         {
           "name": "bolt pistol",
@@ -989,7 +999,11 @@
         "limb-from-limb",
         "unforgiven-fury",
         "strike-from-the-shadows",
-        "strike-now-for-glory"
+        "strike-now-for-glory",
+        "kraken-rounds-deathwatch-support",
+        "dragonfire-rounds-deathwatch-support",
+        "hellfire-rounds-deathwatch-support",
+        "blackstar-extraction"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -1156,32 +1170,31 @@
         {
           "line": 2,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 3,
           "name": "Castellan launcher",
-          "description": "blast, indirect fire",
-          "range": "36",
+          "description": "heavy",
+          "range": "24",
           "type": "Ranged",
-          "A": "D3",
+          "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isBlast": true,
-            "isIndirectFire": true
+            "isHeavy": true
           }
         },
         {
@@ -1204,55 +1217,54 @@
         {
           "line": 5,
           "name": "Hand flamer",
-          "description": "ignores cover, pistol, torrent",
-          "range": "12",
+          "description": "close-quarters, torrent",
+          "range": "9",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
-          "S": 3,
+          "S": 4,
           "AP": 0,
           "D": "1",
           "rules": {
-            "isTorrent": true,
-            "isIgnoresCover": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isTorrent": true
           }
         },
         {
           "line": 6,
           "name": "Heavy bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 7,
           "name": "Plasma incinerator – standard",
-          "description": "assault, heavy",
+          "description": "rapid fire 1, assault",
           "range": "24",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
           "S": 7,
           "AP": -2,
-          "D": "1",
+          "D": "2",
           "rules": {
-            "isHeavy": true,
+            "rapidFireValue": "1",
             "isAssault": true
           }
         },
         {
           "line": 8,
           "name": "Plasma incinerator – supercharge",
-          "description": "assault, hazardous, heavy",
+          "description": "hazardous, rapid fire 1, assault",
           "range": "24",
           "type": "Ranged",
           "A": "2",
@@ -1261,15 +1273,15 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHeavy": true,
             "isHazardous": true,
+            "rapidFireValue": "1",
             "isAssault": true
           }
         },
         {
           "line": 9,
           "name": "Plasma pistol - standard",
-          "description": "PISTOL",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -1278,13 +1290,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 9,
           "name": "Plasma pistol - supercharge",
-          "description": "HAZARDOUS, PISTOL",
+          "description": "hazardous, close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -1294,35 +1306,35 @@
           "D": "2",
           "rules": {
             "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 10,
           "name": "Pyreblaster",
-          "description": "ignores cover, torrent",
+          "description": "torrent, blast 1",
           "range": "12",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
           "S": 5,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isTorrent": true,
-            "isIgnoresCover": true
+            "isBlast": true
           }
         },
         {
           "line": 11,
           "name": "Superfrag rocket launcher",
-          "description": "blast, heavy",
+          "description": "blast 1, heavy",
           "range": "48",
           "type": "Ranged",
-          "A": "D6+1",
-          "bsWs": "4",
+          "A": "4",
+          "bsWs": "3",
           "S": 5,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isBlast": true,
@@ -1336,10 +1348,10 @@
           "range": "48",
           "type": "Ranged",
           "A": "1",
-          "bsWs": "4",
+          "bsWs": "3",
           "S": 10,
           "AP": -2,
-          "D": "D6+1",
+          "D": "D3+3",
           "rules": {
             "isHeavy": true
           }
@@ -1347,15 +1359,16 @@
         {
           "line": 13,
           "name": "Vengor launcher",
-          "description": "blast, indirect fire",
+          "description": "heavy, blast 1, indirect fire",
           "range": "48",
           "type": "Ranged",
-          "A": "D6",
-          "bsWs": "2",
+          "A": "4",
+          "bsWs": "3",
           "S": 7,
           "AP": -1,
           "D": "2",
           "rules": {
+            "isHeavy": true,
             "isBlast": true,
             "isIndirectFire": true
           }
@@ -1422,7 +1435,7 @@
           "bsWs": "4",
           "S": 8,
           "AP": -2,
-          "D": "2",
+          "D": "3",
           "rules": {
             "isDevastatingWounds": true
           }
@@ -1474,8 +1487,8 @@
         "0‑4 Kill Team Intercessors with pyreblasters",
         "0‑2 Kill Team Intercessors with superfrag rocket launchers"
       ],
-      "modelCountMin": 19,
-      "modelCountMax": 34,
+      "modelCountMin": 10,
+      "modelCountMax": 10,
       "defaultWeaponNames": [
         {
           "name": "bolt pistol",
@@ -1700,7 +1713,11 @@
         "rapid-gunnery",
         "honour-the-chapter",
         "armour-of-contempt-space-marines-21",
-        "crusading-conquerors"
+        "crusading-conquerors",
+        "kraken-rounds-deathwatch-support",
+        "dragonfire-rounds-deathwatch-support",
+        "hellfire-rounds-deathwatch-support",
+        "blackstar-extraction"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -1871,7 +1888,7 @@
           "line": 1,
           "name": "Indomitor Kill Team",
           "M": "5\"",
-          "T": 7,
+          "T": 6,
           "Sv": "3+",
           "invSv": "-",
           "W": 3,
@@ -1884,31 +1901,32 @@
         {
           "line": 1,
           "name": "Auto boltstorm gauntlets",
-          "description": "twin-linked",
+          "description": "close-quarters, twin-linked",
           "range": "18",
           "type": "Ranged",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
+            "isCloseQuarters": true,
             "isTwinLinked": true
           }
         },
         {
           "line": 2,
           "name": "Bolt pistol",
-          "description": "PISTOL",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -1949,13 +1967,13 @@
         {
           "line": 5,
           "name": "Fragstorm grenade launcher",
-          "description": "blast",
+          "description": "blast 1",
           "range": "18",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "3",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isBlast": true
@@ -1964,33 +1982,32 @@
         {
           "line": 6,
           "name": "Flamestorm gauntlets",
-          "description": "ignores cover, torrent, twin-linked",
+          "description": "blast 2, torrent, twin-linked",
           "range": "12",
           "type": "Ranged",
-          "A": "D6+1",
+          "A": "3",
           "bsWs": "N/A",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
+            "isBlast": true,
             "isTorrent": true,
-            "isTwinLinked": true,
-            "isIgnoresCover": true
+            "isTwinLinked": true
           }
         },
         {
           "line": 7,
           "name": "Melta rifle",
-          "description": "heavy, melta 2",
+          "description": "melta 2",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+2",
           "rules": {
-            "isHeavy": true,
             "isMelta": true,
             "meltaValue": 2
           }
@@ -1998,18 +2015,17 @@
         {
           "line": 8,
           "name": "Multi-melta",
-          "description": "heavy, melta 2",
+          "description": "melta 3",
           "range": "18",
           "type": "Ranged",
           "A": "2",
-          "bsWs": "4",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "bsWs": "3",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+2",
           "rules": {
-            "isHeavy": true,
             "isMelta": true,
-            "meltaValue": 2
+            "meltaValue": 3
           }
         },
         {
@@ -2084,8 +2100,8 @@
         "0‑3 Kill Team Heavy Intercessors with power fists",
         "0‑3 Kill Team Heavy Intercessors with melta rifles"
       ],
-      "modelCountMin": 29,
-      "modelCountMax": 29,
+      "modelCountMin": 10,
+      "modelCountMax": 10,
       "defaultWeaponNames": [
         {
           "name": "bolt pistol",
@@ -2286,7 +2302,11 @@
         "kraken-rounds-space-marines",
         "focused-fury",
         "armour-of-contempt-space-marines-11",
-        "armour-of-contempt-space-marines-2"
+        "armour-of-contempt-space-marines-2",
+        "kraken-rounds-deathwatch-support",
+        "dragonfire-rounds-deathwatch-support",
+        "hellfire-rounds-deathwatch-support",
+        "blackstar-extraction"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -2407,15 +2427,17 @@
         {
           "line": 1,
           "name": "Boltgun",
-          "description": "",
+          "description": "rapid fire 1",
           "range": "24",
           "type": "Ranged",
-          "A": "2",
+          "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
-          "rules": {}
+          "rules": {
+            "rapidFireValue": "1"
+          }
         },
         {
           "line": 2,
@@ -2443,12 +2465,12 @@
           "line": 3,
           "name": "Deathwatch shotgun",
           "description": "assault",
-          "range": "24",
+          "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "2",
           "rules": {
             "isAssault": true
@@ -2457,19 +2479,19 @@
         {
           "line": 4,
           "name": "Frag cannon",
-          "description": "blast, heavy, rapid fire d3",
+          "description": "heavy, lethal hits, rapid fire 1, blast 1",
           "range": "18",
           "type": "Ranged",
           "A": "2",
-          "bsWs": "4",
+          "bsWs": "3",
           "S": 7,
           "AP": -2,
           "D": "2",
           "rules": {
-            "isBlast": true,
             "isHeavy": true,
+            "isLethalHits": true,
             "rapidFireValue": "1",
-            "isLethalHits": true
+            "isBlast": true
           }
         },
         {
@@ -2512,7 +2534,7 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "2",
           "rules": {
@@ -2863,7 +2885,11 @@
         "red-rampage",
         "hail-of-vengeance",
         "relics-of-the-dark-age",
-        "unbridled-ardour"
+        "unbridled-ardour",
+        "kraken-rounds-deathwatch-support",
+        "dragonfire-rounds-deathwatch-support",
+        "hellfire-rounds-deathwatch-support",
+        "blackstar-extraction"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -3281,7 +3307,8 @@
         "beacon-angelis-black-spear-task-force",
         "osseous-key-black-spear-task-force",
         "the-thief-of-secrets",
-        "the-tome-of-ectoclades-black-spear-task-force"
+        "the-tome-of-ectoclades-black-spear-task-force",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "storm-swift-onslaught",
@@ -3678,28 +3705,28 @@
         {
           "line": 1,
           "name": "Assault cannon",
-          "description": "devastating wounds",
+          "description": "sustained hits 1",
           "range": "24",
           "type": "Ranged",
           "A": "6",
           "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -2,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "sustainedHitsValue": 1
           }
         },
         {
           "line": 2,
           "name": "Cyclone missile launcher – frag",
-          "description": "blast",
+          "description": "blast 2",
           "range": "36",
           "type": "Ranged",
-          "A": "2D6",
+          "A": "8",
           "bsWs": "3",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isBlast": true
@@ -3713,38 +3740,38 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
+          "S": 10,
           "AP": -2,
-          "D": "D6",
+          "D": "D3+3",
           "rules": {}
         },
         {
           "line": 4,
           "name": "Heavy flamer",
-          "description": "ignores cover, torrent",
+          "description": "torrent, blast 2",
           "range": "12",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
           "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
             "isTorrent": true,
-            "isIgnoresCover": true
+            "isBlast": true
           }
         },
         {
           "line": 5,
           "name": "Plasma cannon – standard",
-          "description": "blast",
+          "description": "blast 1",
           "range": "36",
           "type": "Ranged",
-          "A": "D3",
+          "A": "3",
           "bsWs": "3",
-          "S": 7,
+          "S": 9,
           "AP": -2,
-          "D": "1",
+          "D": "2",
           "rules": {
             "isBlast": true
           }
@@ -3752,17 +3779,17 @@
         {
           "line": 6,
           "name": "Plasma cannon – supercharge",
-          "description": "blast, hazardous",
+          "description": "hazardous, blast 1",
           "range": "36",
           "type": "Ranged",
-          "A": "D3",
+          "A": "3",
           "bsWs": "3",
-          "S": 8,
+          "S": 10,
           "AP": -3,
-          "D": "2",
+          "D": "3",
           "rules": {
-            "isBlast": true,
-            "isHazardous": true
+            "isHazardous": true,
+            "isBlast": true
           }
         },
         {
@@ -3773,8 +3800,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -3819,7 +3846,7 @@
           "description": "",
           "range": "Melee",
           "type": "Melee",
-          "A": "4",
+          "A": "5",
           "bsWs": "3",
           "S": 5,
           "AP": -2,
@@ -3833,10 +3860,10 @@
           "range": "Melee",
           "type": "Melee",
           "A": "3",
-          "bsWs": "4",
+          "bsWs": "3",
           "S": 8,
           "AP": -2,
-          "D": "2",
+          "D": "3",
           "rules": {
             "isDevastatingWounds": true
           }
@@ -3847,7 +3874,7 @@
           "description": "twin-linked",
           "range": "Melee",
           "type": "Melee",
-          "A": "5",
+          "A": "6",
           "bsWs": "3",
           "S": 5,
           "AP": -2,
@@ -4124,7 +4151,11 @@
         "ruthless-butchery",
         "exemplary-vigilance",
         "thunderous-pursuit",
-        "hunters-instincts"
+        "hunters-instincts",
+        "kraken-rounds-deathwatch-support",
+        "dragonfire-rounds-deathwatch-support",
+        "hellfire-rounds-deathwatch-support",
+        "blackstar-extraction"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -4197,7 +4228,7 @@
           "line": 2,
           "name": "KILL TEAM HEAVY INTERCESSORS WITH JUMP PACKS",
           "M": "10\"",
-          "T": 7,
+          "T": 6,
           "Sv": "3+",
           "invSv": "-",
           "W": 3,
@@ -4210,7 +4241,7 @@
         {
           "line": 1,
           "name": "Assault bolters",
-          "description": "assault, pistol, sustained hits 2, twin-linked",
+          "description": "assault, twin-linked, sustained hits 2, close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "3",
@@ -4219,48 +4250,47 @@
           "AP": -1,
           "D": "2",
           "rules": {
+            "isAssault": true,
             "isTwinLinked": true,
             "sustainedHitsValue": 2,
-            "isAssault": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Hand flamer",
-          "description": "ignores cover, pistol, torrent",
-          "range": "12",
+          "description": "torrent, close-quarters",
+          "range": "9",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
-          "S": 3,
+          "S": 4,
           "AP": 0,
           "D": "1",
           "rules": {
             "isTorrent": true,
-            "isIgnoresCover": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 3,
           "name": "Heavy bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 4,
           "name": "Plasma exterminators – standard",
-          "description": "assault, pistol, twin-linked",
+          "description": "twin-linked, assault, close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "2",
@@ -4271,13 +4301,13 @@
           "rules": {
             "isTwinLinked": true,
             "isAssault": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 5,
           "name": "Plasma exterminators – supercharge",
-          "description": "assault, hazardous, pistol, twin-linked",
+          "description": "close-quarters, assault, hazardous, twin-linked",
           "range": "18",
           "type": "Ranged",
           "A": "2",
@@ -4286,16 +4316,16 @@
           "AP": -3,
           "D": "3",
           "rules": {
-            "isTwinLinked": true,
-            "isHazardous": true,
+            "isCloseQuarters": true,
             "isAssault": true,
-            "isPistol": true
+            "isHazardous": true,
+            "isTwinLinked": true
           }
         },
         {
           "line": 6,
           "name": "Plasma pistol - standard",
-          "description": "PISTOL",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4304,13 +4334,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 6,
           "name": "Plasma pistol - supercharge",
-          "description": "HAZARDOUS, PISTOL",
+          "description": "close-quarters, hazardous",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4319,8 +4349,8 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isHazardous": true
           }
         },
         {
@@ -4426,8 +4456,8 @@
         "2‑9 Kill Team Intercessors with Jump Packs",
         "0‑5 Kill Team Heavy Intercessors with Jump Packs"
       ],
-      "modelCountMin": 27,
-      "modelCountMax": 27,
+      "modelCountMin": 10,
+      "modelCountMax": 10,
       "defaultWeaponNames": [
         {
           "name": "heavy bolt pistol",
@@ -4629,7 +4659,11 @@
         "armour-of-contempt-space-marines-23",
         "unforgiven-fury",
         "hellfire-rounds-space-marines",
-        "armour-of-contempt-space-marines-8"
+        "armour-of-contempt-space-marines-8",
+        "kraken-rounds-deathwatch-support",
+        "dragonfire-rounds-deathwatch-support",
+        "hellfire-rounds-deathwatch-support",
+        "blackstar-extraction"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -4742,7 +4776,7 @@
           "line": 2,
           "name": "GRAVIS VETERAN",
           "M": "5\"",
-          "T": 7,
+          "T": 6,
           "Sv": "3+",
           "invSv": "-",
           "W": 3,
@@ -4783,17 +4817,16 @@
         {
           "line": 2,
           "name": "Bolt pistol",
-          "description": "pistol, lethal hits",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isLethalHits": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -4815,7 +4848,7 @@
         {
           "line": 4,
           "name": "Frag cannon",
-          "description": "blast, heavy, lethal hits, rapid fire d3",
+          "description": "lethal hits, blast 1, heavy, rapid fire 1",
           "range": "18",
           "type": "Ranged",
           "A": "2",
@@ -4824,8 +4857,8 @@
           "AP": -2,
           "D": "2",
           "rules": {
-            "isBlast": true,
             "isLethalHits": true,
+            "isBlast": true,
             "isHeavy": true,
             "rapidFireValue": "1"
           }
@@ -4881,23 +4914,23 @@
         {
           "line": 7,
           "name": "Plasma incinerator – standard",
-          "description": "assault, heavy",
+          "description": "assault, rapid fire 1",
           "range": "24",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
           "S": 7,
           "AP": -2,
-          "D": "1",
+          "D": "2",
           "rules": {
-            "isHeavy": true,
-            "isAssault": true
+            "isAssault": true,
+            "rapidFireValue": "1"
           }
         },
         {
           "line": 8,
           "name": "Plasma incinerator – supercharge",
-          "description": "assault, hazardous, heavy",
+          "description": "hazardous, rapid fire 1, assault",
           "range": "24",
           "type": "Ranged",
           "A": "2",
@@ -4906,15 +4939,15 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHeavy": true,
             "isHazardous": true,
+            "rapidFireValue": "1",
             "isAssault": true
           }
         },
         {
           "line": 9,
           "name": "Plasma pistol - standard",
-          "description": "PISTOL",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4923,13 +4956,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 9,
           "name": "Plasma pistol - supercharge",
-          "description": "HAZARDOUS, PISTOL",
+          "description": "close-quarters, hazardous",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4938,25 +4971,25 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isHazardous": true
           }
         },
         {
           "line": 10,
           "name": "Special-issue bolt pistol",
-          "description": "pistol, precision, lethal hits",
+          "description": "close-quarters, precision, lethal hits",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isLethalHits": true,
-            "isPistol": true,
-            "isPrecision": true
+            "isCloseQuarters": true,
+            "isPrecision": true,
+            "isLethalHits": true
           }
         },
         {
@@ -5118,7 +5151,7 @@
         "7 Deathwatch Veterans"
       ],
       "modelCountMin": 5,
-      "modelCountMax": 5,
+      "modelCountMax": 10,
       "defaultWeaponNames": [
         {
           "name": "plasma pistol",
@@ -5340,7 +5373,11 @@
         "thunderous-pursuit",
         "unforgiven-fury",
         "armour-of-contempt-space-marines-15",
-        "adaptive-strategy"
+        "adaptive-strategy",
+        "kraken-rounds-deathwatch-support",
+        "dragonfire-rounds-deathwatch-support",
+        "hellfire-rounds-deathwatch-support",
+        "blackstar-extraction"
       ],
       "enhancementIds": [
         "calibanite-armaments"

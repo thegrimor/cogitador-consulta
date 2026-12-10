@@ -378,6 +378,8 @@ export interface UnitSlot {
   role: string
   min: number
   max: number
+  /** Only for a unit listed at two sizes: this role's max in the first of them. */
+  firstMax?: number
 }
 
 export type WeaponOptionScope = 'role' | 'fixed_count' | 'scaling' | 'all_models' | 'unparsed'

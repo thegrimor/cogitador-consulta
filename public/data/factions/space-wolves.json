@@ -40,6 +40,46 @@
           "description": "Melee attacks made by friendly BLOOD CLAWS, THUNDERWOLF CAVALRY and WULFEN units have the [LETHAL HITS] ability against CHARACTER, MONSTER and VEHICLE units."
         }
       ]
+    },
+    {
+      "id": "saga-of-the-great-wolf",
+      "name": "Saga of the Great Wolf",
+      "disposition": "TAKE AND HOLD",
+      "dp": 2,
+      "chapters": [
+        "Space Wolves"
+      ],
+      "abilities": [
+        {
+          "id": "master-of-wolves",
+          "name": "Master of Wolves",
+          "description": "Friendly ADEPTUS ASTARTES units (excluding MONSTER and VEHICLE units) gain a bonus based on the active Combat Doctrine.<br><br><b>Encircling Jaws:</b> while the Assault Doctrine is active, add 1 to Advance and Charge rolls.<br><b>Hunter’s Eye:</b> while the Devastator Doctrine is active, ranged attacks can re-roll Hit rolls of 1.<br><b>Ferocious Strike:</b> while the Tactical Doctrine is active, attacks that target an enemy unit within 9\" have [SUSTAINED HITS 1].",
+          "options": [
+            {
+              "name": "Hunter's Eye (Doctrina Devastadora)",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "rerollHitsOf1": true
+                }
+              }
+            },
+            {
+              "name": "Ferocious Strike (Doctrina Táctica, a 9\")",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "howling-onslaught",
+          "name": "Howling Onslaught",
+          "description": "LOGAN GRIMNAR only. Once per battle, in your Command phase, you can use this ability: until the start of your next Command phase, friendly ADEPTUS ASTARTES MONSTER and VEHICLE units also benefit from Master of Wolves."
+        }
+      ]
     }
   ],
   "stratagems": [
@@ -102,6 +142,74 @@
       "phase": "Fight phase",
       "description": "WHEN: The Fight phase, when a friendly BLOOD CLAWS, THUNDERWOLF CAVALRY or WULFEN unit is selected to fight. EFFECT: That unit's melee attacks have the [LANCE] ability until the end of the phase.",
       "detachmentId": "saga-of-the-beastslayer"
+    },
+    {
+      "id": "eye-of-the-pack",
+      "name": "EYE OF THE PACK",
+      "cpCost": 1,
+      "type": "Saga of the Great Wolf – Battle Tactic Stratagem",
+      "turn": "Your turn",
+      "phase": "Shooting or Fight phase",
+      "description": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack. EFFECT: That unit's attacks can re-roll Wound rolls of 1 and 2.",
+      "detachmentId": "saga-of-the-great-wolf"
+    },
+    {
+      "id": "wolf-totems-saga-of-the-great-wolf",
+      "name": "WOLF TOTEMS",
+      "cpCost": 1,
+      "type": "Saga of the Great Wolf – Battle Tactic Stratagem",
+      "turn": "Either player's turn",
+      "phase": "Any phase",
+      "description": "WHEN: Any phase, when a friendly ADEPTUS ASTARTES INFANTRY or MOUNTED unit suffers a mortal wound. EFFECT: That unit has Feel No Pain 5+ against mortal wounds.",
+      "detachmentId": "saga-of-the-great-wolf",
+      "effect": {
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "feelNoPainMortalThreshold": 5
+        }
+      }
+    },
+    {
+      "id": "fangs-of-the-pack-saga-of-the-great-wolf",
+      "name": "FANGS OF THE PACK",
+      "cpCost": 1,
+      "type": "Saga of the Great Wolf – Battle Tactic Stratagem",
+      "turn": "Your turn",
+      "phase": "Fight phase",
+      "description": "WHEN: The Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY or MOUNTED unit is selected to fight. EFFECT: That unit's melee attacks have [PRECISION].",
+      "detachmentId": "saga-of-the-great-wolf"
+    },
+    {
+      "id": "fenrisian-ferocity",
+      "name": "FENRISIAN FEROCITY",
+      "cpCost": 1,
+      "type": "Saga of the Great Wolf – Battle Tactic Stratagem",
+      "turn": "Your turn",
+      "phase": "Movement phase or Charge phase",
+      "description": "WHEN: Your Movement or Charge phase, when a friendly ADEPTUS ASTARTES MOUNTED or WALKER unit is selected to move or declares a charge. EFFECT: That unit has MOBILE.",
+      "detachmentId": "saga-of-the-great-wolf"
+    },
+    {
+      "id": "grimnars-command",
+      "name": "GRIMNAR'S COMMAND",
+      "cpCost": 1,
+      "type": "Saga of the Great Wolf – Strategic Ploy Stratagem",
+      "turn": "Your turn",
+      "phase": "Command phase",
+      "description": "WHEN: Your Command phase. TARGET: One friendly ADEPTUS ASTARTES unit (excluding MONSTER and VEHICLE units). EFFECT: Select one Combat Doctrine. It is active for that unit until the start of your next Command phase.",
+      "detachmentId": "saga-of-the-great-wolf"
+    },
+    {
+      "id": "battle-instincts",
+      "name": "BATTLE INSTINCTS",
+      "cpCost": 1,
+      "type": "Saga of the Great Wolf – Battle Tactic Stratagem",
+      "turn": "Opponent's turn",
+      "phase": "Opponent's Shooting phase",
+      "description": "WHEN: Your opponent's Shooting phase, when an enemy unit that targeted a friendly unengaged ADEPTUS ASTARTES INFANTRY or MOUNTED unit has shot. EFFECT: Your unit can make a Normal move of up to D3+3\".",
+      "detachmentId": "saga-of-the-great-wolf"
     }
   ],
   "enhancements": [
@@ -132,6 +240,34 @@
       "cost": 25,
       "description": "ADEPTUS ASTARTES model only. This model has the WULFEN keyword and +2\" to its Move characteristic; it can be attached to WULFEN units (with or without Storm Shields).",
       "detachmentId": "saga-of-the-beastslayer"
+    },
+    {
+      "id": "chariots-of-the-storm",
+      "name": "Chariots of the Storm",
+      "cost": 25,
+      "description": "ADEPTUS ASTARTES model only. When both players have deployed their armies, you can redeploy up to 3 friendly ADEPTUS ASTARTES units, including into Strategic Reserves, regardless of how many units are already there.",
+      "detachmentId": "saga-of-the-great-wolf"
+    },
+    {
+      "id": "grimnars-mark",
+      "name": "Grimnar's Mark",
+      "cost": 15,
+      "description": "ADEPTUS ASTARTES TERMINATOR CAPTAIN model only. Once per battle round, per army, you can target this unit with the Rapid Ingress or Heroic Intervention Stratagem regardless of any other use of it this phase. That use costs 1CP less and does not prevent other uses of it on other units this phase.",
+      "detachmentId": "saga-of-the-great-wolf"
+    },
+    {
+      "id": "howlmaw",
+      "name": "Howlmaw",
+      "cost": 15,
+      "description": "WOLF PRIEST model only. Once per turn, per unit, at the start of the Fight phase, you can select one enemy unit within 6\" of this model: that unit makes a Battle-shock roll with -1 to it.",
+      "detachmentId": "saga-of-the-great-wolf"
+    },
+    {
+      "id": "skjalds-foretelling",
+      "name": "Skjald's Foretelling",
+      "cost": 20,
+      "description": "WOLF GUARD BATTLE LEADER model only. This unit's melee attacks have [LANCE].",
+      "detachmentId": "saga-of-the-great-wolf"
     }
   ],
   "datasheets": [
@@ -167,8 +303,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -190,7 +326,7 @@
         {
           "line": 3,
           "name": "Axe Morkai – sweep",
-          "description": "",
+          "description": "cleave 1",
           "range": "Melee",
           "type": "Melee",
           "A": "10",
@@ -469,7 +605,9 @@
         "courage-and-honour",
         "battle-instincts",
         "heroes-of-the-chapter",
-        "battle-drill-recall"
+        "battle-drill-recall",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -538,16 +676,16 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -794,7 +932,9 @@
         "armour-of-contempt-space-marines-28",
         "in-the-shadow-of-great-wings",
         "relentless-assault",
-        "onslaught-of-fire"
+        "onslaught-of-fire",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -863,7 +1003,7 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -872,7 +1012,7 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -884,7 +1024,7 @@
           "A": "D3+3",
           "bsWs": "3",
           "S": 7,
-          "AP": -2,
+          "AP": -1,
           "D": "1",
           "rules": {
             "sustainedHitsValue": 2,
@@ -900,7 +1040,7 @@
           "A": "D6+6",
           "bsWs": "3",
           "S": 7,
-          "AP": -1,
+          "AP": -2,
           "D": "1",
           "rules": {
             "sustainedHitsValue": 2,
@@ -1147,7 +1287,9 @@
         "inspiring-presence",
         "battle-drill-recall",
         "armour-of-contempt-space-marines-28",
-        "fire-discipline"
+        "fire-discipline",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1217,7 +1359,7 @@
         {
           "line": 1,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -1226,13 +1368,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "hazardous, close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -1242,13 +1384,13 @@
           "D": "2",
           "rules": {
             "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 3,
           "name": "Artificer crozius arcanum",
-          "description": "ANTI-MONSTER 4+, ANTI-VEHICLE 4+",
+          "description": "anti-monster/vehicle 4+",
           "range": "Melee",
           "type": "Melee",
           "A": "5",
@@ -1259,11 +1401,7 @@
           "rules": {
             "antiEntries": [
               {
-                "keyword": "monster",
-                "threshold": 4
-              },
-              {
-                "keyword": "vehicle",
+                "keyword": "monster/vehicle",
                 "threshold": 4
               }
             ]
@@ -1503,7 +1641,9 @@
         "ultramarian-destiny",
         "relentless-assault",
         "scions-of-guilliman",
-        "priority-strike"
+        "priority-strike",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1572,32 +1712,32 @@
         {
           "line": 1,
           "name": "Assault cannon",
-          "description": "devastating wounds",
+          "description": "sustained hits 1",
           "range": "24",
           "type": "Ranged",
           "A": "6",
           "bsWs": "2",
           "S": 6,
-          "AP": 0,
+          "AP": -2,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "sustainedHitsValue": 1
           }
         },
         {
           "line": 2,
           "name": "Heavy flamer",
-          "description": "ignores cover, torrent",
+          "description": "torrent, blast 2",
           "range": "12",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
           "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
             "isTorrent": true,
-            "isIgnoresCover": true
+            "isBlast": true
           }
         },
         {
@@ -1624,25 +1764,25 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 11,
-          "AP": -2,
+          "S": 10,
+          "AP": -3,
           "D": "5",
           "rules": {}
         },
         {
           "line": 5,
           "name": "Multi-melta",
-          "description": "melta 2",
+          "description": "melta 3",
           "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "2",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+2",
           "rules": {
             "isMelta": true,
-            "meltaValue": 2
+            "meltaValue": 3
           }
         },
         {
@@ -1785,7 +1925,6 @@
         "purgation-doctrine",
         "blind-screen",
         "chosen-prey",
-        "grimnars-command",
         "unyielding-might",
         "strike-now-for-glory",
         "exemplary-vigilance",
@@ -1831,10 +1970,8 @@
         "brute-fervour",
         "furious-dedication",
         "armour-of-contempt-space-marines-7",
-        "eye-of-the-pack",
         "litanies-of-purgation",
         "armour-of-contempt-space-marines-16",
-        "battle-instincts",
         "blessed-hull",
         "champions-guidance",
         "battle-drill-recall",
@@ -1938,22 +2075,22 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
           "S": 5,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -1962,13 +2099,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 3,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "close-quarters, hazardous",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -1977,8 +2114,8 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isHazardous": true
           }
         },
         {
@@ -2219,7 +2356,9 @@
         "into-darkness",
         "relentless-assault",
         "armour-of-contempt-space-marines-20",
-        "unbreakable-lines"
+        "unbreakable-lines",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -2302,7 +2441,7 @@
         {
           "line": 1,
           "name": "Bolt carbine",
-          "description": "rapid fire 1",
+          "description": "rapid fire 1, assault",
           "range": "24",
           "type": "Ranged",
           "A": "3",
@@ -2311,28 +2450,29 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "isAssault": true
           }
         },
         {
           "line": 2,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 3,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -2341,13 +2481,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 4,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "close-quarters, hazardous",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -2356,8 +2496,8 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isHazardous": true
           }
         },
         {
@@ -2633,7 +2773,9 @@
         "the-foe-foreseen",
         "into-darkness",
         "armour-of-contempt-space-marines-9",
-        "armour-of-contempt-space-marines-25"
+        "armour-of-contempt-space-marines-25",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -2715,7 +2857,7 @@
         {
           "line": 1,
           "name": "Helfrost pistol – dispersed",
-          "description": "pistol, torrent",
+          "description": "close-quarters, torrent",
           "range": "12",
           "type": "Ranged",
           "A": "3",
@@ -2724,14 +2866,14 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "isTorrent": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isTorrent": true
           }
         },
         {
           "line": 2,
           "name": "Helfrost pistol – focused",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -2740,7 +2882,7 @@
           "AP": -3,
           "D": "3",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -2976,7 +3118,9 @@
         "rapid-embarkation-space-marines",
         "iron-arm",
         "voice-of-devotion",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "weapons-of-the-first-legion",
@@ -3075,7 +3219,8 @@
         "fire-discipline-space-marines",
         "champion-of-the-feast",
         "forged-in-battle-space-marines",
-        "preyslayer"
+        "preyslayer",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "rapid-drop-deployment",
@@ -3130,7 +3275,7 @@
           "line": 1,
           "name": "Wulfen",
           "M": "9\"",
-          "T": 7,
+          "T": 6,
           "Sv": "4+",
           "invSv": "-",
           "W": 2,
@@ -3143,13 +3288,13 @@
         {
           "line": 1,
           "name": "Stormfrag auto-launcher",
-          "description": "assault, blast",
+          "description": "blast 1, assault",
           "range": "12",
           "type": "Ranged",
           "A": "2",
           "bsWs": "4",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isBlast": true,
@@ -3164,7 +3309,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 5,
+          "S": 6,
           "AP": -2,
           "D": "2",
           "rules": {
@@ -3401,7 +3546,9 @@
         "armour-of-contempt-space-marines-13",
         "unbreakable-lines",
         "fuelled-by-faith",
-        "crucible-of-battle"
+        "crucible-of-battle",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -3472,7 +3619,7 @@
         {
           "line": 1,
           "name": "Heavy flamer",
-          "description": "ignores cover, torrent",
+          "description": "blast 2, torrent",
           "range": "12",
           "type": "Ranged",
           "A": "3",
@@ -3481,8 +3628,8 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "isTorrent": true,
-            "isIgnoresCover": true
+            "isBlast": true,
+            "isTorrent": true
           }
         },
         {
@@ -3607,7 +3754,6 @@
         "champions-guidance",
         "fire-discipline",
         "intractable",
-        "battle-instincts",
         "rigid-discipline",
         "armour-of-contempt-space-marines-22",
         "tactical-decapitation",
@@ -3634,7 +3780,6 @@
         "hail-of-vengeance",
         "condemnatory-info-screed",
         "suppression-strafing",
-        "grimnars-command",
         "armour-of-contempt-space-marines-16",
         "armour-of-contempt-space-marines-20",
         "fight-to-the-end",
@@ -3723,7 +3868,6 @@
         "armour-of-contempt-space-marines-24",
         "heroic-resolve",
         "ancient-fury",
-        "eye-of-the-pack",
         "strike-now-for-glory",
         "armour-of-contempt-space-marines-14",
         "focused-fury",
@@ -3801,7 +3945,7 @@
         {
           "line": 1,
           "name": "Foehammer",
-          "description": "anti-monster 3+, anti-vehicle 3+, assault",
+          "description": "assault, anti-monster/vehicle 3+",
           "range": "9",
           "type": "Ranged",
           "A": "1",
@@ -3810,23 +3954,19 @@
           "AP": -2,
           "D": "3",
           "rules": {
+            "isAssault": true,
             "antiEntries": [
               {
-                "keyword": "monster",
-                "threshold": 3
-              },
-              {
-                "keyword": "vehicle",
+                "keyword": "monster/vehicle",
                 "threshold": 3
               }
-            ],
-            "isAssault": true
+            ]
           }
         },
         {
           "line": 2,
           "name": "Foehammer",
-          "description": "anti-monster 3+, anti-vehicle 3+, precision",
+          "description": "anti-monster/vehicle 3+, precision",
           "range": "Melee",
           "type": "Melee",
           "A": "5",
@@ -3837,11 +3977,7 @@
           "rules": {
             "antiEntries": [
               {
-                "keyword": "monster",
-                "threshold": 3
-              },
-              {
-                "keyword": "vehicle",
+                "keyword": "monster/vehicle",
                 "threshold": 3
               }
             ],
@@ -4088,7 +4224,9 @@
         "iron-arm",
         "inspiring-presence",
         "leonine-aggression",
-        "strength-in-unity"
+        "strength-in-unity",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4157,16 +4295,16 @@
         {
           "line": 1,
           "name": "Assault cannon",
-          "description": "devastating wounds",
+          "description": "sustained hits 1",
           "range": "24",
           "type": "Ranged",
           "A": "6",
-          "bsWs": "2",
+          "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -2,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "sustainedHitsValue": 1
           }
         },
         {
@@ -4176,9 +4314,9 @@
           "range": "24",
           "type": "Ranged",
           "A": "2",
-          "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "bsWs": "3",
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -4489,7 +4627,9 @@
         "voice-of-devotion",
         "rigid-discipline",
         "stunning-fusillade",
-        "armour-of-contempt-space-marines-9"
+        "armour-of-contempt-space-marines-9",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -4578,7 +4718,7 @@
           "line": 1,
           "name": "Thunderwolf Cavalry",
           "M": "12\"",
-          "T": 7,
+          "T": 6,
           "Sv": "3+",
           "invSv": "-",
           "W": 4,
@@ -4591,35 +4731,37 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Boltgun",
-          "description": "",
+          "description": "rapid fire 1",
           "range": "24",
           "type": "Ranged",
-          "A": "2",
+          "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
-          "rules": {}
+          "rules": {
+            "rapidFireValue": "1"
+          }
         },
         {
           "line": 3,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4628,13 +4770,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 4,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "close-quarters, hazardous",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4643,8 +4785,8 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isHazardous": true
           }
         },
         {
@@ -4729,7 +4871,7 @@
       "options": [
         {
           "button": "•",
-          "description": "Any number of models can each have their bolt pistol replaced with one of the following:<ul style=\"list-style-type:circle\"><li>1 boltgun</li><li>1 storm shield</li></ul>"
+          "description": "Any number of models can each have their bolt pistol replaced with one of the following:<ul style=\"list-style-type:circle\"><li>1 boltgun and 1 storm shield</li></ul>"
         },
         {
           "button": "•",
@@ -4782,7 +4924,6 @@
         "red-rampage",
         "armour-of-contempt-space-marines-18",
         "shock-assault",
-        "eye-of-the-pack",
         "overpowering-exaction",
         "armour-of-contempt-space-marines-19",
         "armour-of-contempt-space-marines-24",
@@ -4888,7 +5029,9 @@
         "suppression-strafing",
         "territorial-advantage",
         "armour-of-contempt-space-marines-23",
-        "armour-of-contempt-space-marines-22"
+        "armour-of-contempt-space-marines-22",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -5056,11 +5199,9 @@
         "armour-of-contempt-space-marines-25",
         "territorial-advantage",
         "armour-of-contempt-space-marines-5",
-        "eye-of-the-pack",
         "armour-of-contempt-space-marines-27",
         "immolation-protocols-space-marines",
         "furious-dedication",
-        "battle-instincts",
         "condemnatory-info-screed",
         "aggressive-onslaught",
         "intractable",
@@ -5194,7 +5335,7 @@
           "line": 1,
           "name": "Venerable Dreadnought",
           "M": "8\"",
-          "T": 10,
+          "T": 9,
           "Sv": "2+",
           "invSv": "-",
           "W": 8,
@@ -5207,7 +5348,7 @@
         {
           "line": 1,
           "name": "Assault cannon",
-          "description": "devastating wounds",
+          "description": "sustained hits 1",
           "range": "24",
           "type": "Ranged",
           "A": "6",
@@ -5222,17 +5363,17 @@
         {
           "line": 2,
           "name": "Heavy flamer",
-          "description": "ignores cover, torrent",
+          "description": "torrent, blast 2",
           "range": "12",
           "type": "Ranged",
-          "A": "D6",
-          "bsWs": "3",
+          "A": "3",
+          "bsWs": "-",
           "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
             "isTorrent": true,
-            "isIgnoresCover": true
+            "isBlast": true
           }
         },
         {
@@ -5266,7 +5407,7 @@
         {
           "line": 5,
           "name": "Multi-melta",
-          "description": "melta 2",
+          "description": "melta 3",
           "range": "18",
           "type": "Ranged",
           "A": "2",
@@ -5287,8 +5428,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -5452,7 +5593,6 @@
         "armour-of-contempt-space-marines-23",
         "hail-of-vengeance",
         "spoor-of-the-unholy",
-        "grimnars-command",
         "mobile-lethality",
         "overwhelming-onslaught",
         "adaptive-strategy",
@@ -5466,7 +5606,6 @@
         "blitzing-fusillade",
         "stalk-between-worlds",
         "armour-of-contempt-space-marines-6",
-        "battle-instincts",
         "armour-of-contempt-space-marines-20",
         "armour-of-contempt-space-marines-7",
         "armour-of-contempt-space-marines-25",
@@ -5503,7 +5642,6 @@
         "fight-to-the-end",
         "brute-fervour",
         "chosen-prey",
-        "eye-of-the-pack",
         "crusading-conquerors",
         "honour-the-chapter",
         "armour-of-contempt-space-marines-24",
@@ -5610,16 +5748,16 @@
         {
           "line": 1,
           "name": "Absolvor bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
           "S": 5,
-          "AP": -1,
+          "AP": -2,
           "D": "2",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -5855,7 +5993,9 @@
         "grimnars-command",
         "shock-onslaught",
         "mobile-lethality",
-        "adaptive-strategy"
+        "adaptive-strategy",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "weapons-of-the-first-legion",
@@ -5953,7 +6093,8 @@
         "stormseers-wisdom",
         "oathbound-exemplar",
         "scroll-of-proclamation",
-        "preyslayer"
+        "preyslayer",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "shield-of-the-imperium",
@@ -6049,7 +6190,7 @@
         {
           "line": 3,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -6058,13 +6199,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 4,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "hazardous, close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -6074,7 +6215,7 @@
           "D": "2",
           "rules": {
             "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -6085,7 +6226,7 @@
           "type": "Melee",
           "A": "7",
           "bsWs": "2",
-          "S": 5,
+          "S": 6,
           "AP": -2,
           "D": "2",
           "rules": {}
@@ -6100,7 +6241,7 @@
           "bsWs": "3",
           "S": 8,
           "AP": -2,
-          "D": "2",
+          "D": "3",
           "rules": {
             "isDevastatingWounds": true
           }
@@ -6341,7 +6482,9 @@
         "mobile-lethality",
         "countercharge",
         "thunderous-pursuit",
-        "reclaim-our-honour"
+        "reclaim-our-honour",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "seals-of-reconquest",
@@ -6440,7 +6583,8 @@
         "scroll-of-proclamation",
         "laurels-of-thunder",
         "eye-of-the-hunter",
-        "preyslayer"
+        "preyslayer",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "dutiful-tenacity",
@@ -6520,16 +6664,16 @@
         {
           "line": 1,
           "name": "Heavy bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -6840,7 +6984,9 @@
         "overpowering-exaction",
         "hearts-hardened-to-duty",
         "fight-to-the-end",
-        "mercy-is-weakness"
+        "mercy-is-weakness",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -6933,7 +7079,7 @@
           "line": 1,
           "name": "Wulfen",
           "M": "9\"",
-          "T": 7,
+          "T": 6,
           "Sv": "4+",
           "invSv": "4",
           "W": 2,
@@ -6946,23 +7092,23 @@
         {
           "line": 1,
           "name": "Stormfrag auto-launcher",
-          "description": "assault, blast",
+          "description": "assault, blast 1",
           "range": "12",
           "type": "Ranged",
           "A": "2",
           "bsWs": "4",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isBlast": true,
-            "isAssault": true
+            "isAssault": true,
+            "isBlast": true
           }
         },
         {
           "line": 2,
           "name": "Thunder hammer",
-          "description": "anti-monster 3+,anti-vehicle 3+",
+          "description": "devastating wounds",
           "range": "Melee",
           "type": "Melee",
           "A": "2",
@@ -6971,33 +7117,22 @@
           "AP": -2,
           "D": "3",
           "rules": {
-            "antiEntries": [],
             "isDevastatingWounds": true
           }
         },
         {
           "line": 99,
           "name": "Thunder hammer – hunter",
-          "description": "anti-monster, anti-vehicle",
+          "description": "devastating wounds",
           "range": "Melee",
           "type": "Melee",
           "A": "3",
-          "bsWs": "2",
-          "S": 8,
+          "bsWs": "3",
+          "S": 10,
           "AP": -3,
           "D": "3",
           "rules": {
-            "isDevastatingWounds": true,
-            "antiEntries": [
-              {
-                "keyword": "monster",
-                "threshold": 2
-              },
-              {
-                "keyword": "vehicle",
-                "threshold": 2
-              }
-            ]
+            "isDevastatingWounds": true
           }
         }
       ],
@@ -7224,7 +7359,9 @@
         "limb-from-limb",
         "crucible-of-battle",
         "tactical-mastery",
-        "crusading-conquerors"
+        "crusading-conquerors",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -7282,7 +7419,7 @@
           "line": 1,
           "name": "Wulfen Dreadnought",
           "M": "9\"",
-          "T": 10,
+          "T": 9,
           "Sv": "2+",
           "invSv": "-",
           "W": 8,
@@ -7295,17 +7432,17 @@
         {
           "line": 1,
           "name": "Heavy flamer",
-          "description": "ignores cover, torrent",
+          "description": "blast 2, torrent",
           "range": "12",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
           "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isTorrent": true,
-            "isIgnoresCover": true
+            "isBlast": true,
+            "isTorrent": true
           }
         },
         {
@@ -7316,8 +7453,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -7491,16 +7628,13 @@
         "power-of-the-machine-spirit",
         "tactical-decapitation",
         "onslaught-of-fire",
-        "eye-of-the-pack",
         "ultramarian-destiny",
         "blessed-hull",
         "marked-for-destruction",
         "shock-onslaught",
         "courage-and-honour",
-        "grimnars-command",
         "codex-discipline",
         "armour-of-contempt-space-marines-3",
-        "battle-instincts",
         "cogitated-ferocity",
         "light-of-vengeance",
         "leonine-aggression",
@@ -7670,31 +7804,40 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Instigator bolt carbine",
-          "description": "precision",
+          "description": "precision, lethal hits: non-monster/vehicle",
           "range": "24",
           "type": "Ranged",
-          "A": "1",
+          "A": "2",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -2,
           "D": "2",
           "rules": {
-            "isPrecision": true
+            "isPrecision": true,
+            "isLethalHits": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -7731,7 +7874,7 @@
         {
           "line": 5,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -7740,13 +7883,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 6,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "hazardous, close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -7756,16 +7899,16 @@
           "D": "2",
           "rules": {
             "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 7,
           "name": "Thunderclap",
-          "description": "blast, psychic",
+          "description": "blast 1, psychic",
           "range": "12",
           "type": "Ranged",
-          "A": "D3",
+          "A": "2",
           "bsWs": "3",
           "S": 5,
           "AP": -1,
@@ -7811,7 +7954,7 @@
           "bsWs": "3",
           "S": 6,
           "AP": -1,
-          "D": "D3",
+          "D": "2",
           "rules": {
             "isPsychic": true
           }
@@ -7889,7 +8032,7 @@
         "2 Hunting Wolves"
       ],
       "modelCountMin": 6,
-      "modelCountMax": 6,
+      "modelCountMax": 12,
       "defaultWeaponNames": [
         {
           "name": "plasma pistol",
@@ -8097,7 +8240,9 @@
         "unbreakable-lines",
         "fight-to-the-end",
         "bounding-advance",
-        "castigate-the-demagogues"
+        "castigate-the-demagogues",
+        "wolf-totems-saga-of-the-great-wolf",
+        "fangs-of-the-pack-saga-of-the-great-wolf"
       ],
       "enhancementIds": [
         "calibanite-armaments"

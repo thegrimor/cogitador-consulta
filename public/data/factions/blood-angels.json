@@ -318,19 +318,19 @@
         {
           "line": 1,
           "name": "Perdition Pistol",
-          "description": "melta 2, pistol, sustained hits d3",
+          "description": "sustained hits 1, melta 2, close-quarters",
           "range": "9",
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
           "S": 10,
-          "AP": -4,
+          "AP": -3,
           "D": "D3+2",
           "rules": {
+            "sustainedHitsValue": 1,
             "isMelta": true,
             "meltaValue": 2,
-            "sustainedHitsValue": 1,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -644,7 +644,7 @@
         {
           "line": 1,
           "name": "Fury of the Ancients – witchfire",
-          "description": "pistol, psychic, sustained hits 1",
+          "description": "close-quarters, assault, psychic",
           "range": "18",
           "type": "Ranged",
           "A": "3",
@@ -653,34 +653,33 @@
           "AP": -1,
           "D": "2",
           "rules": {
-            "sustainedHitsValue": 1,
-            "isPistol": true,
+            "isCloseQuarters": true,
+            "isAssault": true,
             "isPsychic": true
           }
         },
         {
           "line": 2,
           "name": "Fury of the Ancients – focused witchfire",
-          "description": "hazardous, pistol, psychic, sustained hits 3",
+          "description": "assault, close-quarters, psychic, hazardous",
           "range": "18",
           "type": "Ranged",
           "A": "3",
           "bsWs": "2",
           "S": 6,
           "AP": -2,
-          "D": "D3",
+          "D": "3",
           "rules": {
-            "sustainedHitsValue": 3,
-            "isHazardous": true,
-            "isPistol": true,
+            "isAssault": true,
+            "isCloseQuarters": true,
             "isPsychic": true,
-            "isAssault": true
+            "isHazardous": true
           }
         },
         {
           "line": 3,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters, assault",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -689,13 +688,14 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isAssault": true
           }
         },
         {
           "line": 4,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "close-quarters, assault",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -704,8 +704,8 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isAssault": true
           }
         },
         {
@@ -1637,16 +1637,16 @@
         {
           "line": 1,
           "name": "Absolvor bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
           "S": 5,
-          "AP": -1,
+          "AP": -2,
           "D": "2",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -1968,7 +1968,8 @@
         "liberatum",
         "defensive-mastery",
         "prescient-flash-angelic-inheritors",
-        "unto-death"
+        "unto-death",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "adaptive-defence",
@@ -2034,7 +2035,7 @@
         {
           "line": 1,
           "name": "Absolvor bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
@@ -2043,13 +2044,13 @@
           "AP": -2,
           "D": "2",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "The Blood Crozius",
-          "description": "lethal hits",
+          "description": "lethal hits, cleave 1",
           "range": "Melee",
           "type": "Melee",
           "A": "6",
@@ -2379,22 +2380,23 @@
         {
           "line": 1,
           "name": "Angelus boltgun",
-          "description": "pistol",
-          "range": "12",
+          "description": "assault, close-quarters",
+          "range": "18",
           "type": "Ranged",
           "A": "3",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isAssault": true,
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Inferno pistol",
-          "description": "melta 2, pistol",
+          "description": "melta 1, close-quarters",
           "range": "9",
           "type": "Ranged",
           "A": "1",
@@ -2405,7 +2407,7 @@
           "rules": {
             "isMelta": true,
             "meltaValue": 1,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -2750,7 +2752,7 @@
           "line": 1,
           "name": "Death Company Dreadnought",
           "M": "10\"",
-          "T": 11,
+          "T": 10,
           "Sv": "2+",
           "invSv": "-",
           "W": 12,
@@ -2768,7 +2770,7 @@
           "type": "Ranged",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
@@ -2794,40 +2796,40 @@
         {
           "line": 3,
           "name": "Twin Icarus ironhail heavy stubber",
-          "description": "ANTI-FLY 4+, RAPID FIRE 3, TWIN-LINKED",
+          "description": "anti-fly 3+, rapid fire 3, twin-linked",
           "range": "36",
           "type": "Ranged",
           "A": "3",
           "bsWs": "3",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isTwinLinked": true,
             "antiEntries": [
               {
                 "keyword": "fly",
-                "threshold": 4
+                "threshold": 3
               }
             ],
-            "rapidFireValue": "3"
+            "rapidFireValue": "3",
+            "isTwinLinked": true
           }
         },
         {
           "line": 4,
           "name": "Twin multi-melta",
-          "description": "melta 2, twin-linked",
+          "description": "melta 3, twin-linked",
           "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+2",
           "rules": {
-            "isTwinLinked": true,
             "isMelta": true,
-            "meltaValue": 2
+            "meltaValue": 3,
+            "isTwinLinked": true
           }
         },
         {
@@ -2839,7 +2841,7 @@
           "A": "6",
           "bsWs": "3",
           "S": 12,
-          "AP": -2,
+          "AP": -3,
           "D": "D3+3",
           "rules": {
             "isTwinLinked": true
@@ -2848,18 +2850,26 @@
         {
           "line": 6,
           "name": "Blood talons",
-          "description": "twin-linked",
+          "description": "cleave 2, twin-linked, sustained hits 1: non-monster/vehicle",
           "range": "Melee",
           "type": "Melee",
-          "A": "7",
+          "A": "8",
           "bsWs": "3",
           "S": 10,
           "AP": -2,
           "D": "2",
           "rules": {
-            "isTwinLinked": true,
             "cleaveValue": 2,
-            "sustainedHitsValue": 1
+            "isTwinLinked": true,
+            "sustainedHitsValue": 1,
+            "keywordConditions": {
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         }
       ],
@@ -3141,7 +3151,7 @@
           "line": 1,
           "name": "Baal Predator",
           "M": "12\"",
-          "T": 11,
+          "T": 10,
           "Sv": "3+",
           "invSv": "-",
           "W": 11,
@@ -3154,7 +3164,7 @@
         {
           "line": 1,
           "name": "Baal flamestorm cannon",
-          "description": "ASSAULT, IGNORES COVER, TORRENT",
+          "description": "blast 2, torrent, assault",
           "range": "18",
           "type": "Ranged",
           "A": "6",
@@ -3163,16 +3173,15 @@
           "AP": -2,
           "D": "2",
           "rules": {
+            "isBlast": true,
             "isTorrent": true,
-            "isIgnoresCover": true,
-            "isAssault": true,
-            "isBlast": true
+            "isAssault": true
           }
         },
         {
           "line": 2,
           "name": "Heavy bolter",
-          "description": "assault, sustained hits 1",
+          "description": "sustained hits 1, assault, rapid fire 2",
           "range": "36",
           "type": "Ranged",
           "A": "3",
@@ -3189,7 +3198,7 @@
         {
           "line": 3,
           "name": "Heavy flamer",
-          "description": "assault, ignores cover, torrent",
+          "description": "blast 2, assault, torrent",
           "range": "12",
           "type": "Ranged",
           "A": "3",
@@ -3198,46 +3207,47 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "isTorrent": true,
-            "isIgnoresCover": true,
+            "isBlast": true,
             "isAssault": true,
-            "isBlast": true
+            "isTorrent": true
           }
         },
         {
           "line": 4,
           "name": "Hunter-killer missile",
-          "description": "one shot",
+          "description": "assault, one shot",
           "range": "48",
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
           "S": 14,
           "AP": -3,
-          "D": "D6",
+          "D": "D3+3",
           "rules": {
+            "isAssault": true,
             "isOneShot": true
           }
         },
         {
           "line": 5,
           "name": "Storm bolter",
-          "description": "rapid fire 2",
+          "description": "rapid fire 2, assault",
           "range": "24",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "isAssault": true
           }
         },
         {
           "line": 6,
           "name": "Twin assault cannon",
-          "description": "ASSAULT, DEVASTATING WOUNDS, TWIN-LINKED",
+          "description": "sustained hits 1, twin-linked, assault",
           "range": "24",
           "type": "Ranged",
           "A": "6",
@@ -3246,9 +3256,9 @@
           "AP": -2,
           "D": "1",
           "rules": {
+            "sustainedHitsValue": 1,
             "isTwinLinked": true,
-            "isAssault": true,
-            "sustainedHitsValue": 1
+            "isAssault": true
           }
         },
         {
@@ -3532,39 +3542,38 @@
         {
           "line": 1,
           "name": "Hand flamer",
-          "description": "ignores cover, pistol, torrent",
-          "range": "12",
+          "description": "torrent, close-quarters",
+          "range": "9",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
-          "S": 3,
+          "S": 4,
           "AP": 0,
           "D": "1",
           "rules": {
             "isTorrent": true,
-            "isIgnoresCover": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Heavy bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 3,
           "name": "Inferno pistol",
-          "description": "pistol, melta 2",
+          "description": "melta 1, close-quarters",
           "range": "9",
           "type": "Ranged",
           "A": "1",
@@ -3575,13 +3584,13 @@
           "rules": {
             "isMelta": true,
             "meltaValue": 1,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 4,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -3590,13 +3599,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 5,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "hazardous, close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -3606,7 +3615,7 @@
           "D": "2",
           "rules": {
             "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -3625,7 +3634,7 @@
         {
           "line": 7,
           "name": "Eviscerator",
-          "description": "sustained hits 1",
+          "description": "cleave 1",
           "range": "Melee",
           "type": "Melee",
           "A": "3",
@@ -3673,7 +3682,7 @@
           "bsWs": "4",
           "S": 8,
           "AP": -2,
-          "D": "2",
+          "D": "3",
           "rules": {
             "isDevastatingWounds": true
           }
@@ -4022,39 +4031,38 @@
         {
           "line": 1,
           "name": "Hand flamer",
-          "description": "ignores cover, pistol, torrent",
-          "range": "12",
+          "description": "torrent, close-quarters",
+          "range": "9",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
-          "S": 3,
+          "S": 4,
           "AP": 0,
           "D": "1",
           "rules": {
             "isTorrent": true,
-            "isIgnoresCover": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Heavy bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 3,
           "name": "Inferno pistol",
-          "description": "pistol, melta 2",
+          "description": "close-quarters, melta 1",
           "range": "9",
           "type": "Ranged",
           "A": "1",
@@ -4063,15 +4071,15 @@
           "AP": -3,
           "D": "D3+2",
           "rules": {
+            "isCloseQuarters": true,
             "isMelta": true,
-            "meltaValue": 1,
-            "isPistol": true
+            "meltaValue": 1
           }
         },
         {
           "line": 4,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4080,13 +4088,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 5,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "close-quarters, hazardous",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4095,8 +4103,8 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isHazardous": true
           }
         },
         {
@@ -4115,16 +4123,16 @@
         {
           "line": 7,
           "name": "Eviscerator",
-          "description": "sustained hits 1",
+          "description": "cleave 1",
           "range": "Melee",
           "type": "Melee",
           "A": "3",
-          "bsWs": "4",
+          "bsWs": "3",
           "S": 7,
           "AP": -2,
           "D": "2",
           "rules": {
-            "sustainedHitsValue": 1
+            "cleaveValue": 1
           }
         },
         {
@@ -4499,22 +4507,22 @@
         {
           "line": 1,
           "name": "Heavy bolt pistol ",
-          "description": "Pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Inferno pistol",
-          "description": "melta 2, pistol",
+          "description": "melta 1, close-quarters",
           "range": "9",
           "type": "Ranged",
           "A": "1",
@@ -4525,7 +4533,7 @@
           "rules": {
             "isMelta": true,
             "meltaValue": 1,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -4536,7 +4544,7 @@
           "type": "Melee",
           "A": "7",
           "bsWs": "2",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "2",
           "rules": {}
@@ -4562,7 +4570,7 @@
           "type": "Melee",
           "A": "6",
           "bsWs": "2",
-          "S": 5,
+          "S": 6,
           "AP": -2,
           "D": "2",
           "rules": {}
@@ -4887,7 +4895,8 @@
         "veteran-of-the-vanguard",
         "beacon-angelis-space-marines",
         "prescient-flash-angelic-inheritors",
-        "unto-death"
+        "unto-death",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "wrath-of-dorn",
@@ -4953,22 +4962,22 @@
         {
           "line": 1,
           "name": "Heavy bolt pistol ",
-          "description": "Pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Inferno pistol",
-          "description": "melta 2, pistol",
+          "description": "close-quarters, melta 1",
           "range": "9",
           "type": "Ranged",
           "A": "1",
@@ -4977,23 +4986,25 @@
           "AP": -3,
           "D": "D3+2",
           "rules": {
+            "isCloseQuarters": true,
             "isMelta": true,
-            "meltaValue": 1,
-            "isPistol": true
+            "meltaValue": 1
           }
         },
         {
           "line": 3,
           "name": "Master-crafted chainsword",
-          "description": "",
+          "description": "sustained hits 1",
           "range": "Melee",
           "type": "Melee",
-          "A": "7",
+          "A": "8",
           "bsWs": "2",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "2",
-          "rules": {}
+          "rules": {
+            "sustainedHitsValue": 1
+          }
         },
         {
           "line": 4,
@@ -5001,7 +5012,7 @@
           "description": "",
           "range": "Melee",
           "type": "Melee",
-          "A": "5",
+          "A": "6",
           "bsWs": "2",
           "S": 8,
           "AP": -2,
@@ -5014,9 +5025,9 @@
           "description": "",
           "range": "Melee",
           "type": "Melee",
-          "A": "6",
+          "A": "7",
           "bsWs": "2",
-          "S": 5,
+          "S": 6,
           "AP": -2,
           "D": "2",
           "rules": {}
@@ -5372,7 +5383,8 @@
         "instinctive-interception",
         "on-the-archtraitors-bridge",
         "prescient-flash-angelic-inheritors",
-        "unto-death"
+        "unto-death",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "legendary-slayers",
@@ -5439,39 +5451,38 @@
         {
           "line": 1,
           "name": "Hand flamer",
-          "description": "ignores cover, pistol, torrent",
-          "range": "12",
+          "description": "torrent, close-quarters",
+          "range": "9",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
-          "S": 3,
+          "S": 4,
           "AP": 0,
           "D": "1",
           "rules": {
             "isTorrent": true,
-            "isIgnoresCover": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Heavy bolt pistol ",
-          "description": "Pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 3,
           "name": "Plasma pistol - standard",
-          "description": "Pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -5480,13 +5491,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 4,
           "name": "Plasma pistol - supercharge",
-          "description": "hazardous, pistol",
+          "description": "hazardous, close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -5496,7 +5507,7 @@
           "D": "2",
           "rules": {
             "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -5533,7 +5544,7 @@
           "type": "Melee",
           "A": "6",
           "bsWs": "2",
-          "S": 5,
+          "S": 6,
           "AP": -2,
           "D": "2",
           "rules": {}
@@ -5908,7 +5919,8 @@
         "instinctive-interception",
         "on-the-archtraitors-bridge",
         "prescient-flash-angelic-inheritors",
-        "unto-death"
+        "unto-death",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "lightning-assault",
