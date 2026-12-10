@@ -54,7 +54,8 @@ function splitList(text: string, known: string[]): string[] {
 /** Splits "1 X and 1 Y" / "1 X, 1 Y and 1 Z" into ["X", "Y", "Z"], dropping leading quantities. */
 function splitBundleWith(text: string, known: string[]): string[] {
   return splitList(text, known)
-    .map(s => s.trim().replace(/^(?:up to )?\d+\s+/i, '').replace(/[.*]+$/, '').trim())
+    // "1 additional cognis heavy stubber": "additional" is wording, not part of the weapon's name.
+    .map(s => s.trim().replace(/^(?:up to )?\d+\s+/i, '').replace(/^additional\s+/i, '').replace(/[.*]+$/, '').trim())
     .filter(Boolean)
 }
 

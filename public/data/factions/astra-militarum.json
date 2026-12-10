@@ -92,21 +92,31 @@
       "chapters": [],
       "abilities": [
         {
-          "id": "only-the-best",
-          "name": "Only the Best",
-          "description": "Each time an Astra Militarum Infantry model from your army makes a ranged attack, re‐roll a Hit roll of 1."
-        },
-        {
           "id": "fire-zone-purge",
           "name": "Fire Zone Purge",
-          "description": "Each time a Militarum Tempestus model from your army makes a ranged attack in a turn in which it was set up on the battlefield from Reserves or it disembarked from a Transport, add 1 to the Hit roll.",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "description": "<ul><li>If a friendly <span class=\"kwb\">MILITARUM TEMPESTUS OFFICER</span> model is your <span class=\"kwb\">WARLORD</span>, friendly <span class=\"kwb\">TEMPESTUS SCIONS</span> units have:<ul><li><span class=\"kwb\">BATTLELINE</span>.</li><li>+1 OC.</li></ul></li></ul><ul><li>When a friendly <span class=\"kwb\">MILITARUM TEMPESTUS</span> unit is <b>selected to shoot</b>, if that unit was set up this turn, that unit’s ranged attacks have +1 to <b>hit rolls</b>.</li></ul><br>Friendly <span class=\"kwb\">MILITARUM TEMPESTUS COMMAND SQUAD</span> units have the following ability:<br><br><b>Enemy Position Identified (Once per phase, per army):</b> In your Shooting phase, you can select one <b>visible</b> enemy unit within 18\" of this unit. Friendly <span class=\"kwb\">ASTRA MILITARUM</span> units’ ranged attacks that target that enemy unit have [IGNORES COVER].",
+          "options": [
+            {
+              "name": "+1 a impactar (Tempestus, desplegado este turno)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "militarum tempestus"
+              }
             },
-            "combatType": "ranged",
-            "requiresAttackerKeyword": "militarum tempestus"
-          }
+            {
+              "name": "Enemy Position Identified (ignora Cobertura)",
+              "effect": {
+                "effects": {
+                  "bsMod": -1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "astra militarum"
+              }
+            }
+          ]
         }
       ]
     },
@@ -232,7 +242,14 @@
         {
           "id": "absolutist-principles",
           "name": "Absolutist Principles",
-          "description": "Friendly <span class=\"kwb\">BULLGRYN SQUAD</span>/<span class=\"kwb\">OGRYN SQUAD</span>/<span class=\"kwb\">RATLINGS</span> units have <span class=\"kwb\">ABHUMAN</span>.<br><br>Friendly <span class=\"kwb\">COMMISSAR</span> models can:<ul><li>Issue the Take Aim! Order.</li><li>Issue 1 Order to a friendly <span class=\"kwb\">ABHUMAN</span> unit.</li></ul><br><span class=\"hi_custom\">RESTRICTIONS</span><br>This detachment has the ABHUMAN tag and cannot be taken with another ABHUMAN detachment."
+          "description": "<ul><li>Friendly <span class=\"kwb\">BULLGRYN SQUAD</span>/<span class=\"kwb\">OGRYN SQUAD</span>/<span class=\"kwb\">RATLINGS</span> units have <span class=\"kwb\">ABHUMAN</span>.</li><li>Friendly <span class=\"kwb\">COMMISSAR</span> models can:<ul><li>Issue the Take Aim! Order.</li><li>Issue 1 Order to a friendly <span class=\"kwb\">ABHUMAN</span> unit.</li></ul></li></ul><br>Friendly <span class=\"kwb\">COMMISSAR</span>/<span class=\"kwb\">RATLINGS</span> units have the following ability:<br><br><b>Enemy Position Identified (Once per phase, per army):</b> In your Shooting phase, you can select one <b>visible</b> enemy unit within 18\" of this unit. Friendly <span class=\"kwb\">ASTRA MILITARUM</span> units’ ranged attacks that target that enemy unit have [IGNORES COVER].<br><br><span class=\"hi_custom\">RESTRICTIONS</span><br>This detachment has the ABHUMAN tag and cannot be taken with another ABHUMAN detachment.",
+          "effect": {
+            "effects": {
+              "bsMod": -1
+            },
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "astra militarum"
+          }
         }
       ]
     },
@@ -246,7 +263,14 @@
         {
           "id": "designated-targets",
           "name": "Designated Targets",
-          "description": "Friendly <span class=\"kwb\">SCOUT SENTINEL</span>/<span class=\"kwb\">ASTRA MILITARUM INFANTRY SMOKE</span> units have the following ability:<br><br><b>Signal Flares:</b> In your Shooting phase, this unit can select one visible enemy unit within 12\". That enemy unit is designated:<ul><li>While a unit is designated, that unit has +3\" detection range.</li></ul><br><span class=\"hi_custom\">RESTRICTIONS</span><br>This detachment has the RECON tag and cannot be taken with another RECON detachment."
+          "description": "Friendly <span class=\"kwb\">SCOUT SENTINEL</span>/<span class=\"kwb\">ASTRA MILITARUM INFANTRY SMOKE</span> units have the following abilities:<br><br><b>Signal Flares:</b> In your Shooting phase, this unit can select one <b>visible</b> enemy unit within 24\". That enemy unit is designated:<ul><li>While a unit is designated, that unit has +3\" detection range.</li></ul><b>Enemy Position Identified (Once per phase, per army):</b> In your Shooting phase, you can select one <b>visible</b> enemy unit within 18\" of this unit. Friendly <span class=\"kwb\">ASTRA MILITARUM</span> units’ ranged attacks that target that enemy unit have [IGNORES COVER].<br><br><span class=\"hi_custom\">RESTRICTIONS</span><br>This detachment has the RECON tag and cannot be taken with another RECON detachment.",
+          "effect": {
+            "effects": {
+              "bsMod": -1
+            },
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "astra militarum"
+          }
         }
       ]
     }
@@ -2070,7 +2094,6 @@
         "armoured-fist",
         "masters-of-camouflage",
         "ruthless-discipline",
-        "only-the-best",
         "born-soldiers",
         "artillery-support"
       ],
@@ -7085,8 +7108,7 @@
         "armoured-fist",
         "ruthless-discipline",
         "artillery-support",
-        "squadron-command",
-        "only-the-best"
+        "squadron-command"
       ],
       "canBeLedBy": []
     },
@@ -7530,7 +7552,6 @@
         "armoured-fist",
         "squadron-command",
         "fire-zone-purge",
-        "only-the-best",
         "ruthless-discipline"
       ],
       "canBeLedBy": [],
@@ -7963,7 +7984,6 @@
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
-        "only-the-best",
         "ruthless-discipline",
         "artillery-support",
         "armoured-fist"
@@ -8164,7 +8184,6 @@
       "detachmentAbilityIds": [
         "armoured-fist",
         "ruthless-discipline",
-        "only-the-best",
         "artillery-support"
       ],
       "canBeLedBy": []
@@ -8348,7 +8367,6 @@
       "detachmentAbilityIds": [
         "armoured-fist",
         "ruthless-discipline",
-        "only-the-best",
         "artillery-support"
       ],
       "canBeLedBy": []
@@ -8508,7 +8526,6 @@
       "detachmentAbilityIds": [
         "artillery-support",
         "armoured-fist",
-        "only-the-best",
         "ruthless-discipline"
       ],
       "canBeLedBy": []
@@ -9174,7 +9191,6 @@
       "detachmentAbilityIds": [
         "artillery-support",
         "armoured-fist",
-        "only-the-best",
         "ruthless-discipline"
       ],
       "canBeLedBy": []
@@ -9351,7 +9367,6 @@
       "detachmentAbilityIds": [
         "artillery-support",
         "ruthless-discipline",
-        "only-the-best",
         "armoured-fist"
       ],
       "canBeLedBy": []
@@ -9525,7 +9540,6 @@
         "tripwires"
       ],
       "detachmentAbilityIds": [
-        "only-the-best",
         "ruthless-discipline",
         "armoured-fist",
         "artillery-support"
@@ -9761,8 +9775,7 @@
       "detachmentAbilityIds": [
         "armoured-fist",
         "artillery-support",
-        "ruthless-discipline",
-        "only-the-best"
+        "ruthless-discipline"
       ],
       "canBeLedBy": []
     },
@@ -9936,7 +9949,6 @@
       "enhancementIds": [],
       "detachmentAbilityIds": [
         "armoured-fist",
-        "only-the-best",
         "artillery-support",
         "ruthless-discipline",
         "masters-of-camouflage",
@@ -10260,7 +10272,6 @@
       "enhancementIds": [],
       "detachmentAbilityIds": [
         "armoured-fist",
-        "only-the-best",
         "ruthless-discipline",
         "artillery-support",
         "squadron-command"
@@ -10679,8 +10690,7 @@
         "ruthless-discipline",
         "armoured-fist",
         "squadron-command",
-        "artillery-support",
-        "only-the-best"
+        "artillery-support"
       ],
       "canBeLedBy": []
     },
@@ -10979,8 +10989,7 @@
         "squadron-command",
         "artillery-support",
         "armoured-fist",
-        "ruthless-discipline",
-        "only-the-best"
+        "ruthless-discipline"
       ],
       "canBeLedBy": []
     },
@@ -11426,8 +11435,7 @@
         "artillery-support",
         "armoured-fist",
         "squadron-command",
-        "ruthless-discipline",
-        "only-the-best"
+        "ruthless-discipline"
       ],
       "canBeLedBy": [],
       "defaultWeaponGroups": [
@@ -11829,7 +11837,6 @@
       "detachmentAbilityIds": [
         "armoured-fist",
         "born-soldiers",
-        "only-the-best",
         "ruthless-discipline",
         "artillery-support",
         "masters-of-camouflage"
@@ -12285,7 +12292,6 @@
         "ruthless-discipline",
         "artillery-support",
         "born-soldiers",
-        "only-the-best",
         "masters-of-camouflage"
       ],
       "canBeLedBy": [
@@ -12531,7 +12537,6 @@
         "ruthless-discipline",
         "armoured-fist",
         "masters-of-camouflage",
-        "only-the-best",
         "artillery-support"
       ],
       "canBeLedBy": [
@@ -12956,7 +12961,6 @@
       "enhancementIds": [],
       "detachmentAbilityIds": [
         "artillery-support",
-        "only-the-best",
         "masters-of-camouflage",
         "ruthless-discipline",
         "armoured-fist",
@@ -15625,7 +15629,6 @@
         "masters-of-camouflage",
         "armoured-fist",
         "fire-zone-purge",
-        "only-the-best",
         "artillery-support",
         "ruthless-discipline",
         "born-soldiers"
@@ -16019,7 +16022,6 @@
       "detachmentAbilityIds": [
         "fire-zone-purge",
         "artillery-support",
-        "only-the-best",
         "born-soldiers",
         "masters-of-camouflage",
         "armoured-fist",
@@ -16546,7 +16548,6 @@
         "drill-commander"
       ],
       "detachmentAbilityIds": [
-        "only-the-best",
         "artillery-support",
         "armoured-fist",
         "squadron-command",
@@ -17332,7 +17333,6 @@
       "detachmentAbilityIds": [
         "squadron-command",
         "ruthless-discipline",
-        "only-the-best",
         "armoured-fist",
         "artillery-support"
       ],
@@ -18010,7 +18010,6 @@
       "detachmentAbilityIds": [
         "masters-of-camouflage",
         "armoured-fist",
-        "only-the-best",
         "born-soldiers",
         "ruthless-discipline",
         "artillery-support"
@@ -18273,7 +18272,6 @@
         "ruthless-discipline",
         "armoured-fist",
         "born-soldiers",
-        "only-the-best",
         "artillery-support",
         "masters-of-camouflage"
       ],
@@ -18482,7 +18480,6 @@
       "enhancementIds": [],
       "detachmentAbilityIds": [
         "ruthless-discipline",
-        "only-the-best",
         "armoured-fist",
         "artillery-support",
         "masters-of-camouflage",
@@ -18727,7 +18724,6 @@
       "enhancementIds": [],
       "detachmentAbilityIds": [
         "masters-of-camouflage",
-        "only-the-best",
         "ruthless-discipline",
         "artillery-support",
         "born-soldiers"
@@ -18944,7 +18940,6 @@
         "masters-of-camouflage",
         "artillery-support",
         "born-soldiers",
-        "only-the-best",
         "ruthless-discipline"
       ],
       "canBeLedBy": []
@@ -19343,8 +19338,7 @@
         "ruthless-discipline",
         "armoured-fist",
         "squadron-command",
-        "artillery-support",
-        "only-the-best"
+        "artillery-support"
       ],
       "canBeLedBy": []
     },
@@ -19732,7 +19726,6 @@
       "enhancementIds": [],
       "detachmentAbilityIds": [
         "artillery-support",
-        "only-the-best",
         "ruthless-discipline",
         "armoured-fist"
       ],
@@ -20424,7 +20417,6 @@
         "artillery-support",
         "born-soldiers",
         "ruthless-discipline",
-        "only-the-best",
         "masters-of-camouflage",
         "armoured-fist"
       ],

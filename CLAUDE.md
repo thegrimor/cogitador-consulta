@@ -175,6 +175,13 @@ Speartip enhancement costs were stale; Space Wolves' Champions of Fenris and Sag
 Beastslayer each had one outdated mechanic detail corrected. Dark Angels and Deathwatch needed
 no changes — already accurate from the prior pass.
 
+**Astra Militarum detachment rules re-stated from the GW app (2026-12-10, user screenshots).** Designation Force (Signal Flares range 12"→24", new
+*Enemy Position Identified*), Abhuman Auxiliaries (same ability for Commissar/Ratlings) and Bridgehead Strike (Fire Zone Purge rewritten: Warlord-Officer
+gives Tempestus Scions Battleline +1 OC, +1 to hit only if set up this turn, Command Squad gets Enemy Position Identified). **Bridgehead Strike's
+"Only the Best" was removed** — the app's rules page shows Fire Zone Purge as the only detachment rule — and its id dropped from the 32 datasheets
+that carried it. *Enemy Position Identified* is modelled as `bsMod: -1` ranged, `requiresAttackerKeyword: astra militarum` (the [IGNORES COVER]
+convention; a toggle, since it is once per phase per army). Not modelled: OC/Battleline, detection range, the designation itself.
+
 **Chapter files: stats and weapon profiles brought to 11th ed (2026-12-10).** In the five chapter files, model
 stats and the numbers/keywords of every weapon whose name matches were taken from Wahapedia 11th ed
 (unofficial; it agreed with the codex-derived `space-marines.json` on 243/246 stats and 185/190 weapon
@@ -1069,6 +1076,9 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   Scouts) is merged by `parseUnitSlots` into one slot per role, **by position** (names differ in number), with
   `firstMax` = the max in the first size; `squadBossRole` uses it so a Sergeant that becomes two is still
   the boss. Mathhammer still gives every default weapon the whole unit's minimum size.
+  **"can be equipped with 1 additional X" (2026-12-10).** `splitBundleWith` (`weaponOptions.ts`) now drops a leading "additional": the choice
+  used to be named `additional cognis heavy stubber`, matched no weapon profile, and picking it changed neither the loadout nor the count
+  (Onager Dunecrawler; same wording on 4 more datasheets in Aeldari, Death Guard, Orks and Grey Knights).
   **Squads with a boss model are shown split into "Jefe" and "Normales" (2026-11-28).** `squadBossRole(unitSlots)`
   (`roster.ts`) returns the one single-model slot (min=max=1) of a unit that also has larger slots — Princeps, Sister
   Superior, Ranger Alpha, Knight Master (233 datasheets). Units with none (lone characters, uniform squads) or with
@@ -1151,8 +1161,10 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   is the single check: `RosterEditPage` uses it to grey out a target whose slot for that kind is
   already filled ("líder/apoyo ocupado"), and `resolveImportedRoster` uses it so an imported list
   never stacks two leaders (or two supports) on the same unit. `setEntryAttachment` in the slice does
-  not re-validate. The one "unless otherwise stated" exception in the data is T'au Kroot Carnivores
-  (two non-duplicate leaders at 20 models), kept in `EXTRA_LEADER_SLOTS` — add any future one there.
+  not re-validate. The "unless otherwise stated" exceptions live in `EXTRA_LEADER_SLOTS` (`roster.ts`) — add any future one there: T'au Kroot Carnivores
+  (two non-duplicate leaders at 20 models) and the Astra Militarum Battleline squads + Tempestus Scions (Cadian, Krieg, Catachan; also their 3 Genestealer
+  Cults copies): up to two leaders, duplicates allowed, at most one a Command Squad (matched by datasheet name; 2026-12-10, before this only 1 could attach).
+  The support cap stays at one.
   The GW app exports a support as `• Attached as: Support (Character)`; export writes the same
   label and the parser reads it (plus Spanish `Apoyo`) as `attachmentRole: 'Support'`. Mathhammer
   still models only one attached character (`?character=`).
