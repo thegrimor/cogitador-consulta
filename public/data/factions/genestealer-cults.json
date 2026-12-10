@@ -1197,7 +1197,8 @@
             "target": "defender"
           }
         }
-      ]
+      ],
+      "upgrade": true
     },
     {
       "id": "talons-of-the-sire",
@@ -1231,7 +1232,8 @@
       "cost": 15,
       "detachmentId": "xenocult-masses",
       "detachmentName": "Xenocult Masses",
-      "description": "<span class=\"kwb\">NEOPHYTE HYBRIDS</span> unit only. This unit has -3\" detection range."
+      "description": "<span class=\"kwb\">NEOPHYTE HYBRIDS</span> unit only. This unit has -3\" detection range.",
+      "upgrade": true
     }
   ],
   "datasheets": [

@@ -60,7 +60,11 @@ export function canBearUnmappedEnhancement(
   const text = enhancement.description.replace(/<[^>]*>/g, '')
   const clause = text.match(/([A-Z][A-Z' /-]+?(?: or [A-Z][A-Z' /-]+?)*)\s+(model|unit) only(?:\s*\(excluding ([A-Z][A-Z' /-]+?) units?\))?/)
   if (!clause) return !isCharacter
-  const owned = [...datasheet.keywords, ...datasheet.factionKeywords, datasheet.name].map(k => k.toUpperCase())
+  // Plural-tolerant: the clause says "SCOUT SENTINEL unit only" while the datasheet is "Scout Sentinels".
+  const owned = [...datasheet.keywords, ...datasheet.factionKeywords, datasheet.name].flatMap(k => {
+    const up = k.toUpperCase()
+    return up.endsWith('S') ? [up, up.slice(0, -1)] : [up]
+  })
   // "unit only" upgrades are for the unit itself, never a character that leads it.
   if (clause[2] === 'unit' && isCharacter) return false
   if (clause[3] && clause[3].split('/').some(x => phraseCoveredBy(x.trim(), owned))) return false

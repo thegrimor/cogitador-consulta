@@ -1055,7 +1055,8 @@
       "cost": 10,
       "detachmentId": "cavalcade-of-chaos",
       "detachmentName": "Cavalcade of Chaos",
-      "description": "<span class=\"kwb\">LEGIONES DAEMONICA MOUNTED</span> unit only. This unit has +1\" M."
+      "description": "<span class=\"kwb\">LEGIONES DAEMONICA MOUNTED</span> unit only. This unit has +1\" M.",
+      "upgrade": true
     },
     {
       "id": "soul-shattering-charge",
@@ -1063,7 +1064,8 @@
       "cost": 10,
       "detachmentId": "cavalcade-of-chaos",
       "detachmentName": "Cavalcade of Chaos",
-      "description": "<span class=\"kwb\">LEGIONES DAEMONICA MOUNTED</span> unit only. When this unit is selected to fight, if this unit made a charge move this turn, you can use this ability. If you do, friendly models within 3\" of enemy units engaged with this unit can target those enemy units."
+      "description": "<span class=\"kwb\">LEGIONES DAEMONICA MOUNTED</span> unit only. When this unit is selected to fight, if this unit made a charge move this turn, you can use this ability. If you do, friendly models within 3\" of enemy units engaged with this unit can target those enemy units.",
+      "upgrade": true
     },
     {
       "id": "swollen-with-power",
@@ -1071,7 +1073,8 @@
       "cost": 10,
       "detachmentId": "lords-of-the-warp",
       "detachmentName": "Lords of the Warp",
-      "description": "<span class=\"kwb\">LEGIONES DAEMONICA CHARACTER</span> model only (excluding <span class=\"kwb\">MONSTER</span> units). This model has +2 W."
+      "description": "<span class=\"kwb\">LEGIONES DAEMONICA CHARACTER</span> model only (excluding <span class=\"kwb\">MONSTER</span> units). This model has +2 W.",
+      "upgrade": true
     },
     {
       "id": "bane-forged-weapons",
@@ -1084,7 +1087,8 @@
         "effects": {
           "strengthMod": 1
         }
-      }
+      },
+      "upgrade": true
     },
     {
       "id": "soul-hungry-slaughterers",
@@ -1092,7 +1096,8 @@
       "cost": 10,
       "detachmentId": "warptide",
       "detachmentName": "Warptide",
-      "description": "<span class=\"kwb\">LEGIONES DAEMONICA BATTLELINE</span> unit only. When you target this unit with the Heroic Intervention or Fire Overwatch Stratagem, that use is -1 CP."
+      "description": "<span class=\"kwb\">LEGIONES DAEMONICA BATTLELINE</span> unit only. When you target this unit with the Heroic Intervention or Fire Overwatch Stratagem, that use is -1 CP.",
+      "upgrade": true
     }
   ],
   "datasheets": [
