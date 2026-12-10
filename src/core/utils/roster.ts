@@ -493,11 +493,26 @@ export function ruleSelectionCap(
   return Math.max(0, Math.min(structuralCap, remaining))
 }
 
-/** Max value the stepper for a given choice can reach, given the rule's overall budget and repeat rules. */
-export function ruleChoiceMax(rule: WeaponOptionRule, choiceIndex: number, selection: number[], cap: number): number {
+/** How many times one choice of the rule may be picked in a unit of `totalModelCount` models
+ * (`maxPerChoice`, raised by `maxPerChoiceFrom` in a big enough unit); Infinity when unlimited. */
+export function ruleChoiceLimit(rule: WeaponOptionRule, totalModelCount: number): number {
+  if (rule.maxPerChoice === undefined) return Infinity
+  const from = rule.maxPerChoiceFrom
+  return from && totalModelCount >= from.models ? Math.max(rule.maxPerChoice, from.max) : rule.maxPerChoice
+}
+
+/** Max value the stepper for a given choice can reach, given the rule's overall budget, repeat rules
+ * and its per-choice limit. */
+export function ruleChoiceMax(
+  rule: WeaponOptionRule,
+  choiceIndex: number,
+  selection: number[],
+  cap: number,
+  totalModelCount: number,
+): number {
   const remaining = cap - ruleSelectionTotal(selection) + selection[choiceIndex]
   if (!rule.exclusive && !rule.allowRepeatChoice) return Math.max(0, Math.min(1, remaining))
-  return Math.max(0, remaining)
+  return Math.max(0, Math.min(remaining, ruleChoiceLimit(rule, totalModelCount)))
 }
 
 /** Weapons with multiple firing modes (e.g. "Plasma pistol – standard" / "– supercharge") are

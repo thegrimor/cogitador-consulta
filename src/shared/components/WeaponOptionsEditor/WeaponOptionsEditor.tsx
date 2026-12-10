@@ -1,8 +1,9 @@
 import type { Datasheet, RosterEntry, WeaponOptionRule, WargearCost } from '@/types'
-import { resolveRoleCounts, ruleEligibleCount, stripHtml } from '@/core/utils/weaponOptions'
+import { isChoiceLimitFootnote, resolveRoleCounts, ruleEligibleCount, stripHtml } from '@/core/utils/weaponOptions'
 import {
   getRuleSelection,
   replaceWeaponRemaining,
+  ruleChoiceLimit,
   ruleChoiceMax,
   ruleSelectionCap,
   ruleSelectionTotal,
@@ -61,6 +62,7 @@ function RuleEditor({
   const cap = ruleSelectionCap(rule, allRules, entry, roleCounts, modelCount)
   const selection = getRuleSelection(entry, rule)
   const total = ruleSelectionTotal(selection)
+  const choiceLimit = ruleChoiceLimit(rule, modelCount)
 
   if (eligible === 0) return null
 
@@ -96,7 +98,7 @@ function RuleEditor({
           </div>
         )}
         {rule.choices.map((choice, i) => {
-          const max = ruleChoiceMax(rule, i, selection, cap)
+          const max = ruleChoiceMax(rule, i, selection, cap, modelCount)
           const qty = selection[i]
           return (
             <div key={i} className="flex items-center justify-between gap-2">
@@ -132,6 +134,7 @@ function RuleEditor({
       {cap > 1 && (
         <p className="text-[9px] font-mono text-parchment-dim/60 mt-1">
           {total} / {cap} usados
+          {Number.isFinite(choiceLimit) && ` \u00b7 m\u00e1x. ${choiceLimit} de la misma arma`}
         </p>
       )}
     </div>
@@ -203,7 +206,7 @@ export function WeaponOptionsEditor({ datasheet, entry, wargearCosts, onChangeSe
   // once it has a real interactive control instead.
   const wargearCoreNames = wargearCosts.map(w => w.name.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase())
   const unparsedRules = datasheet.weaponOptionRules.filter(
-    r => r.scope === 'unparsed' && !wargearCoreNames.some(name => stripHtml(r.raw).toLowerCase().includes(name)),
+    r => r.scope === 'unparsed' && !isChoiceLimitFootnote(r.raw) && !wargearCoreNames.some(name => stripHtml(r.raw).toLowerCase().includes(name)),
   )
   const wargearSelections = entry.wargearSelections ?? {}
   // A paid weapon that a swap/add rule grants is priced by that rule's pick (see
