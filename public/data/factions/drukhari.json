@@ -1136,12 +1136,12 @@
       "description": "Drukhari model only. In your Command phase, you<br>can do one of the following:<br><ul><li>If your <span class=\"kwb\">DRUKHARI</span> units are currently losing the wager, you can gain 1 Pain token. If you do, <span class=\"kwb\">DRUKHARI</span> units from your army are now winning the wager.</li><li>If your <span class=\"kwb\">DRUKHARI</span> units are currently winning the wager, you can discard 1 Pain token. If you do, Harlequins units from your army are now winning the wager.</li></ul>"
     },
     {
-      "id": "periapt-of-torments-drukhari",
-      "name": "Periapt of Torments",
+      "id": "prelude-performer-drukhari",
+      "name": "Prelude Performer",
       "cost": 20,
       "detachmentId": "exhibition-of-slaughter",
       "detachmentName": "Exhibition of Slaughter",
-      "description": "<span class=\"kwb\">SUCCUBUS</span> model only. Enemy units cannot target this unit with snap shooting attacks."
+      "description": "<span class=\"kwb\">SUCCUBUS</span> model only. This unit has Scouts 8\"."
     },
     {
       "id": "hyperstimm-trafficker",
@@ -1610,7 +1610,9 @@
         "periapt-of-torments",
         "chronoshard",
         "pharmacophex",
-        "webway-walker"
+        "webway-walker",
+        "prelude-performer-drukhari",
+        "hyperstimm-trafficker"
       ],
       "detachmentAbilityIds": [
         "callous-competition",
