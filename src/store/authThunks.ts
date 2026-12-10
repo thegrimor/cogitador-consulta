@@ -5,6 +5,7 @@ import { hydrateRosters, resetRosters } from './rosterSlice'
 import type { AppDispatch, RootState } from './index'
 import type { RosterList } from '@/types'
 import { SM_CHAPTER_CONTENT } from '@/core/constants/smChapterDatasheets'
+import { DEATHWATCH_FACTION_ID } from '@/core/constants/allies'
 
 const LEGACY_ROSTERS_KEY = 'cogitador-consulta-rosters'
 
@@ -16,6 +17,11 @@ function normalizeLegacyRoster(roster: RosterList): RosterList {
   if (Array.isArray(roster.detachmentIds)) return roster
   return { ...roster, detachmentIds: legacy.detachmentId ? [legacy.detachmentId] : [] }
 }
+
+/** From this date a `space-marines` list can legitimately hold Deathwatch content (allies, through
+ * Deathwatch Support), so only a list untouched since before it can still be a mislabelled
+ * Deathwatch army. Every edit bumps `updatedAt`, and adding an ally is an edit. */
+const DEATHWATCH_ALLIES_SINCE = '2026-12-10'
 
 /** Rosters saved before the Space Marines chapter split all carry `space-marines`, including
  * the ones that were really a chapter army — so their unit picker would now offer the
@@ -29,7 +35,7 @@ function normalizeLegacyRoster(roster: RosterList): RosterList {
  * can be mixed like that, since nothing can build one now. Their entries still render either
  * way — `RosterEditPage` resolves those from all datasheets, not the faction-scoped list — so
  * the cost of leaving them is that the picker offers core content only. */
-function inferChapterFaction(roster: RosterList): RosterList {
+export function inferChapterFaction(roster: RosterList): RosterList {
   if (roster.factionId !== 'space-marines') return roster
 
   const byDetachment = new Set<string>()
@@ -37,6 +43,11 @@ function inferChapterFaction(roster: RosterList): RosterList {
   for (const [factionId, content] of Object.entries(SM_CHAPTER_CONTENT)) {
     if (roster.detachmentIds.some(id => content.detachmentIds.includes(id))) byDetachment.add(factionId)
     if (roster.entries.some(e => content.datasheetIds.includes(e.datasheetId))) byUnit.add(factionId)
+  }
+
+  if (roster.updatedAt >= DEATHWATCH_ALLIES_SINCE) {
+    byDetachment.delete(DEATHWATCH_FACTION_ID)
+    byUnit.delete(DEATHWATCH_FACTION_ID)
   }
 
   const matches = byDetachment.size > 0 ? byDetachment : byUnit

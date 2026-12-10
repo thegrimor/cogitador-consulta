@@ -595,17 +595,16 @@
         {
           "line": 1,
           "name": "Master-crafted storm bolter",
-          "description": "precision, rapid fire 2",
+          "description": "precision",
           "range": "24",
           "type": "Ranged",
           "A": "2",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "2",
           "rules": {
-            "isPrecision": true,
-            "rapidFireValue": "2"
+            "isPrecision": true
           }
         },
         {
@@ -927,22 +926,22 @@
         {
           "line": 1,
           "name": "Heavy bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
-          "bsWs": "3",
-          "S": 4,
+          "bsWs": "2",
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Crozius arcanum and power weapon - strike",
-          "description": "",
+          "description": "precision",
           "range": "Melee",
           "type": "Melee",
           "A": "5",
@@ -950,12 +949,14 @@
           "S": 6,
           "AP": -2,
           "D": "2",
-          "rules": {}
+          "rules": {
+            "isPrecision": true
+          }
         },
         {
           "line": 3,
           "name": "Crozius arcanum and power weapon - sweep",
-          "description": "",
+          "description": "cleave 1",
           "range": "Melee",
           "type": "Melee",
           "A": "8",
@@ -1249,7 +1250,7 @@
           "T": 5,
           "Sv": "2+",
           "invSv": "4",
-          "W": 4,
+          "W": 5,
           "Ld": "6+",
           "OC": 1,
           "baseSize": "25mm"
@@ -1259,23 +1260,23 @@
         {
           "line": 1,
           "name": "The Deliverer",
-          "description": "pistol, precision",
+          "description": "precision, close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "2",
           "rules": {
-            "isPistol": true,
-            "isPrecision": true
+            "isPrecision": true,
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Mind Wipe – witchfire",
-          "description": "devastating wounds, precision, psychic",
+          "description": "devastating wounds, precision, close-quarters, psychic",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -1285,15 +1286,15 @@
           "D": "D6",
           "rules": {
             "isDevastatingWounds": true,
-            "isPsychic": true,
             "isPrecision": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "isPsychic": true
           }
         },
         {
           "line": 3,
           "name": "Mind Wipe – focused witchfire",
-          "description": "anti-character 4+, devastating wounds, hazardous, precision, psychic",
+          "description": "devastating wounds, hazardous, precision, psychic, anti-character 4+, close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -1303,33 +1304,32 @@
           "D": "D3+3",
           "rules": {
             "isDevastatingWounds": true,
+            "isHazardous": true,
+            "isPrecision": true,
+            "isPsychic": true,
             "antiEntries": [
               {
                 "keyword": "character",
                 "threshold": 4
               }
             ],
-            "isHazardous": true,
-            "isPsychic": true,
-            "isPrecision": true,
             "isCloseQuarters": true
           }
         },
         {
           "line": 4,
           "name": "Traitor’s Bane",
-          "description": "anti-chaos 2+, psychic",
+          "description": "precision, psychic",
           "range": "Melee",
           "type": "Melee",
           "A": "4",
           "bsWs": "2",
           "S": 6,
-          "AP": -2,
-          "D": "D3",
+          "AP": -3,
+          "D": "2",
           "rules": {
-            "antiEntries": [],
-            "isPsychic": true,
-            "isPrecision": true
+            "isPrecision": true,
+            "isPsychic": true
           }
         }
       ],
@@ -1646,28 +1646,28 @@
         {
           "line": 1,
           "name": "Assault cannon",
-          "description": "devastating wounds",
+          "description": "sustained hits 1",
           "range": "24",
           "type": "Ranged",
           "A": "6",
           "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -2,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "sustainedHitsValue": 1
           }
         },
         {
           "line": 2,
           "name": "Cyclone missile launcher – frag",
-          "description": "blast",
+          "description": "blast 2",
           "range": "36",
           "type": "Ranged",
-          "A": "2D6",
+          "A": "8",
           "bsWs": "3",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isBlast": true
@@ -1681,31 +1681,31 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
+          "S": 10,
           "AP": -2,
-          "D": "D6",
+          "D": "D3+3",
           "rules": {}
         },
         {
           "line": 4,
           "name": "Heavy flamer",
-          "description": "ignores cover, torrent",
+          "description": "torrent, blast 2",
           "range": "12",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
           "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
             "isTorrent": true,
-            "isIgnoresCover": true
+            "isBlast": true
           }
         },
         {
           "line": 5,
           "name": "Plasma cannon – standard",
-          "description": "blast",
+          "description": "blast 1",
           "range": "36",
           "type": "Ranged",
           "A": "3",
@@ -1720,7 +1720,7 @@
         {
           "line": 6,
           "name": "Plasma cannon – supercharge",
-          "description": "blast, hazardous",
+          "description": "hazardous, blast 1",
           "range": "36",
           "type": "Ranged",
           "A": "3",
@@ -1729,8 +1729,8 @@
           "AP": -3,
           "D": "3",
           "rules": {
-            "isBlast": true,
-            "isHazardous": true
+            "isHazardous": true,
+            "isBlast": true
           }
         },
         {
@@ -1741,8 +1741,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -1787,7 +1787,7 @@
           "description": "",
           "range": "Melee",
           "type": "Melee",
-          "A": "4",
+          "A": "5",
           "bsWs": "3",
           "S": 5,
           "AP": -2,
@@ -2193,7 +2193,7 @@
         {
           "line": 2,
           "name": "Mace of absolution",
-          "description": "ANTI-MONSTER 4+, ANTI-VEHICLE 4+",
+          "description": "anti-monster/vehicle 4+",
           "range": "Melee",
           "type": "Melee",
           "A": "4",
@@ -2204,11 +2204,7 @@
           "rules": {
             "antiEntries": [
               {
-                "keyword": "monster",
-                "threshold": 4
-              },
-              {
-                "keyword": "vehicle",
+                "keyword": "monster/vehicle",
                 "threshold": 4
               }
             ]
@@ -2584,7 +2580,7 @@
           "line": 1,
           "name": "Ravenwing Darkshroud",
           "M": "14\"",
-          "T": 9,
+          "T": 8,
           "Sv": "3+",
           "invSv": "5",
           "W": 10,
@@ -2597,22 +2593,22 @@
         {
           "line": 1,
           "name": "Assault cannon",
-          "description": "devastating wounds",
+          "description": "sustained hits 1",
           "range": "24",
           "type": "Ranged",
           "A": "6",
           "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -2,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "sustainedHitsValue": 1
           }
         },
         {
           "line": 2,
           "name": "Heavy bolter",
-          "description": "sustained hits 1",
+          "description": "rapid fire 2, sustained hits 1",
           "range": "36",
           "type": "Ranged",
           "A": "3",
@@ -2621,6 +2617,7 @@
           "AP": -1,
           "D": "2",
           "rules": {
+            "rapidFireValue": "2",
             "sustainedHitsValue": 1
           }
         },
@@ -2879,8 +2876,8 @@
         {
           "line": 1,
           "name": "Nephilim Jetfighter",
-          "M": "20+\"",
-          "T": 9,
+          "M": "-",
+          "T": 8,
           "Sv": "3+",
           "invSv": "5",
           "W": 11,
@@ -2941,7 +2938,7 @@
         {
           "line": 4,
           "name": "Twin heavy bolter",
-          "description": "sustained hits 1, twin-linked",
+          "description": "twin-linked, rapid fire 2, sustained hits 1",
           "range": "36",
           "type": "Ranged",
           "A": "3",
@@ -2951,6 +2948,7 @@
           "D": "2",
           "rules": {
             "isTwinLinked": true,
+            "rapidFireValue": "2",
             "sustainedHitsValue": 1
           }
         },
@@ -3214,8 +3212,8 @@
         {
           "line": 1,
           "name": "Ravenwing Dark Talon",
-          "M": "20+\"",
-          "T": 9,
+          "M": "-",
+          "T": 8,
           "Sv": "3+",
           "invSv": "5",
           "W": 11,
@@ -3244,7 +3242,7 @@
         {
           "line": 2,
           "name": "Rift cannon",
-          "description": "blast, devastating wounds",
+          "description": "devastating wounds, blast 1",
           "range": "18",
           "type": "Ranged",
           "A": "D3+1",
@@ -3253,8 +3251,8 @@
           "AP": -4,
           "D": "3",
           "rules": {
-            "isBlast": true,
-            "isDevastatingWounds": true
+            "isDevastatingWounds": true,
+            "isBlast": true
           }
         },
         {
@@ -3543,16 +3541,16 @@
         {
           "line": 3,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -3880,22 +3878,22 @@
         {
           "line": 1,
           "name": "Assault cannon",
-          "description": "devastating wounds",
+          "description": "sustained hits 1",
           "range": "24",
           "type": "Ranged",
           "A": "6",
           "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -2,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "sustainedHitsValue": 1
           }
         },
         {
           "line": 2,
           "name": "Heavy bolter",
-          "description": "sustained hits 1",
+          "description": "sustained hits 1, rapid fire 2",
           "range": "36",
           "type": "Ranged",
           "A": "3",
@@ -3904,13 +3902,14 @@
           "AP": -1,
           "D": "2",
           "rules": {
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "rapidFireValue": "2"
           }
         },
         {
           "line": 3,
           "name": "Plasma storm battery – standard",
-          "description": "blast, twin-linked",
+          "description": "twin-linked, blast 1",
           "range": "36",
           "type": "Ranged",
           "A": "D3+3",
@@ -3919,14 +3918,14 @@
           "AP": -2,
           "D": "2",
           "rules": {
-            "isBlast": true,
-            "isTwinLinked": true
+            "isTwinLinked": true,
+            "isBlast": true
           }
         },
         {
           "line": 4,
           "name": "Plasma storm battery – supercharge",
-          "description": "blast, hazardous, twin-linked",
+          "description": "hazardous, blast 1, twin-linked",
           "range": "36",
           "type": "Ranged",
           "A": "D3+3",
@@ -3935,9 +3934,9 @@
           "AP": -3,
           "D": "3",
           "rules": {
+            "isHazardous": true,
             "isBlast": true,
-            "isTwinLinked": true,
-            "isHazardous": true
+            "isTwinLinked": true
           }
         },
         {
@@ -4212,22 +4211,22 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Master-crafted plasma cannon",
-          "description": "blast",
+          "description": "blast 1",
           "range": "36",
           "type": "Ranged",
           "A": "3",
@@ -4247,8 +4246,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isTwinLinked": true,
@@ -4543,16 +4542,16 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -4859,8 +4858,8 @@
         {
           "line": 1,
           "name": "Arma Luminis – bolt",
-          "description": "pistol",
-          "range": "12",
+          "description": "close-quarters",
+          "range": "18",
           "type": "Ranged",
           "A": "4",
           "bsWs": "2",
@@ -4868,14 +4867,14 @@
           "AP": -2,
           "D": "2",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Arma Luminis – plasma",
-          "description": "pistol",
-          "range": "12",
+          "description": "close-quarters",
+          "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "2",
@@ -4883,7 +4882,7 @@
           "AP": -3,
           "D": "3",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -4904,7 +4903,7 @@
         {
           "line": 4,
           "name": "Fealty – sweep",
-          "description": "sustained hits 1",
+          "description": "sustained hits 1, cleave 2",
           "range": "Melee",
           "type": "Melee",
           "A": "12",
@@ -4913,6 +4912,7 @@
           "AP": -3,
           "D": "2",
           "rules": {
+            "sustainedHitsValue": 1,
             "cleaveValue": 2
           }
         }
@@ -5235,16 +5235,16 @@
         {
           "line": 3,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -5301,7 +5301,7 @@
           "type": "Melee",
           "A": "6",
           "bsWs": "2",
-          "S": 5,
+          "S": 6,
           "AP": -2,
           "D": "2",
           "rules": {}
@@ -5617,7 +5617,8 @@
         "gift-of-foresight-space-marines",
         "shroud-of-heroes",
         "master-crafted-weapon",
-        "tip-of-the-spear"
+        "tip-of-the-spear",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "extremis-level-threat",
@@ -5718,16 +5719,16 @@
         {
           "line": 1,
           "name": "Heavy bolt pistol",
-          "description": "Pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {

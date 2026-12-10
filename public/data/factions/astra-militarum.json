@@ -8754,21 +8754,7 @@
           "baseSize": "Use model"
         }
       ],
-      "weapons": [
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        }
-      ],
+      "weapons": [],
       "abilities": [
         {
           "id": "deadly-demise-1",
@@ -11757,7 +11743,7 @@
         "2 Shock Trooper Sergeants and 18 Shock Troopers"
       ],
       "modelCountMin": 10,
-      "modelCountMax": 10,
+      "modelCountMax": 20,
       "defaultWeaponNames": [
         {
           "name": "laspistol",
@@ -12199,7 +12185,7 @@
         "2 Death Korps Watchmasters and 18 Death Korps Troopers"
       ],
       "modelCountMin": 10,
-      "modelCountMax": 10,
+      "modelCountMax": 20,
       "defaultWeaponNames": [
         {
           "name": "laspistol",
@@ -12473,7 +12459,7 @@
         "2 Jungle Fighter Sergeants and 18 Jungle Fighters"
       ],
       "modelCountMin": 10,
-      "modelCountMax": 10,
+      "modelCountMax": 20,
       "defaultWeaponNames": [
         {
           "name": "laspistol",
@@ -13544,21 +13530,7 @@
           "baseSize": "Use model"
         }
       ],
-      "weapons": [
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        }
-      ],
+      "weapons": [],
       "abilities": [
         {
           "id": "emplacement-platform",

@@ -306,7 +306,7 @@
           "line": 1,
           "name": "Impulsor",
           "M": "12\"",
-          "T": 10,
+          "T": 9,
           "Sv": "3+",
           "invSv": "-",
           "W": 11,
@@ -319,13 +319,13 @@
         {
           "line": 1,
           "name": "Bellicatus missile array – frag",
-          "description": "blast",
+          "description": "blast 1",
           "range": "48",
           "type": "Ranged",
-          "A": "D6",
+          "A": "4",
           "bsWs": "3",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isBlast": true
@@ -337,9 +337,9 @@
           "description": "anti-fly 2+",
           "range": "48",
           "type": "Ranged",
-          "A": "D3",
+          "A": "3",
           "bsWs": "3",
-          "S": 8,
+          "S": 6,
           "AP": -1,
           "D": "2",
           "rules": {
@@ -359,9 +359,9 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 8,
+          "S": 10,
           "AP": -2,
-          "D": "D6",
+          "D": "D3+3",
           "rules": {}
         },
         {
@@ -388,7 +388,7 @@
           "A": "3",
           "bsWs": "3",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "3"
@@ -418,17 +418,17 @@
         {
           "line": 7,
           "name": "Multi-melta",
-          "description": "melta 2",
+          "description": "melta 3",
           "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+2",
           "rules": {
             "isMelta": true,
-            "meltaValue": 2
+            "meltaValue": 3
           }
         },
         {
@@ -760,7 +760,7 @@
           "line": 1,
           "name": "Gladiator Lancer",
           "M": "10\"",
-          "T": 11,
+          "T": 10,
           "Sv": "3+",
           "invSv": "-",
           "W": 12,
@@ -838,17 +838,17 @@
         {
           "line": 5,
           "name": "Multi-melta",
-          "description": "melta 2",
+          "description": "melta 3",
           "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+2",
           "rules": {
             "isMelta": true,
-            "meltaValue": 2
+            "meltaValue": 3
           }
         },
         {
@@ -1167,7 +1167,7 @@
           "line": 1,
           "name": "Gladiator Valiant",
           "M": "10\"",
-          "T": 11,
+          "T": 10,
           "Sv": "3+",
           "invSv": "-",
           "W": 12,
@@ -1215,17 +1215,17 @@
         {
           "line": 3,
           "name": "Multi-melta",
-          "description": "melta 2",
+          "description": "melta 3",
           "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+2",
           "rules": {
             "isMelta": true,
-            "meltaValue": 2
+            "meltaValue": 3
           }
         },
         {
@@ -1238,7 +1238,7 @@
           "bsWs": "3",
           "S": 10,
           "AP": -3,
-          "D": "D6+1",
+          "D": "D3+3",
           "rules": {
             "isTwinLinked": true
           }
@@ -1518,7 +1518,7 @@
           "line": 1,
           "name": "Gladiator Reaper",
           "M": "10\"",
-          "T": 11,
+          "T": 10,
           "Sv": "3+",
           "invSv": "-",
           "W": 12,
@@ -1566,17 +1566,17 @@
         {
           "line": 3,
           "name": "Multi-melta",
-          "description": "melta 2",
+          "description": "melta 3",
           "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+2",
           "rules": {
             "isMelta": true,
-            "meltaValue": 2
+            "meltaValue": 3
           }
         },
         {
@@ -1597,17 +1597,32 @@
         {
           "line": 5,
           "name": "Twin heavy onslaught gatling cannon",
-          "description": "devastating wounds, twin-linked",
+          "description": "sustained hits 2: non-monster/vehicle, twin-linked, devastating wounds: non-monster/vehicle",
           "range": "24",
           "type": "Ranged",
           "A": "12",
           "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
+            "sustainedHitsValue": 2,
+            "isTwinLinked": true,
             "isDevastatingWounds": true,
-            "isTwinLinked": true
+            "keywordConditions": {
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              },
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -1885,7 +1900,7 @@
           "line": 1,
           "name": "Repulsor Executioner",
           "M": "10\"",
-          "T": 13,
+          "T": 12,
           "Sv": "3+",
           "invSv": "-",
           "W": 16,
@@ -1898,7 +1913,7 @@
         {
           "line": 1,
           "name": "Heavy laser destroyer",
-          "description": "heavy",
+          "description": "devastating wounds, heavy",
           "range": "72",
           "type": "Ranged",
           "A": "2",
@@ -1907,22 +1922,38 @@
           "AP": -4,
           "D": "D6+4",
           "rules": {
+            "isDevastatingWounds": true,
             "isHeavy": true
           }
         },
         {
           "line": 2,
           "name": "Heavy onslaught gatling cannon",
-          "description": "devastating wounds",
+          "description": "sustained hits 2: non-monster/vehicle, devastating wounds: non-monster/vehicle",
           "range": "24",
           "type": "Ranged",
           "A": "12",
           "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "sustainedHitsValue": 2,
+            "isDevastatingWounds": true,
+            "keywordConditions": {
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              },
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -1963,12 +1994,12 @@
         {
           "line": 5,
           "name": "Macro plasma incinerator – standard",
-          "description": "blast",
+          "description": "blast 1",
           "range": "36",
           "type": "Ranged",
-          "A": "D6+1",
+          "A": "D3+3",
           "bsWs": "3",
-          "S": 8,
+          "S": 9,
           "AP": -3,
           "D": "2",
           "rules": {
@@ -1978,12 +2009,12 @@
         {
           "line": 6,
           "name": "Macro plasma incinerator – supercharge",
-          "description": "blast, hazardous",
+          "description": "blast 1, hazardous",
           "range": "36",
           "type": "Ranged",
-          "A": "D6+1",
+          "A": "D3+3",
           "bsWs": "3",
-          "S": 9,
+          "S": 10,
           "AP": -4,
           "D": "3",
           "rules": {
@@ -1994,17 +2025,17 @@
         {
           "line": 7,
           "name": "Multi-melta",
-          "description": "melta 2",
+          "description": "melta 3",
           "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+2",
           "rules": {
             "isMelta": true,
-            "meltaValue": 2
+            "meltaValue": 3
           }
         },
         {
@@ -2023,7 +2054,7 @@
         {
           "line": 9,
           "name": "Twin heavy bolter",
-          "description": "sustained hits 1, twin-linked",
+          "description": "sustained hits 1, rapid fire 2, twin-linked",
           "range": "36",
           "type": "Ranged",
           "A": "3",
@@ -2032,8 +2063,9 @@
           "AP": -1,
           "D": "2",
           "rules": {
-            "isTwinLinked": true,
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "rapidFireValue": "2",
+            "isTwinLinked": true
           }
         },
         {
@@ -2366,7 +2398,7 @@
           "line": 1,
           "name": "Repulsor",
           "M": "10\"",
-          "T": 13,
+          "T": 12,
           "Sv": "3+",
           "invSv": "-",
           "W": 16,
@@ -2379,16 +2411,31 @@
         {
           "line": 1,
           "name": "Heavy onslaught gatling cannon",
-          "description": "devastating wounds",
+          "description": "devastating wounds: non-monster/vehicle, sustained hits 2: non-monster/vehicle",
           "range": "24",
           "type": "Ranged",
           "A": "12",
           "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "isDevastatingWounds": true,
+            "sustainedHitsValue": 2,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              },
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -2401,7 +2448,7 @@
           "bsWs": "2",
           "S": 14,
           "AP": -3,
-          "D": "D6",
+          "D": "D3+3",
           "rules": {
             "isOneShot": true,
             "isIndirectFire": true
@@ -2417,23 +2464,23 @@
           "bsWs": "3",
           "S": 10,
           "AP": -3,
-          "D": "D6",
+          "D": "D3+3",
           "rules": {}
         },
         {
           "line": 4,
           "name": "Multi-melta",
-          "description": "melta 2",
+          "description": "melta 3",
           "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+2",
           "rules": {
             "isMelta": true,
-            "meltaValue": 2
+            "meltaValue": 3
           }
         },
         {
@@ -2452,7 +2499,7 @@
         {
           "line": 6,
           "name": "Twin heavy bolter",
-          "description": "sustained hits 1, twin-linked",
+          "description": "rapid fire 2, sustained hits 1, twin-linked",
           "range": "36",
           "type": "Ranged",
           "A": "3",
@@ -2461,8 +2508,9 @@
           "AP": -1,
           "D": "2",
           "rules": {
-            "isTwinLinked": true,
-            "sustainedHitsValue": 1
+            "rapidFireValue": "2",
+            "sustainedHitsValue": 1,
+            "isTwinLinked": true
           }
         },
         {
@@ -2475,7 +2523,7 @@
           "bsWs": "3",
           "S": 12,
           "AP": -3,
-          "D": "D6+1",
+          "D": "D3+3",
           "rules": {
             "isTwinLinked": true
           }
@@ -2783,7 +2831,7 @@
           "T": 5,
           "Sv": "3+",
           "invSv": "4",
-          "W": 4,
+          "W": 5,
           "Ld": "5+",
           "OC": 1,
           "baseSize": "40mm"
@@ -2792,7 +2840,7 @@
           "line": 2,
           "name": "CENOBYTE SERVITOR",
           "M": "6\"",
-          "T": 5,
+          "T": 4,
           "Sv": "3+",
           "invSv": "4",
           "W": 1,
@@ -2805,7 +2853,7 @@
         {
           "line": 1,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -2814,13 +2862,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "close-quarters, hazardous",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -2829,8 +2877,8 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isHazardous": true
           }
         },
         {
@@ -3262,7 +3310,7 @@
           "type": "Melee",
           "A": "6",
           "bsWs": "2",
-          "S": 5,
+          "S": 6,
           "AP": -2,
           "D": "2",
           "rules": {
@@ -3607,7 +3655,8 @@
         "augury-servo-host-vow-sworn-crusaders",
         "consecrating-aura-vow-sworn-crusaders",
         "zealous-vanguard-vow-sworn-crusaders",
-        "oathbound-exemplar-fist-of-the-god-emperor"
+        "oathbound-exemplar-fist-of-the-god-emperor",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "close-range-eradication",
@@ -3699,7 +3748,7 @@
           "type": "Melee",
           "A": "6",
           "bsWs": "2",
-          "S": 8,
+          "S": 9,
           "AP": -3,
           "D": "3",
           "rules": {}
@@ -4006,22 +4055,22 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Black Sword – strike",
-          "description": "anti-character 5+, precision",
+          "description": "precision, anti-character 5+, devastating wounds",
           "range": "Melee",
           "type": "Melee",
           "A": "6",
@@ -4030,13 +4079,13 @@
           "AP": -3,
           "D": "3",
           "rules": {
+            "isPrecision": true,
             "antiEntries": [
               {
                 "keyword": "character",
                 "threshold": 5
               }
             ],
-            "isPrecision": true,
             "isDevastatingWounds": true
           }
         },
@@ -4375,7 +4424,8 @@
         "augury-servo-host-vow-sworn-crusaders",
         "consecrating-aura-vow-sworn-crusaders",
         "zealous-vanguard-vow-sworn-crusaders",
-        "oathbound-exemplar-fist-of-the-god-emperor"
+        "oathbound-exemplar-fist-of-the-god-emperor",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "rapid-deployment",
@@ -4463,7 +4513,7 @@
         {
           "line": 2,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4472,13 +4522,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 3,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "hazardous, close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4488,7 +4538,7 @@
           "D": "2",
           "rules": {
             "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -4499,7 +4549,7 @@
           "type": "Melee",
           "A": "7",
           "bsWs": "2",
-          "S": 5,
+          "S": 6,
           "AP": -2,
           "D": "2",
           "rules": {
@@ -4831,7 +4881,8 @@
         "augury-servo-host-vow-sworn-crusaders",
         "consecrating-aura-vow-sworn-crusaders",
         "zealous-vanguard-vow-sworn-crusaders",
-        "oathbound-exemplar-fist-of-the-god-emperor"
+        "oathbound-exemplar-fist-of-the-god-emperor",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "rapid-deployment",
@@ -4897,22 +4948,22 @@
         {
           "line": 1,
           "name": "Heavy bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 2,
           "name": "Plasma pistol – standard",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4921,13 +4972,13 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
           "line": 3,
           "name": "Plasma pistol – supercharge",
-          "description": "hazardous, pistol",
+          "description": "close-quarters, hazardous",
           "range": "12",
           "type": "Ranged",
           "A": "1",
@@ -4936,8 +4987,8 @@
           "AP": -3,
           "D": "2",
           "rules": {
-            "isHazardous": true,
-            "isPistol": true
+            "isCloseQuarters": true,
+            "isHazardous": true
           }
         },
         {
@@ -5338,7 +5389,7 @@
           "line": 1,
           "name": "NEOPHYTES",
           "M": "6\"",
-          "T": 5,
+          "T": 4,
           "Sv": "4+",
           "invSv": "-",
           "W": 2,
@@ -5363,16 +5414,16 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -5394,16 +5445,16 @@
         {
           "line": 3,
           "name": "Heavy bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -5441,17 +5492,17 @@
         {
           "line": 6,
           "name": "Pyreblaster",
-          "description": "ignores cover, torrent",
+          "description": "blast 1, torrent",
           "range": "12",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
           "S": 5,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isTorrent": true,
-            "isIgnoresCover": true
+            "isBlast": true,
+            "isTorrent": true
           }
         },
         {
@@ -5887,16 +5938,16 @@
         {
           "line": 1,
           "name": "Absolvor bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "18",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
           "S": 5,
-          "AP": -1,
+          "AP": -2,
           "D": "2",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -5919,7 +5970,7 @@
         {
           "line": 3,
           "name": "Crozius arcanum",
-          "description": "",
+          "description": "cleave 1",
           "range": "Melee",
           "type": "Melee",
           "A": "5",
@@ -5927,7 +5978,9 @@
           "S": 6,
           "AP": -1,
           "D": "2",
-          "rules": {}
+          "rules": {
+            "cleaveValue": 1
+          }
         },
         {
           "line": 4,
@@ -5937,7 +5990,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "2",
-          "S": 5,
+          "S": 6,
           "AP": -2,
           "D": "2",
           "rules": {
@@ -6273,7 +6326,8 @@
         "consecrating-aura-vow-sworn-crusaders",
         "incendiary-animus-vow-sworn-crusaders",
         "zealous-vanguard-vow-sworn-crusaders",
-        "oathbound-exemplar-fist-of-the-god-emperor"
+        "oathbound-exemplar-fist-of-the-god-emperor",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "in-the-lions-claws",
@@ -6339,16 +6393,16 @@
         {
           "line": 1,
           "name": "Bolt pistol",
-          "description": "pistol",
+          "description": "close-quarters",
           "range": "12",
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
-            "isPistol": true
+            "isCloseQuarters": true
           }
         },
         {
@@ -6682,7 +6736,8 @@
         "augury-servo-host-vow-sworn-crusaders",
         "consecrating-aura-vow-sworn-crusaders",
         "zealous-vanguard-vow-sworn-crusaders",
-        "oathbound-exemplar-fist-of-the-god-emperor"
+        "oathbound-exemplar-fist-of-the-god-emperor",
+        "beacon-angelis-deathwatch-support"
       ],
       "detachmentAbilityIds": [
         "masters-of-shadow",
@@ -6771,17 +6826,17 @@
         {
           "line": 2,
           "name": "Pyrecannon",
-          "description": "ignores cover,torrent",
+          "description": "blast 2, torrent",
           "range": "12",
           "type": "Ranged",
-          "A": "D6+1",
+          "A": "4",
           "bsWs": "N/A",
           "S": 6,
           "AP": -1,
           "D": "1",
           "rules": {
-            "isTorrent": true,
-            "isIgnoresCover": true
+            "isBlast": true,
+            "isTorrent": true
           }
         },
         {
@@ -6867,7 +6922,7 @@
           "description": "",
           "range": "Melee",
           "type": "Melee",
-          "A": "3",
+          "A": "4",
           "bsWs": "3",
           "S": 8,
           "AP": -2,
@@ -6881,7 +6936,7 @@
           "range": "Melee",
           "type": "Melee",
           "A": "5",
-          "bsWs": "2",
+          "bsWs": "3",
           "S": 5,
           "AP": -2,
           "D": "1",
@@ -7224,28 +7279,28 @@
         {
           "line": 1,
           "name": "Assault cannon",
-          "description": "devastating wounds",
+          "description": "sustained hits 1",
           "range": "24",
           "type": "Ranged",
           "A": "6",
           "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -2,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "sustainedHitsValue": 1
           }
         },
         {
           "line": 2,
           "name": "Cyclone missile launcher – frag",
-          "description": "blast",
+          "description": "blast 2",
           "range": "36",
           "type": "Ranged",
-          "A": "2D6",
+          "A": "8",
           "bsWs": "3",
           "S": 4,
-          "AP": 0,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isBlast": true
@@ -7259,25 +7314,25 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
+          "S": 10,
           "AP": -2,
-          "D": "D6",
+          "D": "D3+3",
           "rules": {}
         },
         {
           "line": 4,
           "name": "Heavy flamer",
-          "description": "ignores cover, torrent",
+          "description": "torrent, blast 2",
           "range": "12",
           "type": "Ranged",
-          "A": "D6",
+          "A": "3",
           "bsWs": "N/A",
           "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {
             "isTorrent": true,
-            "isIgnoresCover": true
+            "isBlast": true
           }
         },
         {
@@ -7288,8 +7343,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -7334,7 +7389,7 @@
           "description": "",
           "range": "Melee",
           "type": "Melee",
-          "A": "4",
+          "A": "5",
           "bsWs": "3",
           "S": 5,
           "AP": -2,
@@ -7662,7 +7717,7 @@
           "line": 1,
           "name": "Land Raider Crusader",
           "M": "12\"",
-          "T": 13,
+          "T": 12,
           "Sv": "2+",
           "invSv": "-",
           "W": 16,
@@ -7682,7 +7737,7 @@
           "bsWs": "2",
           "S": 14,
           "AP": -3,
-          "D": "D6",
+          "D": "D3+3",
           "rules": {
             "isOneShot": true
           }
@@ -7695,8 +7750,8 @@
           "type": "Ranged",
           "A": "6",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isTwinLinked": true,
@@ -7706,17 +7761,17 @@
         {
           "line": 3,
           "name": "Multi-melta",
-          "description": "melta 2",
+          "description": "melta 3",
           "range": "18",
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 9,
-          "AP": -4,
-          "D": "D6",
+          "S": 10,
+          "AP": -3,
+          "D": "D3+3",
           "rules": {
             "isMelta": true,
-            "meltaValue": 2
+            "meltaValue": 3
           }
         },
         {
@@ -7727,8 +7782,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -7737,16 +7792,16 @@
         {
           "line": 5,
           "name": "Twin assault cannon",
-          "description": "devastating wounds, twin-linked",
+          "description": "sustained hits 1, twin-linked",
           "range": "24",
           "type": "Ranged",
           "A": "6",
           "bsWs": "3",
           "S": 6,
-          "AP": 0,
+          "AP": -2,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true,
+            "sustainedHitsValue": 1,
             "isTwinLinked": true
           }
         },

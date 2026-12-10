@@ -5267,21 +5267,7 @@
           "baseSize": "40mm"
         }
       ],
-      "weapons": [
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        }
-      ],
+      "weapons": [],
       "abilities": [
         {
           "id": "deep-strike",
@@ -5388,21 +5374,7 @@
           "baseSize": "25mm"
         }
       ],
-      "weapons": [
-        {
-          "line": 0,
-          "name": "",
-          "description": "",
-          "range": "",
-          "type": "",
-          "A": "0",
-          "bsWs": "-",
-          "S": 0,
-          "AP": 0,
-          "D": "-",
-          "rules": {}
-        }
-      ],
+      "weapons": [],
       "abilities": [
         {
           "id": "deep-strike",

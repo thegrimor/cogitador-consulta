@@ -7,6 +7,7 @@ import { UnitPanel } from '@/features/mathhammer/components/UnitPanel'
 import { DamageCalculator } from '@/features/mathhammer/components/DamageCalculator'
 import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS, getInnateFeelNoPain } from '@/features/mathhammer/utils/mathhammer'
 import { deriveModifierRules, isRuleApplicable } from '@/features/mathhammer/utils/deriveRules'
+import { weaponKey, restoreUnitWeapons } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
 import { selectRosterById } from '@/store/rosterSlice'
 import type { Datasheet, Weapon, ModelProfile, CombatType } from '@/types'
@@ -186,7 +187,10 @@ export function MathhammerPage() {
     if (!id) return
     try {
       localStorage.setItem(`mathhammer-attacker-${id}`, JSON.stringify({
-        weaponLines: selectedWeapons.map(w => w.line),
+        // Solo las de la unidad: las de un personaje adjunto no se restauran.
+        weaponKeys: selectedWeapons
+          .filter(w => !leftPanel.selectedCharacter?.weapons.includes(w))
+          .map(weaponKey),
         activeModIds: attackerIdsArr,
         meltaActiveKeys,
         rapidFireActiveKeys,
@@ -227,7 +231,7 @@ export function MathhammerPage() {
       const raw = localStorage.getItem(`mathhammer-attacker-${leftPanel.selection.datasheetId}`)
       if (raw) {
         const saved = JSON.parse(raw)
-        const restoredWeapons = unit.weapons.filter(w => (saved.weaponLines ?? []).includes(w.line))
+        const restoredWeapons = restoreUnitWeapons(unit.weapons, saved)
         setSelectedWeapons(restoredWeapons)
         setAttackerIdsArr(saved.activeModIds ?? [])
         setMeltaActiveKeys(saved.meltaActiveKeys ?? [])

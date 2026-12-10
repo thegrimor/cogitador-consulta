@@ -8,7 +8,7 @@ import { rostersRouter } from './routes/rosters.js'
 import { chatRouter } from './routes/chat.js'
 import { unitImagesRouter, unitImagesStatic, unitImagesNotFound, requireImageToken } from './routes/unitImages.js'
 import { requireAuth } from './middleware/requireAuth.js'
-import { ready as dbReady, ping as dbPing } from './db.js'
+import { ready as dbReady, ping as dbPing, close as dbClose } from './db.js'
 import { asyncHandler } from './asyncHandler.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -87,6 +87,29 @@ app.use((err, _req, res, _next) => {
 // Wait for the schema to exist before accepting the first request.
 await dbReady
 
-app.listen(PORT, '0.0.0.0', () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`Cogitador server escuchando en http://localhost:${PORT}`)
 })
+
+// Railway (and Ctrl+C locally) stops the process with SIGTERM/SIGINT on every redeploy. Without
+// a handler Node dies from the signal, and npm — which wraps `npm start` — reports it as
+// "npm error command failed / signal SIGTERM", which looks like a failed deploy in the logs
+// when it is just a normal stop. Closing cleanly and exiting 0 makes the stop silent.
+let shuttingDown = false
+function shutdown(signal) {
+  if (shuttingDown) return
+  shuttingDown = true
+  console.log(`${signal} recibido, cerrando el servidor...`)
+  // Open connections (e.g. a chat SSE stream) can keep close() waiting; don't hang the stop on them.
+  setTimeout(() => process.exit(0), 5000).unref()
+  server.close(async () => {
+    try {
+      await dbClose()
+    } finally {
+      process.exit(0)
+    }
+  })
+  server.closeIdleConnections()
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'))
+process.on('SIGINT', () => shutdown('SIGINT'))

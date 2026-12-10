@@ -72,10 +72,28 @@ function bundleQuantitiesWith(text: string, known: string[]): number[] {
 // ── Unit composition → slots ────────────────────────────────────────────────
 
 export function parseUnitSlots(compositionLines: string[]): UnitSlot[] {
-  const orIdx = compositionLines.findIndex(l => stripHtml(l).toUpperCase() === 'OR')
-  const relevant = orIdx >= 0 ? compositionLines.slice(0, orIdx) : compositionLines
+  // "1 Sergeant and 9 Troopers" OR "2 Sergeants and 18 Troopers": one unit at two sizes.
+  const alternatives: string[][] = [[]]
+  for (const line of compositionLines) {
+    if (/^or:?$/i.test(stripHtml(line).trim())) alternatives.push([])
+    else alternatives[alternatives.length - 1].push(line)
+  }
+  const [first, ...others] = alternatives.map(parseSlotLines)
+  // Every alternative in the data lists the same roles in the same order (the names only differ
+  // in number: "Hunting Wolf" / "Hunting Wolves"), so they are merged by position.
+  const sameShape = others.filter(o => o.length === first.length)
+  if (sameShape.length === 0) return first
+  return first.map((slot, i) => ({
+    role: slot.role,
+    min: Math.min(slot.min, ...sameShape.map(o => o[i].min)),
+    max: Math.max(slot.max, ...sameShape.map(o => o[i].max)),
+    firstMax: slot.max,
+  }))
+}
+
+function parseSlotLines(lines: string[]): UnitSlot[] {
   const slots: UnitSlot[] = []
-  for (const line of relevant) {
+  for (const line of lines) {
     const clean = stripHtml(line)
     // Lines like "1 Grenadier Sergeant and 9 Grenadiers" or "1 X, 7 Y and 1 Z" declare several roles at once.
     for (const part of clean.split(/,\s*|\s+and\s+/i)) {

@@ -3,6 +3,7 @@ import type {
 } from '@/types'
 import { ruleEligibleCount, parseUnitSlots, resolveRoleCounts } from '@/core/utils/weaponOptions'
 import { isSameFactionFamily } from '@/core/constants/factionFamily'
+import { isDeathwatchAlly } from '@/core/constants/allies'
 
 export const DETACHMENT_POINTS_BUDGET = 3
 export const MULTI_DETACHMENT_THRESHOLD = 2000
@@ -93,16 +94,22 @@ export interface WarlordState {
 }
 
 /** The Warlord is the one character with the mandatory-Warlord rule. With none, it is the
- *  player's pick; with two or more, the player picks between those only. */
+ *  player's pick; with two or more, the player picks between those only. An allied Deathwatch
+ *  model is never eligible. */
 export function resolveWarlord(
   entries: RosterEntry[],
   datasheetById: Map<string, Datasheet>,
+  rosterFactionId: string,
 ): WarlordState {
-  const mandatoryIds = entries
+  const eligible = entries.filter(e => {
+    const d = datasheetById.get(e.datasheetId)
+    return !d || !isDeathwatchAlly(d, rosterFactionId)
+  })
+  const mandatoryIds = eligible
     .filter(e => { const d = datasheetById.get(e.datasheetId); return !!d && isMandatoryWarlord(d) })
     .map(e => e.id)
   if (mandatoryIds.length === 1) return { warlordId: mandatoryIds[0], mandatoryIds }
-  const pool = mandatoryIds.length > 1 ? entries.filter(e => mandatoryIds.includes(e.id)) : entries
+  const pool = mandatoryIds.length > 1 ? eligible.filter(e => mandatoryIds.includes(e.id)) : eligible
   const picked = pool.find(e => e.isWarlord)
   return { warlordId: picked?.id ?? null, mandatoryIds }
 }
@@ -558,7 +565,8 @@ export function resolveWeaponQuantities(datasheet: Datasheet, entry: RosterEntry
  * slot (a lone character, a uniform squad, several named singles) have none and aren't split. */
 export function squadBossRole(slots: Datasheet['unitSlots']): string | undefined {
   if (slots.length < 2) return undefined
-  const singles = slots.filter(sl => sl.min === 1 && sl.max === 1)
+  // `firstMax`: a Sergeant that becomes two in the larger squad is still the boss.
+  const singles = slots.filter(sl => sl.min === 1 && (sl.firstMax ?? sl.max) === 1)
   if (singles.length !== 1 || slots.length === singles.length) return undefined
   return singles[0].role
 }
