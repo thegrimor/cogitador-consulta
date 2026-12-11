@@ -629,6 +629,14 @@ imported — `new-content/<slug>.md` holds their extracted text for an agent. On
 processed (`public/data/pdf/fp-current.json`); older PDFs in that folder are superseded and must not be applied.
 Pack text can carry PDF spacing artefacts, so read the report's before/after before running `--write`.
 
+**`fp-update` does not compare the detachments a pack reprints in full against ones we already have** — it only applies the
+"Rules Updates" errata and extracts brand-new ones. That left previous-edition rules in the data (Bridgehead Strike,
+Armoured Warhost, Cabal of Chaos, Drukhari's three raiding detachments, ...). All reprinted detachments were compared by
+hand against the 2026-12-09 packs on 2026-12-10 and fixed; repeat that comparison whenever a new pack version arrives
+(compare stratagem *names* too: a detachment can keep its count and swap one). Pack points/enhancement costs lose to the
+MFM. The same pass added the MFM's `UNIQUE: X` tags (`exclusivityTag`) and missing `(Upgrade)` flags — `mfm-sync` writes
+neither, so check both after a sync or a codex import.
+
 **v1.7 sync (2026-12-09), via `npm run mfm-update`.** 836 changes across 28 faction files (570 in the first pass,
 266 in the second; mostly points, plus some `dp`/`disposition`, enhancement costs and tier rebuilds). Things to know:
 - **`dump.mjs` can save a half-rendered page as complete.** `looksComplete` only requires `N pts` and `DETACHMENTS`,

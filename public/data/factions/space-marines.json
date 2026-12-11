@@ -62,7 +62,8 @@
           "name": "Assault Mastery",
           "description": "You can select the assault doctrine one additional time per battle."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE DOCTRINES"
     },
     {
       "id": "tactical-brethren",
@@ -83,7 +84,8 @@
           "name": "Tactical Mastery",
           "description": "You can select the tactical doctrine one additional time per battle."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE DOCTRINES"
     },
     {
       "id": "devastator-brethren",
@@ -104,7 +106,8 @@
           "name": "Devastator Mastery",
           "description": "You can select the devastator doctrine one additional time per battle."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE DOCTRINES"
     },
     {
       "id": "terminator-storm-force",
@@ -125,7 +128,8 @@
           "name": "Death Blow",
           "description": "Friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> units have +1 to charge rolls."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE TERMINATOR"
     },
     {
       "id": "tacticus-attack-force",
@@ -146,7 +150,8 @@
           "name": "Wrath of the Chapter",
           "description": "Friendly <b>TACTICUS</b> units can re-roll advance rolls."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE TACTICUS"
     },
     {
       "id": "tacticus-firestorm-force",
@@ -167,7 +172,8 @@
           "name": "Codex Fire-Patterns",
           "description": "Friendly <b>TACTICUS</b> units' [RAPID FIRE] attacks benefit from [RAPID FIRE] when targeting units up to that attack's maximum range."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE TACTICUS"
     },
     {
       "id": "phobos-shadow-force",
@@ -188,7 +194,8 @@
           "name": "Shadow Masters",
           "description": "When a friendly <b>PHOBOS</b> or <b>SCOUT SQUAD</b> unit has shot:<ul><li>Those attacks do not prevent that unit from being hidden.</li><li><u>Or:</u> That unit can make a normal move of up to D6\". That unit is not eligible to declare a charge until the end of the turn.</li></ul>"
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE PHOBOS"
     },
     {
       "id": "phobos-shock-force",
@@ -209,7 +216,8 @@
           "name": "Vanguard Ambushers",
           "description": "At the end of your Movement phase, if a friendly <b>PHOBOS</b> unit is hidden, that unit's attacks can re-roll wound rolls of 1 until the end of the turn."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE PHOBOS"
     },
     {
       "id": "gravis-linebreaker-force",
@@ -230,7 +238,8 @@
           "name": "Walking Fortress",
           "description": "In a turn a friendly <b>GRAVIS</b> unit made a normal move, that unit's ranged attacks:<ul><li>Do not have [HEAVY].</li><li>Have +1 to hit rolls.</li></ul>"
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE GRAVIS"
     },
     {
       "id": "gravis-siege-force",
@@ -251,7 +260,8 @@
           "name": "Indomitable Defence",
           "description": "While a friendly <b>GRAVIS</b> unit is within range of an objective, attacks that target that unit with a S greater than that unit's T have -1 to wound rolls."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE GRAVIS"
     },
     {
       "id": "stormlance-task-force",
@@ -335,7 +345,8 @@
           "name": "Ironstorm Auto-Targeters",
           "description": "Friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> units' (excluding <span class=\"kwb\">WALKER</span> units) ranged attacks can:<ul><li>Re-roll one hit roll.</li><li>Re-roll one wound roll.</li></ul>"
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE IRONSTORM"
     },
     {
       "id": "medusas-wrath",
@@ -351,7 +362,8 @@
           "name": "Armoured Wrath",
           "description": "Each time a friendly unit from your army is selected to shoot or fight, you can re-roll one Hit roll, one Wound roll or one Damage roll made for that unit. If your army includes CAANOK VAR or IRON FATHER FEIRROS, each of those models has a 6\" aura: while a friendly ADEPTUS ASTARTES unit is within range of one or more of those models, each time that unit is selected to shoot or fight, you can re-roll one Hit roll, one Wound roll AND one Damage roll made for that unit (instead of just one of the three)."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE IRONSTORM"
     },
     {
       "id": "blade-of-ultramar",
@@ -386,7 +398,8 @@
           "name": "Masters of Shadow",
           "description": "All friendly ADEPTUS ASTARTES units have the Stealth ability. All friendly PHOBOS and SCOUT SQUAD units have -3\" Detection Range. If your army includes AETHON SHAAN, friendly AETHON SHAAN units have the following ability — <b>Unparalleled Tactician (Once per battle round, once per army):</b> When you use the Into Darkness stratagem, that use costs 1CP less (to a minimum of 0CP)."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE PHOBOS"
     },
     {
       "id": "forgefathers-seekers",

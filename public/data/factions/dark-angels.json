@@ -33,7 +33,8 @@
           "name": "Dutiful Tenacity",
           "description": "Each time an attack targets a friendly ADEPTUS ASTARTES INFANTRY or MOUNTED unit, if that attack's Strength characteristic is greater than that unit's Toughness characteristic, subtract 1 from the Wound roll."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE TERMINATOR"
     },
     {
       "id": "darkflight-pursuit",
@@ -49,7 +50,8 @@
           "name": "Black-winged Vengeance",
           "description": "Friendly RAVENWING FLY units' ranged attacks have the [IGNORES COVER] ability. Friendly OUTRIDER SQUAD units have the BATTLELINE keyword."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE IRONSTORM"
     }
   ],
   "stratagems": [

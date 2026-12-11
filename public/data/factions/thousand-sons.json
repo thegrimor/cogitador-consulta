@@ -212,7 +212,8 @@
           "name": "Sorcerous Invigoration",
           "description": "(Once per turn, per unit) When a friendly <span class=\"kwb\">THOUSAND SONS PSYKER</span> unit (excluding <span class=\"kwb\">MONSTER</span> units) successfully manifests a Ritual, that unit heals D3 wounds."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE RUBRICAE"
     },
     {
       "id": "sekhetar-cohort",

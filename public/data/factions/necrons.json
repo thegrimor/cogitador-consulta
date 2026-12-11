@@ -29,7 +29,8 @@
             }
           }
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE DYNASTY"
     },
     {
       "id": "annihilation-legion",
@@ -159,7 +160,8 @@
           "name": "Hyperphasing",
           "description": "At the end of your opponent’s turn, you can select a number of <span class=\"kwb\">NECRONS</span> units from your army (excluding units that are within Engagement Range of one or more enemy units). The maximum number of units you can select depends on the battle size, as follows:<br><br><div class=\"BreakInsideAvoid\"  style=\"\"\"><table width=\"0\" border=\"0\" bordercolor=\"#888\" cellpadding=\"4\" cellspacing=\"0\" style=\"border-collapse:collapse;border-width:0px\"><tbody><tr><td><table class=\" customTable tablefont\" border=\"1\" bordercolor=\"#888\" cellpadding=\"4\" style=\"border-collapse:collapse;border-color:#888888;border-width:0px\"><tbody><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none solid none;background-color:rgb(4,83,42);color:rgb(254,254,254);text-align:center;vertical-align:middle;font-size:20px;width:160px;height:0px;\"><b>BATTLE SIZE</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none solid none;background-color:rgb(4,83,42);color:rgb(254,254,254);text-align:center;vertical-align:middle;font-size:20px;width:320px;height:0px;\"><b>NUMBER OF UNITS</b></td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:left;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Incursion</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\"><b>Up to 1 units </b></td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:left;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Strike Force</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\"><b>Up to 2 units </b></td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:left;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Onslaught</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\"><b>Up to 3 units </b></td></tr><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;width:160px;height:0px;\"></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;width:320px;height:0px;\"></td></tr><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;width:160px;height:0px;\"></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;width:320px;height:0px;\"></td></tr><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;width:160px;height:0px;\"></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;width:320px;height:0px;\"></td></tr><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;width:160px;height:0px;\"></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;width:320px;height:0px;\"></td></tr><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;width:160px;height:0px;\"></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;width:320px;height:0px;\"></td></tr></tbody></table></td></tr></tbody></table></div><br>Once you have made your selections, remove those units from the battlefield and place them into Strategic Reserves."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE HYPERCRYPT"
     },
     {
       "id": "starshatter-arsenal",
@@ -249,7 +251,8 @@
           "name": "Hypermotility Protocols",
           "description": "<ul><li>Friendly <span class=\"kwb\">IMMORTALS</span>/<span class=\"kwb\">NECRON WARRIORS</span> units’ ranged attacks have [ASSAULT].</li><li>When a friendly <span class=\"kwb\">IMMORTALS</span>/<span class=\"kwb\">NECRON WARRIORS</span> unit is selected to make an advance move, that move does not prevent that unit from being eligible to start an action.</li></ul>This detachment has the <span class=\"kwb\">DYNASTY</span> tag and cannot be taken with another <span class=\"kwb\">DYNASTY</span> detachment."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE DYNASTY"
     },
     {
       "id": "skyshroud-spearhead",
@@ -284,7 +287,8 @@
           "name": "Empowered Engines",
           "description": "Friendly <span class=\"kwb\">NECRONS TITANIC FLY</span> units have +6” M. This detachment has the <span class=\"kwb\">HYPERCRYPT</span> tag and cannot be taken with another <span class=\"kwb\">HYPERCRYPT</span> detachment."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE HYPERCRYPT"
     }
   ],
   "stratagems": [
@@ -678,7 +682,7 @@
       "type": "Cursed Legion – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> End of your opponent’s Charge phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">NECRONS</span> unit (excluding Monsters and Vehicles) from your army that is within 6\" of one or more enemy units and would be eligible to declare a charge against one or more of those enemy units if it were your Charge phase.<br><br><b>EFFECT:</b> Your unit now declares a charge that only targets one or more of those enemy units, and you resolve that charge. Note that even if this charge is successful, your unit does not receive any Charge bonus this turn."
+      "description": "<b>WHEN:</b> End of your opponent’s Charge phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">NECRONS</span> unit (excluding Monsters and Vehicles) from your army that is within 6\" of one or more enemy units and would be eligible to declare a charge against one or more of those enemy units if it were your Charge phase.<br><br><b>EFFECT:</b> Your unit now declares a charge that only targets one or more of those enemy units, and you resolve that charge."
     },
     {
       "id": "mortis-protocols",
@@ -1154,7 +1158,7 @@
       "cost": 45,
       "detachmentId": "pantheon-of-woe",
       "detachmentName": "Pantheon of Woe",
-      "description": "C’tan Shard of the Deceiver model only. This model has the following ability:<br><br><b>Lord of Deceit (Aura):</b> Each time your opponent targets a unit from their army with a Stratagem, if that unit is within 12\" of this model, increase the cost of that use of that Stratagem by 1CP."
+      "description": "C’tan Shard of the Deceiver model only. This model has the following ability:<br><br><b>Lord of Deceit (Aura):</b> Once per turn, when your opponent targets a unit from their army within 12\" of this model with a Stratagem, you can use this ability. If you do, increase the CP cost of that use of that Stratagem by 1CP."
     },
     {
       "id": "dimensional-overseer",
@@ -1411,7 +1415,7 @@
       "cost": 25,
       "detachmentId": "cursed-legion",
       "detachmentName": "Cursed Legion",
-      "description": "Destroyer Cult model only. Each time an enemy unit is selected to shoot, after that unit has shot, if any models from the bearer’s unit were destroyed as a result of those attacks, the bearer’s unit can make a Surge move. To do so, roll one D6: the bearer’s unit can be moved a number of inches up to the result, but the bearer’s unit must finish that move as close as possible to the closest enemy unit (excluding <span class=\"kwb\">AIRCRAFT</span>). When doing so, those models can be moved within Engagement Range of that enemy unit. A unit cannot make a Surge move while it is Battle-shocked."
+      "description": "<span class=\"kwb\">DESTROYER CULT</span> model only. In your opponent's Shooting phase, when an enemy unit has shot, if a model in this unit was destroyed by those attacks, this unit can make a surge move of up to D6\"."
     },
     {
       "id": "eldritch-nightmare",

@@ -80,7 +80,8 @@
             "requiresAttackerKeyword": "battlesuit"
           }
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE BATTLESUIT"
     },
     {
       "id": "kroot-hunting-pack",
@@ -110,7 +111,8 @@
           "name": "KEYWORDS",
           "description": "If you select this Detachment, Kroot Carnivore units from your army have the Battleline keyword."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE AUXILIARY"
     },
     {
       "id": "auxiliary-cadre",
@@ -124,7 +126,8 @@
           "name": "Integrated Command Structure",
           "description": "Friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID</span> <span class=\"kwb\">STINGWINGS</span> units have the following ability:<br><br><b>Harnessed Alien Instincts:</b> In your Shooting phase, this unit can select one visible enemy unit within 24\". That enemy unit is prey-marked:<ul><li>While a unit is prey-marked, that unit has +3\" detection range.</li></ul>Friendly <span class=\"kwb\">GHOSTKEEL</span> <span class=\"kwb\">BATTLESUIT</span>/<span class=\"kwb\">PATHFINDER</span> <span class=\"kwb\">TEAM</span>/<span class=\"kwb\">STEALTH</span> <span class=\"kwb\">BATTLESUITS</span> units have the following ability:<br><br><b>Localised Stealth Projectors (Aura):</b> When a friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID</span> <span class=\"kwb\">STINGWINGS</span> unit within 9\" of this unit has shot, those attacks do not prevent that unit from being hidden.<br><br>This detachment has the AUXILIARIES tag and cannot be taken with another AUXILIARIES detachment."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE AUXILIARY"
     },
     {
       "id": "experimental-prototype-cadre",
@@ -138,7 +141,8 @@
           "name": "Superior Craftsmanship",
           "description": "Friendly <span class=\"kwb\">BATTLESUIT CHARACTER</span> units' ranged attacks have +6\" R.<br><br>This detachment has the <span class=\"kwb\">RETALIATION</span> tag and cannot be taken with another <span class=\"kwb\">RETALIATION</span> detachment."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE BATTLESUIT"
     },
     {
       "id": "advanced-acquisition-cadre",
@@ -174,7 +178,7 @@
       "type": "Auxiliary Cadre – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">T'AU EMPIRE</span> unit (excluding <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> units) is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">T'AU EMPIRE</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks that target a unit within 8\" of a friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit have [LETHAL HITS].",
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">T'AU EMPIRE</span> unit (excluding <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> units) is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">T'AU EMPIRE</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks that target a unit within 9\" of a friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit have [LETHAL HITS].",
       "effect": {
         "effects": {
           "lethalHitsBonus": true
@@ -694,7 +698,7 @@
       "cost": 20,
       "detachmentId": "auxiliary-cadre",
       "detachmentName": "Auxiliary Cadre",
-      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model (excluding Kroot models) only. In your Command phase, you can select one <span class=\"kwb\">KROOT</span> or Vespid Stingwings unit within 12\" of the bearer. If you do, until the start of your next Command phase, improve the Leadership characteristic of models in that unit by 1, and while such a unit is not Battle-shocked, add 1 to the Objective Control characteristic of models in that unit."
+      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model (excluding Kroot models) only. In your Command phase, you can select one <span class=\"kwb\">KROOT</span> or Vespid Stingwings unit within 12\" of the bearer. If you do, that unit has +1 Ld and +1 OC until the start of your next Command phase."
     },
     {
       "id": "precision-of-the-patient-hunter",

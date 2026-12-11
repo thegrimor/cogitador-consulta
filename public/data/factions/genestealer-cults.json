@@ -61,7 +61,8 @@
             "requiresAttackerKeyword": "genestealer cults"
           }
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE HOSTS"
     },
     {
       "id": "xenocreed-congregation",
@@ -205,7 +206,8 @@
           "name": "Hordes of the Faithful",
           "description": "In your Command phase, if a friendly <span class=\"kwb\">NEOPHYTE HYBRIDS</span> unit is within a terrain area, that unit heals 3 wounds.<br><br>This detachment has the <span class=\"kwb\">HOSTS</span> tag and cannot be taken with another <span class=\"kwb\">HOSTS</span> detachment."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE HOSTS"
     }
   ],
   "stratagems": [
@@ -380,7 +382,7 @@
       "type": "Final Day – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your Charge phase.<br><br><b>TARGET:</b> One Genestealer Cults unit from your army that has not declared a charge this phase.<br><br><b>EFFECT:</b> Select one enemy unit within Engagement Range of one or more Tyranids units from your army. Until the end of the phase, each time your <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> unit declares a charge, if that enemy unit is one of the targets of that charge, add 1 to Charge rolls made for your unit and you can re-roll the Charge roll."
+      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <span class=\"kwb\">GENESTEALER CULTS</span> unit within 12\" of a friendly engaged <span class=\"kwb\">TYRANIDS</span> unit declares a charge.<br><br><b>TARGET:</b> That <span class=\"kwb\">GENESTEALER CULTS</span> unit.<br><br><b>EFFECT:</b> <ul><li>Your unit has +1 to charge rolls.</li><li>You can use this part of this Stratagem. If you do:<ul><li>Your unit can re-roll charge rolls.</li><li>Your unit must end that charge move engaged with an enemy unit engaged with that friendly <span class=\"kwb\">TYRANIDS</span> unit.</li></ul></li></ul>"
     },
     {
       "id": "hyperferocity",
@@ -1197,7 +1199,8 @@
             "target": "defender"
           }
         }
-      ]
+      ],
+      "upgrade": true
     },
     {
       "id": "talons-of-the-sire",
@@ -1208,6 +1211,7 @@
       "description": "<span class=\"kwb\">PATRIARCH</span> model only. This unit’s attacks can:<ul><li>Re-roll hit rolls of 1.</li><li>Re-roll wound rolls of 1.</li></ul>",
       "effect": {
         "effects": {
+          "rerollHitsOf1": true,
           "rerollWoundsOf1": true
         }
       }
@@ -1231,7 +1235,8 @@
       "cost": 15,
       "detachmentId": "xenocult-masses",
       "detachmentName": "Xenocult Masses",
-      "description": "<span class=\"kwb\">NEOPHYTE HYBRIDS</span> unit only. This unit has -3\" detection range."
+      "description": "<span class=\"kwb\">NEOPHYTE HYBRIDS</span> unit only. This unit has -3\" detection range.",
+      "upgrade": true
     }
   ],
   "datasheets": [

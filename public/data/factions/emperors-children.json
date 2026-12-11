@@ -246,10 +246,10 @@
         {
           "id": "frantic-focus",
           "name": "Frantic Focus",
-          "description": "When a friendly <span class=\"kwb\">EMPEROR'S CHILDREN BATTLELINE</span> unit is selected to make an advance/fall-back move, that unit's attacks have +1 S until the end of the turn. This detachment has the HOST tag and cannot be taken with another HOST detachment.",
+          "description": "When a friendly <span class=\"kwb\">EMPEROR'S CHILDREN BATTLELINE</span> unit is selected to make an advance/fall-back move, that unit's BATTLELINE models' attacks have [SUSTAINED HITS 1] until the end of the turn. This detachment has the HOST tag and cannot be taken with another HOST detachment.",
           "effect": {
             "effects": {
-              "strengthMod": 1
+              "sustainedHitsBonus": 1
             },
             "requiresAttackerKeyword": "battleline"
           }

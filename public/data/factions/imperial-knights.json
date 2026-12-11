@@ -177,7 +177,8 @@
           "name": "Knightly Teachings",
           "description": "Each time a model from your army uses its Bondsman ability, if no other model from your army has used that Bondsman ability that turn, you can select up to three friendly Armiger models (instead of one) within 12\" of that model, or within 15\" of that model while your army is Honoured (you still cannot select a model that is already being affected by a Bondsman ability). Until the start of your next Command phase, those models are affected by that Bondsman ability.<br><br><span class=\"hi_custom\">KEYWORDS</span><br><span class=\"kwb\">ARMIGER</span> models from your army gain the <span class=\"kwb\">BATTLELINE</span> keyword."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE ARMIGERS"
     },
     {
       "id": "freeblade-company",
@@ -234,7 +235,8 @@
           "name": "Driven from Their Lairs",
           "description": "While a friendly <span class=\"kwb\">ARMIGER</span> unit is affected by a Bondsman ability, that unit's ranged attacks have [IGNORES COVER].<br><br>This detachment has the <span class=\"kwb\">ARMIGERS</span> tag and cannot be taken with another <span class=\"kwb\">ARMIGERS</span> detachment."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE ARMIGERS"
     }
   ],
   "stratagems": [
@@ -313,7 +315,7 @@
       "type": "Freeblade Company – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase.<br><br><b>TARGET:</b> One Imperial Knights unit from your army that has not been selected to move this phase.<br><br><b>EFFECT:</b> Until the end of the phase, if your unit Advances, do not make an Advance roll for it. Instead, until the end of the phase, add 6\" to the Move characteristic of models in your unit, or 9\" instead if your unit is an Armiger or Destrier unit."
+      "description": "<b>WHEN:</b> Your Movement phase.<br><br><b>TARGET:</b> One Imperial Knights unit from your army.<br><br><b>EFFECT:</b> Until the end of the phase, if your unit Advances, do not make an Advance roll for it. Instead, until the end of the phase, add 6\" to the Move characteristic of models in your unit, or 9\" instead if your unit is an Armiger or Destrier unit."
     },
     {
       "id": "steadfast-superiority",
