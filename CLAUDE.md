@@ -30,6 +30,7 @@ npm run server           # backend (Express) with reload, http://localhost:8787
 npm run extract-pdf:install                              # one-time: pip install pymupdf
 npm run extract-pdf -- "path/to/book.pdf" <first> <last> [outFile]  # cheap PDF text-layer dump
 
+npm run strat-map   # lists stratagems no unit offers (DRY RUN; `-- --write` to save); strat-test checks it
 npm run mfm-update                                                   # render all MFM pages (headless Chromium) + sync, no AI
 npm run mfm-dump                                                     # only the render step -> scripts/mfm-sync/dumps/
 npm run fp-update                                                    # Faction Pack PDFs: fetch + extract + DRY-RUN apply (no AI), see
@@ -628,6 +629,14 @@ would not guess (replace-with, bullet lists, army rules, stat tables, ambiguous 
 imported — `new-content/<slug>.md` holds their extracted text for an agent. Only the packs the page lists today are
 processed (`public/data/pdf/fp-current.json`); older PDFs in that folder are superseded and must not be applied.
 Pack text can carry PDF spacing artefacts, so read the report's before/after before running `--write`.
+
+**`fp-update` does not compare the detachments a pack reprints in full against ones we already have** — it only applies the
+"Rules Updates" errata and extracts brand-new ones. That left previous-edition rules in the data (Bridgehead Strike,
+Armoured Warhost, Cabal of Chaos, Drukhari's three raiding detachments, ...). All reprinted detachments were compared by
+hand against the 2026-12-09 packs on 2026-12-10 and fixed; repeat that comparison whenever a new pack version arrives
+(compare stratagem *names* too: a detachment can keep its count and swap one). Pack points/enhancement costs lose to the
+MFM. The same pass added the MFM's `UNIQUE: X` tags (`exclusivityTag`) and missing `(Upgrade)` flags — `mfm-sync` writes
+neither, so check both after a sync or a codex import.
 
 **v1.7 sync (2026-12-09), via `npm run mfm-update`.** 836 changes across 28 faction files (570 in the first pass,
 266 in the second; mostly points, plus some `dp`/`disposition`, enhancement costs and tier rebuilds). Things to know:
@@ -1235,6 +1244,15 @@ Standalone feature folder at `src/features/mathhammer/`. Computes expected-value
   while scrolling a long weapons/abilities list in whichever tab is open, instead of scrolling out
   of view and forcing a scroll back to the top to switch tabs. Desktop's 3-column layout is
   unchanged — only the middle results column has ever had its own `sticky`/bounded-height wrapper.
+
+**A new stratagem must be listed in `stratagemIds`, or Mathhammer never offers it.** `usePanelState` shows a unit
+only the stratagems its datasheet lists, and detachment passes kept adding the card without listing it (282 found
+on 2026-12-11). After adding or importing stratagems run `npm run strat-map` (dry run; `-- --write` saves) and
+`npm run strat-test`. `scripts/stratagem-mapping/` reads eligibility from the card's TARGET (or WHEN) clause against
+datasheet keywords and names, covers chapter/parent datasheets, gives allied copies only cards naming their own
+army, and reports anything it cannot read instead of guessing — words a detachment rule defines ("CONTAGION ENGINE",
+"KILLER") go in `ALIASES` in `map.mjs`. It only fills stratagems no datasheet of that faction lists: already-listed
+ones are never revisited, so give a **new datasheet** its `stratagemIds` yourself.
 
 **`CombatEffect` authoring convention** — read this in full before adding/editing an `effect` on
 an Ability, Stratagem, Enhancement or DetachmentAbility in `public/data/factions/*.json` (this

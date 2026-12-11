@@ -180,7 +180,8 @@
           "name": "Masters of Camouflage",
           "description": "In your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> units (excluding <span class=\"kwb\">TITANIC</span> units) more than 12\" from that enemy unit have Stealth until that unit has shot."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE RECON"
     },
     {
       "id": "grizzled-company",
@@ -202,7 +203,8 @@
             }
           }
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE ABHUMAN"
     },
     {
       "id": "steel-hammer",
@@ -251,7 +253,8 @@
             "requiresAttackerKeyword": "astra militarum"
           }
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE ABHUMAN"
     },
     {
       "id": "designation-force",
@@ -272,7 +275,8 @@
             "requiresAttackerKeyword": "astra militarum"
           }
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE RECON"
     }
   ],
   "stratagems": [
@@ -363,16 +367,6 @@
       "description": "<b>WHEN:</b> End of your Movement phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit from your army that did not Remain Stationary or arrive from Reserves this phase.<br><br><b>EFFECT:</b> Your unit can make a Normal move of up to D6\"."
     },
     {
-      "id": "bellicosa-drop",
-      "name": "BELLICOSA DROP",
-      "detachmentId": "bridgehead-strike",
-      "cpCost": 1,
-      "type": "Bridgehead Strike – Battle Tactic Stratagem",
-      "turn": "Your turn",
-      "phase": "Movement phase",
-      "description": "<b>WHEN:</b> The Reinforcements step of your Movement phase.<br><br><b>TARGET:</b> One Astra Militarum Infantry unit from your army that is in Reserves and has the Deep Strike ability.<br><br><b>EFFECT:</b> Until the end of the phase, when your unit is set up on the battlefield using the Deep Strike ability, it can be set up anywhere on the battlefield that is more than 6\" horizontally away from all enemy units.<br><br><b>RESTRICTIONS:</b> Until the end of the turn, your unit is not eligible to declare a charge."
-    },
-    {
       "id": "firing-hot",
       "name": "FIRING HOT",
       "detachmentId": "bridgehead-strike",
@@ -380,7 +374,7 @@
       "type": "Bridgehead Strike – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Militarum Tempestus or Kasrkin unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, when targeting an enemy unit within 12\", improve the Strength and Armour Penetration characteristics of hot-shot lascarbines, hot-shot lasguns, hot-shot laspistols, hot-shot marksman rifles, hot-shot volley guns and sentry hot-shot volley guns equipped by models in your unit by 1.",
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">MILITARUM TEMPESTUS</span>/<span class=\"kwb\">KASRKIN</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">MILITARUM TEMPESTUS</span>/<span class=\"kwb\">KASRKIN</span> unit.<br><br><b>EFFECT:</b> Your unit’s Hot-shot Lascarbines, Hot-shot Lasguns, Hot-shot Laspistols, Hot-shot Marksman Rifles, Hot-shot Volley Guns and Sentry Hot-shot Volley Guns weapons that targeted an enemy unit within 12\" have +1 S and AP.",
       "effect": {
         "effects": {
           "apMod": 1,
@@ -398,28 +392,8 @@
       "cpCost": 1,
       "type": "Bridgehead Strike – Epic Deed Stratagem",
       "turn": "Opponent’s turn",
-      "phase": "Fight phase",
-      "description": "<b>WHEN:</b> End of your opponent’s Fight phase.<br><br><b>TARGET:</b> One Regiment Infantry unit from your army that is within Engagement Range of one or more enemy units.<br><br><b>EFFECT:</b> Roll one D6 for each enemy unit within Engagement Range of your unit: on a 2+, that enemy unit suffers D6 mortal wounds. Then, your unit suffers 3D3 mortal wounds."
-    },
-    {
-      "id": "aerial-extraction",
-      "name": "AERIAL EXTRACTION",
-      "detachmentId": "bridgehead-strike",
-      "cpCost": 1,
-      "type": "Bridgehead Strike – Epic Deed Stratagem",
-      "turn": "Opponent’s turn",
-      "phase": "Fight phase",
-      "description": "<b>WHEN:</b> End of your opponent’s Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit from your army that is not within Engagement Range of one or more enemy units, if all of its models have the Deep Strike ability, or one Valkyrie unit from your army that is not within Engagement Range of one or more enemy units.<br><br><b>EFFECT:</b> Remove your unit from the battlefield and place it into Strategic Reserves."
-    },
-    {
-      "id": "fire-and-relocate",
-      "name": "FIRE AND RELOCATE",
-      "detachmentId": "bridgehead-strike",
-      "cpCost": 1,
-      "type": "Bridgehead Strike – Strategic Ploy Stratagem",
-      "turn": "Your turn",
-      "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit (excluding Titanic units) from your army.<br><br><b>EFFECT:</b> Until the end of the phase, your unit is eligible to shoot in a turn in which it Advanced."
+      "phase": "Charge phase",
+      "description": "<b>WHEN:</b> End of your opponent’s Charge phase.<br><br><b>TARGET:</b> One friendly engaged <span class=\"kwb\">REGIMENT</span> unit.<br><br><b>EFFECT:</b> Roll one D6 for each enemy unit engaged with your unit:<ul><li>On a 2+, that enemy unit suffers D6 mortal wounds.</li></ul>Then, your unit suffers 3D3 mortal wounds."
     },
     {
       "id": "servo-designators",
@@ -429,7 +403,16 @@
       "type": "Bridgehead Strike – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, just after an <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> <span class=\"kwb\">INFANTRY</span> unit from your army has shot.<br><br><b>TARGET:</b> That Astra Militarum Infantry unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks that is visible to your unit. Until the end of the phase, that enemy unit cannot have the Benefit of Cover."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">MILITARUM TEMPESTUS</span> unit has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">MILITARUM TEMPESTUS</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by those ranged attacks. Friendly <span class=\"kwb\">MILITARUM TEMPESTUS</span> units’ ranged attacks that target that enemy unit have [IGNORES COVER].",
+      "effect": {
+        "effects": {
+          "bsMod": -1
+        },
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "militarum tempestus",
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "coordinated-action",
@@ -573,7 +556,7 @@
       "type": "Grizzled Company – Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the attacking unit has finished making its attacks, each time an attack targets your unit, worsen the Armour Penetration characteristic of that attack by 1.",
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, each time an attack targets your unit, worsen the Armour Penetration characteristic of that attack by 1.",
       "effect": {
         "effects": {
           "apMod": -1
@@ -1069,7 +1052,7 @@
       "cost": 15,
       "detachmentId": "bridgehead-strike",
       "detachmentName": "Bridgehead Strike",
-      "description": "Militarum Tempestus Officer model only. Each time the bearer issues an Order, if the bearer’s unit contains one or more models equipped with a master vox, it can issue that Order to up to three different Regiment units, instead of only one."
+      "description": "<span class=\"kwb\">MILITARUM TEMPESTUS OFFICER</span> model only. When this model issues an Order, if this unit has the Master Vox wargear ability, this model can issue that Order to up to three different <span class=\"kwb\">REGIMENT</span> units, instead of only one."
     },
     {
       "id": "battalion-commander",
@@ -1146,7 +1129,7 @@
       "cost": 25,
       "detachmentId": "bridgehead-strike",
       "detachmentName": "Bridgehead Strike",
-      "description": "Militarum Tempestus Officer model only. The bearer’s unit can be set up using the Deep Strike ability in the Reinforcements step of your first, second or third Movement phase, regardless of any mission rules."
+      "description": "<span class=\"kwb\">MILITARUM TEMPESTUS OFFICER</span> model only. In your first Movement phase, this unit can make an ingress move."
     },
     {
       "id": "sacred-unguents",
@@ -1374,7 +1357,8 @@
       "cost": 10,
       "detachmentId": "abhuman-auxiliaries",
       "detachmentName": "Abhuman Auxiliaries",
-      "description": "<span class=\"kwb\">RATLINGS</span> unit only. When this unit is selected to shoot, enemy units have +6\" detection range until this unit has shot."
+      "description": "<span class=\"kwb\">RATLINGS</span> unit only. When this unit is selected to shoot, enemy units have +6\" detection range until this unit has shot.",
+      "upgrade": true
     },
     {
       "id": "exemplar-of-duty",
@@ -1382,7 +1366,8 @@
       "cost": 10,
       "detachmentId": "abhuman-auxiliaries",
       "detachmentName": "Abhuman Auxiliaries",
-      "description": "<span class=\"kwb\">COMMISSAR</span> model only. This model has Feel No Pain 4+."
+      "description": "<span class=\"kwb\">COMMISSAR</span> model only. This model has Feel No Pain 4+.",
+      "upgrade": true
     },
     {
       "id": "long-range-scout",
@@ -1390,7 +1375,8 @@
       "cost": 10,
       "detachmentId": "designation-force",
       "detachmentName": "Designation Force",
-      "description": "<span class=\"kwb\">SCOUT SENTINEL</span> unit only. This unit has Infiltrators."
+      "description": "<span class=\"kwb\">SCOUT SENTINEL</span> unit only. This unit has Infiltrators.",
+      "upgrade": true
     },
     {
       "id": "recon-star",
@@ -1398,7 +1384,8 @@
       "cost": 10,
       "detachmentId": "designation-force",
       "detachmentName": "Designation Force",
-      "description": "<span class=\"kwb\">ASTRA MILITARUM INFANTRY PLATOON</span> unit only. In your first Movement phase, this unit can make an ingress move."
+      "description": "<span class=\"kwb\">ASTRA MILITARUM INFANTRY PLATOON</span> unit only. In your first Movement phase, this unit can make an ingress move.",
+      "upgrade": true
     }
   ],
   "datasheets": [
@@ -1797,7 +1784,6 @@
         "opening-salvo",
         "ablative-plating",
         "adamantine-behemoth",
-        "fire-and-relocate",
         "flare-burst",
         "stalwart-protector",
         "fields-of-fire",
@@ -2065,13 +2051,10 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "fire-and-relocate",
         "accuracy-under-pressure",
-        "servo-designators",
         "purging-fire",
         "move-out",
         "burst-of-speed",
-        "bellicosa-drop",
         "veteran-sharpshooters",
         "courageous-diversion",
         "no-retreat",
@@ -2087,7 +2070,9 @@
         "on-my-position",
         "clear-and-secure",
         "hasty-extraction",
-        "tanglefoot-grenades"
+        "tanglefoot-grenades",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2382,7 +2367,6 @@
         "combined-fire",
         "supporting-ordnance",
         "blazing-advance",
-        "fire-and-relocate",
         "burst-of-speed",
         "stalwart-protector",
         "crash-through",
@@ -2392,7 +2376,9 @@
         "adamantine-behemoth",
         "ablative-plating",
         "furious-cannonade",
-        "mobile-firebase"
+        "mobile-firebase",
+        "on-my-position",
+        "close-range-detection"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2690,9 +2676,9 @@
         "clear-and-secure",
         "adamantine-behemoth",
         "combined-fire",
-        "fire-and-relocate",
         "veteran-sharpshooters",
-        "coordinated-action"
+        "coordinated-action",
+        "on-my-position"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2966,7 +2952,6 @@
         "stalwart-protector",
         "opening-salvo",
         "adamantine-behemoth",
-        "fire-and-relocate",
         "crash-through",
         "tactical-withdrawal-astra-militarum",
         "mobile-firebase",
@@ -3122,7 +3107,6 @@
         "accuracy-under-pressure",
         "supporting-ordnance",
         "combined-fire",
-        "fire-and-relocate",
         "opening-salvo",
         "crash-through",
         "no-retreat",
@@ -3382,7 +3366,6 @@
       "wargearCosts": [],
       "stratagemIds": [
         "stalwart-protector",
-        "fire-and-relocate",
         "veteran-sharpshooters",
         "additional-armour",
         "blazing-advance",
@@ -3598,7 +3581,6 @@
         "burst-of-speed",
         "adamantine-behemoth",
         "additional-armour",
-        "fire-and-relocate",
         "withering-firepower",
         "furious-cannonade",
         "no-retreat",
@@ -3798,7 +3780,6 @@
       "stratagemIds": [
         "veteran-sharpshooters",
         "additional-armour",
-        "fire-and-relocate",
         "withering-firepower",
         "final-hour",
         "stalwart-protector",
@@ -4020,7 +4001,6 @@
         "adamantine-behemoth",
         "furious-cannonade",
         "coordinated-action",
-        "fire-and-relocate",
         "tactical-withdrawal-astra-militarum"
       ],
       "enhancementIds": [],
@@ -4216,7 +4196,6 @@
         "veteran-sharpshooters",
         "tactical-withdrawal-astra-militarum",
         "stalwart-protector",
-        "fire-and-relocate",
         "fields-of-fire",
         "crash-through",
         "adamantine-behemoth",
@@ -4425,7 +4404,6 @@
         "tactical-withdrawal-astra-militarum",
         "veteran-sharpshooters",
         "accuracy-under-pressure",
-        "fire-and-relocate",
         "purging-fire",
         "burst-of-speed",
         "additional-armour",
@@ -4768,8 +4746,7 @@
         "no-retreat",
         "additional-armour",
         "furious-cannonade",
-        "stalwart-protector",
-        "fire-and-relocate"
+        "stalwart-protector"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5084,7 +5061,6 @@
         "tactical-withdrawal-astra-militarum",
         "accuracy-under-pressure",
         "furious-cannonade",
-        "fire-and-relocate",
         "coordinated-action",
         "blazing-advance",
         "fields-of-fire"
@@ -7058,7 +7034,6 @@
         "additional-armour",
         "trench-fighters",
         "clear-and-secure",
-        "fire-and-relocate",
         "vox-relay",
         "snap-to-it",
         "courageous-diversion",
@@ -7067,18 +7042,18 @@
         "scramble-field",
         "accuracy-under-pressure",
         "veteran-sharpshooters",
-        "servo-designators",
         "inspired-command",
         "opening-salvo",
         "order-the-advance",
         "hasty-extraction",
-        "bellicosa-drop",
         "over-the-top",
         "flare-burst",
         "burst-of-speed",
         "mordian-minute",
         "purging-fire",
-        "flexible-command"
+        "flexible-command",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "laud-hailer",
@@ -7494,14 +7469,12 @@
       "wargearCosts": [],
       "stratagemIds": [
         "servo-designators",
-        "bellicosa-drop",
         "move-out",
         "snap-to-it",
         "order-the-advance",
         "accuracy-under-pressure",
         "flexible-command",
         "clear-and-secure",
-        "aerial-extraction",
         "hasty-extraction",
         "over-the-top",
         "opening-salvo",
@@ -7509,7 +7482,6 @@
         "rapid-dispersal",
         "trench-fighters",
         "vox-relay",
-        "fire-and-relocate",
         "burst-of-speed",
         "scramble-field",
         "veteran-sharpshooters",
@@ -7520,7 +7492,9 @@
         "courageous-diversion",
         "inspired-command",
         "flare-burst",
-        "tanglefoot-grenades"
+        "tanglefoot-grenades",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "death-mask-of-ollanius",
@@ -7827,7 +7801,6 @@
         "coordinated-action",
         "blazing-advance",
         "supporting-ordnance",
-        "fire-and-relocate",
         "veteran-sharpshooters",
         "swift-interception",
         "opening-salvo",
@@ -7964,12 +7937,9 @@
       "stratagemIds": [
         "burst-of-speed",
         "purging-fire",
-        "fire-and-relocate",
         "clear-and-secure",
         "move-out",
         "rapid-dispersal",
-        "bellicosa-drop",
-        "servo-designators",
         "tanglefoot-grenades",
         "veteran-sharpshooters",
         "trench-fighters",
@@ -7980,7 +7950,11 @@
         "courageous-diversion",
         "hasty-extraction",
         "mordian-minute",
-        "scramble-field"
+        "scramble-field",
+        "thick-skulled-obdurance",
+        "stirred-to-action",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8161,14 +8135,11 @@
       "wargearCosts": [],
       "stratagemIds": [
         "purging-fire",
-        "fire-and-relocate",
         "veteran-sharpshooters",
         "mordian-minute",
         "additional-armour",
         "move-out",
         "rapid-dispersal",
-        "bellicosa-drop",
-        "servo-designators",
         "tanglefoot-grenades",
         "hasty-extraction",
         "no-retreat",
@@ -8178,7 +8149,11 @@
         "burst-of-speed",
         "courageous-diversion",
         "opening-salvo",
-        "accuracy-under-pressure"
+        "accuracy-under-pressure",
+        "thick-skulled-obdurance",
+        "stirred-to-action",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8347,13 +8322,10 @@
         "purging-fire",
         "scramble-field",
         "no-retreat",
-        "servo-designators",
         "burst-of-speed",
         "accuracy-under-pressure",
         "opening-salvo",
         "courageous-diversion",
-        "fire-and-relocate",
-        "bellicosa-drop",
         "move-out",
         "additional-armour",
         "mordian-minute",
@@ -8361,7 +8333,10 @@
         "trench-fighters",
         "hasty-extraction",
         "veteran-sharpshooters",
-        "clear-and-secure"
+        "clear-and-secure",
+        "low-profile",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8503,7 +8478,6 @@
       "stratagemIds": [
         "burst-of-speed",
         "additional-armour",
-        "bellicosa-drop",
         "veteran-sharpshooters",
         "accuracy-under-pressure",
         "scramble-field",
@@ -8513,14 +8487,14 @@
         "clear-and-secure",
         "tanglefoot-grenades",
         "move-out",
-        "fire-and-relocate",
         "no-retreat",
         "opening-salvo",
         "trench-fighters",
-        "servo-designators",
         "flare-burst",
         "purging-fire",
-        "courageous-diversion"
+        "courageous-diversion",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8725,7 +8699,6 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "fire-and-relocate",
         "swift-interception",
         "crash-through",
         "burst-of-speed",
@@ -8736,7 +8709,6 @@
         "ablative-plating",
         "adamantine-behemoth",
         "purging-fire",
-        "aerial-extraction",
         "veteran-sharpshooters",
         "withering-firepower",
         "no-retreat"
@@ -8833,7 +8805,6 @@
         "opening-salvo",
         "withering-firepower",
         "stalwart-protector",
-        "fire-and-relocate",
         "purging-fire",
         "accuracy-under-pressure",
         "crash-through",
@@ -8990,7 +8961,6 @@
       "stratagemIds": [
         "crash-through",
         "no-retreat",
-        "fire-and-relocate",
         "adamantine-behemoth",
         "accuracy-under-pressure",
         "veteran-sharpshooters",
@@ -9172,16 +9142,15 @@
         "scramble-field",
         "accuracy-under-pressure",
         "rapid-dispersal",
-        "servo-designators",
         "opening-salvo",
         "purging-fire",
-        "fire-and-relocate",
-        "bellicosa-drop",
         "courageous-diversion",
         "hasty-extraction",
         "veteran-sharpshooters",
         "clear-and-secure",
-        "flare-burst"
+        "flare-burst",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "tripwires",
@@ -9341,12 +9310,10 @@
         "clear-and-secure",
         "move-out",
         "accuracy-under-pressure",
-        "bellicosa-drop",
         "courageous-diversion",
         "veteran-sharpshooters",
         "hasty-extraction",
         "additional-armour",
-        "servo-designators",
         "purging-fire",
         "scramble-field",
         "rapid-dispersal",
@@ -9355,9 +9322,10 @@
         "no-retreat",
         "burst-of-speed",
         "opening-salvo",
-        "fire-and-relocate",
         "tanglefoot-grenades",
-        "trench-fighters"
+        "trench-fighters",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "scare-gas-grenades",
@@ -9511,9 +9479,7 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "fire-and-relocate",
         "accuracy-under-pressure",
-        "bellicosa-drop",
         "additional-armour",
         "scramble-field",
         "veteran-sharpshooters",
@@ -9522,14 +9488,15 @@
         "rapid-dispersal",
         "flare-burst",
         "courageous-diversion",
-        "servo-designators",
         "trench-fighters",
         "mordian-minute",
         "no-retreat",
         "hasty-extraction",
         "burst-of-speed",
         "move-out",
-        "clear-and-secure"
+        "clear-and-secure",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "engine-speaker",
@@ -9746,7 +9713,6 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "bellicosa-drop",
         "scramble-field",
         "mordian-minute",
         "trench-fighters",
@@ -9758,14 +9724,14 @@
         "no-retreat",
         "opening-salvo",
         "purging-fire",
-        "fire-and-relocate",
         "rapid-dispersal",
         "hasty-extraction",
         "accuracy-under-pressure",
         "courageous-diversion",
         "flare-burst",
         "burst-of-speed",
-        "servo-designators"
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "scare-gas-grenades",
@@ -9924,8 +9890,6 @@
         "coordinated-action",
         "fields-of-fire",
         "tanglefoot-grenades",
-        "servo-designators",
-        "fire-and-relocate",
         "mordian-minute",
         "additional-armour",
         "flare-burst",
@@ -9937,14 +9901,15 @@
         "reinforcements",
         "hasty-extraction",
         "trench-fighters",
-        "bellicosa-drop",
         "veteran-sharpshooters",
         "purging-fire",
         "rapid-dispersal",
         "no-retreat",
         "clear-and-secure",
         "burst-of-speed",
-        "courageous-diversion"
+        "courageous-diversion",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10242,7 +10207,6 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "bellicosa-drop",
         "additional-armour",
         "vox-relay",
         "hasty-extraction",
@@ -10253,11 +10217,9 @@
         "no-retreat",
         "scramble-field",
         "burst-of-speed",
-        "servo-designators",
         "rapid-dispersal",
         "snap-to-it",
         "accuracy-under-pressure",
-        "fire-and-relocate",
         "tanglefoot-grenades",
         "veteran-sharpshooters",
         "mordian-minute",
@@ -10267,7 +10229,9 @@
         "courageous-diversion",
         "over-the-top",
         "purging-fire",
-        "inspired-command"
+        "inspired-command",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10510,7 +10474,6 @@
       "wargearCosts": [],
       "stratagemIds": [
         "inspired-command",
-        "fire-and-relocate",
         "burst-of-speed",
         "flexible-command",
         "no-retreat",
@@ -10674,16 +10637,15 @@
         "purging-fire",
         "order-the-advance",
         "flare-burst",
-        "fire-and-relocate",
         "over-the-top",
         "burst-of-speed",
         "scramble-field",
         "clear-and-secure",
         "flexible-command",
         "snap-to-it",
-        "bellicosa-drop",
         "mordian-minute",
-        "servo-designators"
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10936,7 +10898,6 @@
       "wargearCosts": [],
       "stratagemIds": [
         "burst-of-speed",
-        "bellicosa-drop",
         "veteran-sharpshooters",
         "trench-fighters",
         "accuracy-under-pressure",
@@ -10946,7 +10907,6 @@
         "no-retreat",
         "snap-to-it",
         "scramble-field",
-        "fire-and-relocate",
         "inspired-command",
         "move-out",
         "flexible-command",
@@ -10954,13 +10914,14 @@
         "over-the-top",
         "purging-fire",
         "opening-salvo",
-        "servo-designators",
         "courageous-diversion",
         "flare-burst",
         "hasty-extraction",
         "mordian-minute",
         "order-the-advance",
-        "clear-and-secure"
+        "clear-and-secure",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "smoke-grenades",
@@ -11381,14 +11342,12 @@
         "opening-salvo",
         "tanglefoot-grenades",
         "rapid-dispersal",
-        "fire-and-relocate",
         "flare-burst",
         "no-retreat",
         "crack-shots",
         "clear-and-secure",
         "inspired-command",
         "flexible-command",
-        "servo-designators",
         "additional-armour",
         "vox-relay",
         "veteran-sharpshooters",
@@ -11403,10 +11362,11 @@
         "over-the-top",
         "furious-fusillade",
         "courageous-diversion",
-        "bellicosa-drop",
         "trench-fighters",
         "minefield",
-        "burst-of-speed"
+        "burst-of-speed",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "survival-gear",
@@ -11806,7 +11766,6 @@
       "stratagemIds": [
         "hasty-extraction",
         "scramble-field",
-        "bellicosa-drop",
         "no-retreat",
         "on-my-position",
         "veteran-sharpshooters",
@@ -11816,7 +11775,6 @@
         "callous-sacrifice",
         "crack-shots",
         "reinforcements",
-        "servo-designators",
         "accuracy-under-pressure",
         "opening-salvo",
         "draw-them-out",
@@ -11830,8 +11788,9 @@
         "mordian-minute",
         "rapid-dispersal",
         "purging-fire",
-        "fire-and-relocate",
-        "minefield"
+        "minefield",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -12263,7 +12222,6 @@
         "furious-fusillade",
         "hasty-extraction",
         "draw-them-out",
-        "servo-designators",
         "clear-and-secure",
         "purging-fire",
         "on-my-position",
@@ -12276,15 +12234,15 @@
         "scramble-field",
         "no-retreat",
         "additional-armour",
-        "fire-and-relocate",
         "accuracy-under-pressure",
-        "bellicosa-drop",
         "rapid-dispersal",
         "callous-sacrifice",
         "trench-fighters",
         "mordian-minute",
         "minefield",
-        "tanglefoot-grenades"
+        "tanglefoot-grenades",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -12508,13 +12466,10 @@
         "purging-fire",
         "draw-them-out",
         "coordinated-action",
-        "servo-designators",
         "clear-and-secure",
-        "fire-and-relocate",
         "accuracy-under-pressure",
         "reinforcements",
         "rapid-dispersal",
-        "bellicosa-drop",
         "no-retreat",
         "crack-shots",
         "mordian-minute",
@@ -12529,7 +12484,9 @@
         "minefield",
         "opening-salvo",
         "additional-armour",
-        "fields-of-fire"
+        "fields-of-fire",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -12938,25 +12895,24 @@
         "purging-fire",
         "courageous-diversion",
         "move-out",
-        "fire-and-relocate",
         "opening-salvo",
         "tanglefoot-grenades",
         "veteran-sharpshooters",
         "hasty-extraction",
         "rapid-dispersal",
         "burst-of-speed",
-        "servo-designators",
         "fields-of-fire",
         "no-retreat",
         "on-my-position",
-        "bellicosa-drop",
         "clear-and-secure",
         "firing-hot",
         "reinforcements",
         "coordinated-action",
         "additional-armour",
         "mordian-minute",
-        "accuracy-under-pressure"
+        "accuracy-under-pressure",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -13208,7 +13164,6 @@
       "stratagemIds": [
         "scouting-outriders",
         "burst-of-speed",
-        "fire-and-relocate",
         "fields-of-fire",
         "purging-fire",
         "veteran-sharpshooters",
@@ -13218,7 +13173,8 @@
         "courageous-diversion",
         "no-retreat",
         "additional-armour",
-        "accuracy-under-pressure"
+        "accuracy-under-pressure",
+        "on-my-position"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -13498,8 +13454,7 @@
         "stalwart-protector",
         "final-hour",
         "additional-armour",
-        "opening-salvo",
-        "fire-and-relocate"
+        "opening-salvo"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -13607,7 +13562,6 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "fire-and-relocate",
         "no-retreat",
         "burst-of-speed",
         "purging-fire",
@@ -13917,7 +13871,6 @@
         "final-hour",
         "veteran-sharpshooters",
         "ablative-plating",
-        "fire-and-relocate",
         "tactical-withdrawal-astra-militarum",
         "furious-cannonade",
         "withering-firepower",
@@ -14247,7 +14200,6 @@
         }
       ],
       "stratagemIds": [
-        "fire-and-relocate",
         "ablative-plating",
         "burst-of-speed",
         "no-retreat",
@@ -14575,7 +14527,6 @@
         "fields-of-fire",
         "tactical-withdrawal-astra-militarum",
         "accuracy-under-pressure",
-        "fire-and-relocate",
         "veteran-sharpshooters",
         "withering-firepower",
         "purging-fire",
@@ -14899,7 +14850,6 @@
         "fields-of-fire",
         "ablative-plating",
         "adamantine-behemoth",
-        "fire-and-relocate",
         "crash-through",
         "blazing-advance"
       ],
@@ -15203,7 +15153,6 @@
       ],
       "stratagemIds": [
         "accuracy-under-pressure",
-        "fire-and-relocate",
         "crash-through",
         "opening-salvo",
         "fields-of-fire",
@@ -15610,19 +15559,18 @@
         "burst-of-speed",
         "reinforcements",
         "rapid-dispersal",
-        "aerial-extraction",
         "purging-fire",
         "opening-salvo",
         "veteran-sharpshooters",
         "no-retreat",
-        "fire-and-relocate",
-        "bellicosa-drop",
         "scramble-field",
         "trench-fighters",
         "tanglefoot-grenades",
         "additional-armour",
         "clear-and-secure",
-        "courageous-diversion"
+        "courageous-diversion",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -16000,11 +15948,8 @@
         "move-out",
         "coordinated-action",
         "reinforcements",
-        "bellicosa-drop",
         "fields-of-fire",
         "tanglefoot-grenades",
-        "fire-and-relocate",
-        "aerial-extraction",
         "firing-hot",
         "on-my-position",
         "hasty-extraction",
@@ -16016,7 +15961,10 @@
         "veteran-sharpshooters",
         "accuracy-under-pressure",
         "no-retreat",
-        "scramble-field"
+        "scramble-field",
+        "close-range-detection",
+        "triggered-alerts",
+        "sump-smog-screen"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -16496,7 +16444,6 @@
         "clear-and-secure",
         "order-the-advance",
         "callous-sacrifice",
-        "bellicosa-drop",
         "additional-armour",
         "crack-shots",
         "vox-relay",
@@ -16513,16 +16460,16 @@
         "opening-salvo",
         "trench-fighters",
         "scramble-field",
-        "servo-designators",
         "minefield",
         "courageous-diversion",
         "purging-fire",
         "rapid-dispersal",
         "accuracy-under-pressure",
-        "fire-and-relocate",
         "burst-of-speed",
         "move-out",
-        "furious-fusillade"
+        "furious-fusillade",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "eager-advance",
@@ -16832,7 +16779,6 @@
         "tanglefoot-grenades",
         "inspired-command",
         "accuracy-under-pressure",
-        "fire-and-relocate",
         "additional-armour",
         "scouting-outriders",
         "burst-of-speed",
@@ -17292,20 +17238,19 @@
         "additional-armour",
         "flare-burst",
         "crack-shots",
-        "bellicosa-drop",
         "no-retreat",
-        "fire-and-relocate",
         "clear-and-secure",
         "vox-relay",
         "snap-to-it",
         "mordian-minute",
         "flexible-command",
-        "servo-designators",
         "opening-salvo",
         "accuracy-under-pressure",
         "trench-fighters",
         "callous-sacrifice",
-        "purging-fire"
+        "purging-fire",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "vanguard-honours",
@@ -17679,7 +17624,6 @@
         "flare-burst",
         "no-retreat",
         "veteran-sharpshooters",
-        "fire-and-relocate",
         "accuracy-under-pressure",
         "burst-of-speed"
       ],
@@ -17985,7 +17929,6 @@
         "reinforcements",
         "mordian-minute",
         "move-out",
-        "bellicosa-drop",
         "accuracy-under-pressure",
         "trench-fighters",
         "courageous-diversion",
@@ -17997,14 +17940,15 @@
         "hasty-extraction",
         "veteran-sharpshooters",
         "clear-and-secure",
-        "fire-and-relocate",
         "additional-armour",
-        "servo-designators",
         "coordinated-action",
         "opening-salvo",
         "burst-of-speed",
         "rapid-dispersal",
-        "fields-of-fire"
+        "fields-of-fire",
+        "close-range-detection",
+        "triggered-alerts",
+        "sump-smog-screen"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -18249,9 +18193,7 @@
         "trench-fighters",
         "hasty-extraction",
         "additional-armour",
-        "servo-designators",
         "scramble-field",
-        "bellicosa-drop",
         "burst-of-speed",
         "tanglefoot-grenades",
         "no-retreat",
@@ -18263,9 +18205,10 @@
         "opening-salvo",
         "rapid-dispersal",
         "mordian-minute",
-        "fire-and-relocate",
         "move-out",
-        "on-my-position"
+        "on-my-position",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -18453,7 +18396,6 @@
         }
       ],
       "stratagemIds": [
-        "fire-and-relocate",
         "fields-of-fire",
         "opening-salvo",
         "burst-of-speed",
@@ -18461,9 +18403,7 @@
         "on-my-position",
         "veteran-sharpshooters",
         "additional-armour",
-        "servo-designators",
         "hasty-extraction",
-        "bellicosa-drop",
         "courageous-diversion",
         "no-retreat",
         "scramble-field",
@@ -18475,7 +18415,9 @@
         "mordian-minute",
         "accuracy-under-pressure",
         "reinforcements",
-        "purging-fire"
+        "purging-fire",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -18702,12 +18644,9 @@
         "hasty-extraction",
         "reinforcements",
         "scramble-field",
-        "bellicosa-drop",
         "purging-fire",
         "mordian-minute",
         "additional-armour",
-        "servo-designators",
-        "fire-and-relocate",
         "trench-fighters",
         "coordinated-action",
         "rapid-dispersal",
@@ -18719,7 +18658,9 @@
         "courageous-diversion",
         "no-retreat",
         "on-my-position",
-        "tanglefoot-grenades"
+        "tanglefoot-grenades",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -18915,7 +18856,6 @@
       "stratagemIds": [
         "coordinated-action",
         "mordian-minute",
-        "fire-and-relocate",
         "opening-salvo",
         "courageous-diversion",
         "fields-of-fire",
@@ -18924,16 +18864,16 @@
         "scramble-field",
         "accuracy-under-pressure",
         "veteran-sharpshooters",
-        "servo-designators",
         "reinforcements",
         "tanglefoot-grenades",
-        "bellicosa-drop",
         "rapid-dispersal",
         "hasty-extraction",
         "on-my-position",
         "purging-fire",
         "no-retreat",
-        "trench-fighters"
+        "trench-fighters",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -19092,9 +19032,9 @@
         "tanglefoot-grenades",
         "no-retreat",
         "opening-salvo",
-        "fire-and-relocate",
         "burst-of-speed",
-        "courageous-diversion"
+        "courageous-diversion",
+        "on-my-position"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -19309,7 +19249,6 @@
       "stratagemIds": [
         "burst-of-speed",
         "flexible-command",
-        "servo-designators",
         "opening-salvo",
         "veteran-sharpshooters",
         "move-out",
@@ -19320,18 +19259,18 @@
         "hasty-extraction",
         "vox-relay",
         "scramble-field",
-        "fire-and-relocate",
         "flare-burst",
         "clear-and-secure",
         "over-the-top",
-        "bellicosa-drop",
         "trench-fighters",
         "courageous-diversion",
         "mordian-minute",
         "order-the-advance",
         "inspired-command",
         "no-retreat",
-        "snap-to-it"
+        "snap-to-it",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -19550,7 +19489,6 @@
         "supporting-ordnance",
         "furious-cannonade",
         "tactical-withdrawal-astra-militarum",
-        "fire-and-relocate",
         "fields-of-fire",
         "combined-fire",
         "flare-burst",
@@ -19712,16 +19650,15 @@
         "scramble-field",
         "courageous-diversion",
         "trench-fighters",
-        "bellicosa-drop",
-        "fire-and-relocate",
         "no-retreat",
         "flare-burst",
         "accuracy-under-pressure",
         "rapid-dispersal",
-        "servo-designators",
         "purging-fire",
         "opening-salvo",
-        "mordian-minute"
+        "mordian-minute",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -19933,7 +19870,6 @@
         "combined-fire",
         "withering-firepower",
         "accuracy-under-pressure",
-        "fire-and-relocate",
         "ablative-plating",
         "tactical-withdrawal-astra-militarum",
         "stalwart-protector",
@@ -20089,7 +20025,6 @@
       "stratagemIds": [
         "no-retreat",
         "withering-firepower",
-        "fire-and-relocate",
         "accuracy-under-pressure",
         "ablative-plating",
         "veteran-sharpshooters",
@@ -20392,7 +20327,6 @@
         "purging-fire",
         "hasty-extraction",
         "opening-salvo",
-        "servo-designators",
         "fields-of-fire",
         "accuracy-under-pressure",
         "no-retreat",
@@ -20402,15 +20336,16 @@
         "courageous-diversion",
         "reinforcements",
         "additional-armour",
-        "bellicosa-drop",
         "on-my-position",
         "clear-and-secure",
-        "fire-and-relocate",
         "mordian-minute",
         "tanglefoot-grenades",
         "burst-of-speed",
         "rapid-dispersal",
-        "scramble-field"
+        "scramble-field",
+        "close-range-detection",
+        "triggered-alerts",
+        "sump-smog-screen"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

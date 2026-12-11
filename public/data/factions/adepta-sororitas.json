@@ -91,7 +91,8 @@
           "name": "Righteous Purpose",
           "description": "In your Command phase, you can select up to 3 Adepta Sororitas units from your army (including units that are embarked within Transports), until the start of your next Command phase, those units are Righteous. While a unit is Righteous:<br><ul><li>Add 1\" to the Move characteristic of models in that unit.</li><li>Improve the Leadership characteristic of models in that unit by 1.</li><li>Improve the Weapon Skill and Ballistic Skill characteristics of weapons equipped by Battle Sisters Squad, Celestian Insidiants, Celestian Sacresants and Paragon Warsuits models in that unit by 1.</li></ul><br><span class=\"hi_custom\">Keywords</span><br>While a <span class=\"kwb\">CELESTIAN</span> <span class=\"kwb\">SACRESANTS</span> unit from your army is not Battle-shocked, add 1 to the Objective Control characteristic of Celestian Sacresants models in that unit."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE REVEREND"
     },
     {
       "id": "chorus-of-condemnation",
@@ -141,7 +142,8 @@
             }
           ]
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE REVEREND"
     },
     {
       "id": "sanctified-orators",
@@ -629,7 +631,7 @@
       "type": "Chorus of Condemnation – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">EXORCIST</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">EXORCIST</span> unit.<br><br><b>EFFECT:</b> Select one unit visible to and within 8\" of a friendly <span class=\"kwb\">ADEPTA SORORITAS INFANTRY FLY</span> unit. Your unit's ranged attacks that target that unit have +1 to hit rolls.",
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">EXORCIST</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">EXORCIST</span> unit.<br><br><b>EFFECT:</b> Select one unit visible to and within 9\" of a friendly <span class=\"kwb\">ADEPTA SORORITAS INFANTRY FLY</span> unit. Your unit's ranged attacks that target that unit have +1 to hit rolls.",
       "effect": {
         "effects": {
           "hitMod": 1
@@ -1567,7 +1569,9 @@
         "to-the-heart-of-heresy",
         "spirit-of-the-martyr",
         "shield-of-aversion",
-        "righteous-blows"
+        "righteous-blows",
+        "inspirational-battle-canticles",
+        "devastating-reprise"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3098,7 +3102,9 @@
         "righteous-blows",
         "path-of-the-righteous",
         "shield-of-denial",
-        "shield-of-aversion"
+        "shield-of-aversion",
+        "inspirational-battle-canticles",
+        "devastating-reprise"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4771,7 +4777,9 @@
         "indefatigable-dedication",
         "rites-of-fire",
         "path-of-the-righteous",
-        "divine-guidance"
+        "divine-guidance",
+        "inspirational-battle-canticles",
+        "harmonised-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5571,7 +5579,9 @@
         "indefatigable-dedication",
         "rites-of-fire",
         "to-the-heart-of-heresy",
-        "righteous-vengeance"
+        "righteous-vengeance",
+        "inspirational-battle-canticles",
+        "devastating-reprise"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6705,7 +6715,10 @@
         "righteous-vengeance",
         "to-the-heart-of-heresy",
         "faith-and-fury",
-        "light-of-the-emperor"
+        "light-of-the-emperor",
+        "sanctified-blows",
+        "faithful-fortitude",
+        "unflinching-determination"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8170,7 +8183,9 @@
         "angelic-descent",
         "indefatigable-dedication",
         "suffering-and-sacrifice",
-        "boundless-zeal"
+        "boundless-zeal",
+        "inspirational-battle-canticles",
+        "devastating-reprise"
       ],
       "enhancementIds": [
         "mark-of-devotion",

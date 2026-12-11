@@ -177,7 +177,8 @@
           "name": "Knightly Teachings",
           "description": "Each time a model from your army uses its Bondsman ability, if no other model from your army has used that Bondsman ability that turn, you can select up to three friendly Armiger models (instead of one) within 12\" of that model, or within 15\" of that model while your army is Honoured (you still cannot select a model that is already being affected by a Bondsman ability). Until the start of your next Command phase, those models are affected by that Bondsman ability.<br><br><span class=\"hi_custom\">KEYWORDS</span><br><span class=\"kwb\">ARMIGER</span> models from your army gain the <span class=\"kwb\">BATTLELINE</span> keyword."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE ARMIGERS"
     },
     {
       "id": "freeblade-company",
@@ -234,7 +235,8 @@
           "name": "Driven from Their Lairs",
           "description": "While a friendly <span class=\"kwb\">ARMIGER</span> unit is affected by a Bondsman ability, that unit's ranged attacks have [IGNORES COVER].<br><br>This detachment has the <span class=\"kwb\">ARMIGERS</span> tag and cannot be taken with another <span class=\"kwb\">ARMIGERS</span> detachment."
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE ARMIGERS"
     }
   ],
   "stratagems": [
@@ -313,7 +315,7 @@
       "type": "Freeblade Company – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase.<br><br><b>TARGET:</b> One Imperial Knights unit from your army that has not been selected to move this phase.<br><br><b>EFFECT:</b> Until the end of the phase, if your unit Advances, do not make an Advance roll for it. Instead, until the end of the phase, add 6\" to the Move characteristic of models in your unit, or 9\" instead if your unit is an Armiger or Destrier unit."
+      "description": "<b>WHEN:</b> Your Movement phase.<br><br><b>TARGET:</b> One Imperial Knights unit from your army.<br><br><b>EFFECT:</b> Until the end of the phase, if your unit Advances, do not make an Advance roll for it. Instead, until the end of the phase, add 6\" to the Move characteristic of models in your unit, or 9\" instead if your unit is an Armiger or Destrier unit."
     },
     {
       "id": "steadfast-superiority",
@@ -1386,7 +1388,9 @@
         "courageous-stand",
         "unstoppable-warrior",
         "titanic-bombardment",
-        "run-them-through"
+        "run-them-through",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "wyrmslayer-divination",
@@ -1728,7 +1732,9 @@
         "thin-their-ranks",
         "titanic-duel-imperial-knights",
         "full-tilt-imperial-knights",
-        "heros-tread"
+        "heros-tread",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "tales-of-heroism",
@@ -2101,7 +2107,9 @@
         "driven-by-the-past",
         "survivor-of-strife",
         "run-them-through",
-        "marshal-the-defence"
+        "marshal-the-defence",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "mentors-pride",
@@ -2431,7 +2439,9 @@
         "titanic-duel-imperial-knights",
         "thin-their-ranks",
         "heros-tread",
-        "fortress-of-intimidation"
+        "fortress-of-intimidation",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "knight-of-the-opus-machina-aura",
@@ -2799,7 +2809,9 @@
         "survivor-of-strife",
         "run-them-through",
         "tactical-foil",
-        "exemplars-wisdom"
+        "exemplars-wisdom",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "augury-halo",
@@ -3077,7 +3089,9 @@
         "unstoppable-warrior",
         "marshal-the-defence",
         "vengeance-of-the-machine-cult",
-        "moment-of-glory"
+        "moment-of-glory",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3286,7 +3300,9 @@
         "thunderstomp",
         "vengeance-of-the-machine-cult",
         "rotate-ion-shields",
-        "tactical-foil"
+        "tactical-foil",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "acquisitor-at-arms",
@@ -3611,7 +3627,9 @@
         "vow-of-retribution",
         "steadfast-superiority",
         "exemplars-wisdom",
-        "lancebreaker"
+        "lancebreaker",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "acquisitor-at-arms",
@@ -3829,7 +3847,9 @@
         "exemplars-wisdom",
         "titanic-bombardment",
         "drive-them-out",
-        "survivor-of-strife"
+        "survivor-of-strife",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "martial-tuition",
@@ -4038,7 +4058,9 @@
         "unstoppable-warrior",
         "driven-by-the-past",
         "fortress-of-intimidation",
-        "exemplars-wisdom"
+        "exemplars-wisdom",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "bearer-of-the-lancers-sigil",
@@ -4321,7 +4343,9 @@
         "heros-tread",
         "thunderstomp",
         "exemplars-wisdom",
-        "courageous-stand"
+        "courageous-stand",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "fables-of-nightmare",
@@ -4610,7 +4634,9 @@
         "tactical-foil",
         "driven-by-the-past",
         "moment-of-glory",
-        "omnissiahs-grace"
+        "omnissiahs-grace",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "bearer-of-the-evanescent-ion",
@@ -4815,7 +4841,9 @@
         "thunderstomp",
         "vengeance-of-the-machine-cult",
         "noble-sacrifice",
-        "marshal-the-defence"
+        "marshal-the-defence",
+        "helm-conditioning",
+        "honoured-to-serve"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5020,7 +5048,9 @@
         "drive-them-out",
         "vengeance-of-the-machine-cult",
         "marshal-the-defence",
-        "let-duty-be-your-shield"
+        "let-duty-be-your-shield",
+        "helm-conditioning",
+        "honoured-to-serve"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5371,7 +5401,9 @@
         "noble-sacrifice",
         "strength-from-exile",
         "full-tilt",
-        "point-blank-barrage"
+        "point-blank-barrage",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "augury-halo",
@@ -5618,7 +5650,9 @@
         "squires-ofthe-hunt",
         "unstoppable-warrior",
         "vengeance-of-the-machine-cult",
-        "omnissiahs-grace"
+        "omnissiahs-grace",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5921,7 +5955,12 @@
         "squires-ofthe-hunt",
         "fortress-of-intimidation",
         "vengeance-of-the-machine-cult",
-        "marshal-the-defence"
+        "marshal-the-defence",
+        "ground-shaking-strides",
+        "foebreaker-firestorm",
+        "fire-shocked",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "knight-of-the-opus-machina-aura",
@@ -6210,7 +6249,12 @@
         "mantle-of-the-mentor",
         "fortress-of-intimidation",
         "point-blank-barrage",
-        "virtue-of-courage"
+        "virtue-of-courage",
+        "ground-shaking-strides",
+        "foebreaker-firestorm",
+        "fire-shocked",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "bringer-of-justice",
@@ -6482,7 +6526,9 @@
         "vow-of-retribution",
         "strength-from-exile",
         "full-tilt",
-        "titanic-duel-imperial-knights"
+        "titanic-duel-imperial-knights",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6743,7 +6789,9 @@
         "drive-them-out",
         "omnissiahs-grace",
         "rotate-ion-shields",
-        "vengeance-of-the-machine-cult"
+        "vengeance-of-the-machine-cult",
+        "helm-conditioning",
+        "honoured-to-serve"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6852,7 +6900,9 @@
       "options": [],
       "pointsCosts": [],
       "wargearCosts": [],
-      "stratagemIds": [],
+      "stratagemIds": [
+        "helm-conditioning"
+      ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
         "bold-gallantry",
@@ -7070,7 +7120,8 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "omnissiahs-grace"
+        "omnissiahs-grace",
+        "in-the-shadow-of-giants"
       ],
       "enhancementIds": [
         "magos-questoris"
@@ -7221,7 +7272,8 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "omnissiahs-grace"
+        "omnissiahs-grace",
+        "in-the-shadow-of-giants"
       ],
       "enhancementIds": [
         "magos-questoris"
@@ -7351,7 +7403,8 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "omnissiahs-grace"
+        "omnissiahs-grace",
+        "in-the-shadow-of-giants"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7602,7 +7655,8 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "omnissiahs-grace"
+        "omnissiahs-grace",
+        "in-the-shadow-of-giants"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7862,7 +7916,8 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "omnissiahs-grace"
+        "omnissiahs-grace",
+        "in-the-shadow-of-giants"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8137,7 +8192,9 @@
         "thin-their-ranks",
         "unstoppable-warrior",
         "survivor-of-strife",
-        "mantle-of-the-mentor"
+        "mantle-of-the-mentor",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "vengeful-tread",
@@ -8450,7 +8507,9 @@
         "titanic-bombardment",
         "exemplars-wisdom",
         "vengeance-of-the-machine-cult",
-        "point-blank-barrage"
+        "point-blank-barrage",
+        "neural-lash",
+        "helm-conditioning"
       ],
       "enhancementIds": [
         "bearer-of-the-judicants-helm",

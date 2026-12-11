@@ -111,7 +111,8 @@
             }
           ]
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE DATA-PSALM"
     },
     {
       "id": "explorator-maniple",
@@ -252,7 +253,8 @@
             "requiresAttackerKeyword": "corpuscarii"
           }
         }
-      ]
+      ],
+      "exclusivityTag": "UNIQUE DATA-PSALM"
     }
   ],
   "stratagems": [
@@ -463,6 +465,44 @@
       "description": "<b>WHEN:</b> Your Charge phase, just after a Sicarian unit from your army declares a charge.<br><br><b>TARGET:</b> That <span class=\"kwb\">SICARIAN</span> unit.<br><br><b>EFFECT:</b> Until the end of the phase, when your unit ends a Charge move, select one enemy unit within Engagement Range of it, then roll one D6 for each model in your unit that is within Engagement Range of that enemy unit: for each 4+, that enemy unit suffers 1 mortal wound."
     },
     {
+      "id": "threat-cogitation-targeters",
+      "name": "THREAT-COGITATION TARGETERS",
+      "detachmentId": "eradication-cohort",
+      "cpCost": 1,
+      "type": "Eradication Cohort – Wargear Stratagem",
+      "turn": "Your turn",
+      "phase": "Shooting phase",
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">SKITARII VEHICLE</span> unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a ranged attack made by a model in your unit is allocated to a Monster or Vehicle model, you can re-roll the Damage roll.",
+      "options": [
+        {
+          "name": "Objetivo MONSTER",
+          "effect": {
+            "effects": {
+              "rerollAllDamage": true
+            },
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "vehicle",
+            "requiresTargetKeyword": "monster",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Objetivo VEHICLE",
+          "effect": {
+            "effects": {
+              "rerollAllDamage": true
+            },
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "vehicle",
+            "requiresTargetKeyword": "vehicle",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "unrelenting-aggression",
       "name": "UNRELENTING AGGRESSION",
       "detachmentId": "eradication-cohort",
@@ -670,7 +710,7 @@
       "type": "Haloscreed Battle Clade – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase, just after an <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> unit from your army makes a Fall Back move.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> unit.<br><br><b>EFFECT:</b> Until the end of the turn, your unit is eligible to shoot and declare a charge in a turn in which it Fell Back, and, if it is a <span class=\"kwb\">HALO</span> <span class=\"kwb\">OVERRIDE</span> unit, you can re-roll Desperate Escape tests taken for it."
+      "description": "<b>WHEN:</b> Your Movement phase, when a friendly <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit is selected to make a fall-back move.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit.<br><br><b>EFFECT:</b> <ul><li>If your unit is a <span class=\"kwb\">HALO OVERRIDE</span> unit, your unit can re-roll hazard rolls.</li><li>That fall-back move does not prevent your unit from:<ul><li>Being eligible to shoot.</li><li>Being eligible to declare a charge.</li></ul></li></ul>"
     },
     {
       "id": "analytical-divination",
@@ -963,7 +1003,7 @@
       "type": "Luminen Auto-choir – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase, when a friendly <span class=\"kwb\">ELECTRO-PRIESTS BATTLECLADE</span> unit is selected to make an advance move.<br><br><b>TARGET:</b> That <span class=\"kwb\">ELECTRO-PRIESTS</span> unit.<br><br><b>EFFECT:</b> That move does not prevent your unit from being eligible to declare a charge."
+      "description": "<b>WHEN:</b> Your Movement phase, when a friendly <span class=\"kwb\">ELECTRO-PRIESTS</span> unit is selected to make an advance move.<br><br><b>TARGET:</b> That <span class=\"kwb\">ELECTRO-PRIESTS</span> unit.<br><br><b>EFFECT:</b> That move does not prevent your unit from being eligible to declare a charge."
     },
     {
       "id": "momentum-feedback",
@@ -1695,7 +1735,11 @@
         "neural-overload",
         "incantation-of-the-iron-soul",
         "baleful-halo",
-        "tribute-of-emphatic-veneration"
+        "tribute-of-emphatic-veneration",
+        "defect-scrutiny",
+        "scriptural-prognosis",
+        "overloaded-safeguards",
+        "holy-avarice"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1937,7 +1981,11 @@
         "incantation-of-the-iron-soul",
         "neural-overload",
         "servo-driven-charge",
-        "priority-reclamation"
+        "priority-reclamation",
+        "defect-scrutiny",
+        "scriptural-prognosis",
+        "overloaded-safeguards",
+        "holy-avarice"
       ],
       "enhancementIds": [
         "sanctified-ordnance",
@@ -2139,7 +2187,11 @@
         "extinction-order",
         "servo-driven-charge",
         "litany-of-the-electromancer",
-        "unrelenting-aggression"
+        "unrelenting-aggression",
+        "defect-scrutiny",
+        "scriptural-prognosis",
+        "overloaded-safeguards",
+        "holy-avarice"
       ],
       "enhancementIds": [
         "temporcopia",
@@ -2368,7 +2420,8 @@
         "cached-acquisition",
         "targeting-override",
         "lethal-dosage",
-        "litany-of-the-electromancer"
+        "litany-of-the-electromancer",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2591,7 +2644,8 @@
         "incense-exhausts",
         "tribute-of-emphatic-veneration",
         "cached-acquisition",
-        "pre-calibrated-purge-solution"
+        "pre-calibrated-purge-solution",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2732,7 +2786,11 @@
         "eradication-protocols",
         "priority-reclamation",
         "luminescent-blessing",
-        "guided-retreat"
+        "guided-retreat",
+        "defect-scrutiny",
+        "echoes-of-the-conduit-wars",
+        "chant-of-electrotraction",
+        "momentum-feedback"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2883,7 +2941,11 @@
         "reactive-safeguard",
         "verse-of-vengeance",
         "tribute-of-emphatic-veneration",
-        "litany-of-the-electromancer"
+        "litany-of-the-electromancer",
+        "defect-scrutiny",
+        "echoes-of-the-conduit-wars",
+        "chant-of-electrotraction",
+        "momentum-feedback"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3129,7 +3191,8 @@
         "auto-divinatory-targeting",
         "servo-driven-charge",
         "benevolence-of-the-omnissiah",
-        "transcendent-cogitation"
+        "transcendent-cogitation",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3294,7 +3357,11 @@
         "benevolence-of-the-omnissiah",
         "machine-spirit-resurgent",
         "lethal-dosage",
-        "baleful-halo"
+        "baleful-halo",
+        "defect-scrutiny",
+        "scriptural-prognosis",
+        "overloaded-safeguards",
+        "holy-avarice"
       ],
       "enhancementIds": [
         "magos",
@@ -3588,7 +3655,9 @@
         "analytic-reprisals",
         "guided-retreat",
         "bulwark-imperative",
-        "cached-acquisition"
+        "cached-acquisition",
+        "defect-scrutiny",
+        "repolarised-augurs"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3873,7 +3942,8 @@
         "bulwark-imperative",
         "neural-overload",
         "expedited-purge-protocol",
-        "binharic-offence"
+        "binharic-offence",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4086,7 +4156,10 @@
         "expedited-purge-protocol",
         "precision-onslaught",
         "unshackled-wrath",
-        "priority-reclamation"
+        "priority-reclamation",
+        "defect-scrutiny",
+        "repolarised-augurs",
+        "clandestine-reposition"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4278,7 +4351,8 @@
         "binharic-offence",
         "baleful-halo",
         "aggressor-imperative",
-        "bulwark-imperative"
+        "bulwark-imperative",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4473,7 +4547,9 @@
         "aggressor-imperative",
         "unshackled-wrath",
         "isolate-and-destroy",
-        "bulwark-imperative"
+        "bulwark-imperative",
+        "threat-cogitation-targeters",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4647,7 +4723,9 @@
         "machine-spirit-resurgent",
         "machine-superiority",
         "cached-acquisition",
-        "expedited-purge-protocol"
+        "expedited-purge-protocol",
+        "threat-cogitation-targeters",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4926,7 +5004,9 @@
         "eradication-protocols",
         "benevolence-of-the-omnissiah",
         "bulwark-imperative",
-        "lethal-dosage"
+        "lethal-dosage",
+        "threat-cogitation-targeters",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5104,7 +5184,11 @@
         "luminescent-blessing",
         "chant-of-the-remorseless-fist",
         "verse-of-vengeance",
-        "infoslave-skull"
+        "infoslave-skull",
+        "defect-scrutiny",
+        "scriptural-prognosis",
+        "overloaded-safeguards",
+        "holy-avarice"
       ],
       "enhancementIds": [
         "radial-suffusion",
@@ -5302,7 +5386,9 @@
         "expedited-purge-protocol",
         "reactive-safeguard",
         "neural-overload",
-        "motive-imperative"
+        "motive-imperative",
+        "threat-cogitation-targeters",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5517,7 +5603,9 @@
         "motive-imperative",
         "neural-overload",
         "bulwark-imperative",
-        "benevolence-of-the-omnissiah"
+        "benevolence-of-the-omnissiah",
+        "threat-cogitation-targeters",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5739,7 +5827,9 @@
         "neural-overload",
         "expedited-purge-protocol",
         "programmed-withdrawal",
-        "guided-retreat"
+        "guided-retreat",
+        "defect-scrutiny",
+        "repolarised-augurs"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5950,7 +6040,9 @@
         "aggressor-imperative",
         "baleful-halo",
         "cached-acquisition",
-        "programmed-withdrawal"
+        "programmed-withdrawal",
+        "defect-scrutiny",
+        "repolarised-augurs"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6198,7 +6290,10 @@
         "expedited-purge-protocol",
         "programmed-withdrawal",
         "incense-exhausts",
-        "baleful-halo"
+        "baleful-halo",
+        "defect-scrutiny",
+        "repolarised-augurs",
+        "clandestine-reposition"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6424,7 +6519,10 @@
         "bulwark-imperative",
         "guided-retreat",
         "shroud-protocols",
-        "programmed-withdrawal"
+        "programmed-withdrawal",
+        "defect-scrutiny",
+        "repolarised-augurs",
+        "clandestine-reposition"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6635,7 +6733,9 @@
         "bulwark-imperative",
         "motive-imperative",
         "guided-retreat",
-        "aggressor-imperative"
+        "aggressor-imperative",
+        "threat-cogitation-targeters",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6841,7 +6941,9 @@
         "aggressor-imperative",
         "priority-reclamation",
         "cached-acquisition",
-        "motive-imperative"
+        "motive-imperative",
+        "threat-cogitation-targeters",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7003,7 +7105,9 @@
         "targeting-override",
         "auto-divinatory-targeting",
         "machine-spirit-resurgent",
-        "binharic-offence"
+        "binharic-offence",
+        "threat-cogitation-targeters",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7158,7 +7262,11 @@
         "targeting-override",
         "eradication-protocols",
         "baleful-halo",
-        "unrelenting-aggression"
+        "unrelenting-aggression",
+        "defect-scrutiny",
+        "scriptural-prognosis",
+        "overloaded-safeguards",
+        "holy-avarice"
       ],
       "enhancementIds": [
         "belicosa-class-capacitor-vanes",
@@ -7330,7 +7438,8 @@
         "unrelenting-aggression",
         "unshackled-wrath",
         "analytic-reprisals",
-        "targeting-override"
+        "targeting-override",
+        "defect-scrutiny"
       ],
       "enhancementIds": [
         "cognitive-reinforcement",
@@ -7540,7 +7649,9 @@
         "eradication-protocols",
         "servo-driven-charge",
         "motive-imperative",
-        "expedited-purge-protocol"
+        "expedited-purge-protocol",
+        "threat-cogitation-targeters",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7764,7 +7875,8 @@
         "pre-calibrated-purge-solution",
         "expedited-purge-protocol",
         "bionic-endurance",
-        "isolate-and-destroy"
+        "isolate-and-destroy",
+        "defect-scrutiny"
       ],
       "enhancementIds": [
         "cognitive-reinforcement",
@@ -8056,7 +8168,11 @@
         "verse-of-vengeance",
         "priority-reclamation",
         "tribute-of-emphatic-veneration",
-        "incense-exhausts"
+        "incense-exhausts",
+        "defect-scrutiny",
+        "scriptural-prognosis",
+        "overloaded-safeguards",
+        "holy-avarice"
       ],
       "enhancementIds": [
         "martial-signatum-amplificator"
@@ -8320,7 +8436,11 @@
         "eradication-protocols",
         "baleful-halo",
         "targeting-override",
-        "litany-of-the-electromancer"
+        "litany-of-the-electromancer",
+        "defect-scrutiny",
+        "scriptural-prognosis",
+        "overloaded-safeguards",
+        "holy-avarice"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8537,7 +8657,8 @@
         "priority-reclamation",
         "incense-exhausts",
         "programmed-withdrawal",
-        "analytical-divination"
+        "analytical-divination",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8757,7 +8878,8 @@
         "unrelenting-aggression",
         "baleful-halo",
         "eradication-protocols",
-        "binharic-offence"
+        "binharic-offence",
+        "defect-scrutiny"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

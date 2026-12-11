@@ -77,7 +77,7 @@
         {
           "id": "murdercall",
           "name": "Murdercall",
-          "description": "Each time an enemy unit (excluding <span class=\"kwb\">AIRCRAFT</span>) ends a Normal or Advance move within 6\" of one or more Legiones Daemonica Khorne units from your army, one of those <span class=\"kwb\">LEGIONES</span> <span class=\"kwb\">DAEMONICA</span> <span class=\"kwb\">KHORNE</span> units can make a Surge move towards that enemy unit. To do so, roll one D6: models in your unit move a number of inches up to this result, but your unit must end that move as close as possible to that enemy unit. When doing so, those models can be moved within Engagement Range of that enemy unit. A unit cannot make a Surge move while it is within Engagement Range of one or more enemy units. "
+          "description": "In your opponent's Movement phase, each time an enemy unit (excluding <span class=\"kwb\">AIRCRAFT</span>) ends a move within 8\" of one or more <span class=\"kwb\">LEGIONES DAEMONICA KHORNE</span> units from your army, one of those <span class=\"kwb\">LEGIONES DAEMONICA KHORNE</span> units can make a surge move of up to D6\"."
         },
         {
           "id": "blood-tainted",
@@ -212,7 +212,7 @@
       "type": "Blood Legion – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your opponent’s Movement phase, just after an enemy unit Falls Back.<br><br><b>TARGET:</b> One Legiones Daemonica Khorne unit from your army that is within 6\" of that enemy unit and would be eligible to declare a charge against that enemy unit.<br><br><b>EFFECT:</b> Your unit now declares a charge that targets only that enemy unit, and you resolve that charge. Note that even if that charge is successful, your unit does not receive any Charge bonus this turn."
+      "description": "<b>WHEN:</b> Your opponent's Movement phase, when an enemy unit ends a fall-back move.<br><br><b>TARGET:</b> One friendly unengaged <span class=\"kwb\">LEGIONES DAEMONICA KHORNE</span> unit that is within 6\" of that enemy unit.<br><br><b>EFFECT:</b> Declare a charge with your unit. When selecting charge targets, you can only select enemy units that made a fall-back move this phase and are within the maximum distance."
     },
     {
       "id": "wrath-undeniable",
@@ -369,14 +369,14 @@
       "description": "<b>WHEN:</b> Your Charge phase, just after a Legiones Daemonica Slaanesh unit from your army ends a Charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">LEGIONES</span> <span class=\"kwb\">DAEMONICA</span> <span class=\"kwb\">SLAANESH</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit within Engagement Range of your unit, then roll one D6 for each model in your unit that is within Engagement Range of that enemy unit, or roll six D6 instead if your unit is a <span class=\"kwb\">MONSTER</span> unit: for each 4+, that enemy unit suffers 1 mortal wound."
     },
     {
-      "id": "thieves-of-pain",
-      "name": "THIEVES OF PAIN",
+      "id": "rapturous-agony",
+      "name": "RAPTUROUS AGONY",
       "detachmentId": "legion-of-excess",
       "cpCost": 1,
       "type": "Legion of Excess – Strategic Ploy Stratagem",
-      "turn": "Either player’s turn",
-      "phase": "Any phase",
-      "description": "<b>WHEN:</b> Any phase, when an enemy unit targets a friendly Legiones Daemonica Slaanesh unit (excluding Monster/Vehicle units), or when a friendly Legiones Daemonica Slaanesh unit (excluding Monster/Vehicle units) suffers a mortal wound.<br><br><b>TARGET:</b> That <span class=\"kwb\">LEGIONES</span> <span class=\"kwb\">DAEMONICA</span> <span class=\"kwb\">SLAANESH</span> unit.<br><br><b>EFFECT:</b> Select one other friendly <span class=\"kwb\">LEGIONES</span> <span class=\"kwb\">DAEMONICA</span> <span class=\"kwb\">SLAANESH</span> unit that is within 9\" of and visible to your unit. Until the end of the phase, while the selected unit is on the battlefield, each time a model in your unit would lose a wound, inflict 1 mortal wound on the selected unit instead."
+      "turn": "Opponent’s turn",
+      "phase": "Shooting or Fight phase",
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">LEGIONES DAEMONICA SLAANESH</span> unit (excluding Monster/Vehicle units).<br><br><b>TARGET:</b> That <span class=\"kwb\">LEGIONES DAEMONICA SLAANESH</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit with a Strength greater than your unit's Toughness have -1 to wound rolls."
     },
     {
       "id": "sensory-excruciation",
@@ -386,7 +386,7 @@
       "type": "Legion of Excess – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Command phase",
-      "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One Legiones Daemonica Slaanesh Monster unit from your army that is on the battlefield.<br><br><b>EFFECT:</b> Each unit on the battlefield that is within your army’s Shadow of Chaos must take a Battle-shock test, subtracting 1 from that test if they are Below Half-strength.<br><br><b>Designer’s Note:</b> <i>This Stratagem forces all friendly and enemy units alike within your army’s Shadow of Chaos to take a Battle-shock test. This can allow a Chaos Daemons player to heal units from their army through the Daemonic Terror army rule, at the risk of causing some of their own units to become Battle-shocked.</i>"
+      "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One Legiones Daemonica Slaanesh Monster unit from your army that is on the battlefield.<br><br><b>EFFECT:</b> Each unit on the battlefield that is within your army’s Shadow of Chaos must take a Battle-shock test, subtracting 1 from that test if they are Below Half-strength.<br><br><b>Designer’s Note:</b> <i>This Stratagem forces all friendly and enemy units alike within your army’s Shadow of Chaos to take a Battle-shock test. This can allow a Chaos Daemons player to heal units from their army through the Daemonic Manifestation army rule, at the risk of causing some of their own units to become Battle-shocked.</i>"
     },
     {
       "id": "phantasmal-longing",
@@ -1055,7 +1055,8 @@
       "cost": 10,
       "detachmentId": "cavalcade-of-chaos",
       "detachmentName": "Cavalcade of Chaos",
-      "description": "<span class=\"kwb\">LEGIONES DAEMONICA MOUNTED</span> unit only. This unit has +1\" M."
+      "description": "<span class=\"kwb\">LEGIONES DAEMONICA MOUNTED</span> unit only. This unit has +1\" M.",
+      "upgrade": true
     },
     {
       "id": "soul-shattering-charge",
@@ -1063,7 +1064,8 @@
       "cost": 10,
       "detachmentId": "cavalcade-of-chaos",
       "detachmentName": "Cavalcade of Chaos",
-      "description": "<span class=\"kwb\">LEGIONES DAEMONICA MOUNTED</span> unit only. When this unit is selected to fight, if this unit made a charge move this turn, you can use this ability. If you do, friendly models within 3\" of enemy units engaged with this unit can target those enemy units."
+      "description": "<span class=\"kwb\">LEGIONES DAEMONICA MOUNTED</span> unit only. When this unit is selected to fight, if this unit made a charge move this turn, you can use this ability. If you do, friendly models within 3\" of enemy units engaged with this unit can target those enemy units.",
+      "upgrade": true
     },
     {
       "id": "swollen-with-power",
@@ -1071,7 +1073,8 @@
       "cost": 10,
       "detachmentId": "lords-of-the-warp",
       "detachmentName": "Lords of the Warp",
-      "description": "<span class=\"kwb\">LEGIONES DAEMONICA CHARACTER</span> model only (excluding <span class=\"kwb\">MONSTER</span> units). This model has +2 W."
+      "description": "<span class=\"kwb\">LEGIONES DAEMONICA CHARACTER</span> model only (excluding <span class=\"kwb\">MONSTER</span> units). This model has +2 W.",
+      "upgrade": true
     },
     {
       "id": "bane-forged-weapons",
@@ -1084,7 +1087,8 @@
         "effects": {
           "strengthMod": 1
         }
-      }
+      },
+      "upgrade": true
     },
     {
       "id": "soul-hungry-slaughterers",
@@ -1092,7 +1096,8 @@
       "cost": 10,
       "detachmentId": "warptide",
       "detachmentName": "Warptide",
-      "description": "<span class=\"kwb\">LEGIONES DAEMONICA BATTLELINE</span> unit only. When you target this unit with the Heroic Intervention or Fire Overwatch Stratagem, that use is -1 CP."
+      "description": "<span class=\"kwb\">LEGIONES DAEMONICA BATTLELINE</span> unit only. When you target this unit with the Heroic Intervention or Fire Overwatch Stratagem, that use is -1 CP.",
+      "upgrade": true
     }
   ],
   "datasheets": [
@@ -1252,7 +1257,8 @@
         "blood-begets-skulls",
         "corrupt-realspace",
         "daemonic-invulnerability",
-        "gore-hungry-onslaught"
+        "gore-hungry-onslaught",
+        "call-to-murder"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1421,7 +1427,8 @@
         "fools-flight",
         "the-realm-of-chaos",
         "wrath-undeniable",
-        "denizens-of-the-warp"
+        "denizens-of-the-warp",
+        "call-to-murder"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1554,7 +1561,8 @@
         "corrupt-realspace",
         "denizens-of-the-warp",
         "sheathed-in-brass",
-        "fools-flight"
+        "fools-flight",
+        "call-to-murder"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1732,7 +1740,11 @@
         "corrupt-realspace",
         "shade-path",
         "blood-begets-skulls",
-        "draught-of-terror"
+        "draught-of-terror",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "call-to-murder"
       ],
       "enhancementIds": [
         "malice-made-manifest",
@@ -2073,7 +2085,10 @@
         "binding-shadow",
         "wrath-undeniable",
         "shade-path",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "daemonic-infestation",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2248,7 +2263,10 @@
         "blood-begets-skulls",
         "the-realm-of-chaos",
         "warp-surge",
-        "denizens-of-the-warp"
+        "denizens-of-the-warp",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2406,7 +2424,10 @@
         "channelled-wrath",
         "gore-hungry-onslaught",
         "draught-of-terror",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2580,7 +2601,8 @@
         "the-realm-of-chaos",
         "impossible-eclipse",
         "warp-surge",
-        "pyrogenesis"
+        "pyrogenesis",
+        "skirling-magicks"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2755,7 +2777,8 @@
         "pyrogenesis",
         "draught-of-terror",
         "the-realm-of-chaos",
-        "ficklefire"
+        "ficklefire",
+        "skirling-magicks"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2889,7 +2912,11 @@
         "warp-surge",
         "daemonic-invulnerability",
         "flickering-reality",
-        "delirium-unmade"
+        "delirium-unmade",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "skirling-magicks"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3108,7 +3135,8 @@
         "flickering-reality",
         "impossible-eclipse",
         "pyrogenesis",
-        "the-realm-of-chaos"
+        "the-realm-of-chaos",
+        "skirling-magicks"
       ],
       "enhancementIds": [
         "inescapable-eye",
@@ -3434,7 +3462,8 @@
         "daemonic-invulnerability",
         "shade-path",
         "channelled-wrath",
-        "warp-surge"
+        "warp-surge",
+        "skirling-magicks"
       ],
       "enhancementIds": [
         "leaping-shadows",
@@ -3757,7 +3786,10 @@
         "spiteful-demise",
         "daemonic-invulnerability",
         "warp-surge",
-        "shade-path"
+        "shade-path",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3888,7 +3920,8 @@
         "rot-and-renewal",
         "murkshadows",
         "seeping-virulence",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "bilious-blessing"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4290,7 +4323,10 @@
         "spiteful-demise",
         "murkshadows",
         "denizens-of-the-warp",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "daemonic-infestation",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4431,7 +4467,10 @@
         "death-denied",
         "corrupt-realspace",
         "binding-shadow",
-        "daemonic-invulnerability"
+        "daemonic-invulnerability",
+        "daemonic-infestation",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4759,7 +4798,10 @@
         "rot-and-renewal",
         "corrupt-realspace",
         "draught-of-terror",
-        "daemonic-invulnerability"
+        "daemonic-invulnerability",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4909,12 +4951,13 @@
         "denizens-of-the-warp",
         "corrupt-realspace",
         "the-realm-of-chaos",
-        "thieves-of-pain",
         "overwhelming-excess",
         "draught-of-terror",
         "archagonists",
         "daemonic-invulnerability",
-        "warp-surge"
+        "warp-surge",
+        "rapturous-agony",
+        "carnival-of-excess"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5313,7 +5356,6 @@
         "archagonists",
         "channelled-wrath",
         "phantasmal-longing",
-        "thieves-of-pain",
         "spiteful-demise",
         "corrupt-realspace",
         "denizens-of-the-warp",
@@ -5326,7 +5368,9 @@
         "daemonic-invulnerability",
         "draught-of-terror",
         "binding-shadow",
-        "warp-surge"
+        "warp-surge",
+        "rapturous-agony",
+        "carnival-of-excess"
       ],
       "enhancementIds": [
         "soulstealer",
@@ -5483,7 +5527,10 @@
         "encroaching-darkness",
         "corrupt-realspace",
         "death-denied",
-        "thieves-of-pain"
+        "rapturous-agony",
+        "daemonic-infestation",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5609,7 +5656,6 @@
         "spiteful-demise",
         "corrupt-realspace",
         "encroaching-darkness",
-        "thieves-of-pain",
         "binding-shadow",
         "overwhelming-excess",
         "phantasmal-longing",
@@ -5621,7 +5667,8 @@
         "archagonists",
         "death-denied",
         "the-realm-of-chaos",
-        "daemonic-invulnerability"
+        "daemonic-invulnerability",
+        "rapturous-agony"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5812,7 +5859,10 @@
         "denizens-of-the-warp",
         "warp-surge",
         "phantasmal-longing",
-        "thieves-of-pain"
+        "rapturous-agony",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5980,13 +6030,16 @@
         "binding-shadow",
         "daemonic-invulnerability",
         "denizens-of-the-warp",
-        "thieves-of-pain",
         "cavalcade-of-blades",
         "shade-path",
         "overwhelming-excess",
         "spiteful-demise",
         "archagonists",
-        "death-denied"
+        "death-denied",
+        "rapturous-agony",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6778,7 +6831,8 @@
         "shade-path",
         "spiteful-demise",
         "fools-flight",
-        "gore-hungry-onslaught"
+        "gore-hungry-onslaught",
+        "call-to-murder"
       ],
       "enhancementIds": [
         "slaughterthirst-aura",
@@ -6943,7 +6997,11 @@
         "draught-of-terror",
         "skulls-beget-blood",
         "gore-hungry-onslaught",
-        "binding-shadow"
+        "binding-shadow",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "call-to-murder"
       ],
       "enhancementIds": [
         "fade-to-darkness",
@@ -7126,7 +7184,8 @@
         "denizens-of-the-warp",
         "death-denied",
         "fateborne-nightmares",
-        "channelled-wrath"
+        "channelled-wrath",
+        "skirling-magicks"
       ],
       "enhancementIds": [
         "mantle-of-gloom-aura",
@@ -7337,7 +7396,11 @@
         "death-denied",
         "the-realm-of-chaos",
         "shade-path",
-        "denizens-of-the-warp"
+        "denizens-of-the-warp",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "skirling-magicks"
       ],
       "enhancementIds": [
         "improbable-shield-aura",
@@ -7513,7 +7576,11 @@
         "spiteful-demise",
         "fateborne-nightmares",
         "pyrogenesis",
-        "denizens-of-the-warp"
+        "denizens-of-the-warp",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "skirling-magicks"
       ],
       "enhancementIds": [
         "the-everstave",
@@ -7853,7 +7920,11 @@
         "the-realm-of-chaos",
         "rot-and-renewal",
         "draught-of-terror",
-        "plague-of-woes"
+        "plague-of-woes",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "bilious-blessing"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8005,7 +8076,8 @@
         "spiteful-demise",
         "foetid-resurgence",
         "seeping-virulence",
-        "rot-and-renewal"
+        "rot-and-renewal",
+        "bilious-blessing"
       ],
       "enhancementIds": [
         "maggot-maws",
@@ -8145,7 +8217,8 @@
         "murkshadows",
         "channelled-wrath",
         "foetid-resurgence",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "bilious-blessing"
       ],
       "enhancementIds": [
         "the-endless-gift",
@@ -8311,7 +8384,8 @@
         "warp-surge",
         "draught-of-terror",
         "rot-and-renewal",
-        "encroaching-darkness"
+        "encroaching-darkness",
+        "bilious-blessing"
       ],
       "enhancementIds": [
         "the-endless-gift",
@@ -8731,9 +8805,10 @@
         "the-realm-of-chaos",
         "denizens-of-the-warp",
         "draught-of-terror",
-        "thieves-of-pain",
         "cavalcade-of-blades",
-        "spiteful-demise"
+        "spiteful-demise",
+        "rapturous-agony",
+        "carnival-of-excess"
       ],
       "enhancementIds": [
         "soulstealer",
@@ -8901,7 +8976,6 @@
         "overwhelming-excess",
         "denizens-of-the-warp",
         "phantasmal-longing",
-        "thieves-of-pain",
         "spiteful-demise",
         "channelled-wrath",
         "corrupt-realspace",
@@ -8910,7 +8984,9 @@
         "archagonists",
         "draught-of-terror",
         "death-denied",
-        "warp-surge"
+        "warp-surge",
+        "rapturous-agony",
+        "carnival-of-excess"
       ],
       "enhancementIds": [
         "leaping-shadows",
@@ -9575,7 +9651,8 @@
         "wrath-undeniable",
         "death-denied",
         "channelled-wrath",
-        "binding-shadow"
+        "binding-shadow",
+        "call-to-murder"
       ],
       "enhancementIds": [
         "malice-made-manifest",
@@ -9780,7 +9857,10 @@
         "encroaching-darkness",
         "denizens-of-the-warp",
         "flickering-reality",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "daemonic-infestation",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10035,7 +10115,9 @@
         "the-realm-of-chaos",
         "flickering-reality",
         "ficklefire",
-        "channelled-wrath"
+        "channelled-wrath",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10274,7 +10356,7 @@
           "line": 1,
           "name": "Chaos Lord",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -10506,7 +10588,7 @@
           "line": 1,
           "name": "Chaos Lord In Terminator Armour",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 6,
@@ -10537,8 +10619,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -10552,8 +10634,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -10765,7 +10847,7 @@
           "line": 1,
           "name": "Chaos Lord",
           "M": "12\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 5,
@@ -10827,8 +10909,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "2",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -11028,7 +11110,7 @@
           "line": 1,
           "name": "Chaos Terminator Squad",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 3,
@@ -11126,8 +11208,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -11148,8 +11230,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -11307,7 +11389,7 @@
           "line": 1,
           "name": "Chosen",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 3,
@@ -11382,8 +11464,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {}
         },
@@ -11410,8 +11492,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -11425,8 +11507,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -13364,7 +13446,7 @@
           "line": 1,
           "name": "DARK APOSTLE",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "4",
           "W": 4,
@@ -13376,7 +13458,7 @@
           "line": 2,
           "name": "DARK DISCIPLE",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "6+",
           "invSv": "4",
           "W": 1,
@@ -13420,8 +13502,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -13590,7 +13672,7 @@
           "T": 5,
           "Sv": "3+",
           "invSv": "-",
-          "W": 2,
+          "W": 3,
           "Ld": "6+",
           "OC": 1,
           "baseSize": "40mm"
@@ -13605,7 +13687,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -13631,7 +13713,7 @@
           "type": "Melee",
           "A": "5",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {}
@@ -13644,8 +13726,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {}
         },
@@ -13997,7 +14079,7 @@
           "line": 1,
           "name": "Legionaries",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 2,
@@ -14090,8 +14172,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -14105,8 +14187,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {}
         },
@@ -14268,7 +14350,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {}
@@ -14281,7 +14363,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -14461,7 +14543,7 @@
           "line": 1,
           "name": "Master Of Possession",
           "M": "8\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "5",
           "W": 4,
@@ -14547,8 +14629,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -14701,7 +14783,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 5,
+          "S": 6,
           "AP": -1,
           "D": "2",
           "rules": {}
@@ -14824,7 +14906,7 @@
           "line": 1,
           "name": "Raptors",
           "M": "12\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 2,
@@ -14902,7 +14984,7 @@
           "type": "Melee",
           "A": "3",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": 0,
           "D": "1",
           "rules": {}
@@ -14915,7 +14997,7 @@
           "type": "Melee",
           "A": "4",
           "bsWs": "3",
-          "S": 4,
+          "S": 5,
           "AP": -1,
           "D": "1",
           "rules": {}
@@ -14969,8 +15051,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -15179,7 +15261,7 @@
           "line": 1,
           "name": "Sorcerer",
           "M": "6\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "-",
           "W": 4,
@@ -15212,8 +15294,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isPistol": true
@@ -15393,7 +15475,7 @@
           "line": 1,
           "name": "Sorcerer In Terminator Armour",
           "M": "5\"",
-          "T": 5,
+          "T": 6,
           "Sv": "2+",
           "invSv": "4",
           "W": 5,
@@ -15443,8 +15525,8 @@
           "type": "Ranged",
           "A": "2",
           "bsWs": "3",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "rapidFireValue": "2"
@@ -15458,8 +15540,8 @@
           "type": "Ranged",
           "A": "1",
           "bsWs": "4",
-          "S": 4,
-          "AP": 0,
+          "S": 5,
+          "AP": -1,
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
@@ -15650,7 +15732,7 @@
           "line": 1,
           "name": "Warp Talons",
           "M": "12\"",
-          "T": 4,
+          "T": 5,
           "Sv": "3+",
           "invSv": "5",
           "W": 2,
@@ -15990,13 +16072,17 @@
         "binding-shadow",
         "encroaching-darkness",
         "shade-path",
-        "thieves-of-pain",
         "the-realm-of-chaos",
         "spiteful-demise",
         "warp-surge",
         "channelled-wrath",
         "corrupt-realspace",
-        "overwhelming-excess"
+        "overwhelming-excess",
+        "rapturous-agony",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "carnival-of-excess"
       ],
       "enhancementIds": [
         "dreaming-crown-aura",

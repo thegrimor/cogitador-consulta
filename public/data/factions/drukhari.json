@@ -172,14 +172,33 @@
         {
           "id": "exacting-cruelty",
           "name": "Exacting Cruelty",
-          "description": "Friendly <span class=\"kwb\">WYCH CULT</span> units' melee attacks have [LETHAL HITS] against non-MONSTER/VEHICLE units.<br><br>This detachment has the <span class=\"kwb\">WYCH CULT</span> tag and cannot be taken with another <span class=\"kwb\">WYCH CULT</span> detachment.",
-          "effect": {
-            "effects": {
-              "lethalHitsBonus": true
+          "description": "<ul><li>Friendly <span class=\"kwb\">WYCH CULT</span> units' melee attacks have [LETHAL HITS: non-MONSTER/VEHICLE].</li><li>If a friendly <span class=\"kwb\">WYCH CULT</span> unit made a charge move this turn, that unit's melee attacks have +1 S.</li></ul><br>This detachment has the <span class=\"kwb\">WYCH CULT</span> tag and cannot be taken with another <span class=\"kwb\">WYCH CULT</span> detachment.",
+          "options": [
+            {
+              "name": "[LETHAL HITS] (no MONSTER/VEHICLE)",
+              "effect": {
+                "effects": {
+                  "lethalHitsBonus": true
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "wych cult",
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
             },
-            "combatType": "melee",
-            "requiresAttackerKeyword": "wych cult"
-          }
+            {
+              "name": "+1 S tras cargar",
+              "effect": {
+                "effects": {
+                  "strengthMod": 1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "wych cult"
+              }
+            }
+          ]
         }
       ]
     },
@@ -193,25 +212,53 @@
         {
           "id": "contracted-harvest",
           "name": "Contracted Harvest",
-          "description": "Friendly <span class=\"kwb\">BLADES FOR HIRE</span>/<span class=\"kwb\">KABAL</span> units' ranged attacks have [SUSTAINED HITS 1] against non-MONSTER/VEHICLE units.<br><br>This detachment has the <span class=\"kwb\">KABAL</span> tag and cannot be taken with another <span class=\"kwb\">KABAL</span> detachment.",
+          "description": "<ul><li>Friendly <span class=\"kwb\">BLADES FOR HIRE</span>/<span class=\"kwb\">KABAL</span> units' ranged attacks have [SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li>If a friendly <span class=\"kwb\">BLADES FOR HIRE</span>/<span class=\"kwb\">KABAL</span> unit made a charge move this turn, that unit's melee attacks have +1 S.</li></ul><br>This detachment has the <span class=\"kwb\">KABAL</span> tag and cannot be taken with another <span class=\"kwb\">KABAL</span> detachment.",
           "options": [
             {
-              "name": "Kabal",
+              "name": "Kabal: [SUSTAINED HITS 1] (no MONSTER/VEHICLE)",
               "effect": {
                 "effects": {
                   "sustainedHitsBonus": 1
                 },
                 "combatType": "ranged",
+                "requiresAttackerKeyword": "kabal",
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            },
+            {
+              "name": "Kabal: +1 S tras cargar",
+              "effect": {
+                "effects": {
+                  "strengthMod": 1
+                },
+                "combatType": "melee",
                 "requiresAttackerKeyword": "kabal"
               }
             },
             {
-              "name": "Blades for Hire",
+              "name": "Blades for Hire: [SUSTAINED HITS 1] (no MONSTER/VEHICLE)",
               "effect": {
                 "effects": {
                   "sustainedHitsBonus": 1
                 },
                 "combatType": "ranged",
+                "requiresAttackerKeyword": "blades for hire",
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            },
+            {
+              "name": "Blades for Hire: +1 S tras cargar",
+              "effect": {
+                "effects": {
+                  "strengthMod": 1
+                },
+                "combatType": "melee",
                 "requiresAttackerKeyword": "blades for hire"
               }
             }
@@ -229,7 +276,19 @@
         {
           "id": "darkest-artifice",
           "name": "Darkest Artifice",
-          "description": "Attacks that target friendly <span class=\"kwb\">CRONOS</span>/<span class=\"kwb\">TALOS</span> units with a Strength greater than that unit's Toughness have -1 to wound rolls.<br><br>This detachment has the <span class=\"kwb\">COVENS</span> tag and cannot be taken with another <span class=\"kwb\">COVENS</span> detachment."
+          "description": "<ul><li>Friendly <span class=\"kwb\">CRONOS</span>/<span class=\"kwb\">TALOS</span> units have +2 T.</li><li>If a friendly <span class=\"kwb\">HAEMONCULUS COVENS</span> unit made a charge move this turn, that unit's melee attacks have +1 S.</li></ul><br>This detachment has the <span class=\"kwb\">COVENS</span> tag and cannot be taken with another <span class=\"kwb\">COVENS</span> detachment.",
+          "options": [
+            {
+              "name": "+1 S tras cargar",
+              "effect": {
+                "effects": {
+                  "strengthMod": 1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "haemonculus covens"
+              }
+            }
+          ]
         }
       ]
     }
@@ -784,22 +843,14 @@
       "description": "<b>WHEN:</b> Your Movement phase, when a friendly <span class=\"kwb\">WYCH CULT</span> unit is selected to make an Advance or Fall Back move.<br><br><b>TARGET:</b> That <span class=\"kwb\">WYCH CULT</span> unit.<br><br><b>EFFECT:</b> That move does not prevent your unit from being eligible to start an action."
     },
     {
-      "id": "acrobatic-display-drukhari",
-      "name": "ACROBATIC DISPLAY",
+      "id": "archdisruptor-darts",
+      "name": "ARCHDISRUPTOR DARTS",
       "detachmentId": "exhibition-of-slaughter",
       "cpCost": 1,
-      "type": "Exhibition of Slaughter – Battle Tactic Stratagem",
-      "turn": "Opponent's turn",
-      "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">WYCH CULT</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">WYCH CULT</span> unit.<br><br><b>EFFECT:</b> Your unit has a 5+ Invulnerable Save.",
-      "effect": {
-        "effects": {
-          "saveMod": 1
-        },
-        "target": "defender",
-        "isStratagem": true,
-        "cpCost": 1
-      }
+      "type": "Exhibition of Slaughter – Strategic Ploy Stratagem",
+      "turn": "Your turn",
+      "phase": "Charge phase",
+      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <span class=\"kwb\">WYCH CULT</span> unit ends a charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">WYCH CULT</span> unit.<br><br><b>EFFECT:</b> Select one enemy <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit engaged with your unit and roll six D6:<ul><li>For each 4+, that enemy unit suffers 1 mortal wound.</li></ul>"
     },
     {
       "id": "prioritised-victim",
@@ -841,19 +892,19 @@
       "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">KABALITE WARRIORS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">KABALITE WARRIORS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [IGNORES COVER]."
     },
     {
-      "id": "salting-the-wound",
-      "name": "SALTING THE WOUND",
+      "id": "sacrificial-sloughskin",
+      "name": "SACRIFICIAL SLOUGHSKIN",
       "detachmentId": "tools-of-torment",
       "cpCost": 1,
       "type": "Tools of Torment – Battle Tactic Stratagem",
-      "turn": "Your turn",
-      "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase, when a friendly <span class=\"kwb\">CRONOS</span>/<span class=\"kwb\">TALOS</span> unit is selected to fight.<br><br><b>TARGET:</b> That <span class=\"kwb\">CRONOS</span>/<span class=\"kwb\">TALOS</span> unit.<br><br><b>EFFECT:</b> Your unit's attacks that target a battleshocked unit have [DEVASTATING WOUNDS].",
+      "turn": "Opponent's turn",
+      "phase": "Shooting or Fight phase",
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">HAEMONCULUS COVENS</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">HAEMONCULUS COVENS</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked.",
       "effect": {
         "effects": {
-          "devastatingWoundsBonus": true
+          "apMod": -1
         },
-        "combatType": "melee",
+        "target": "defender",
         "isStratagem": true,
         "cpCost": 1
       }
@@ -876,7 +927,7 @@
       "type": "Tools of Torment – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase, when a friendly <span class=\"kwb\">HAEMONCULUS COVENS</span> unit is selected to make a Fall Back move.<br><br><b>TARGET:</b> That <span class=\"kwb\">HAEMONCULUS COVENS</span> unit.<br><br><b>EFFECT:</b> That move does not prevent your unit from being eligible to declare a charge."
+      "description": "<b>WHEN:</b> Your Movement phase, when a friendly <span class=\"kwb\">HAEMONCULUS COVENS</span> unit is selected to make a Fall Back move.<br><br><b>TARGET:</b> That <span class=\"kwb\">HAEMONCULUS COVENS</span> unit.<br><br><b>EFFECT:</b> That move does not prevent your unit from being eligible to shoot and eligible to declare a charge."
     }
   ],
   "enhancements": [
@@ -1432,7 +1483,9 @@
         "skyborne-annihilation",
         "deadly-debut",
         "fateful-role",
-        "connoisseurs-of-pain"
+        "connoisseurs-of-pain",
+        "prioritised-victim",
+        "shadows-reach"
       ],
       "enhancementIds": [
         "towering-arrogance",
@@ -1595,7 +1648,10 @@
         "postmortality",
         "fateful-role",
         "feigned-weakness",
-        "murderers-circus"
+        "murderers-circus",
+        "planned-strikes",
+        "sculpting-the-stage",
+        "archdisruptor-darts"
       ],
       "enhancementIds": [
         "conductor-of-torment",
@@ -1763,7 +1819,10 @@
         "postmortality",
         "instinctive-spite",
         "preternatural-agility",
-        "dance-macabre"
+        "dance-macabre",
+        "planned-strikes",
+        "sculpting-the-stage",
+        "archdisruptor-darts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1942,7 +2001,10 @@
         "symphony-of-suffering",
         "taken-alive",
         "dark-harvest",
-        "feigned-weakness"
+        "feigned-weakness",
+        "sacrificial-sloughskin",
+        "dividends-of-agony",
+        "urgent-metamorphosis"
       ],
       "enhancementIds": [
         "master-artisan",
@@ -2117,7 +2179,9 @@
         "deadly-debut",
         "eager-for-the-kill",
         "scintillating-tempo",
-        "raid-and-fade"
+        "raid-and-fade",
+        "prioritised-victim",
+        "shadows-reach"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2447,7 +2511,10 @@
         "taken-alive",
         "wraithlike-retreat",
         "connoisseurs-of-pain",
-        "shorten-the-odds"
+        "shorten-the-odds",
+        "prioritised-victim",
+        "shadows-reach",
+        "killers-from-the-dark-spires"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2662,7 +2729,10 @@
         "a-challenge-met",
         "berserk-fugue",
         "double-cross",
-        "raid-and-fade"
+        "raid-and-fade",
+        "planned-strikes",
+        "sculpting-the-stage",
+        "archdisruptor-darts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2858,7 +2928,9 @@
         "symphony-of-suffering",
         "fateful-role",
         "malicious-frenzy",
-        "shorten-the-odds"
+        "shorten-the-odds",
+        "prioritised-victim",
+        "shadows-reach"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3034,7 +3106,9 @@
         "skyborne-annihilation",
         "dark-harvest",
         "symphony-of-suffering",
-        "malicious-frenzy"
+        "malicious-frenzy",
+        "prioritised-victim",
+        "shadows-reach"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3305,7 +3379,10 @@
         "scintillating-tempo",
         "connoisseurs-of-pain",
         "taken-alive",
-        "feigned-weakness"
+        "feigned-weakness",
+        "sacrificial-sloughskin",
+        "dividends-of-agony",
+        "urgent-metamorphosis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3965,7 +4042,10 @@
         "scintillating-tempo",
         "dark-harvest",
         "raid-and-fade",
-        "symphony-of-suffering"
+        "symphony-of-suffering",
+        "planned-strikes",
+        "sculpting-the-stage",
+        "archdisruptor-darts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4217,7 +4297,10 @@
         "raid-and-fade",
         "dark-harvest",
         "double-cross",
-        "fighting-shadows"
+        "fighting-shadows",
+        "planned-strikes",
+        "sculpting-the-stage",
+        "archdisruptor-darts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5027,7 +5110,9 @@
         "deadly-debut",
         "skyborne-annihilation",
         "instinctive-spite",
-        "connoisseurs-of-pain"
+        "connoisseurs-of-pain",
+        "prioritised-victim",
+        "shadows-reach"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5366,7 +5451,10 @@
         "instinctive-spite",
         "dark-harvest",
         "raid-and-fade",
-        "insensible-to-pain"
+        "insensible-to-pain",
+        "sacrificial-sloughskin",
+        "dividends-of-agony",
+        "urgent-metamorphosis"
       ],
       "enhancementIds": [
         "elixir-of-the-corpse-courts"
@@ -5553,7 +5641,10 @@
         "raid-and-fade",
         "insensible-to-pain",
         "double-cross",
-        "enfolding-nightmare"
+        "enfolding-nightmare",
+        "sacrificial-sloughskin",
+        "dividends-of-agony",
+        "urgent-metamorphosis"
       ],
       "enhancementIds": [
         "elixir-of-the-corpse-courts"
@@ -5728,7 +5819,9 @@
         "double-cross",
         "malicious-frenzy",
         "eager-for-the-kill",
-        "scintillating-tempo"
+        "scintillating-tempo",
+        "prioritised-victim",
+        "shadows-reach"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5919,7 +6012,9 @@
         "dance-macabre",
         "tailored-toxins",
         "scintillating-tempo",
-        "murderers-circus"
+        "murderers-circus",
+        "prioritised-victim",
+        "shadows-reach"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6349,7 +6444,9 @@
         "symphony-of-suffering",
         "making-a-point",
         "pounce-on-the-prey",
-        "deadly-debut"
+        "deadly-debut",
+        "prioritised-victim",
+        "shadows-reach"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6613,7 +6710,9 @@
         "double-cross",
         "murderers-circus",
         "instinctive-spite",
-        "eager-for-the-kill"
+        "eager-for-the-kill",
+        "prioritised-victim",
+        "shadows-reach"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

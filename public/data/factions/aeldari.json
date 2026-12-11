@@ -24,7 +24,7 @@
         {
           "id": "skilled-crews",
           "name": "Skilled Crews",
-          "description": "Ranged weapons equipped by Aeldari Vehicle models from your army have the [ASSAULT] ability and you can re-roll Advance rolls made for Aeldari Vehicle Fly units from your army."
+          "description": "Friendly <span class=\"kwb\">AELDARI VEHICLE</span> units' ranged attacks have [ASSAULT]."
         }
       ]
     },
@@ -316,17 +316,7 @@
       "type": "Armoured Warhost – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase, just after an <span class=\"kwb\">AELDARI</span> <span class=\"kwb\">VEHICLE</span> unit from your army that can <span class=\"kwb\">FLY</span> Falls Back.<br><br><b>TARGET:</b> That Aeldari Fly Vehicle unit.<br><br><b>EFFECT:</b> Until the end of the turn, your unit is eligible to shoot in a turn in which it Fell Back."
-    },
-    {
-      "id": "cloudstrike",
-      "name": "CLOUDSTRIKE",
-      "detachmentId": "armoured-warhost",
-      "cpCost": 1,
-      "type": "Armoured Warhost – Strategic Ploy Stratagem",
-      "turn": "Your turn",
-      "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Start of the Reinforcements step of your Movement phase.<br><br><b>TARGET:</b> One Aeldari Vehicle unit from your army that can Fly and is in Strategic Reserves.<br><br><b>EFFECT:</b> Until the end of the phase, your unit has the Deep Strike ability. When your unit is set up on the battlefield using the Deep Strike ability, it can be set up anywhere on the battlefield that is more than 6\" horizontally away from all enemy units, but if it does, until the end of the turn, it is not eligible to declare a charge. In addition, if your unit is a Transport, each unit that disembarks from it this turn must be set up more than 6\" horizontally from all enemy units and until the end of the turn, is not eligible to declare a charge."
+      "description": "<b>WHEN:</b> Your Movement phase, when a friendly <span class=\"kwb\">AELDARI VEHICLE</span> unit makes a fall-back move.<br><br><b>TARGET:</b> That <span class=\"kwb\">AELDARI VEHICLE</span> unit.<br><br><b>EFFECT:</b> That move does not prevent your unit from being eligible to shoot."
     },
     {
       "id": "soulsight",
@@ -336,7 +326,7 @@
       "type": "Armoured Warhost – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Aeldari Vehicle unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time your unit is selected to shoot, you can re-roll one Hit roll, one Wound roll and one Damage roll made for a model in your unit. If you are using fast dice rolling, you can select one of those rolls to re-roll before moving onto the next step of the attack sequence.",
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">AELDARI VEHICLE</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">AELDARI VEHICLE</span> unit.<br><br><b>EFFECT:</b> Your unit's attacks can re-roll:<ul><li>One hit roll.</li><li>One wound roll.</li><li>One damage roll.</li></ul>",
       "options": [
         {
           "name": "Hit roll",
@@ -359,18 +349,19 @@
             "isStratagem": true,
             "cpCost": 1
           }
+        },
+        {
+          "name": "Damage roll",
+          "effect": {
+            "effects": {
+              "rerollOneDamage": true
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
         }
       ]
-    },
-    {
-      "id": "anti-grav-repulsion",
-      "name": "ANTI‑GRAV REPULSION",
-      "detachmentId": "armoured-warhost",
-      "cpCost": 1,
-      "type": "Armoured Warhost – Strategic Ploy Stratagem",
-      "turn": "Opponent’s turn",
-      "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your opponent’s Charge phase, just after an enemy unit has declared a charge.<br><br><b>TARGET:</b> One Aeldari Vehicle unit from your army that can Fly and was selected as a target of that charge.<br><br><b>EFFECT:</b> Until the end of the phase, subtract 2 from Charge rolls made for that enemy unit."
     },
     {
       "id": "layered-wards",
@@ -380,7 +371,7 @@
       "type": "Armoured Warhost – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Any phase, just after a mortal wound is allocated to an <span class=\"kwb\">AELDARI</span> <span class=\"kwb\">VEHICLE</span> unit from your army.<br><br><b>TARGET:</b> That Aeldari Vehicle unit.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have the Feel No Pain 5+ ability against mortal wounds.",
+      "description": "<b>WHEN:</b> Any phase, when a friendly <span class=\"kwb\">AELDARI VEHICLE</span> unit suffers a mortal wound.<br><br><b>TARGET:</b> That <span class=\"kwb\">AELDARI VEHICLE</span> unit.<br><br><b>EFFECT:</b> Your unit has Feel No Pain 5+ against mortal wounds.",
       "effect": {
         "effects": {
           "feelNoPainMortalThreshold": 5
@@ -389,16 +380,6 @@
         "isStratagem": true,
         "cpCost": 1
       }
-    },
-    {
-      "id": "swift-deployment",
-      "name": "SWIFT DEPLOYMENT",
-      "detachmentId": "armoured-warhost",
-      "cpCost": 1,
-      "type": "Armoured Warhost – Strategic Ploy Stratagem",
-      "turn": "Your turn",
-      "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase.<br><br><b>TARGET:</b> One Aeldari Transport unit from your army.<br><br><b>EFFECT:</b> Until the end of the phase, units can disembark from your <span class=\"kwb\">TRANSPORT</span> after it has Advanced. Units that do so count as having made a Normal move that phase, and cannot declare a charge in the same turn, but can otherwise act normally."
     },
     {
       "id": "warrior-focus",
@@ -591,7 +572,7 @@
       "type": "Corsair Coterie – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has shot.<br><br><b>TARGET:</b> One Aeldari Infantry unit from your army, if one or more models in that unit were destroyed as a result of those attacks, and if that <span class=\"kwb\">AELDARI</span> unit is neither Battle-shocked nor within Engagement Range of one or more enemy units.<br><br><b>EFFECT:</b> Your unit can make a Surge move. To do so, roll one D6 and add 1 to the roll: models in your unit move a number of inches up to this result, but your unit must end that move as close as possible to the closest enemy unit (excluding <span class=\"kwb\">AIRCRAFT</span>). When doing so, those models can be moved within Engagement Range of that enemy unit."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase, just after an enemy unit has shot.<br><br><b>TARGET:</b> One <span class=\"kwb\">AELDARI INFANTRY</span> unit from your army, if one or more models in that unit were destroyed as a result of those attacks, and if that <span class=\"kwb\">AELDARI</span> unit is neither Battle-shocked nor within Engagement Range of one or more enemy units.<br><br><b>EFFECT:</b> Your unit can make a surge move of up to D6+1\"."
     },
     {
       "id": "emissaries-of-ynnead",
@@ -1496,7 +1477,7 @@
       "cost": 25,
       "detachmentId": "armoured-warhost",
       "detachmentName": "Armoured Warhost",
-      "description": "Aeldari Psyker model only. At the start of your Shooting phase, select one friendly Aeldari Vehicle model within 9\" of the bearer. Until the end of the phase, each time that model makes an attack, add 1 to the Hit roll.",
+      "description": "<span class=\"kwb\">AELDARI PSYKER</span> model only. At the start of your Shooting phase, select one visible friendly <span class=\"kwb\">AELDARI VEHICLE</span> unit within 6\" of this model. That <span class=\"kwb\">VEHICLE</span> unit's ranged attacks have +1 to hit rolls.",
       "effect": {
         "effects": {
           "hitMod": 1
@@ -1631,7 +1612,7 @@
       "cost": 35,
       "detachmentId": "corsair-coterie",
       "detachmentName": "Corsair Coterie",
-      "description": "Anhrathe Character unit only. At the start of the battle, select one <span class=\"kwb\">CHARACTER</span> model in this unit. That model has the following ability:<br><br><b>Lord of Deceit (Aura):</b> Each time your opponent targets a unit from their army with a Stratagem, if that unit is within 12\" of this model, increase the cost of that use of that Stratagem by 1CP."
+      "description": "Anhrathe Character unit only. At the start of the battle, select one <span class=\"kwb\">CHARACTER</span> model in this unit. That model has the following ability:<br><br><b>Lord of Deceit (Aura):</b> Once per turn, when your opponent targets a unit from their army within 12\" of this model with a Stratagem, you can use this ability. If you do, increase the CP cost of that use of that Stratagem by 1CP."
     },
     {
       "id": "borrowed-vigour",
@@ -1691,7 +1672,7 @@
       "cost": 20,
       "detachmentId": "armoured-warhost",
       "detachmentName": "Armoured Warhost",
-      "description": "Aeldari Psyker model only. While the bearer is within 3\" of one or more friendly Aeldari Vehicle units, the bearer has the Lone Operative ability. In your Command phase, you can select one friendly <span class=\"kwb\">AELDARI</span> <span class=\"kwb\">VEHICLE</span> model within 3\" of the bearer. That model regains up to D3 lost wounds."
+      "description": "<span class=\"kwb\">AELDARI PSYKER</span> model only.<ul><li>While this model is within 3\" of a friendly <span class=\"kwb\">AELDARI VEHICLE</span> unit, this model has Lone Operative.</li><li>In your Movement phase, at the start or end of this unit's move, you can select one friendly <span class=\"kwb\">AELDARI VEHICLE</span> model within 3\" of this model. That <span class=\"kwb\">VEHICLE</span> model heals D3 wounds.</li></ul>"
     },
     {
       "id": "rune-of-mists",
@@ -5624,7 +5605,10 @@
         "pirates-due",
         "skyborne-sanctuary-aeldari",
         "lethal-ruse",
-        "unshrouded-truth"
+        "unshrouded-truth",
+        "eldritch-suppression",
+        "casting-back-the-veil",
+        "nomads-of-the-hidden-way"
       ],
       "enhancementIds": [
         "assassins-eye"
@@ -7254,15 +7238,12 @@
       "wargearCosts": [],
       "stratagemIds": [
         "blitzing-firepower",
-        "swift-deployment",
-        "anti-grav-repulsion",
         "soulsight",
         "feigned-retreat",
         "pirates-due",
         "layered-wards",
         "lightning-fast-reactions",
         "lethal-ruse",
-        "cloudstrike",
         "vectored-engines"
       ],
       "enhancementIds": [],
@@ -8264,8 +8245,6 @@
       "stratagemIds": [
         "to-their-final-breath",
         "soulsight",
-        "cloudstrike",
-        "anti-grav-repulsion",
         "pirates-due",
         "blitzing-firepower",
         "vectored-engines",
@@ -8482,11 +8461,9 @@
       "stratagemIds": [
         "lightning-fast-reactions",
         "feigned-retreat",
-        "cloudstrike",
         "lethal-ruse",
         "layered-wards",
         "pirates-due",
-        "anti-grav-repulsion",
         "blitzing-firepower",
         "vectored-engines",
         "focused-firepower",
@@ -8609,8 +8586,6 @@
         "soulsight",
         "soul-bridge",
         "vectored-engines",
-        "cloudstrike",
-        "anti-grav-repulsion",
         "pirates-due",
         "lethal-ruse",
         "ishas-fury",
@@ -9126,9 +9101,6 @@
         "lethal-ruse",
         "vectored-engines",
         "lightning-fast-reactions",
-        "swift-deployment",
-        "cloudstrike",
-        "anti-grav-repulsion",
         "blitzing-firepower",
         "layered-wards",
         "feigned-retreat"
@@ -9339,9 +9311,7 @@
         "soulsight",
         "lethal-ruse",
         "pirates-due",
-        "cloudstrike",
         "layered-wards",
-        "anti-grav-repulsion",
         "blitzing-firepower"
       ],
       "enhancementIds": [],
@@ -9513,8 +9483,6 @@
         "soulsight",
         "blitzing-firepower",
         "lightning-fast-reactions",
-        "cloudstrike",
-        "anti-grav-repulsion",
         "feigned-retreat",
         "lethal-ruse"
       ],
@@ -11726,7 +11694,10 @@
         "feigned-retreat",
         "no-prey-too-big",
         "impeding-fire",
-        "focused-firepower"
+        "focused-firepower",
+        "eldritch-suppression",
+        "casting-back-the-veil",
+        "nomads-of-the-hidden-way"
       ],
       "enhancementIds": [
         "assassins-eye"
@@ -11961,7 +11932,10 @@
         "heroes-fall",
         "mocking-flight",
         "weaving-stride",
-        "cloak-and-shadow"
+        "cloak-and-shadow",
+        "heroes-fall-aeldari",
+        "exit-the-stage-aeldari",
+        "deceptive-feint"
       ],
       "enhancementIds": [
         "mask-of-secrets",
@@ -12165,7 +12139,10 @@
         "staged-death",
         "striking-stride",
         "skyborne-sanctuary-aeldari",
-        "seers-eye"
+        "seers-eye",
+        "heroes-fall-aeldari",
+        "exit-the-stage-aeldari",
+        "deceptive-feint"
       ],
       "enhancementIds": [
         "shedskin-raiment",
@@ -12444,7 +12421,12 @@
         "fangs-of-the-brood",
         "weaving-stride",
         "lethal-ruse",
-        "tricksters-retort"
+        "tricksters-retort",
+        "heroes-fall-aeldari",
+        "exit-the-stage-aeldari",
+        "deceptive-feint",
+        "presaged-rehearsal",
+        "captivating-performance"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -12622,7 +12604,10 @@
         "skyborne-sanctuary-aeldari",
         "weaving-stride",
         "pirates-due",
-        "heroes-fall"
+        "heroes-fall",
+        "heroes-fall-aeldari",
+        "exit-the-stage-aeldari",
+        "deceptive-feint"
       ],
       "enhancementIds": [
         "key-of-ghosts",
@@ -12785,7 +12770,10 @@
         "mocking-flight",
         "lethal-ruse",
         "striking-stride",
-        "heroes-fall"
+        "heroes-fall",
+        "heroes-fall-aeldari",
+        "exit-the-stage-aeldari",
+        "deceptive-feint"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -12984,7 +12972,9 @@
         "mocking-flight",
         "exit-the-stage",
         "weavers-coils",
-        "bloody-dance"
+        "bloody-dance",
+        "heroes-fall-aeldari",
+        "exit-the-stage-aeldari"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -13181,13 +13171,14 @@
         "mocking-flight",
         "striking-stride",
         "skyward-lunge",
-        "cloudstrike",
-        "anti-grav-repulsion",
         "lethal-ruse",
         "pirates-due",
         "heroes-fall",
         "venomous-wrath",
-        "layered-wards"
+        "layered-wards",
+        "heroes-fall-aeldari",
+        "exit-the-stage-aeldari",
+        "phantasmal-mirage"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -13340,8 +13331,6 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "swift-deployment",
-        "anti-grav-repulsion",
         "venomous-wrath",
         "exit-the-stage",
         "soulsight",
@@ -13350,10 +13339,12 @@
         "skyward-lunge",
         "striking-stride",
         "heroes-fall",
-        "cloudstrike",
         "lethal-ruse",
         "pirates-due",
-        "mocking-flight"
+        "mocking-flight",
+        "heroes-fall-aeldari",
+        "exit-the-stage-aeldari",
+        "phantasmal-mirage"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -16437,16 +16428,13 @@
       "stratagemIds": [
         "soulsight",
         "soulsight-aeldari",
-        "cloudstrike",
         "lethal-ruse",
-        "anti-grav-repulsion",
         "parting-the-veil",
         "layered-wards",
         "pirates-due",
         "pall-of-dread",
         "death-answers-death",
-        "vectored-engines",
-        "swift-deployment"
+        "vectored-engines"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -16641,9 +16629,6 @@
       "stratagemIds": [
         "soulsight-aeldari",
         "pall-of-dread",
-        "swift-deployment",
-        "anti-grav-repulsion",
-        "cloudstrike",
         "lethal-ruse",
         "pirates-due",
         "layered-wards",
@@ -17192,14 +17177,12 @@
         "blitzing-firepower",
         "withdraw-and-reinforce",
         "vectored-engines",
-        "anti-grav-repulsion",
         "lethal-ruse",
         "feigned-retreat",
         "lightning-fast-reactions",
         "raiders-spoils",
         "impeding-fire",
         "soulsight",
-        "cloudstrike",
         "pirates-due",
         "layered-wards",
         "into-the-breach"
