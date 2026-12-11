@@ -1257,7 +1257,8 @@
         "blood-begets-skulls",
         "corrupt-realspace",
         "daemonic-invulnerability",
-        "gore-hungry-onslaught"
+        "gore-hungry-onslaught",
+        "call-to-murder"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1426,7 +1427,8 @@
         "fools-flight",
         "the-realm-of-chaos",
         "wrath-undeniable",
-        "denizens-of-the-warp"
+        "denizens-of-the-warp",
+        "call-to-murder"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1559,7 +1561,8 @@
         "corrupt-realspace",
         "denizens-of-the-warp",
         "sheathed-in-brass",
-        "fools-flight"
+        "fools-flight",
+        "call-to-murder"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1737,7 +1740,11 @@
         "corrupt-realspace",
         "shade-path",
         "blood-begets-skulls",
-        "draught-of-terror"
+        "draught-of-terror",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "call-to-murder"
       ],
       "enhancementIds": [
         "malice-made-manifest",
@@ -2078,7 +2085,10 @@
         "binding-shadow",
         "wrath-undeniable",
         "shade-path",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "daemonic-infestation",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2253,7 +2263,10 @@
         "blood-begets-skulls",
         "the-realm-of-chaos",
         "warp-surge",
-        "denizens-of-the-warp"
+        "denizens-of-the-warp",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2411,7 +2424,10 @@
         "channelled-wrath",
         "gore-hungry-onslaught",
         "draught-of-terror",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2585,7 +2601,8 @@
         "the-realm-of-chaos",
         "impossible-eclipse",
         "warp-surge",
-        "pyrogenesis"
+        "pyrogenesis",
+        "skirling-magicks"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2760,7 +2777,8 @@
         "pyrogenesis",
         "draught-of-terror",
         "the-realm-of-chaos",
-        "ficklefire"
+        "ficklefire",
+        "skirling-magicks"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2894,7 +2912,11 @@
         "warp-surge",
         "daemonic-invulnerability",
         "flickering-reality",
-        "delirium-unmade"
+        "delirium-unmade",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "skirling-magicks"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3113,7 +3135,8 @@
         "flickering-reality",
         "impossible-eclipse",
         "pyrogenesis",
-        "the-realm-of-chaos"
+        "the-realm-of-chaos",
+        "skirling-magicks"
       ],
       "enhancementIds": [
         "inescapable-eye",
@@ -3439,7 +3462,8 @@
         "daemonic-invulnerability",
         "shade-path",
         "channelled-wrath",
-        "warp-surge"
+        "warp-surge",
+        "skirling-magicks"
       ],
       "enhancementIds": [
         "leaping-shadows",
@@ -3762,7 +3786,10 @@
         "spiteful-demise",
         "daemonic-invulnerability",
         "warp-surge",
-        "shade-path"
+        "shade-path",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3893,7 +3920,8 @@
         "rot-and-renewal",
         "murkshadows",
         "seeping-virulence",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "bilious-blessing"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4295,7 +4323,10 @@
         "spiteful-demise",
         "murkshadows",
         "denizens-of-the-warp",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "daemonic-infestation",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4436,7 +4467,10 @@
         "death-denied",
         "corrupt-realspace",
         "binding-shadow",
-        "daemonic-invulnerability"
+        "daemonic-invulnerability",
+        "daemonic-infestation",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4764,7 +4798,10 @@
         "rot-and-renewal",
         "corrupt-realspace",
         "draught-of-terror",
-        "daemonic-invulnerability"
+        "daemonic-invulnerability",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4919,7 +4956,8 @@
         "archagonists",
         "daemonic-invulnerability",
         "warp-surge",
-        "rapturous-agony"
+        "rapturous-agony",
+        "carnival-of-excess"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5331,7 +5369,8 @@
         "draught-of-terror",
         "binding-shadow",
         "warp-surge",
-        "rapturous-agony"
+        "rapturous-agony",
+        "carnival-of-excess"
       ],
       "enhancementIds": [
         "soulstealer",
@@ -5488,7 +5527,10 @@
         "encroaching-darkness",
         "corrupt-realspace",
         "death-denied",
-        "rapturous-agony"
+        "rapturous-agony",
+        "daemonic-infestation",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5817,7 +5859,10 @@
         "denizens-of-the-warp",
         "warp-surge",
         "phantasmal-longing",
-        "rapturous-agony"
+        "rapturous-agony",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5991,7 +6036,10 @@
         "spiteful-demise",
         "archagonists",
         "death-denied",
-        "rapturous-agony"
+        "rapturous-agony",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6783,7 +6831,8 @@
         "shade-path",
         "spiteful-demise",
         "fools-flight",
-        "gore-hungry-onslaught"
+        "gore-hungry-onslaught",
+        "call-to-murder"
       ],
       "enhancementIds": [
         "slaughterthirst-aura",
@@ -6948,7 +6997,11 @@
         "draught-of-terror",
         "skulls-beget-blood",
         "gore-hungry-onslaught",
-        "binding-shadow"
+        "binding-shadow",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "call-to-murder"
       ],
       "enhancementIds": [
         "fade-to-darkness",
@@ -7131,7 +7184,8 @@
         "denizens-of-the-warp",
         "death-denied",
         "fateborne-nightmares",
-        "channelled-wrath"
+        "channelled-wrath",
+        "skirling-magicks"
       ],
       "enhancementIds": [
         "mantle-of-gloom-aura",
@@ -7342,7 +7396,11 @@
         "death-denied",
         "the-realm-of-chaos",
         "shade-path",
-        "denizens-of-the-warp"
+        "denizens-of-the-warp",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "skirling-magicks"
       ],
       "enhancementIds": [
         "improbable-shield-aura",
@@ -7518,7 +7576,11 @@
         "spiteful-demise",
         "fateborne-nightmares",
         "pyrogenesis",
-        "denizens-of-the-warp"
+        "denizens-of-the-warp",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "skirling-magicks"
       ],
       "enhancementIds": [
         "the-everstave",
@@ -7858,7 +7920,11 @@
         "the-realm-of-chaos",
         "rot-and-renewal",
         "draught-of-terror",
-        "plague-of-woes"
+        "plague-of-woes",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "bilious-blessing"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8010,7 +8076,8 @@
         "spiteful-demise",
         "foetid-resurgence",
         "seeping-virulence",
-        "rot-and-renewal"
+        "rot-and-renewal",
+        "bilious-blessing"
       ],
       "enhancementIds": [
         "maggot-maws",
@@ -8150,7 +8217,8 @@
         "murkshadows",
         "channelled-wrath",
         "foetid-resurgence",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "bilious-blessing"
       ],
       "enhancementIds": [
         "the-endless-gift",
@@ -8316,7 +8384,8 @@
         "warp-surge",
         "draught-of-terror",
         "rot-and-renewal",
-        "encroaching-darkness"
+        "encroaching-darkness",
+        "bilious-blessing"
       ],
       "enhancementIds": [
         "the-endless-gift",
@@ -8738,7 +8807,8 @@
         "draught-of-terror",
         "cavalcade-of-blades",
         "spiteful-demise",
-        "rapturous-agony"
+        "rapturous-agony",
+        "carnival-of-excess"
       ],
       "enhancementIds": [
         "soulstealer",
@@ -8915,7 +8985,8 @@
         "draught-of-terror",
         "death-denied",
         "warp-surge",
-        "rapturous-agony"
+        "rapturous-agony",
+        "carnival-of-excess"
       ],
       "enhancementIds": [
         "leaping-shadows",
@@ -9580,7 +9651,8 @@
         "wrath-undeniable",
         "death-denied",
         "channelled-wrath",
-        "binding-shadow"
+        "binding-shadow",
+        "call-to-murder"
       ],
       "enhancementIds": [
         "malice-made-manifest",
@@ -9785,7 +9857,10 @@
         "encroaching-darkness",
         "denizens-of-the-warp",
         "flickering-reality",
-        "corrupt-realspace"
+        "corrupt-realspace",
+        "daemonic-infestation",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10040,7 +10115,9 @@
         "the-realm-of-chaos",
         "flickering-reality",
         "ficklefire",
-        "channelled-wrath"
+        "channelled-wrath",
+        "soulseeing",
+        "incorporeal-entities"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -16001,7 +16078,11 @@
         "channelled-wrath",
         "corrupt-realspace",
         "overwhelming-excess",
-        "rapturous-agony"
+        "rapturous-agony",
+        "from-beyond-the-veil",
+        "warp-riders",
+        "inescapable-manifestations",
+        "carnival-of-excess"
       ],
       "enhancementIds": [
         "dreaming-crown-aura",

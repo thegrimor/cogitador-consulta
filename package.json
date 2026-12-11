@@ -17,6 +17,8 @@
     "mfm-dump": "node scripts/mfm-sync/dump.mjs",
     "mfm-update": "node scripts/mfm-sync/dump.mjs && node scripts/mfm-sync/sync.mjs --dumps=scripts/mfm-sync/dumps",
     "fp-test": "node --test \"scripts/faction-pack-sync/**/*.test.mjs\"",
+    "strat-map": "node scripts/stratagem-mapping/map.mjs",
+    "strat-test": "node --test \"scripts/stratagem-mapping/*.test.mjs\"",
     "fp-fetch": "node scripts/faction-pack-sync/fetch.mjs",
     "fp-extract": "node scripts/faction-pack-sync/extract.mjs",
     "fp-apply": "node scripts/faction-pack-sync/apply.mjs",

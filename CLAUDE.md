@@ -30,6 +30,7 @@ npm run server           # backend (Express) with reload, http://localhost:8787
 npm run extract-pdf:install                              # one-time: pip install pymupdf
 npm run extract-pdf -- "path/to/book.pdf" <first> <last> [outFile]  # cheap PDF text-layer dump
 
+npm run strat-map   # lists stratagems no unit offers (DRY RUN; `-- --write` to save); strat-test checks it
 npm run mfm-update                                                   # render all MFM pages (headless Chromium) + sync, no AI
 npm run mfm-dump                                                     # only the render step -> scripts/mfm-sync/dumps/
 npm run fp-update                                                    # Faction Pack PDFs: fetch + extract + DRY-RUN apply (no AI), see
@@ -1243,6 +1244,15 @@ Standalone feature folder at `src/features/mathhammer/`. Computes expected-value
   while scrolling a long weapons/abilities list in whichever tab is open, instead of scrolling out
   of view and forcing a scroll back to the top to switch tabs. Desktop's 3-column layout is
   unchanged — only the middle results column has ever had its own `sticky`/bounded-height wrapper.
+
+**A new stratagem must be listed in `stratagemIds`, or Mathhammer never offers it.** `usePanelState` shows a unit
+only the stratagems its datasheet lists, and detachment passes kept adding the card without listing it (282 found
+on 2026-12-11). After adding or importing stratagems run `npm run strat-map` (dry run; `-- --write` saves) and
+`npm run strat-test`. `scripts/stratagem-mapping/` reads eligibility from the card's TARGET (or WHEN) clause against
+datasheet keywords and names, covers chapter/parent datasheets, gives allied copies only cards naming their own
+army, and reports anything it cannot read instead of guessing — words a detachment rule defines ("CONTAGION ENGINE",
+"KILLER") go in `ALIASES` in `map.mjs`. It only fills stratagems no datasheet of that faction lists: already-listed
+ones are never revisited, so give a **new datasheet** its `stratagemIds` yourself.
 
 **`CombatEffect` authoring convention** — read this in full before adding/editing an `effect` on
 an Ability, Stratagem, Enhancement or DetachmentAbility in `public/data/factions/*.json` (this

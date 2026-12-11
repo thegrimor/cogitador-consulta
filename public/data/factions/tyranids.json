@@ -3608,7 +3608,10 @@
         "death-frenzy",
         "unseen-lurkers",
         "replenishing-swarms",
-        "rapacious-hunger"
+        "rapacious-hunger",
+        "counterpredation",
+        "hypersensory-adaptations",
+        "scanner-gheist"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4555,7 +4558,10 @@
         "invisible-hunter",
         "seeded-broods",
         "death-frenzy",
-        "unseen-lurkers"
+        "unseen-lurkers",
+        "counterpredation",
+        "hypersensory-adaptations",
+        "scanner-gheist"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9054,7 +9060,9 @@
         "rapid-regeneration",
         "overrun",
         "tunnel-network",
-        "hypersensory-scillia"
+        "hypersensory-scillia",
+        "counterpredation",
+        "hypersensory-adaptations"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9459,7 +9467,8 @@
         "rapid-regeneration",
         "death-frenzy",
         "seeded-broods",
-        "adrenal-surge"
+        "adrenal-surge",
+        "lesser-prey"
       ],
       "enhancementIds": [
         "destabilising-predation-upgrade"
@@ -9665,7 +9674,10 @@
         "retreat-below",
         "subdermal-cysts",
         "death-frenzy",
-        "rapacious-hunger"
+        "rapacious-hunger",
+        "catalytic-biofortification",
+        "lesser-prey",
+        "tanglestrike-rounds"
       ],
       "enhancementIds": [
         "synaptoprescience-upgrade"
@@ -9845,7 +9857,10 @@
         "death-frenzy",
         "enfilading-emergence",
         "surprise-assault",
-        "override-instincts"
+        "override-instincts",
+        "counterpredation",
+        "hypersensory-adaptations",
+        "scanner-gheist"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

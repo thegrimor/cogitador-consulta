@@ -2070,7 +2070,9 @@
         "on-my-position",
         "clear-and-secure",
         "hasty-extraction",
-        "tanglefoot-grenades"
+        "tanglefoot-grenades",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2375,7 +2377,8 @@
         "ablative-plating",
         "furious-cannonade",
         "mobile-firebase",
-        "on-my-position"
+        "on-my-position",
+        "close-range-detection"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7048,7 +7051,9 @@
         "burst-of-speed",
         "mordian-minute",
         "purging-fire",
-        "flexible-command"
+        "flexible-command",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "laud-hailer",
@@ -7487,7 +7492,9 @@
         "courageous-diversion",
         "inspired-command",
         "flare-burst",
-        "tanglefoot-grenades"
+        "tanglefoot-grenades",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "death-mask-of-ollanius",
@@ -7943,7 +7950,11 @@
         "courageous-diversion",
         "hasty-extraction",
         "mordian-minute",
-        "scramble-field"
+        "scramble-field",
+        "thick-skulled-obdurance",
+        "stirred-to-action",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8138,7 +8149,11 @@
         "burst-of-speed",
         "courageous-diversion",
         "opening-salvo",
-        "accuracy-under-pressure"
+        "accuracy-under-pressure",
+        "thick-skulled-obdurance",
+        "stirred-to-action",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8318,7 +8333,10 @@
         "trench-fighters",
         "hasty-extraction",
         "veteran-sharpshooters",
-        "clear-and-secure"
+        "clear-and-secure",
+        "low-profile",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8474,7 +8492,9 @@
         "trench-fighters",
         "flare-burst",
         "purging-fire",
-        "courageous-diversion"
+        "courageous-diversion",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9128,7 +9148,9 @@
         "hasty-extraction",
         "veteran-sharpshooters",
         "clear-and-secure",
-        "flare-burst"
+        "flare-burst",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "tripwires",
@@ -9301,7 +9323,9 @@
         "burst-of-speed",
         "opening-salvo",
         "tanglefoot-grenades",
-        "trench-fighters"
+        "trench-fighters",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "scare-gas-grenades",
@@ -9470,7 +9494,9 @@
         "hasty-extraction",
         "burst-of-speed",
         "move-out",
-        "clear-and-secure"
+        "clear-and-secure",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "engine-speaker",
@@ -9703,7 +9729,9 @@
         "accuracy-under-pressure",
         "courageous-diversion",
         "flare-burst",
-        "burst-of-speed"
+        "burst-of-speed",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "scare-gas-grenades",
@@ -9879,7 +9907,9 @@
         "no-retreat",
         "clear-and-secure",
         "burst-of-speed",
-        "courageous-diversion"
+        "courageous-diversion",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10199,7 +10229,9 @@
         "courageous-diversion",
         "over-the-top",
         "purging-fire",
-        "inspired-command"
+        "inspired-command",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10611,7 +10643,9 @@
         "clear-and-secure",
         "flexible-command",
         "snap-to-it",
-        "mordian-minute"
+        "mordian-minute",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10885,7 +10919,9 @@
         "hasty-extraction",
         "mordian-minute",
         "order-the-advance",
-        "clear-and-secure"
+        "clear-and-secure",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "smoke-grenades",
@@ -11328,7 +11364,9 @@
         "courageous-diversion",
         "trench-fighters",
         "minefield",
-        "burst-of-speed"
+        "burst-of-speed",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "survival-gear",
@@ -11750,7 +11788,9 @@
         "mordian-minute",
         "rapid-dispersal",
         "purging-fire",
-        "minefield"
+        "minefield",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -12200,7 +12240,9 @@
         "trench-fighters",
         "mordian-minute",
         "minefield",
-        "tanglefoot-grenades"
+        "tanglefoot-grenades",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -12442,7 +12484,9 @@
         "minefield",
         "opening-salvo",
         "additional-armour",
-        "fields-of-fire"
+        "fields-of-fire",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -12866,7 +12910,9 @@
         "coordinated-action",
         "additional-armour",
         "mordian-minute",
-        "accuracy-under-pressure"
+        "accuracy-under-pressure",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -15522,7 +15568,9 @@
         "tanglefoot-grenades",
         "additional-armour",
         "clear-and-secure",
-        "courageous-diversion"
+        "courageous-diversion",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -15913,7 +15961,10 @@
         "veteran-sharpshooters",
         "accuracy-under-pressure",
         "no-retreat",
-        "scramble-field"
+        "scramble-field",
+        "close-range-detection",
+        "triggered-alerts",
+        "sump-smog-screen"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -16416,7 +16467,9 @@
         "accuracy-under-pressure",
         "burst-of-speed",
         "move-out",
-        "furious-fusillade"
+        "furious-fusillade",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "eager-advance",
@@ -17195,7 +17248,9 @@
         "accuracy-under-pressure",
         "trench-fighters",
         "callous-sacrifice",
-        "purging-fire"
+        "purging-fire",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [
         "vanguard-honours",
@@ -17890,7 +17945,10 @@
         "opening-salvo",
         "burst-of-speed",
         "rapid-dispersal",
-        "fields-of-fire"
+        "fields-of-fire",
+        "close-range-detection",
+        "triggered-alerts",
+        "sump-smog-screen"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -18148,7 +18206,9 @@
         "rapid-dispersal",
         "mordian-minute",
         "move-out",
-        "on-my-position"
+        "on-my-position",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -18355,7 +18415,9 @@
         "mordian-minute",
         "accuracy-under-pressure",
         "reinforcements",
-        "purging-fire"
+        "purging-fire",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -18596,7 +18658,9 @@
         "courageous-diversion",
         "no-retreat",
         "on-my-position",
-        "tanglefoot-grenades"
+        "tanglefoot-grenades",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -18807,7 +18871,9 @@
         "on-my-position",
         "purging-fire",
         "no-retreat",
-        "trench-fighters"
+        "trench-fighters",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -19202,7 +19268,9 @@
         "order-the-advance",
         "inspired-command",
         "no-retreat",
-        "snap-to-it"
+        "snap-to-it",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -19588,7 +19656,9 @@
         "rapid-dispersal",
         "purging-fire",
         "opening-salvo",
-        "mordian-minute"
+        "mordian-minute",
+        "close-range-detection",
+        "triggered-alerts"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -20272,7 +20342,10 @@
         "tanglefoot-grenades",
         "burst-of-speed",
         "rapid-dispersal",
-        "scramble-field"
+        "scramble-field",
+        "close-range-detection",
+        "triggered-alerts",
+        "sump-smog-screen"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
