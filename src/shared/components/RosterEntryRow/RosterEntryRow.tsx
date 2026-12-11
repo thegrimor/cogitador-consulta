@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import type { Ability, Datasheet, RosterEntry, PointsCost, Enhancement, Detachment, WargearCost } from '@/types'
 import {
-  resolveModelCount, resolveWeaponQuantities, resolveSquadWeaponSplit, resolveEntryPoints, resolveEntryWargearSurcharge, attachmentKind, isCharacterDatasheet,
+  resolveModelCount, resolveEntryPoints, resolveEntryWargearSurcharge, attachmentKind, isCharacterDatasheet,
 } from '@/core/utils/roster'
+import { resolveCarriedLoadout } from '@/core/utils/rosterView'
 import { datasheetPath, mathhammerAttackerPath } from '@/core/constants/routes'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { CostVariantPicker } from '@/shared/components/CostVariantPicker'
@@ -40,6 +41,15 @@ interface Props {
   onChangeWeaponSelection: (ruleId: string, selection: number[]) => void
   onChangeWargearSelections: (selections: Record<string, number>) => void
   onRemove: () => void
+  onDuplicate: () => void
+  /** Why another copy can't be added; null when it can. */
+  duplicateBlockedReason: string | null
+  /** Battle view: nothing can be changed and only what the unit carries is shown. */
+  battle: boolean
+  /** Shown after the name of a character drawn above the unit it joins. */
+  roleTag?: 'líder' | 'apoyo'
+  /** Spell the attachment out, for when the list isn't arranged around it. */
+  showAttachmentNotes: boolean
 }
 
 const linkClass =
@@ -96,8 +106,14 @@ export function RosterEntryRow({
   onChangeWeaponSelection,
   onChangeWargearSelections,
   onRemove,
+  onDuplicate,
+  duplicateBlockedReason,
+  battle,
+  roleTag,
+  showAttachmentNotes,
 }: Props) {
   const [expanded, setExpanded] = useState(false)
+  const [showBlockedReason, setShowBlockedReason] = useState(false)
 
   const selectedDescription =
     costs.find(c => resolveModelCount(c, datasheet) === entry.modelCount)?.description ?? ''
@@ -106,7 +122,7 @@ export function RosterEntryRow({
   const selectedEnhancement = availableEnhancements.find(e => e.id === entry.enhancementId)
   const attachedTo = attachableEntries.find(a => a.entry.id === entry.attachedToEntryId)
   const kindLabel = attachmentKind(datasheet) === 'support' ? 'apoyo' : 'líder'
-  const weaponQuantities = resolveWeaponQuantities(datasheet, entry)
+  const loadout = resolveCarriedLoadout(datasheet, entry, wargearCosts)
   const wargearSurcharge = resolveEntryWargearSurcharge(entry, datasheet, wargearCosts)
   const entryPoints = resolveEntryPoints(entry, datasheet, costs, wargearCosts)
 
@@ -121,8 +137,17 @@ export function RosterEntryRow({
           <span className="text-[10px] text-crimson-bright w-2.5 shrink-0">{expanded ? '▾' : '▸'}</span>
           <UnitImage key={datasheet.id} datasheetId={datasheet.id} size="sm" />
           <span className="min-w-0 flex-1">
-            <span className="block text-[13px] font-display uppercase tracking-widest text-parchment truncate">
+            {/* Wraps rather than truncating: on a phone "Cadian Cast…" and "Cadian Comm…" read alike. */}
+            <span className="block text-[13px] leading-snug font-display uppercase tracking-widest text-parchment break-words">
               {datasheet.name}
+              {roleTag && (
+                <>
+                  {' '}
+                  <span className="text-[10px] font-mono normal-case tracking-normal text-parchment-dim whitespace-nowrap">
+                    ({roleTag})
+                  </span>
+                </>
+              )}
             </span>
             <span className="block text-[10px] font-mono text-parchment-dim truncate mt-0.5">
               {entry.modelCount} {entry.modelCount === 1 ? 'miniatura' : 'miniaturas'}
@@ -145,17 +170,42 @@ export function RosterEntryRow({
           )}
         </div>
 
-        <button
-          onClick={onRemove}
-          aria-label={`Quitar ${datasheet.name}`}
-          title="Quitar"
-          className="text-[13px] font-mono leading-none text-parchment-dim hover:text-crimson-bright shrink-0 px-1.5 py-1 transition-colors"
-        >
-          ✕
-        </button>
+        {!battle && (
+          <div className="flex items-center shrink-0">
+            <button
+              onClick={() => {
+                if (duplicateBlockedReason) setShowBlockedReason(v => !v)
+                else onDuplicate()
+              }}
+              aria-label={`Duplicar ${datasheet.name}`}
+              aria-disabled={duplicateBlockedReason !== null}
+              title={duplicateBlockedReason ?? 'Duplicar'}
+              className={`px-1.5 py-1 transition-colors ${
+                duplicateBlockedReason ? 'text-parchment-dim/40' : 'text-parchment-dim hover:text-parchment'
+              }`}
+            >
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" />
+                <path d="M10.5 3V2.5h-8v8H3" />
+              </svg>
+            </button>
+            <button
+              onClick={onRemove}
+              aria-label={`Quitar ${datasheet.name}`}
+              title="Quitar"
+              className="text-[13px] font-mono leading-none text-parchment-dim hover:text-crimson-bright px-1.5 py-1 transition-colors"
+            >
+              ✕
+            </button>
+          </div>
+        )}
       </div>
 
-      {(attachedTo || leadingEntries.length > 0) && (
+      {!battle && showBlockedReason && duplicateBlockedReason && (
+        <p role="status" className="px-3 pb-2 text-[10px] font-mono text-gold text-right">{duplicateBlockedReason}</p>
+      )}
+
+      {showAttachmentNotes && (attachedTo || leadingEntries.length > 0) && (
         <div className="pl-[1.875rem] pr-3 pb-2 flex flex-col gap-0.5">
           {attachedTo && (
             <p className="text-[10px] font-mono text-parchment-dim italic">
@@ -176,11 +226,11 @@ export function RosterEntryRow({
 
       {expanded && (
         <div className="px-3 pb-3 pt-2.5 space-y-2 border-t border-rim-bright">
-          {costs.length > 1 && (
+          {!battle && costs.length > 1 && (
             <CostVariantPicker costs={costs} selectedDescription={selectedDescription} onSelect={onChangeCost} />
           )}
 
-          {isCharacter && (
+          {!battle && isCharacter && (
             <div>
               <p className="text-[10px] font-mono uppercase tracking-widest text-parchment-dim mb-1">Adjuntar a</p>
               {attachableEntries.length === 0 ? (
@@ -214,7 +264,11 @@ export function RosterEntryRow({
             </div>
           )}
 
-          {isCharacter && warlord.allowed && (
+          {battle && warlord.isWarlord && (
+            <p className="text-[12px] font-mono uppercase tracking-widest text-parchment">Warlord</p>
+          )}
+
+          {!battle && isCharacter && warlord.allowed && (
             <label className="flex items-center gap-2 text-[12px] font-mono uppercase tracking-widest text-parchment-dim cursor-pointer">
               <input
                 type="checkbox"
@@ -226,7 +280,19 @@ export function RosterEntryRow({
             </label>
           )}
 
-          {(isCharacter || availableEnhancements.length > 0) && (
+          {battle && selectedEnhancement && (
+            <div>
+              <p className="text-[10px] font-mono uppercase tracking-widest text-parchment-dim mb-1">
+                Mejora: <span className="text-parchment">{selectedEnhancement.name}</span>
+              </p>
+              <p
+                className="wh-html text-[11px] font-mono text-parchment-dim leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: selectedEnhancement.description }}
+              />
+            </div>
+          )}
+
+          {!battle && (isCharacter || availableEnhancements.length > 0) && (
             <div>
               <p className="text-[10px] font-mono uppercase tracking-widest text-parchment-dim mb-1">Mejora</p>
               <div className="flex flex-wrap gap-1">
@@ -252,7 +318,7 @@ export function RosterEntryRow({
             </div>
           )}
 
-          {(datasheet.unitComposition.length > 0 || datasheet.loadout) && (
+          {!battle && (datasheet.unitComposition.length > 0 || datasheet.loadout) && (
             <div className="border border-rim-bright">
               <p className="text-[10px] font-mono uppercase tracking-widest text-parchment-dim px-2 py-1 bg-surface-3">
                 Composición y Equipo
@@ -281,17 +347,29 @@ export function RosterEntryRow({
 
           <WeaponSelector
             weapons={datasheet.weapons}
-            quantities={weaponQuantities}
-            split={resolveSquadWeaponSplit(datasheet, entry)}
+            quantities={loadout.quantities}
+            split={loadout.split}
+            carriedOnly={battle}
           />
 
-          <WeaponOptionsEditor
-            datasheet={datasheet}
-            entry={entry}
-            wargearCosts={wargearCosts}
-            onChangeSelection={onChangeWeaponSelection}
-            onChangeWargearSelections={onChangeWargearSelections}
-          />
+          {battle && loadout.extras.length > 0 && (
+            <p className="text-[11px] font-mono text-parchment-dim">
+              <span className="uppercase tracking-widest">Equipo: </span>
+              <span className="text-parchment">
+                {loadout.extras.map(x => (x.qty > 1 ? `${x.qty}× ${x.name}` : x.name)).join(', ')}
+              </span>
+            </p>
+          )}
+
+          {!battle && (
+            <WeaponOptionsEditor
+              datasheet={datasheet}
+              entry={entry}
+              wargearCosts={wargearCosts}
+              onChangeSelection={onChangeWeaponSelection}
+              onChangeWargearSelections={onChangeWargearSelections}
+            />
+          )}
 
           <AbilityList abilities={datasheet.abilities} />
 
