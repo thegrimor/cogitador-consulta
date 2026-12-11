@@ -32,6 +32,7 @@ npm run extract-pdf -- "path/to/book.pdf" <first> <last> [outFile]  # cheap PDF 
 
 npm run roster-test # node:test over the roster screen's pure logic (scripts/roster-view/)
 npm run strat-map   # lists stratagems no unit offers (DRY RUN; `-- --write` to save); strat-test checks it
+npm run wo-test     # checks weapon-option choices name real weapons (run after importing data)
 npm run mfm-update                                                   # render all MFM pages (headless Chromium) + sync, no AI
 npm run mfm-dump                                                     # only the render step -> scripts/mfm-sync/dumps/
 npm run fp-update                                                    # Faction Pack PDFs: fetch + extract + DRY-RUN apply (no AI), see
@@ -1115,6 +1116,18 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   **"can be equipped with 1 additional X" (2026-12-10).** `splitBundleWith` (`weaponOptions.ts`) now drops a leading "additional": the choice
   used to be named `additional cognis heavy stubber`, matched no weapon profile, and picking it changed neither the loadout nor the count
   (Onager Dunecrawler; same wording on 4 more datasheets in Aeldari, Death Guard, Orks and Grey Knights).
+  **Alternatives written inline are separate choices (2026-12-11).** Without a `<ul>`, GW writes them as
+  "1 A or 1 B", "1 A, 1 B or 1 C", "A and B, or C and D" or "one of the following: 1 A; 1 B"; `inlineAlternatives`
+  (`weaponOptions.ts`) splits those ("1 A and 1 B", or a comma list with no "or", stays one bundle taken together).
+  Before this they became one weapon with a name no profile has, so picking it changed nothing. The parser also
+  drops bracketed asides ("(that model’s boltgun cannot be replaced)"), a leading "one", and the few wording slips
+  in `WORDING_SLIPS` — **fix such a slip there, not in the JSON**, so the option’s text stays as it is. Rules keep
+  their count and order and no choice changed position; a saved pick on a rule that gained choices no longer
+  matches its length and falls back to the default loadout. `npm run wo-test` covers this.
+  **Not handled:** "replace its A **or** B with…" (`fromWeapons` is read as one unmatched name, so the new weapon
+  is added and nothing removed: Havocs, Corsair Voidreavers, Hearthkyn, Hernkyn Yaegirs, Cthonian Beserks, Einhyr
+  Hesyr, Canoptek Macrocytes, Wulfen Dreadnought), and "Nobs" not matching the `Nobz` role (Boyz’ three Nob
+  options stay unparsed).
   **Squads with a boss model are shown split into "Jefe" and "Normales" (2026-11-28).** `squadBossRole(unitSlots)`
   (`roster.ts`) returns the one single-model slot (min=max=1) of a unit that also has larger slots — Princeps, Sister
   Superior, Ranger Alpha, Knight Master (233 datasheets). Units with none (lone characters, uniform squads) or with

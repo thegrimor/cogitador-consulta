@@ -33,12 +33,32 @@ function parseCount(s: string): number {
   return Number.isNaN(n) ? NUMBER_WORDS[s.toLowerCase()] ?? 0 : n
 }
 
+/** Slips in GW's own option wording that would leave a weapon unmatched. Corrected while parsing,
+ * not in the JSON: the option's text is what identifies it. */
+const WORDING_SLIPS: [RegExp, string][] = [
+  [/^\s*equipped with\s+/i, ''], // "can be replaced with equipped with 1 eviscerator"
+  [/\s+can be\s*$/i, ''], // "have their Piranha burst cannon can be replaced with"
+  [/\bpowerfist\b/gi, 'power fist'],
+  [/\bpattem\b/gi, 'pattern'],
+  [/\btri-bade\b/gi, 'tri-blade'],
+]
+
+function fixSlips(text: string): string {
+  return WORDING_SLIPS.reduce((t, [slip, fix]) => t.replace(slip, fix), text)
+}
+
+/** A clarification in brackets ("(that model's boltgun cannot be replaced)") is not part of a
+ * weapon's name. */
+function dropAsides(text: string): string {
+  return text.replace(/\s*(\([^)]*\)|\[[^\]]*\])/g, '')
+}
+
 /** Splits `text` on commas/" and ", except inside a name in `known` (a real weapon profile whose
  * own name contains " and " or a comma, e.g. "Transonic razor and chordclaw") — that stays whole,
  * otherwise a swap of it would name two weapons the datasheet doesn't have. */
 function splitList(text: string, known: string[]): string[] {
   const protectedNames = known.filter(k => /,| and /i.test(k)).sort((a, b) => b.length - a.length)
-  let work = text
+  let work = fixSlips(dropAsides(text))
   const held: string[] = []
   for (const name of protectedNames) {
     const idx = work.toLowerCase().indexOf(name)
@@ -55,7 +75,7 @@ function splitList(text: string, known: string[]): string[] {
 function splitBundleWith(text: string, known: string[]): string[] {
   return splitList(text, known)
     // "1 additional cognis heavy stubber": "additional" is wording, not part of the weapon's name.
-    .map(s => s.trim().replace(/^(?:up to )?\d+\s+/i, '').replace(/^additional\s+/i, '').replace(/[.*]+$/, '').trim())
+    .map(s => s.trim().replace(/^(?:(?:up to )?\d+|one)\s+/i, '').replace(/^additional\s+/i, '').replace(/[.*]+$/, '').trim())
     .filter(Boolean)
 }
 
@@ -68,6 +88,19 @@ function bundleQuantitiesWith(text: string, known: string[]): number[] {
       const m = s.match(/^(?:up to )?(\d+)\s+/i)
       return m ? parseInt(m[1], 10) : 1
     })
+}
+
+/** The alternatives a sentence offers inline, each still a bundle to split: "one of the
+ * following: 1 A; 1 B" and "1 A, 1 B or 1 C" are choices, while "1 A and 1 B" (or "1 A, 1 B" with
+ * no "or") is one bundle taken together. */
+function inlineAlternatives(text: string): string[] {
+  const clean = dropAsides(text)
+  const listed = clean.match(/^\s*one of the following:?\s*(.+)$/i)
+  if (listed) return listed[1].split(';').filter(s => s.trim())
+  const parts = clean.split(/,?\s+or\s+(?=(?:\d+|one)\s)/i)
+  if (parts.length === 1) return parts
+  // "1 A, 1 B or 1 C": there the commas separate alternatives too, unless the part is a bundle.
+  return parts.flatMap(p => (/ and /i.test(p) ? [p] : p.split(','))).filter(s => s.trim())
 }
 
 // ── Unit composition → slots ────────────────────────────────────────────────
@@ -268,6 +301,7 @@ export function parseWeaponOptionRules(
   const known = weaponNames.map(n => n.toLowerCase().replace(/\s+[-–—]\s+\S.*$/, ''))
   const splitBundle = (text: string): string[] => splitBundleWith(text, known)
   const bundleQuantities = (text: string): number[] => bundleQuantitiesWith(text, known)
+  const inlineChoices = (text: string): string[][] => inlineAlternatives(text).map(splitBundle)
   const footnoteLimit = options.map(o => parseChoiceLimit(stripHtml(o.description ?? ''))).find(l => l !== null) ?? null
   const rules = options.map(opt => {
     const raw = opt.description ?? ''
@@ -281,7 +315,7 @@ export function parseWeaponOptionRules(
     if (scaling) {
       const choices = list
         ? list.items.map(splitBundle)
-        : [splitBundle(firstSentence(head.split(/can (?:each )?be equipped with/i).pop() ?? ''))]
+        : inlineChoices(firstSentence(head.split(/can (?:each )?be equipped with/i).pop() ?? ''))
       return makeRule({
         raw,
         scope: 'scaling',
@@ -305,7 +339,7 @@ export function parseWeaponOptionRules(
       const clause = matchReplaceClause(rest)
       if (clause) {
         const fromWeapons = splitBundle(clause.fromText.replace(/\beach\b/i, '').trim())
-        const choices = list ? list.items.map(splitBundle) : [splitBundle(firstSentence(clause.tail))]
+        const choices = list ? list.items.map(splitBundle) : inlineChoices(firstSentence(clause.tail))
         return makeRule({
           raw,
           scope: 'scaling',
@@ -333,7 +367,7 @@ export function parseWeaponOptionRules(
       const [, subjectRaw, label, fromText, tail] = namedRoleMatch
       const { scope, roleName, fixedCount } = parseSubjectScope(subjectRaw, slots)
       const fromWeapons = splitBundle(fromText.replace(/\beach\b/i, '').trim())
-      const choices = list ? list.items.map(splitBundle) : [splitBundle(firstSentence(tail))]
+      const choices = list ? list.items.map(splitBundle) : inlineChoices(firstSentence(tail))
       return makeRule({
         raw,
         scope,
@@ -356,9 +390,9 @@ export function parseWeaponOptionRules(
       const { scope, roleName, fixedCount } = parseSubjectScope(subjectRaw, slots)
       const fromClean = fromText.replace(/\beach\b/i, '').trim()
       const fromWeapons = splitBundle(fromClean)
-      const choices = list ? list.items.map(splitBundle) : [splitBundle(firstSentence(tail))]
+      const choices = list ? list.items.map(splitBundle) : inlineChoices(firstSentence(tail))
       const fromQty = bundleQuantities(fromClean)
-      const choiceQty = list ? list.items.map(bundleQuantities) : [bundleQuantities(firstSentence(tail))]
+      const choiceQty = list ? list.items.map(bundleQuantities) : inlineAlternatives(firstSentence(tail)).map(bundleQuantities)
       const hasQty = [...fromQty, ...choiceQty.flat()].some(q => q > 1)
       return makeRule({
         raw,
@@ -408,7 +442,7 @@ export function parseWeaponOptionRules(
         fixedCount,
         kind: 'add',
         fromWeapons: [],
-        choices: [splitBundle(weaponText)],
+        choices: inlineChoices(weaponText),
         exclusive: false,
         maxStack: parseCount(nStr),
         allowRepeatChoice: true,
@@ -448,7 +482,7 @@ export function parseWeaponOptionRules(
         fixedCount,
         kind: 'add',
         fromWeapons: [],
-        choices: [splitBundle(weaponText)],
+        choices: inlineChoices(weaponText),
         exclusive: true,
         maxStack: 1,
         allowRepeatChoice: false,
@@ -460,7 +494,7 @@ export function parseWeaponOptionRules(
     if (m) {
       const [, subjectRaw, inlineWeapon] = m
       const { scope, roleName, fixedCount } = parseSubjectScope(subjectRaw, slots)
-      const choices = list ? list.items.map(splitBundle) : [splitBundle(firstSentence(inlineWeapon ?? ''))]
+      const choices = list ? list.items.map(splitBundle) : inlineChoices(firstSentence(inlineWeapon ?? ''))
       return makeRule({
         raw,
         scope,
