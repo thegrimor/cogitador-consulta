@@ -246,10 +246,24 @@ function parseSubjectScope(subjectRaw: string, slots: UnitSlot[]): SubjectScope 
   return { scope: 'unparsed' }
 }
 
-let ruleCounter = 0
+/** FNV-1a, 32 bits: only has to tell apart the handful of option lines of one datasheet. */
+function hashText(s: string): string {
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193)
+  return (h >>> 0).toString(36)
+}
+
+/** Saved rosters (and QR codes) key their picks by this id, so it must depend on nothing but the
+ * option's own text: not on its position, nor on any other datasheet. Markup, case and punctuation
+ * are ignored; rewording an option gives it a new id, which drops the saved pick rather than
+ * applying it to a different option. Changing how this is computed orphans every saved pick. */
+function ruleIdFor(raw: string): string {
+  const words = stripHtml(raw).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  return `wo-${hashText(words)}`
+}
 
 function makeRule(partial: Omit<WeaponOptionRule, 'id'>): WeaponOptionRule {
-  return { id: `wor-${ruleCounter++}`, ...partial }
+  return { id: ruleIdFor(partial.raw), ...partial }
 }
 
 /** Cuts a trailing clarifying sentence ("...with 1 power fist. That model's boltgun cannot be replaced.") down to the first sentence. */
@@ -534,6 +548,14 @@ export function parseWeaponOptionRules(
     rule.maxPerChoice = limit.max
     if (limit.from) rule.maxPerChoiceFrom = limit.from
   })
+
+  // The same line twice in one datasheet: the repeats are numbered.
+  const seen = new Map<string, number>()
+  for (const rule of rules) {
+    const n = (seen.get(rule.id) ?? 0) + 1
+    seen.set(rule.id, n)
+    if (n > 1) rule.id = `${rule.id}-${n}`
+  }
   return rules
 }
 
