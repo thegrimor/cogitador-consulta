@@ -31,6 +31,9 @@
 
   /* Colores fijos por mazo de misión primaria (no varían con el tema de facción) */
   --color-deck-hold: #3fae55;
+  /* Editar / Batalla switch: fixed, because faction themes repaint the golds. */
+  --color-mode-edit: #f0b840;
+  --color-mode-battle: #4cc463;
   --color-deck-purge: #e0342f;
   --color-deck-disruption: #2a4b9e;
   --color-deck-recon: #4fb8e8;

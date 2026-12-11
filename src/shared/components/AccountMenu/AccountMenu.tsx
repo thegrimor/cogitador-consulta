@@ -4,11 +4,13 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { selectAuthUser } from '@/store/authSlice'
 import { logout } from '@/store/authThunks'
 import { ROUTES } from '@/core/constants/routes'
+import { SettingsModal } from '@/shared/components/SettingsModal'
 
 export function AccountMenu() {
   const user = useAppSelector(selectAuthUser)
   const dispatch = useAppDispatch()
   const [isOpen, setIsOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -64,6 +66,15 @@ export function AccountMenu() {
           <button
             onClick={() => {
               setIsOpen(false)
+              setSettingsOpen(true)
+            }}
+            className="w-full text-left px-3 py-2 text-[11px] font-display uppercase tracking-widest text-parchment-dim hover:bg-surface-3 hover:text-parchment transition-colors border-b border-rim-bright"
+          >
+            Ajustes
+          </button>
+          <button
+            onClick={() => {
+              setIsOpen(false)
               dispatch(logout())
             }}
             className="w-full text-left px-3 py-2 text-[11px] font-display uppercase tracking-widest text-parchment-dim hover:bg-surface-3 hover:text-crimson-bright transition-colors"
@@ -72,6 +83,8 @@ export function AccountMenu() {
           </button>
         </div>
       )}
+
+      {settingsOpen && <SettingsModal onClose={() => setSettingsOpen(false)} />}
     </div>
   )
 }

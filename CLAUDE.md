@@ -30,6 +30,7 @@ npm run server           # backend (Express) with reload, http://localhost:8787
 npm run extract-pdf:install                              # one-time: pip install pymupdf
 npm run extract-pdf -- "path/to/book.pdf" <first> <last> [outFile]  # cheap PDF text-layer dump
 
+npm run roster-test # node:test over the roster screen's pure logic (scripts/roster-view/)
 npm run strat-map   # lists stratagems no unit offers (DRY RUN; `-- --write` to save); strat-test checks it
 npm run mfm-update                                                   # render all MFM pages (headless Chromium) + sync, no AI
 npm run mfm-dump                                                     # only the render step -> scripts/mfm-sync/dumps/
@@ -426,7 +427,7 @@ Assault Intercessor, Heavy Intercessor Squad) were missing those four and now ha
 the keyword, not the `Battleline` role, so Victrix, Jump Pack Assault Intercessors and Hellblasters (role only) are not
 included. Other Imperium factions' Battleline units were already covered.
 
-No test suite yet.
+No general test suite: only the narrow `node:test` ones (`roster-test`, `strat-test`, `fp-test`).
 
 ## Architecture
 
@@ -775,6 +776,10 @@ server: process died without the handler, survived and kept serving `/api/health
   `ALLOW_PASSWORD_RESET=false` in `server/.env` disables it. Switch to an email-token flow
   before opening registration publicly.
 - `GET /api/auth/me` (bearer token) → `{ user }`
+- `PUT /api/auth/settings` (bearer token) → `{ settings }`: merges the known boolean preferences
+  (`confirmRemoveUnit`, `nestAttachedUnits`; both default **on**, see `selectSettings`) into the
+  `users.settings` jsonb column. Every auth response carries `user.settings` (only what was changed).
+  A new preference needs `SETTING_KEYS` in `routes/auth.js`, `UserSettings` and `SettingsModal`.
 - `GET /api/rosters` / `PUT /api/rosters/:id` / `DELETE /api/rosters/:id` (bearer token, all
   scoped to the authenticated user; `PUT` upserts a full `RosterList` by id) —
   `server/src/routes/rosters.js`
@@ -991,6 +996,20 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
 
 ### Army builder (`/roster`, requires login)
 
+- **Editar / Batalla** (`RosterList.battleReady`, switch in the sticky bar; fixed colours
+  `mode-edit`/`mode-battle` because faction themes repaint the golds). Battle view removes every
+  control that changes the list (add, duplicate, remove, option editor, size/attach/Warlord/
+  enhancement pickers, detachment change, name and limit editing) and the composition/loadout box,
+  and shows only carried weapons plus an "Equipo:" line for gear with no weapon profile. Edit view
+  keeps every profile, the uncarried ones dimmed but readable. Not carried by text export or QR.
+- **Attached units** are drawn as one block, characters above the unit they join, filed under
+  Personajes with "(líder)"/"(apoyo)" after the name (`buildRosterBlocks`, setting
+  `nestAttachedUnits`). `duplicateEntry` copies the loadout but never Enhancement, Warlord or
+  attachment; removing a unit asks first (setting `confirmRemoveUnit`).
+- `resolveCarriedLoadout` (`core/utils/rosterView.ts`) is what the screen shows as carried: it adds
+  paid weapons no option rule grants, which `resolveWeaponQuantities` leaves out.
+- The Kasrkin Sergeant's `power weapon` option has no profile **on purpose**: the official
+  Astra Militarum Faction Pack errata deletes that profile. Don't "restore" it.
 - `RosterListPage` / `RosterNewPage` / `RosterEditPage` — list, create, and edit rosters.
 - `AddUnitModal`, `WeaponSelector`, `WeaponOptionsEditor`, `CostVariantPicker`, `DetachmentSelectModal`, `RosterEntryRow`, `RosterCard` — the editing UI: adding units, picking wargear loadouts/options, resolving cost variants (e.g. per-model-count pricing), selecting detachments, and rendering each entry.
 - **Adding units is a modal (`AddUnitModal`), not an inline panel.** It used to be an always-mounted
@@ -1454,6 +1473,7 @@ The UI imitates the official GW Warhammer app: faction color bar in headers (`bg
   The same component also highlights **army/faction rules named in the text** (`linkifyArmyRules`: Reanimation Protocols, Cult Ambush, Battle Focus…; the family's `armyRulesByFaction` entries via `forFactionFromMap`) as a crimson dotted `button.rule-ref` (ⓘ); tapping opens the same kind of popup with the rule's own description. Exact name in Title Case or ALL CAPS only, never inside an existing link/button, and it runs after the keyword pass, so a name that is also a keyword (Synapse on Tyranids) stays a keyword button. Needs the `factionId` prop.
 - `RuleTooltip` — wraps any rule badge; shows description on hover. Feed it `getRuleDescription(name)` from `src/core/constants/weaponRules.ts`.
 - `AppShell` / `NavBar` / `ThemePicker` — page chrome, top nav (Archivo/Ejército/Mathhammer), faction theme switcher.
+- `Modal` — small centred dialog (portal, Escape, tap outside); `SettingsModal` — account preferences.
 - `AccountMenu` — header login link, or a profile dropdown (avatar + username → Cerrar Sesión) when logged in. `RequireAuth` — route-gate wrapper (`<Outlet/>` if authenticated, else redirect to `/login`); not itself in the header, used in `App.tsx`'s router tree.
 - `ChatWidget` — global floating rules-assistant button + panel, mounted once in `AppShell` (not route-gated, works logged out). `useChatStream` drives the `POST /api/chat` SSE stream. See "Chat assistant" above.
 - `StatsBar`, `WeaponCard`, `AbilityList`, `StratList` — generic datasheet-display building blocks (also duplicated as leaner variants under `src/features/mathhammer/components/` for that feature's own layout needs).

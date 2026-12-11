@@ -33,6 +33,7 @@ function mapUser(row) {
     username: row.username,
     passwordHash: row.password_hash,
     createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : row.created_at,
+    settings: row.settings ?? {},
   }
 }
 
@@ -55,6 +56,8 @@ async function migrate() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
   `)
+  // Per-account preferences; added after the table already existed in production.
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS settings JSONB NOT NULL DEFAULT '{}'`)
   await pool.query(`
     CREATE TABLE IF NOT EXISTS rosters (
       id TEXT PRIMARY KEY,
@@ -111,6 +114,15 @@ export const store = {
       passwordHash,
     ])
     return rowCount > 0
+  },
+
+  /** Merges `patch` into the user's settings and returns the result. */
+  async updateUserSettings(id, patch) {
+    const { rows } = await pool.query(
+      'UPDATE users SET settings = settings || $2::jsonb WHERE id = $1 RETURNING settings',
+      [id, JSON.stringify(patch)],
+    )
+    return rows[0]?.settings
   },
 
   async listRostersByUser(userId) {

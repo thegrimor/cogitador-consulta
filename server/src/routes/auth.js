@@ -10,7 +10,7 @@ export const authRouter = Router()
 const USERNAME_RE = /^[a-zA-Z0-9_-]{3,24}$/
 
 function publicUser(user) {
-  return { id: user.id, username: user.username }
+  return { id: user.id, username: user.username, settings: user.settings ?? {} }
 }
 
 authRouter.post(
@@ -81,3 +81,20 @@ authRouter.post(
 authRouter.get('/me', requireAuth, (req, res) => {
   res.json({ user: publicUser(req.user) })
 })
+
+// The preferences an account may store; anything else in the body is ignored.
+const SETTING_KEYS = ['confirmRemoveUnit', 'nestAttachedUnits']
+
+authRouter.put(
+  '/settings',
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    const patch = Object.fromEntries(
+      SETTING_KEYS.filter(key => typeof req.body?.[key] === 'boolean').map(key => [key, req.body[key]]),
+    )
+    if (Object.keys(patch).length === 0) {
+      return res.status(400).json({ error: 'No hay ningún ajuste que guardar.' })
+    }
+    res.json({ settings: await store.updateUserSettings(req.user.id, patch) })
+  }),
+)

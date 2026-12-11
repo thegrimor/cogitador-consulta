@@ -1,4 +1,4 @@
-import type { RosterList } from '@/types'
+import type { RosterList, UserSettings } from '@/types'
 
 // Same-origin '/api' works whenever the backend serves this frontend (production, single
 // Railway service) or Vite's dev proxy is in front of it (local dev — see vite.config.ts).
@@ -50,6 +50,8 @@ async function request<T>(
 export interface AuthUser {
   id: string
   username: string
+  /** Only the preferences the account has changed; missing keys take their default. */
+  settings?: Partial<UserSettings>
 }
 
 export interface AuthResponse {
@@ -77,6 +79,13 @@ export const api = {
     }),
 
   me: (token: string) => request<{ user: AuthUser }>('/auth/me', { token }),
+
+  putSettings: (token: string, settings: Partial<UserSettings>) =>
+    request<{ settings: Partial<UserSettings> }>('/auth/settings', {
+      method: 'PUT',
+      token,
+      body: JSON.stringify(settings),
+    }),
 
   unitImageToken: (token: string) => request<{ token: string }>('/unit-images/token', { token }),
 

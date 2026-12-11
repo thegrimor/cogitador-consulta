@@ -1,9 +1,9 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { api, ApiError } from '@/infrastructure/api/client'
-import { authLoading, credentialsSet, credentialsCleared, authFailed } from './authSlice'
+import { authLoading, credentialsSet, credentialsCleared, authFailed, settingsChanged } from './authSlice'
 import { hydrateRosters, resetRosters } from './rosterSlice'
 import type { AppDispatch, RootState } from './index'
-import type { RosterList } from '@/types'
+import type { RosterList, UserSettings } from '@/types'
 import { SM_CHAPTER_CONTENT } from '@/core/constants/smChapterDatasheets'
 import { DEATHWATCH_FACTION_ID } from '@/core/constants/allies'
 
@@ -204,5 +204,24 @@ export const logout = createAsyncThunk<void, void, { dispatch: AppDispatch }>(
   async (_, { dispatch }) => {
     dispatch(resetRosters())
     dispatch(credentialsCleared())
+  },
+)
+
+/** Applies a preference at once and saves it on the account; undone if the save fails. */
+export const updateSettings = createAsyncThunk<void, Partial<UserSettings>, { state: RootState; dispatch: AppDispatch }>(
+  'auth/updateSettings',
+  async (patch, { dispatch, getState }) => {
+    const { token, user } = getState().auth
+    if (!token || !user) return
+    const previous = Object.fromEntries(
+      Object.keys(patch).map(key => [key, user.settings?.[key as keyof UserSettings] ?? true]),
+    )
+    dispatch(settingsChanged(patch))
+    try {
+      await api.putSettings(token, patch)
+    } catch (err) {
+      dispatch(settingsChanged(previous))
+      throw err
+    }
   },
 )

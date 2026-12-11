@@ -1,8 +1,10 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { createSelector, createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import type { UserSettings } from '@/types'
 
 export interface AuthUser {
   id: string
   username: string
+  settings?: Partial<UserSettings>
 }
 
 export interface AuthState {
@@ -35,6 +37,10 @@ const authSlice = createSlice({
       state.error = null
     },
 
+    settingsChanged: (state, action: PayloadAction<Partial<UserSettings>>) => {
+      if (state.user) state.user.settings = { ...state.user.settings, ...action.payload }
+    },
+
     credentialsCleared: state => {
       state.user = null
       state.token = null
@@ -51,12 +57,20 @@ const authSlice = createSlice({
   },
 })
 
-export const { authLoading, credentialsSet, credentialsCleared, authFailed } = authSlice.actions
+export const { authLoading, credentialsSet, credentialsCleared, authFailed, settingsChanged } = authSlice.actions
 export const authReducer = authSlice.reducer
 
 export function selectAuthUser(state: { auth: AuthState }): AuthUser | null {
   return state.auth.user
 }
+
+const DEFAULT_SETTINGS: UserSettings = { confirmRemoveUnit: true, nestAttachedUnits: true }
+
+/** The account's preferences with the defaults filled in. */
+export const selectSettings = createSelector(
+  (state: { auth: AuthState }) => state.auth.user?.settings,
+  (settings): UserSettings => ({ ...DEFAULT_SETTINGS, ...settings }),
+)
 
 export function selectAuthToken(state: { auth: AuthState }): string | null {
   return state.auth.token
