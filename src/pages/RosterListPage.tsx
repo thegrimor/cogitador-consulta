@@ -9,6 +9,7 @@ import { RosterQrExportModal, RosterQrScanModal } from '@/shared/components/Rost
 import { ROUTES } from '@/core/constants/routes'
 import { parseRosterText, resolveImportedRoster } from '@/core/utils/rosterExport'
 import { decodeRosterFromQr, validateDecodedRoster } from '@/core/utils/rosterQrCode'
+import { upgradeWeaponIds } from '@/core/utils/weaponIdMigration'
 import type { RosterList } from '@/types'
 
 export function RosterListPage() {
@@ -31,11 +32,13 @@ export function RosterListPage() {
     }
   }
 
-  function handleScan(decoded: Omit<RosterList, 'id' | 'createdAt' | 'updatedAt'>) {
-    const { roster, warnings } = validateDecodedRoster(decoded, gameData)
-    dispatch(importRosterFromData(roster))
+  async function handleScan(decoded: Omit<RosterList, 'id' | 'createdAt' | 'updatedAt'>) {
+    // Closed before any await: an open scanner keeps reading the same code and would import it twice.
     setQrScanOpen(false)
     setShowImport(false)
+    // An older QR code may still carry `wor-N` weapon picks.
+    const { roster, warnings } = validateDecodedRoster(await upgradeWeaponIds(decoded), gameData)
+    dispatch(importRosterFromData(roster))
     if (warnings.length > 0) {
       alert(`Lista importada con advertencias:\n${warnings.join('\n')}`)
     }
@@ -48,7 +51,7 @@ export function RosterListPage() {
     setQrImageError(null)
     try {
       const result = await QrScanner.scanImage(file, { returnDetailedScanResult: true })
-      handleScan(decodeRosterFromQr(result.data))
+      await handleScan(decodeRosterFromQr(result.data))
     } catch (err) {
       setQrImageError(
         err instanceof Error ? err.message : 'No se ha encontrado ningún código QR en esa imagen.',

@@ -19,6 +19,7 @@
     "fp-test": "node --test \"scripts/faction-pack-sync/**/*.test.mjs\"",
     "strat-map": "node scripts/stratagem-mapping/map.mjs",
     "strat-test": "node --test \"scripts/stratagem-mapping/*.test.mjs\"",
+    "wopt-test": "node --test \"scripts/weapon-option-ids/*.test.mjs\"",
     "fp-fetch": "node scripts/faction-pack-sync/fetch.mjs",
     "fp-extract": "node scripts/faction-pack-sync/extract.mjs",
     "fp-apply": "node scripts/faction-pack-sync/apply.mjs",

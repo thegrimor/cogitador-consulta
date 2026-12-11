@@ -31,6 +31,7 @@ npm run extract-pdf:install                              # one-time: pip install
 npm run extract-pdf -- "path/to/book.pdf" <first> <last> [outFile]  # cheap PDF text-layer dump
 
 npm run strat-map   # lists stratagems no unit offers (DRY RUN; `-- --write` to save); strat-test checks it
+npm run wopt-test   # weapon option ids stay put + the `wor-N` migration, see "Weapon option ids"
 npm run mfm-update                                                   # render all MFM pages (headless Chromium) + sync, no AI
 npm run mfm-dump                                                     # only the render step -> scripts/mfm-sync/dumps/
 npm run fp-update                                                    # Faction Pack PDFs: fetch + extract + DRY-RUN apply (no AI), see
@@ -854,9 +855,10 @@ users' lists — there is never a moment where `auth.user` points at one account
 `roster.rosters` still holds another's data. `rosterSlice`'s `hydrateRosters`/`resetRosters`
 reducers exist only for this — regular roster mutations never call them directly.
 
-Two migrations live in `authThunks.ts`, both applied to rosters as they're fetched. The first
+Three migrations live in `authThunks.ts`, all applied to rosters as they're fetched. The first
 reassigns pre-chapter-split Space Marines rosters to their chapter faction (see "Faction
-inheritance" above). The second is a courtesy import: if an account has zero rosters on the backend
+inheritance" above). The second upgrades old `wor-N` weapon pick ids (see "Weapon option ids"
+under Army builder). The third is a courtesy import: if an account has zero rosters on the backend
 and the browser still has pre-login rosters under the legacy `cogitador-consulta-rosters` key,
 `login()`/`register()` adopt them into the account (via `PUT`) once, then delete the legacy key.
 
@@ -1071,6 +1073,20 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   shows "(+Npts)" beside the choice; import (`resolveImportedRoster`) no longer writes `wargearSelections` for it. Items no
   rule grants (Chapter Ancient's banner, Banner of Macragge, and 5 whose option text doesn't parse into a rule: Shield-Captain's
   shield, Ravager dark lance, Ridgerunners mining laser, Meganobz Killsaw, Crisis flamer) keep the standalone box and `wargearSelections`.
+  **Weapon option ids (2026-12-11).** `RosterEntry.weaponOptionSelections` (also the QR payload's `w`) is keyed by
+  `WeaponOptionRule.id` = `wo-<hash of the option line's text>` (markup, case and punctuation ignored; `-2`, `-3`
+  for a repeated line), unique within a datasheet. So inserting, removing or reordering options never moves a pick;
+  **rewording an option's text drops the saved picks for it** (the unit falls back to its base weapon), and so
+  does changing how the hash is computed (that one for every list). Before this the ids were `wor-N`, a counter
+  across all faction files, so adding an option anywhere shifted every later one. `core/utils/weaponIdMigration.ts`
+  renames them using the frozen table `core/constants/legacyWeaponOptionIds.ts` (numbering of the data at
+  `4bc5f5b`, written by `scripts/weapon-option-ids/freeze-legacy.mjs`, lazy-loaded; **never regenerate it after a
+  data change**), applied to server and legacy-localStorage lists on login (`authThunks.ts`) and to scanned QR codes
+  (`RosterListPage`). Text import matches weapons by name and needs nothing. Out-of-range numbers are left in place.
+  **Known damage, not repaired:** the numbering shifted on 2026-09-01, 09-17, 09-20, 09-23 and 10-01; picks made
+  before the last shift (late 10-01) are mostly lost or land on another option of the same datasheet, in every
+  faction but Adepta Sororitas (and Custodes picks made after 10-01 11:36). The old numberings can be rebuilt from
+  git history if recovering them is ever wanted.
   **A weapon whose real name contains " and " or "," stays one weapon in `parseWeaponOptionRules` (2026-11-28).**
   The option text is split into bundles on commas/" and ", so "transonic razor and chordclaw" used to become two
   weapons (`transonic razor`, `chordclaw`) that match no profile: the swap never removed the base weapon (Sicarian

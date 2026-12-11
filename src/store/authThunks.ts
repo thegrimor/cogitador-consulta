@@ -6,6 +6,7 @@ import type { AppDispatch, RootState } from './index'
 import type { RosterList } from '@/types'
 import { SM_CHAPTER_CONTENT } from '@/core/constants/smChapterDatasheets'
 import { DEATHWATCH_FACTION_ID } from '@/core/constants/allies'
+import { upgradeWeaponIds } from '@/core/utils/weaponIdMigration'
 
 const LEGACY_ROSTERS_KEY = 'cogitador-consulta-rosters'
 
@@ -55,17 +56,18 @@ export function inferChapterFaction(roster: RosterList): RosterList {
   return { ...roster, factionId: [...matches][0] }
 }
 
-/** Applies the reassignment above and writes back whichever rosters it changed, so it settles
- * once instead of being recomputed on every login. A failed write is not worth failing the
- * login over: the reassignment still holds in memory for this session and is retried next time. */
-async function migrateChapterFactions(token: string, rosters: RosterList[]): Promise<RosterList[]> {
-  const migrated = rosters.map(inferChapterFaction)
+/** Applies the reassignment above and the weapon option id upgrade (`weaponIdMigration.ts`), and
+ * writes back whichever rosters changed, so it settles once instead of being recomputed on every
+ * login. A failed write is not worth failing the login over: the change still holds in memory for
+ * this session and is retried next time. `updatedAt` is left alone on purpose. */
+async function migrateRosters(token: string, rosters: RosterList[]): Promise<RosterList[]> {
+  const migrated = await Promise.all(rosters.map(r => upgradeWeaponIds(inferChapterFaction(r))))
   for (const [i, roster] of migrated.entries()) {
     if (roster === rosters[i]) continue
     try {
       await api.putRoster(token, roster)
     } catch {
-      // Keep the in-memory reassignment; next login retries the write.
+      // Keep the in-memory change; next login retries the write.
     }
   }
   return migrated
@@ -110,7 +112,7 @@ async function migrateLegacyRostersIfEmpty(
 async function fetchAndHydrateRosters(dispatch: AppDispatch, token: string) {
   const { rosters } = await api.listRosters(token)
   const adopted = await migrateLegacyRostersIfEmpty(token, rosters)
-  const finalRosters = await migrateChapterFactions(token, adopted)
+  const finalRosters = await migrateRosters(token, adopted)
   dispatch(hydrateRosters(finalRosters))
 }
 
