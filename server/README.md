@@ -61,7 +61,9 @@ El script empareja cada archivo con un datasheet por nombre (ver cabecera de
    un `ENOENT` en `readFileSync`. En Settings → Build del servicio:
    - Build Command: `npm run server:install` (instala solo las deps de `server/`, sin tocar
      las del frontend).
-   - Start Command: `npm run server:start` (equivalente a `cd server && npm start`).
+   - Start Command: `node server/src/index.js`. Sin `npm` por medio, el SIGTERM de cada
+     despliegue llega a Node, que cierra limpio; con `npm run server:start` el registro lo
+     muestra como `npm error ... signal SIGTERM`, que parece un fallo y no lo es.
    En la pestaña *Variables* del servicio:
    - `DATABASE_URL` → referencia la del plugin Postgres (`${{Postgres.DATABASE_URL}}` si
      Railway te ofrece la referencia automática, o pega el valor).

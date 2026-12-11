@@ -103,6 +103,41 @@ const rosterSlice = createSlice({
       touch(roster)
     },
 
+    /** Copies a unit and its loadout right below it. Enhancement, Warlord and attachment stay with
+     * the original: each can only be on one unit. */
+    duplicateEntry: {
+      prepare: (payload: { rosterId: string; entryId: string }) => ({
+        payload: { ...payload, newId: crypto.randomUUID() },
+      }),
+      reducer: (state, action: PayloadAction<{ rosterId: string; entryId: string; newId: string }>) => {
+        const roster = state.rosters.find(r => r.id === action.payload.rosterId)
+        if (!roster) return
+        const index = roster.entries.findIndex(e => e.id === action.payload.entryId)
+        if (index === -1) return
+        const { datasheetId, modelCount, customName, weaponOptionSelections, wargearSelections } = roster.entries[index]
+        roster.entries.splice(index + 1, 0, {
+          id: action.payload.newId,
+          datasheetId,
+          modelCount,
+          ...(customName && { customName }),
+          ...(weaponOptionSelections && {
+            weaponOptionSelections: Object.fromEntries(
+              Object.entries(weaponOptionSelections).map(([k, v]) => [k, [...v]]),
+            ),
+          }),
+          ...(wargearSelections && { wargearSelections: { ...wargearSelections } }),
+        })
+        touch(roster)
+      },
+    },
+
+    setBattleReady: (state, action: PayloadAction<{ id: string; battleReady: boolean }>) => {
+      const roster = state.rosters.find(r => r.id === action.payload.id)
+      if (!roster) return
+      roster.battleReady = action.payload.battleReady
+      touch(roster)
+    },
+
     removeEntry: (state, action: PayloadAction<{ rosterId: string; entryId: string }>) => {
       const roster = state.rosters.find(r => r.id === action.payload.rosterId)
       if (!roster) return
@@ -216,6 +251,8 @@ export const {
   setPointsLimit,
   setDetachments,
   addEntry,
+  duplicateEntry,
+  setBattleReady,
   updateEntry,
   removeEntry,
   setEntryEnhancement,

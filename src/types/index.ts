@@ -330,8 +330,16 @@ export interface RosterList {
   detachmentIds: string[]
   entries: RosterEntry[]
   pointsLimit: number | null
+  /** The screen shows the list for playing (true) instead of for building it. */
+  battleReady?: boolean
   createdAt: string
   updatedAt: string
+}
+
+/** Per-account preferences, stored with the user on the server. */
+export interface UserSettings {
+  confirmRemoveUnit: boolean
+  nestAttachedUnits: boolean
 }
 
 export interface PointsCost {
