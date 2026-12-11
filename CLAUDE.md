@@ -1152,7 +1152,12 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   those 6 are the user-confirmed ones). The flag was first inferred from the id suffix / "Upgrade enhancement" /
   "X unit only" text and then swept against all 28 MFM pages (2026-10-03): the inference was exact for Space
   Marines (9/9) and the Orks missed 2, and 13 more were added across Grey Knights, Aeldari, Drukhari, Death
-  Guard and Chaos Knights. Beware: an MFM name can repeat across editions/detachments (its Augury Uplink is an
+  Guard and Chaos Knights.
+  **`mfm-sync` now sets it (2026-12-10).** It used to strip "(Upgrade)" for name-matching and never read it, so every codex
+  import left new upgrades unflagged and the app offered them to characters (Designation Force's Long-range Scout / Recon Star;
+  11 found across Astra Militarum, Chaos Daemons and Genestealer Cults, all now `upgrade: true`). The sync only *sets* the flag, never
+  clears it (the MFM has typos). `canBearUnmappedEnhancement` also matches the clause plural-insensitively ("SCOUT SENTINEL unit only"
+  vs the datasheet "Scout Sentinels"). The 8 Aeldari Anhrathe "unit only" enhancements are not MFM Upgrades and stay unflagged. Beware: an MFM name can repeat across editions/detachments (its Augury Uplink is an
   old Solar Spearhead enhancement, not the Might of the Moritoi one) and the MFM has typos ("Upgarde"). Set it
   on any new upgrade you author. `canBearUnmappedEnhancement` (`roster.ts`) is the single rule, used by `RosterEditPage` and
   Mathhammer's `usePanelState`: an enhancement in a datasheet's `enhancementIds` is always offered; otherwise,

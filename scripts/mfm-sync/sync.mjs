@@ -313,6 +313,13 @@ for (const slug of targetSlugs) {
         changes.enhancements.push(`${e.id} (${det.name}) "${e.name}": ${e.cost} -> ${de.cost}`);
         e.cost = de.cost;
       }
+      // The MFM tags an Upgrade with "(Upgrade)" after the name (it has typos: "Upgarde"). Without this the flag
+      // was never synced, so a new codex's upgrades were offered to characters instead of squads (Designation
+      // Force's Long-range Scout / Recon Star). Only ever sets it: the MFM's typos make an un-set unreliable.
+      if (/\(\s*up(?:gra|gar)de\s*\)/i.test(de.name) && !e.upgrade) {
+        changes.enhancements.push(`${e.id} (${det.name}) "${e.name}": upgrade -> true`);
+        e.upgrade = true;
+      }
     }
   }
 
