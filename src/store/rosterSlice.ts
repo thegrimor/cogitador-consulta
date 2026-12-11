@@ -1,4 +1,4 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { createSlice, current, type PayloadAction } from '@reduxjs/toolkit'
 import type { RosterList, RosterEntry } from '@/types'
 
 export interface RosterState {
@@ -45,6 +45,33 @@ const rosterSlice = createSlice({
           pointsLimit,
           createdAt,
           updatedAt: createdAt,
+        })
+      },
+    },
+
+    /** Full copy of a list (detachments, loadouts, enhancements, Warlord, attachments), placed right
+     * after the original. `id` is the NEW roster's id (the sync middleware reads `payload.id`). */
+    duplicateRoster: {
+      prepare: (payload: { sourceId: string }) => ({
+        payload: { sourceId: payload.sourceId, id: crypto.randomUUID(), createdAt: new Date().toISOString() },
+      }),
+      reducer: (state, action: PayloadAction<{ sourceId: string; id: string; createdAt: string }>) => {
+        const index = state.rosters.findIndex(r => r.id === action.payload.sourceId)
+        if (index === -1) return
+        const source = structuredClone(current(state.rosters[index]))
+        // Entries get fresh ids (the two lists must not share any); attachments follow the new ids.
+        const entryIds = new Map(source.entries.map(e => [e.id, crypto.randomUUID()]))
+        state.rosters.splice(index + 1, 0, {
+          ...source,
+          id: action.payload.id,
+          name: `${source.name} (copia)`,
+          createdAt: action.payload.createdAt,
+          updatedAt: action.payload.createdAt,
+          entries: source.entries.map(e => ({
+            ...e,
+            id: entryIds.get(e.id)!,
+            attachedToEntryId: e.attachedToEntryId ? entryIds.get(e.attachedToEntryId) : undefined,
+          })),
         })
       },
     },
@@ -246,6 +273,7 @@ const rosterSlice = createSlice({
 
 export const {
   createRoster,
+  duplicateRoster,
   deleteRoster,
   renameRoster,
   setPointsLimit,

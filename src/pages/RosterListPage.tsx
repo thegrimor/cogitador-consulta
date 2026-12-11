@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 import QrScanner from 'qr-scanner'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { useAppSelector, useAppDispatch } from '@/store/hooks'
-import { selectAllRosters, deleteRoster, importRosterFromData } from '@/store/rosterSlice'
+import { selectAllRosters, deleteRoster, duplicateRoster, importRosterFromData } from '@/store/rosterSlice'
 import { RosterCard } from '@/shared/components/RosterCard'
 import { RosterQrExportModal, RosterQrScanModal } from '@/shared/components/RosterQrModal'
 import { ROUTES } from '@/core/constants/routes'
@@ -181,6 +181,7 @@ export function RosterListPage() {
                 enhancements={enhancements}
                 onDelete={() => handleDelete(roster.id, roster.name)}
                 onExport={() => setQrExportRoster(roster)}
+                onDuplicate={() => dispatch(duplicateRoster({ sourceId: roster.id }))}
               />
             )
           })}

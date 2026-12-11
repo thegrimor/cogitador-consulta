@@ -1014,6 +1014,14 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
 - The Kasrkin Sergeant's `power weapon` option has no profile **on purpose**: the official
   Astra Militarum Faction Pack errata deletes that profile. Don't "restore" it.
 - `RosterListPage` / `RosterNewPage` / `RosterEditPage` — list, create, and edit rosters.
+  **`RosterCard` actions are a "⋯" menu (2026-12-11):** one 44px kebab button per card opens a `role="menu"` with
+  Exportar (QR) / Duplicar / Eliminar (closes on outside tap, Escape, or choosing an item). The menu is a sibling of the
+  card's `NavLink`, never a child (a button inside an `<a>` is invalid HTML). `duplicateRoster` (`rosterSlice.ts`) copies a
+  whole list under a new id (name + " (copia)", fresh entry ids, `attachedToEntryId` remapped, Warlord/enhancements kept —
+  unlike `duplicateEntry`, which leaves those on the original) and sits right after the original; it is in the sync
+  middleware's `IMMEDIATE_SYNC_ACTIONS` and its payload carries the NEW roster id as `id`, which is what the middleware reads.
+  **Fonts:** `index.css` names Orbitron/Share Tech Mono but nothing loads them, so the app renders the system `sans-serif`/
+  `monospace`; mockups must use those fallbacks, not the real web fonts, or they won't match the app.
 - `AddUnitModal`, `WeaponSelector`, `WeaponOptionsEditor`, `CostVariantPicker`, `DetachmentSelectModal`, `RosterEntryRow`, `RosterCard` — the editing UI: adding units, picking wargear loadouts/options, resolving cost variants (e.g. per-model-count pricing), selecting detachments, and rendering each entry.
 - **Adding units is a modal (`AddUnitModal`), not an inline panel.** It used to be an always-mounted
   `AddUnitPanel` block at the bottom of `RosterEditPage`, with a *second* copy of itself inside a

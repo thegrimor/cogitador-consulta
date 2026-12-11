@@ -43,7 +43,11 @@ function affectedRosterId(action: UnknownAction): string | undefined {
 // Structural actions (a roster coming into/out of existence) sync immediately rather than
 // through the debounce below — losing a brand-new roster because the tab closed or a full
 // reload happened inside the debounce window would look like data loss, not a sync delay.
-const IMMEDIATE_SYNC_ACTIONS = new Set(['roster/createRoster', 'roster/importRosterFromData'])
+const IMMEDIATE_SYNC_ACTIONS = new Set([
+  'roster/createRoster',
+  'roster/importRosterFromData',
+  'roster/duplicateRoster',
+])
 
 function syncNow(token: string, rosterId: string, getState: () => SyncState) {
   const pending = pendingSyncs.get(rosterId)
