@@ -9914,6 +9914,22 @@
         },
         {
           "line": 0,
+          "name": "Meltagun",
+          "description": "melta 2",
+          "range": "12",
+          "type": "Ranged",
+          "A": "1",
+          "bsWs": "4",
+          "S": 9,
+          "AP": -4,
+          "D": "D6",
+          "rules": {
+            "isMelta": true,
+            "meltaValue": 2
+          }
+        },
+        {
+          "line": 0,
           "name": "Multi-melta",
           "description": "melta 2",
           "range": "18",
