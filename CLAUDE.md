@@ -414,8 +414,8 @@ Guardians of the Throne `["PRIORITY ASSETS","PURGE THE FOE"]`. Re-verify everyth
 dump). Everything from the user spreadsheet above already matched the MFM — all datasheet tiers, all 13 detachments'
 `dp`/`disposition` and all 29 enhancement costs/`upgrade` flags. Only differences, now applied: **Shield-Captain is
 180 (1st) / 200 (2nd+) with `per Praesidium Shield` 25 pts as paid wargear (`max: 1`)**, so the old 205/225 is
-base + shield. Note the roster UI treats paid wargear as opt-in, so a default Shield-Captain shows 180 until the
-player ticks the shield; `gyrfalcon-jetbike-sodality.canBeLedBy` gained the Dawneagle Shield-Captain.
+base + shield. A default Shield-Captain is charged the shield automatically (215; see "Paid weapon in the base
+loadout" under Army builder, 2026-12-13); `gyrfalcon-jetbike-sodality.canBeLedBy` gained the Dawneagle Shield-Captain.
 **Not in our data yet (MFM lists them)**: Ares Gunship (580/610), Orion Assault Dropship (690/740), Custodian Guard
 Sodality with Adrasite/Pyrithite Spears, Sagittarum Custodians Sodality (Shield-Captain/Trajann lead them) — need
 full datasheets from the book before they can be added. The MFM also tags Aquilan Shield, Dread Host, Emissaries
@@ -1108,6 +1108,21 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   shows "(+Npts)" beside the choice; import (`resolveImportedRoster`) no longer writes `wargearSelections` for it. Items no
   rule grants (Chapter Ancient's banner, Banner of Macragge, and 5 whose option text doesn't parse into a rule: Shield-Captain's
   shield, Ravager dark lance, Ridgerunners mining laser, Meganobz Killsaw, Crisis flamer) keep the standalone box and `wargearSelections`.
+  **A paid weapon in the base loadout is charged automatically (2026-12-13).** `wargearCosts` items whose weapon is in
+  `defaultWeaponNames` and that no weapon-option rule grants (`isDefaultPaidWargear`, `roster.ts`) used to be opt-in
+  boxes, so a Leman Russ showed 160 until the player ticked "Lascannon" (+5 per the MFM) by hand. Now
+  `resolveEntryWargearSurcharge` charges `points × defaultPaidWargearCount` — what the unit still carries after its
+  swaps — so replacing the lascannon with a heavy bolter drops the charge, a Ravager's 3 dark lances are 15, and the
+  Shield-Captain's shield is always counted. Those items get no control in `WeaponOptionsEditor`, just a line saying
+  what is charged; a `wargearSelections` tick saved earlier is ignored (no double count), and import no longer
+  stores one. 21 datasheets: the 16 Leman Russ (AM + Genestealer Cults copies), Shield-Captain, Ravager,
+  Achilles Ridgerunners, Repulsor Executioner. A weapon only a role group lists (`defaultWeaponGroups`) stays opt-in:
+  the Victrix Honour Guard's banner belongs to an optional "0-1 Chapter Ancient" model. `npm run roster-test` covers it.
+  **Known bug, not fixed:** an *add* rule written "can be equipped with one of the following: 2 multi-meltas ..." gets
+  no `choiceQty` (only the `replace` branch of `parseWeaponOptionRules` computes quantities), so the pick counts as ONE
+  weapon: the loadout shows ×1 and a per-weapon cost is charged once (Leman Russ sponsons +5 instead of +10). About 54
+  datasheets (Baneblade family, Predators, Valkyrie, Rogal Dorn, Leman Russ...). Fixing it changes points and loadouts
+  of lists already saved, so it needs a deliberate pass.
   **Weapon option ids (2026-12-11).** `RosterEntry.weaponOptionSelections` (also the QR payload's `w`) is keyed by
   `WeaponOptionRule.id` = `wo-<hash of the option line's text>` (markup, case and punctuation ignored; `-2`, `-3`
   for a repeated line), unique within a datasheet. So inserting, removing or reordering options never moves a pick;

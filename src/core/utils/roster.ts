@@ -340,8 +340,28 @@ export function wargearRuleCoverage(
   return { covered, count }
 }
 
+/** A paid weapon the unit already carries in its base loadout (`defaultWeaponNames`, which applies
+ * to every model) and that no weapon-option rule can grant: the Leman Russ' lascannon, the
+ * Shield-Captain's Praesidium Shield, the Ravager's dark lances. It is charged from what the
+ * unit still carries after its swaps (`defaultPaidWargearCount`), with no control of its own —
+ * the player shouldn't have to tick something the datasheet already equips. A weapon that only
+ * a role group lists (the Victrix Honour Guard's optional Chapter Ancient banner) stays opt-in. */
+export function isDefaultPaidWargear(wc: WargearCost, datasheet: Datasheet): boolean {
+  const key = wargearWeaponKey(wc.name)
+  if (!datasheet.defaultWeaponNames.some(w => wargearWeaponKey(w.name) === key)) return false
+  return !wargearRuleCoverage(wc, datasheet, { weaponOptionSelections: {} } as RosterEntry).covered
+}
+
+/** How many of a default-paid weapon `entry` still carries once its weapon-option picks have
+ * replaced some of them (0 once every one has been swapped for something else). */
+export function defaultPaidWargearCount(wc: WargearCost, datasheet: Datasheet, entry: RosterEntry): number {
+  const name = wc.name.replace(/^per\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '')
+  return resolveWeaponQuantities(datasheet, entry).get(weaponKeyResolver(datasheet)(name)) ?? 0
+}
+
 /** Points surcharge from `entry`'s paid wargear, resolved fresh against the current
- * `wargearCosts` rather than a stored total. An item a weapon-option rule can grant is counted
+ * `wargearCosts` rather than a stored total. An item the unit carries by default is counted from
+ * its loadout (see `isDefaultPaidWargear`); one a weapon-option rule can grant is counted
  * from that rule's pick (see `wargearRuleCoverage`); any other item comes from the entry's
  * `wargearSelections`. A count above the item's `max` (or above `entry.modelCount`, for an
  * unbounded item) is clamped rather than trusted verbatim, in case a `max` was added/lowered
@@ -352,6 +372,10 @@ export function resolveEntryWargearSurcharge(
   wargearCosts: WargearCost[],
 ): number {
   return wargearCosts.reduce((sum, wc) => {
+    if (isDefaultPaidWargear(wc, datasheet)) {
+      const carried = defaultPaidWargearCount(wc, datasheet, entry)
+      return sum + wc.points * (wc.max !== undefined ? Math.min(carried, wc.max) : carried)
+    }
     const { covered, count: ruleCount } = wargearRuleCoverage(wc, datasheet, entry)
     const count = covered ? ruleCount : entry.wargearSelections?.[wc.name] ?? 0
     const effectiveMax = wc.max !== undefined ? Math.min(wc.max, entry.modelCount) : entry.modelCount

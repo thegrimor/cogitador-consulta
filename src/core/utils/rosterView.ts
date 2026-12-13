@@ -1,7 +1,7 @@
 // How the roster screen arranges and shows a list. Pure functions, tested by `npm run roster-test`.
 import type { Datasheet, RosterEntry, WargearCost } from '@/types'
 import {
-  attachmentKind, resolveSquadWeaponSplit, resolveWeaponQuantities, wargearRuleCoverage, weaponKeyResolver,
+  attachmentKind, isDefaultPaidWargear, resolveSquadWeaponSplit, resolveWeaponQuantities, wargearRuleCoverage, weaponKeyResolver,
   type SquadWeaponSplit,
 } from '@/core/utils/roster'
 
@@ -70,7 +70,8 @@ export function resolveCarriedLoadout(
   const paid: { name: string; qty: number }[] = []
   for (const wc of wargearCosts) {
     const qty = entry.wargearSelections?.[wc.name] ?? 0
-    if (qty <= 0 || wargearRuleCoverage(wc, datasheet, entry).covered) continue
+    // A default-paid weapon is already in `quantities`; a stale tick must not add it twice.
+    if (qty <= 0 || wargearRuleCoverage(wc, datasheet, entry).covered || isDefaultPaidWargear(wc, datasheet)) continue
     const name = wc.name.replace(/^per\s+/i, '')
     const weaponName = key(name.replace(/\s*\([^)]*\)\s*$/, ''))
     if (profiles.has(weaponName)) quantities.set(weaponName, (quantities.get(weaponName) ?? 0) + qty)

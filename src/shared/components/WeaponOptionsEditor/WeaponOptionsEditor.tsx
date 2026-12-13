@@ -8,6 +8,8 @@ import {
   ruleSelectionCap,
   ruleSelectionTotal,
   wargearRuleCoverage,
+  isDefaultPaidWargear,
+  defaultPaidWargearCount,
   squadBossRole,
   resolveSquadWeaponSplit,
   weaponKeyResolver,
@@ -211,9 +213,16 @@ export function WeaponOptionsEditor({ datasheet, entry, wargearCosts, onChangeSe
   const wargearSelections = entry.wargearSelections ?? {}
   // A paid weapon that a swap/add rule grants is priced by that rule's pick (see
   // `wargearRuleCoverage`), so it gets no control of its own — only the rest do.
-  const standaloneWargear = wargearCosts.filter(wc => !wargearRuleCoverage(wc, datasheet, entry).covered)
+  // A paid weapon the unit carries by default is charged from its loadout (see
+  // `isDefaultPaidWargear`): no control either, just a line saying what it costs right now.
+  const defaultPaid = wargearCosts
+    .filter(wc => isDefaultPaidWargear(wc, datasheet))
+    .map(wc => ({ wc, carried: defaultPaidWargearCount(wc, datasheet, entry) }))
+  const standaloneWargear = wargearCosts.filter(
+    wc => !wargearRuleCoverage(wc, datasheet, entry).covered && !isDefaultPaidWargear(wc, datasheet),
+  )
 
-  if (parsedRules.length === 0 && unparsedRules.length === 0 && standaloneWargear.length === 0) return null
+  if (parsedRules.length === 0 && unparsedRules.length === 0 && standaloneWargear.length === 0 && defaultPaid.length === 0) return null
 
   // A unit with a boss model ("jefe") lists its options per group: the boss's own, the other
   // models', and what applies to the squad as a whole (rules naming no role, standalone wargear).
@@ -266,7 +275,7 @@ export function WeaponOptionsEditor({ datasheet, entry, wargearCosts, onChangeSe
 
   return (
     <div className="space-y-2">
-      {(parsedRules.length > 0 || standaloneWargear.length > 0) && (
+      {(parsedRules.length > 0 || standaloneWargear.length > 0 || defaultPaid.length > 0) && (
         <div>
           <p className="text-[10px] font-mono uppercase tracking-widest text-parchment-dim mb-1">
             Opciones de Equipo
@@ -287,6 +296,16 @@ export function WeaponOptionsEditor({ datasheet, entry, wargearCosts, onChangeSe
               {parsedRules.map(renderRule)}
             </div>
           )}
+          {defaultPaid.map(({ wc, carried }) => {
+            const label = wc.name.replace(/^per /i, '')
+            const total = wc.points * (wc.max !== undefined ? Math.min(carried, wc.max) : carried)
+            return (
+              <p key={wc.name} className="mt-1.5 text-[10px] font-mono text-parchment-dim leading-relaxed">
+                {label}: {carried > 0 ? `+${total} pts incluidos (${carried} \u00d7 ${wc.points})` : 'sustituido, sin coste'}
+                {' '}· equipo por defecto
+              </p>
+            )
+          })}
         </div>
       )}
       {unparsedRules.length > 0 && (

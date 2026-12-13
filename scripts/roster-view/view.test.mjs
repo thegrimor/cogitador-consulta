@@ -1,11 +1,14 @@
 // Tests for the roster screen's pure logic. Run with `npm run roster-test`.
 import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import { createServer } from 'vite'
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' })
 after(() => vite.close())
 const { buildRosterBlocks, resolveCarriedLoadout } = await vite.ssrLoadModule('/src/core/utils/rosterView.ts')
+const { resolveEntryWargearSurcharge, isDefaultPaidWargear } = await vite.ssrLoadModule('/src/core/utils/roster.ts')
+const { parseUnitSlots, parseWeaponOptionRules } = await vite.ssrLoadModule('/src/core/utils/weaponOptions.ts')
 const { rosterReducer, duplicateEntry, setBattleReady } = await vite.ssrLoadModule('/src/store/rosterSlice.ts')
 
 const item = (id, { to, role = 'Other', abilities = [], name = id } = {}) => ({
@@ -89,4 +92,52 @@ test('gear names drop the rules note glued to them', () => {
   const noted = { ...squad, weaponOptionRules: [{ id: 'r1', kind: 'add', scope: 'unit', fromWeapons: [], choices: [['vox-caster (that model’s lasgun cannot be replaced)']] }] }
   const entry = { id: 'e', datasheetId: 'd', modelCount: 5, weaponOptionSelections: { r1: [1] } }
   assert.deepEqual(resolveCarriedLoadout(noted, entry, []).extras, [{ name: 'vox-caster', qty: 1 }])
+})
+
+// Real datasheets, built the way useGameData.ts builds them.
+const realSheet = (faction, id) => {
+  const dsj = JSON.parse(fs.readFileSync(new URL(`../../public/data/factions/${faction}.json`, import.meta.url), 'utf8'))
+    .datasheets.find(d => d.id === id)
+  const unitSlots = parseUnitSlots(dsj.unitComposition)
+  return { ...dsj, defaultWeaponGroups: dsj.defaultWeaponGroups ?? [], unitSlots,
+    weaponOptionRules: parseWeaponOptionRules(dsj.options, unitSlots, dsj.weapons.map(w => w.name)) }
+}
+const surcharge = (ds, extra = {}) =>
+  resolveEntryWargearSurcharge({ id: 'e', datasheetId: ds.id, modelCount: ds.modelCountMin, ...extra }, ds, ds.wargearCosts)
+
+test('a paid default weapon is charged without ticking anything (Leman Russ lascannon)', () => {
+  const tank = realSheet('astra-militarum', 'leman-russ-battle-tank')
+  assert.equal(surcharge(tank), 5)
+  // a tick saved before this was automatic must not be charged twice
+  assert.equal(surcharge(tank, { wargearSelections: { 'per Lascannon': 1 } }), 5)
+})
+
+test('swapping the paid default weapon drops its charge; adding sponsons keeps the other charge', () => {
+  const tank = realSheet('astra-militarum', 'leman-russ-battle-tank')
+  const swap = tank.weaponOptionRules.find(r => r.kind === 'replace' && r.fromWeapons.includes('lascannon'))
+  const sponsons = tank.weaponOptionRules.find(r => r.choices.some(c => c.join(' ').includes('multi-melta')))
+  const heavyBolter = swap.choices.findIndex(c => c.includes('heavy bolter'))
+  const multiMelta = sponsons.choices.findIndex(c => c.join(' ').includes('multi-melta'))
+  const pick = (rule, i) => rule.choices.map((_, k) => (k === i ? 1 : 0))
+  assert.equal(surcharge(tank, { weaponOptionSelections: { [swap.id]: pick(swap, heavyBolter) } }), 0)
+  // The lascannon is still carried, so its 5 stays; the sponson pick adds its own cost on top.
+  assert.ok(surcharge(tank, { weaponOptionSelections: { [sponsons.id]: pick(sponsons, multiMelta) } }) > 5)
+})
+
+test('the carried loadout does not list a paid default weapon twice', () => {
+  const tank = realSheet('astra-militarum', 'leman-russ-battle-tank')
+  const entry = { id: 'e', datasheetId: tank.id, modelCount: 1, wargearSelections: { 'per Lascannon': 1 } }
+  assert.equal(resolveCarriedLoadout(tank, entry, tank.wargearCosts).quantities.get('lascannon'), 1)
+})
+
+test('a default weapon is charged for every copy it carries (Ravager dark lances)', () => {
+  assert.equal(surcharge(realSheet('drukhari', 'ravager')), 15)
+})
+
+test('a weapon only a role group lists stays opt-in (Victrix banner)', () => {
+  const victrix = realSheet('space-marines', 'victrix-honour-guard')
+  const banner = victrix.wargearCosts.find(w => /banner/i.test(w.name))
+  assert.equal(isDefaultPaidWargear(banner, victrix), false)
+  assert.equal(surcharge(victrix), 0)
+  assert.equal(surcharge(victrix, { wargearSelections: { [banner.name]: 1 } }), 15)
 })
