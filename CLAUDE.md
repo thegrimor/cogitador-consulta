@@ -1118,11 +1118,15 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   stores one. 21 datasheets: the 16 Leman Russ (AM + Genestealer Cults copies), Shield-Captain, Ravager,
   Achilles Ridgerunners, Repulsor Executioner. A weapon only a role group lists (`defaultWeaponGroups`) stays opt-in:
   the Victrix Honour Guard's banner belongs to an optional "0-1 Chapter Ancient" model. `npm run roster-test` covers it.
-  **Known bug, not fixed:** an *add* rule written "can be equipped with one of the following: 2 multi-meltas ..." gets
-  no `choiceQty` (only the `replace` branch of `parseWeaponOptionRules` computes quantities), so the pick counts as ONE
-  weapon: the loadout shows ×1 and a per-weapon cost is charged once (Leman Russ sponsons +5 instead of +10). About 54
-  datasheets (Baneblade family, Predators, Valkyrie, Rogal Dorn, Leman Russ...). Fixing it changes points and loadouts
-  of lists already saved, so it needs a deliberate pass.
+  **"Add" rules carry quantities too (2026-12-13).** An *add* rule written "can be equipped with one of the following: 2 multi-meltas ..."
+  used to get no `choiceQty` (only the `replace` branch computed it), so the pick counted as ONE weapon: loadout ×1 and a
+  per-weapon cost charged once (Leman Russ sponsons +5 instead of +10). `addQuantities` in `parseWeaponOptionRules` now sets
+  `choiceQty` on the add branches whenever some count is above 1 (33 rules: Leman Russ family incl. Genestealer Cults copies,
+  Baneblade family, Valkyrie, Rogal Dorn, Predators, Stormraven, Canoptek Spyders); choices and rule ids are unchanged, so saved
+  picks stay valid but **the loadout and points of lists already saved change**. `wargearRuleCoverage` also returns `perPickMax`, and
+  the surcharge cap is `modelCount × perPickMax` (it used to clamp to the model count, cutting 2 sponson weapons to 1 on a one-model
+  tank). Import is quantity-aware (`resolveImportedRoster` claims `choiceQty` copies per pick) and matches weapons through
+  `weaponKeyResolver`, so the plural option text ("multi-meltas") meets the singular imported line. `npm run roster-test` covers it.
   **Weapon option ids (2026-12-11).** `RosterEntry.weaponOptionSelections` (also the QR payload's `w`) is keyed by
   `WeaponOptionRule.id` = `wo-<hash of the option line's text>` (markup, case and punctuation ignored; `-2`, `-3`
   for a repeated line), unique within a datasheet. So inserting, removing or reordering options never moves a pick;

@@ -316,6 +316,12 @@ export function parseWeaponOptionRules(
   const splitBundle = (text: string): string[] => splitBundleWith(text, known)
   const bundleQuantities = (text: string): number[] => bundleQuantitiesWith(text, known)
   const inlineChoices = (text: string): string[][] => inlineAlternatives(text).map(splitBundle)
+  /** `choiceQty` for an *add* rule whose picks hand out several of a weapon ("2 multi-meltas" is
+   * two weapons per pick, not one). Left off when every quantity is 1, like the replace rules. */
+  const addQuantities = (list: { items: string[] } | null, inlineText: string): { choiceQty?: number[][] } => {
+    const quantities = list ? list.items.map(bundleQuantities) : inlineAlternatives(inlineText).map(bundleQuantities)
+    return quantities.flat().some(q => q > 1) ? { choiceQty: quantities } : {}
+  }
   const footnoteLimit = options.map(o => parseChoiceLimit(stripHtml(o.description ?? ''))).find(l => l !== null) ?? null
   const rules = options.map(opt => {
     const raw = opt.description ?? ''
@@ -327,9 +333,8 @@ export function parseWeaponOptionRules(
       new RegExp(`for every ${NUM_PATTERN} models? in (?:this|the) unit,\\s*${NUM_PATTERN} .+?\\bcan (?:each )?be equipped with\\b`, 'i'),
     )
     if (scaling) {
-      const choices = list
-        ? list.items.map(splitBundle)
-        : inlineChoices(firstSentence(head.split(/can (?:each )?be equipped with/i).pop() ?? ''))
+      const scalingTail = firstSentence(head.split(/can (?:each )?be equipped with/i).pop() ?? '')
+      const choices = list ? list.items.map(splitBundle) : inlineChoices(scalingTail)
       return makeRule({
         raw,
         scope: 'scaling',
@@ -338,6 +343,7 @@ export function parseWeaponOptionRules(
         kind: 'add',
         fromWeapons: [],
         choices,
+        ...addQuantities(list, scalingTail),
         exclusive: true,
         maxStack: 1,
         allowRepeatChoice: false,
@@ -438,6 +444,7 @@ export function parseWeaponOptionRules(
         kind: 'add',
         fromWeapons: [],
         choices: list.items.map(splitBundle),
+        ...addQuantities(list, ''),
         exclusive: false,
         maxStack: parseCount(nStr),
         allowRepeatChoice,
@@ -475,6 +482,7 @@ export function parseWeaponOptionRules(
         kind: 'add',
         fromWeapons: [],
         choices: list.items.map(splitBundle),
+        ...addQuantities(list, ''),
         exclusive: false,
         maxStack: list.items.length,
         allowRepeatChoice: false,
@@ -517,6 +525,7 @@ export function parseWeaponOptionRules(
         kind: 'add',
         fromWeapons: [],
         choices,
+        ...addQuantities(list, firstSentence(inlineWeapon ?? '')),
         exclusive: true,
         maxStack: 1,
         allowRepeatChoice: false,

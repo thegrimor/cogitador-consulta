@@ -322,10 +322,12 @@ export function wargearRuleCoverage(
   wc: WargearCost,
   datasheet: Datasheet,
   entry: RosterEntry,
-): { covered: boolean; count: number } {
+): { covered: boolean; count: number; perPickMax: number } {
   const key = wargearWeaponKey(wc.name)
   let covered = false
   let count = 0
+  // The most copies one pick can hand out ("2 multi-meltas" = 2): lets a caller bound `count`.
+  let perPickMax = 1
   for (const rule of datasheet.weaponOptionRules) {
     if (rule.scope === 'unparsed' || rule.choices.length === 0) continue
     const selection = getRuleSelection(entry, rule)
@@ -333,11 +335,13 @@ export function wargearRuleCoverage(
       choice.forEach((w, wi) => {
         if (wargearWeaponKey(w) !== key) return
         covered = true
-        count += selection[i] * (rule.choiceQty?.[i]?.[wi] ?? 1)
+        const qty = rule.choiceQty?.[i]?.[wi] ?? 1
+        count += selection[i] * qty
+        perPickMax = Math.max(perPickMax, qty)
       })
     })
   }
-  return { covered, count }
+  return { covered, count, perPickMax }
 }
 
 /** A paid weapon the unit already carries in its base loadout (`defaultWeaponNames`, which applies
@@ -376,9 +380,11 @@ export function resolveEntryWargearSurcharge(
       const carried = defaultPaidWargearCount(wc, datasheet, entry)
       return sum + wc.points * (wc.max !== undefined ? Math.min(carried, wc.max) : carried)
     }
-    const { covered, count: ruleCount } = wargearRuleCoverage(wc, datasheet, entry)
+    const { covered, count: ruleCount, perPickMax } = wargearRuleCoverage(wc, datasheet, entry)
     const count = covered ? ruleCount : entry.wargearSelections?.[wc.name] ?? 0
-    const effectiveMax = wc.max !== undefined ? Math.min(wc.max, entry.modelCount) : entry.modelCount
+    // A rule-granted pick can hand out several copies per model (two sponson multi-meltas).
+    const modelCap = entry.modelCount * (covered ? perPickMax : 1)
+    const effectiveMax = wc.max !== undefined ? Math.min(wc.max, modelCap) : modelCap
     return sum + wc.points * Math.min(count, effectiveMax)
   }, 0)
 }

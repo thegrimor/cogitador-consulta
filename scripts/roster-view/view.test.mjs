@@ -7,7 +7,8 @@ import { createServer } from 'vite'
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' })
 after(() => vite.close())
 const { buildRosterBlocks, resolveCarriedLoadout } = await vite.ssrLoadModule('/src/core/utils/rosterView.ts')
-const { resolveEntryWargearSurcharge, isDefaultPaidWargear } = await vite.ssrLoadModule('/src/core/utils/roster.ts')
+const { resolveEntryWargearSurcharge, isDefaultPaidWargear, resolveWeaponQuantities } = await vite.ssrLoadModule('/src/core/utils/roster.ts')
+const { exportRosterToText, parseRosterText, resolveImportedRoster } = await vite.ssrLoadModule('/src/core/utils/rosterExport.ts')
 const { parseUnitSlots, parseWeaponOptionRules } = await vite.ssrLoadModule('/src/core/utils/weaponOptions.ts')
 const { rosterReducer, duplicateEntry, setBattleReady } = await vite.ssrLoadModule('/src/store/rosterSlice.ts')
 
@@ -112,7 +113,7 @@ test('a paid default weapon is charged without ticking anything (Leman Russ lasc
   assert.equal(surcharge(tank, { wargearSelections: { 'per Lascannon': 1 } }), 5)
 })
 
-test('swapping the paid default weapon drops its charge; adding sponsons keeps the other charge', () => {
+test('swapping the paid default weapon drops its charge; a sponson pick is two weapons', () => {
   const tank = realSheet('astra-militarum', 'leman-russ-battle-tank')
   const swap = tank.weaponOptionRules.find(r => r.kind === 'replace' && r.fromWeapons.includes('lascannon'))
   const sponsons = tank.weaponOptionRules.find(r => r.choices.some(c => c.join(' ').includes('multi-melta')))
@@ -120,8 +121,8 @@ test('swapping the paid default weapon drops its charge; adding sponsons keeps t
   const multiMelta = sponsons.choices.findIndex(c => c.join(' ').includes('multi-melta'))
   const pick = (rule, i) => rule.choices.map((_, k) => (k === i ? 1 : 0))
   assert.equal(surcharge(tank, { weaponOptionSelections: { [swap.id]: pick(swap, heavyBolter) } }), 0)
-  // The lascannon is still carried, so its 5 stays; the sponson pick adds its own cost on top.
-  assert.ok(surcharge(tank, { weaponOptionSelections: { [sponsons.id]: pick(sponsons, multiMelta) } }) > 5)
+  // The lascannon is still carried (5) and the sponson pick is two multi-meltas (2 × 5).
+  assert.equal(surcharge(tank, { weaponOptionSelections: { [sponsons.id]: pick(sponsons, multiMelta) } }), 5 + 10)
 })
 
 test('the carried loadout does not list a paid default weapon twice', () => {
@@ -140,4 +141,30 @@ test('a weapon only a role group lists stays opt-in (Victrix banner)', () => {
   assert.equal(isDefaultPaidWargear(banner, victrix), false)
   assert.equal(surcharge(victrix), 0)
   assert.equal(surcharge(victrix, { wargearSelections: { [banner.name]: 1 } }), 15)
+})
+
+const pickOne = (rule, name) => rule.choices.map(c => (c.join(' ').includes(name) ? 1 : 0))
+
+test('"2 multi-meltas" is two weapons on the loadout, and "2 meltaguns" on a Rogal Dorn', () => {
+  const tank = realSheet('astra-militarum', 'leman-russ-battle-tank')
+  const sponsons = tank.weaponOptionRules.find(r => r.choices.some(c => c.join(' ').includes('multi-melta')))
+  const qty = resolveWeaponQuantities(tank, { id: 'e', datasheetId: tank.id, modelCount: 1, weaponOptionSelections: { [sponsons.id]: pickOne(sponsons, 'multi-melta') } })
+  assert.equal(qty.get('multi-melta'), 2)
+  const dorn = realSheet('astra-militarum', 'rogal-dorn-commander')
+  const melta = dorn.weaponOptionRules.find(r => r.choices.some(c => c.join(' ').includes('meltagun')))
+  const dornQty = resolveWeaponQuantities(dorn, { id: 'e', datasheetId: dorn.id, modelCount: 1, weaponOptionSelections: { [melta.id]: pickOne(melta, 'meltagun') } })
+  assert.equal(dornQty.get('meltagun'), 2)
+})
+
+test('an exported list with sponsons imports back with the same pick', () => {
+  const tank = realSheet('astra-militarum', 'leman-russ-battle-tank')
+  const sponsons = tank.weaponOptionRules.find(r => r.choices.some(c => c.join(' ').includes('multi-melta')))
+  const entry = { id: 'e1', datasheetId: tank.id, modelCount: 1, weaponOptionSelections: { [sponsons.id]: pickOne(sponsons, 'multi-melta') } }
+  const faction = { id: tank.factionId, name: 'Astra Militarum' }
+  const roster = { id: 'r', name: 'T', factionId: faction.id, detachmentIds: [], entries: [entry], pointsLimit: 1000, createdAt: '', updatedAt: '' }
+  const costs = { [tank.id]: tank.pointsCosts.map(c => ({ datasheetId: tank.id, ...c })) }
+  const wargear = { [tank.id]: tank.wargearCosts }
+  const text = exportRosterToText(roster, [tank], [faction], [], [], costs, wargear)
+  const { roster: back } = resolveImportedRoster(parseRosterText(text), [tank], [faction], [], wargear, [], {}, costs)
+  assert.deepEqual(back.entries[0].weaponOptionSelections, { [sponsons.id]: pickOne(sponsons, 'multi-melta') })
 })

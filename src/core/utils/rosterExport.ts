@@ -1,7 +1,7 @@
 import type { RosterList, RosterEntry, Datasheet, Faction, Detachment, Enhancement, WargearCost, PointsCost } from '@/types'
 import {
   weaponBaseName, resolveModelCount, resolveCostsForUnitIndex, resolveCostsForFactionContext, sortCostVariants,
-  sumDetachmentPoints, ruleSelectionCap, unitIndexInRoster, resolveEntryTotalPoints, resolveRosterTotalPoints,
+  sumDetachmentPoints, ruleSelectionCap, unitIndexInRoster, resolveEntryTotalPoints, resolveRosterTotalPoints, weaponKeyResolver,
   attachmentKind, isAttachmentSlotTaken, isDefaultPaidWargear, resolveWeaponQuantities, resolveWarlord, wargearRuleCoverage,
 } from '@/core/utils/roster'
 import { resolveRoleCounts } from '@/core/utils/weaponOptions'
@@ -707,11 +707,14 @@ export function resolveImportedRoster(
       // replacing both its meltagun and its thermal cannon each pull in a Questoris heavy
       // stubber, so "2x Questoris heavy stubber" must be splittable across both rules).
       const remainingByBase = new Map<string, number>()
+      // Option text pluralises a weapon it hands out several of ("2 multi-meltas") while the
+      // profile and the imported line are singular; the resolver maps both to the profile's name.
+      const canonicalWeapon = weaponKeyResolver(datasheet)
       for (const w of effectiveWeapons) {
         // Same "per " stripping as the wargear pass above — a weapon-option choice never
         // carries that prefix (it's a data-side artifact of the cost row, not the weapon's
         // real name), so an unstripped parsed name would never match its own choice text.
-        const base = weaponBaseName(w.name.replace(/^per\s+/i, ''))
+        const base = canonicalWeapon(w.name.replace(/^per\s+/i, ''))
         remainingByBase.set(base, (remainingByBase.get(base) ?? 0) + w.count)
       }
 
@@ -735,13 +738,18 @@ export function resolveImportedRoster(
         let anyMatch = false
 
         for (let ci = 0; ci < rule.choices.length && remaining > 0; ci++) {
-          const bundleBases = rule.choices[ci].map(weaponBaseName)
-          const availableForBundle = Math.min(...bundleBases.map(b => remainingByBase.get(b) ?? 0))
+          const bundleBases = rule.choices[ci].map(canonicalWeapon)
+          // A pick can hand out several of a weapon ("2 multi-meltas"), so the imported copies
+          // are worth `copies / quantity` picks and each pick uses up that many of them.
+          const perPick = (wi: number) => rule.choiceQty?.[ci]?.[wi] ?? 1
+          const availableForBundle = Math.min(
+            ...bundleBases.map((b, wi) => Math.floor((remainingByBase.get(b) ?? 0) / perPick(wi))),
+          )
           const claim = Math.min(availableForBundle, remaining)
           if (claim > 0) {
             selection[ci] = claim
             remaining -= claim
-            bundleBases.forEach(b => remainingByBase.set(b, (remainingByBase.get(b) ?? 0) - claim))
+            bundleBases.forEach((b, wi) => remainingByBase.set(b, (remainingByBase.get(b) ?? 0) - claim * perPick(wi)))
             anyMatch = true
           }
         }
