@@ -1610,6 +1610,37 @@
           }
         },
         {
+          "line": 13,
+          "name": "Plasma cannon – standard",
+          "description": "blast",
+          "range": "36",
+          "type": "Ranged",
+          "A": "D3",
+          "bsWs": "4",
+          "S": 7,
+          "AP": -2,
+          "D": "1",
+          "rules": {
+            "isBlast": true
+          }
+        },
+        {
+          "line": 13,
+          "name": "Plasma cannon – supercharge",
+          "description": "blast, hazardous",
+          "range": "36",
+          "type": "Ranged",
+          "A": "D3",
+          "bsWs": "4",
+          "S": 8,
+          "AP": -3,
+          "D": "2",
+          "rules": {
+            "isBlast": true,
+            "isHazardous": true
+          }
+        },
+        {
           "line": 14,
           "name": "Storm bolter",
           "description": "rapid fire 2",
@@ -12570,7 +12601,7 @@
           "range": "12",
           "type": "Ranged",
           "A": "1",
-          "bsWs": "4",
+          "bsWs": "3",
           "S": 4,
           "AP": 0,
           "D": "1",
@@ -12771,6 +12802,19 @@
           "bsWs": "4",
           "S": 3,
           "AP": 0,
+          "D": "1",
+          "rules": {}
+        },
+        {
+          "line": 15,
+          "name": "Power weapon",
+          "description": "",
+          "range": "Melee",
+          "type": "Melee",
+          "A": "3",
+          "bsWs": "4",
+          "S": 4,
+          "AP": -2,
           "D": "1",
           "rules": {}
         },
