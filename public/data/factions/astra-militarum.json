@@ -12806,6 +12806,19 @@
           "rules": {}
         },
         {
+          "line": 15,
+          "name": "Power weapon",
+          "description": "",
+          "range": "Melee",
+          "type": "Melee",
+          "A": "3",
+          "bsWs": "4",
+          "S": 4,
+          "AP": -2,
+          "D": "1",
+          "rules": {}
+        },
+        {
           "line": 14,
           "name": "Close combat weapon",
           "description": "",

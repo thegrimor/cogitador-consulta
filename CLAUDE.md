@@ -1011,8 +1011,15 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   attachment; removing a unit asks first (setting `confirmRemoveUnit`).
 - `resolveCarriedLoadout` (`core/utils/rosterView.ts`) is what the screen shows as carried: it adds
   paid weapons no option rule grants, which `resolveWeaponQuantities` leaves out.
-- The Kasrkin Sergeant's `power weapon` option has no profile **on purpose**: the official
-  Astra Militarum Faction Pack errata deletes that profile. Don't "restore" it.
+- The Kasrkin Sergeant's `power weapon` option **has a profile** (A3, 4+, S4, AP-2, D1; added 2026-12-13 per
+  Wahapedia 11th ed, at the user's instruction). An earlier note here said the Faction Pack errata deletes it and
+  that it must stay missing; that was never checked against the errata PDF and Wahapedia still lists it, so don't
+  remove it on the strength of that old claim.
+- **A weapon-option choice with no matching profile does nothing when picked** (Rogal Dorn / Leman Russ Commander's
+  meltagun and plasma cannon, Chaos Lord's chainsword were all missing this way, 2026-12-13). The app matches names
+  trimmed, lowercased and without a "– standard" suffix (`weaponBaseName`), tolerating a plural; a trailing space in
+  a profile name is harmless. When one is missing, copy the profile from a sibling datasheet and check it against
+  Wahapedia (`wahapedia.ru/wh40k11ed/factions/<faction>/<Datasheet-Name>`, plain HTML, readable with `curl`).
 - `RosterListPage` / `RosterNewPage` / `RosterEditPage` — list, create, and edit rosters.
   **`RosterCard` actions are a "⋯" menu (2026-12-11):** one 44px kebab button per card opens a `role="menu"` with
   Exportar (QR) / Duplicar / Eliminar (closes on outside tap, Escape, or choosing an item). The menu is a sibling of the
