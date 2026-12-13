@@ -1610,6 +1610,37 @@
           }
         },
         {
+          "line": 13,
+          "name": "Plasma cannon – standard",
+          "description": "blast",
+          "range": "36",
+          "type": "Ranged",
+          "A": "D3",
+          "bsWs": "4",
+          "S": 7,
+          "AP": -2,
+          "D": "1",
+          "rules": {
+            "isBlast": true
+          }
+        },
+        {
+          "line": 13,
+          "name": "Plasma cannon – supercharge",
+          "description": "blast, hazardous",
+          "range": "36",
+          "type": "Ranged",
+          "A": "D3",
+          "bsWs": "4",
+          "S": 8,
+          "AP": -3,
+          "D": "2",
+          "rules": {
+            "isBlast": true,
+            "isHazardous": true
+          }
+        },
+        {
           "line": 14,
           "name": "Storm bolter",
           "description": "rapid fire 2",
