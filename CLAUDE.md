@@ -233,6 +233,16 @@ those changes loadouts and weapon-option rules, so saved lists' picks need check
   Squad is a Support unit for Outriders or Black Knights). The Deathwing
   plasma cannon is 0 pts, which is what the data already had. Re-check all of this against the MFM
   once it publishes.
+- **Lion El'Jonson re-stated from Wahapedia 11th ed (2026-12-17):** InSv 4+ (was 3) with the once-per-battle 3+ in
+  The Emperor's Shield (text only, not modelled), Martial Exemplar / No Hiding From the Watchers apply to ADEPTUS ASTARTES
+  (not just DARK ANGELS), Master Strategist text corrected, the invented "The Watchers" ability removed, and the army
+  rules Combat Doctrines / Transhuman Strategist added. **`public/data/pdf/dark-angels.pdf` was deliberately not used:**
+  it is Faction Pack v1.1 of 22 July 2026, superseded: the Warhammer Community page now lists v1.3 of 30 September
+  2026 (Dark Angels, Space Wolves, Blood Angels), and the Dark Angels one holds only Legends datasheets, nothing for
+  Lion. Where the old v1.1 differs from Wahapedia (Fealty - Sweep 16 attacks vs 12, All Secrets Revealed at the end of
+  the opponent's turn vs in your Command phase, no 3+ InSv) the data keeps Wahapedia's. **`fp-fetch` currently fails
+  ("no faction packs found")**: the page's PDF links now have empty `innerText`, which `fetch.mjs` filters on; the
+  chapter packs are also not in `fp-current.json` for the same reason.
 - **`space-marines.json` points batch sourced from a community "Art of War" review table, not
   the MFM (2026-09-28).** Per explicit user instruction, two screenshots of a fan/community
   points-review table for a still-unpublished "Codex Space Marines V11" were applied directly to

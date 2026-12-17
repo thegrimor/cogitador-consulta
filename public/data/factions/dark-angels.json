@@ -5205,7 +5205,7 @@
           "M": "8\"",
           "T": 10,
           "Sv": "2+",
-          "invSv": "3",
+          "invSv": "4",
           "W": 16,
           "Ld": "5+",
           "OC": 4,
@@ -5289,15 +5289,27 @@
           "type": "Core"
         },
         {
+          "id": "combat-doctrines",
+          "name": "Combat Doctrines",
+          "description": "At the start of your Command phase, you can select one combat doctrine listed below. If you do, that combat doctrine is active for friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> units with this ability until the start of your next Command phase.<br><br><b>ASSAULT DOCTRINE</b><br>When this unit is selected to make an advance move, that advance move does not prevent this unit from being eligible to declare a charge.<br><br><b>DEVASTATOR DOCTRINE</b><br>This unit's ranged attacks have [ASSAULT].<br><br><b>TACTICAL DOCTRINE</b><br>When this unit is selected to make a fall-back move, that fall-back move does not prevent this unit from being eligible to shoot and eligible to declare a charge.<br><br>Unless otherwise stated:<ul><li>You can only select each combat doctrine once per battle.</li><li>Only one combat doctrine can be active for each unit. If a rule makes a combat doctrine active for a unit, any combat doctrine previously active for that unit is no longer active for that unit.</li></ul>",
+          "type": "Faction"
+        },
+        {
+          "id": "transhuman-strategist",
+          "name": "Transhuman Strategist",
+          "description": "At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP.",
+          "type": "Faction"
+        },
+        {
           "id": "primarch-of-the-first-legion",
           "name": "Primarch of the First Legion",
-          "description": "At the start of your Command phase, select two Primarch of the First Legion abilities. Until the start of your next Command phase, this model has those abilities.",
+          "description": "At the start of your Command phase, you can select up to two of the abilities in the Primarch of the First Legion section. Until the start of your next Command phase, this model has those abilities.",
           "type": "Datasheet"
         },
         {
           "id": "the-emperors-shield",
           "name": "The Emperor’s Shield",
-          "description": "Each time an attack targets this model, if the Strength characteristic of that attack is greater than the Toughness characteristic of this model, subtract 1 from the Wound roll.",
+          "description": "Each time an attack targets this model, if the Strength characteristic of that attack is greater than the Toughness characteristic of this model, subtract 1 from the Wound roll.<br><br>(Once per battle, per army) When attacks are allocated to this model, you can use this ability. If you do, this model has a 3+ invulnerable save.",
           "type": "Datasheet"
         },
         {
@@ -5308,8 +5320,8 @@
         },
         {
           "id": "supreme-commander",
-          "name": "SUPREME COMMANDER",
-          "description": "If this model is in your army, it must be your Warlord.",
+          "name": "Supreme Commander",
+          "description": "If this model is in your army, it must be your <span class=\"kwb\">WARLORD</span>.",
           "type": "Datasheet"
         },
         {
@@ -5321,7 +5333,7 @@
         {
           "id": "martial-exemplar-aura",
           "name": "Martial Exemplar (Aura)",
-          "description": "While a friendly <span class=\"kwb\">DARK ANGELS</span> unit is within 6\" of this model, each time a model in that unit makes a melee attack, re-roll a Hit roll of 1 and re-roll a Wound roll of 1.",
+          "description": "While a friendly <span class=\"kwb\">ADEPTUS ASTARTES</span> unit is within 6\" of this model, each time a model in that unit makes a melee attack, re-roll a Hit roll of 1 and re-roll a Wound roll of 1.",
           "type": "Datasheet",
           "effect": {
             "effects": {
@@ -5335,18 +5347,14 @@
         {
           "id": "no-hiding-from-the-watchers-aura",
           "name": "No Hiding From the Watchers (Aura)",
-          "description": "While a friendly <span class=\"kwb\">DARK ANGELS</span> unit is within 6\" of this model, models in that unit have the Feel No Pain 5+ ability against mortal wounds and Psychic Attacks.",
+          "description": "While a friendly <span class=\"kwb\">ADEPTUS ASTARTES</span> unit is within 6\" of this model, models in that unit have the Feel No Pain 5+ ability against mortal wounds and Psychic Attacks.",
           "type": "Datasheet"
         },
         {
           "id": "master-strategist",
           "name": "Master Strategist",
-          "description": "At the start of your Command phase, this model gains the benefit of the Combat Doctrine of your choice, in addition to any other Doctrine active for it."
-        },
-        {
-          "id": "the-watchers",
-          "name": "The Watchers",
-          "description": "This model has the Feel No Pain 4+ ability against Psychic Attacks and mortal wounds."
+          "description": "In your Command phase, you can use this ability. If you do, select one combat doctrine to be active for this unit until the start of your next Command phase, in addition to any other combat doctrine.",
+          "type": "Datasheet"
         }
       ],
       "keywords": [
