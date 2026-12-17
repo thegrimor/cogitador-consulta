@@ -1621,10 +1621,10 @@
           "type": "Faction"
         },
         {
-          "id": "will-of-the-hive-mind",
-          "name": "Will of the Hive Mind",
-          "description": "Once per battle round, one model from your army with this ability can use it when a friendly <span class=\"kwb\">TYRANIDS</span> unit within 12\" of that model is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "onslaught-aura-psychic",
@@ -7478,10 +7478,10 @@
           "type": "Faction"
         },
         {
-          "id": "will-of-the-hive-mind",
-          "name": "Will of the Hive Mind",
-          "description": "Once per battle round, one model from your army with this ability can use it when a friendly <span class=\"kwb\">TYRANIDS</span> unit within 12\" of that model is targeted with a Stratagem. If it does, reduce the CP cost of that usage of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "paroxysm-psychic",

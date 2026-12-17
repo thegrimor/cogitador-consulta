@@ -4527,10 +4527,10 @@
           "type": "Core"
         },
         {
-          "id": "battlefield-analysis",
-          "name": "Battlefield Analysis",
-          "description": "Once per battle round, one model from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "cult-infiltration",
