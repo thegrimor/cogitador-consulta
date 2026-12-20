@@ -4,7 +4,7 @@ import type { Ability, Datasheet, RosterEntry, PointsCost, Enhancement, Detachme
 import {
   resolveModelCount, resolveEntryPoints, resolveEntryWargearSurcharge, attachmentKind, isCharacterDatasheet,
 } from '@/core/utils/roster'
-import { resolveCarriedLoadout } from '@/core/utils/rosterView'
+import { hasGroupedLoadout, resolveCarriedLoadout } from '@/core/utils/rosterView'
 import { datasheetPath, mathhammerAttackerPath } from '@/core/constants/routes'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { CostVariantPicker } from '@/shared/components/CostVariantPicker'
@@ -345,12 +345,15 @@ export function RosterEntryRow({
 
           <CoreAbilityBadges abilities={datasheet.abilities} />
 
-          <WeaponSelector
-            weapons={datasheet.weapons}
-            quantities={loadout.quantities}
-            split={loadout.split}
-            carriedOnly={battle}
-          />
+          {/* Edit view draws the weapons of a unit with option rules itself (grouped by rule, with their stats). */}
+          {(battle || !hasGroupedLoadout(datasheet)) && (
+            <WeaponSelector
+              weapons={datasheet.weapons}
+              quantities={loadout.quantities}
+              split={loadout.split}
+              carriedOnly={battle}
+            />
+          )}
 
           {battle && loadout.extras.length > 0 && (
             <p className="text-[11px] font-mono text-parchment-dim">

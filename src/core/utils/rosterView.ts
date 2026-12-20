@@ -88,3 +88,9 @@ export function resolveCarriedLoadout(
   }
   return { quantities, extras: [...extras, ...paid], split }
 }
+
+/** True when the edit view draws this datasheet's weapons inside its option groups (with their stats), so the
+ * plain weapon table above them would only repeat them. Battle view keeps the table. */
+export function hasGroupedLoadout(datasheet: Datasheet): boolean {
+  return datasheet.weaponOptionRules.some(r => r.scope !== 'unparsed' && r.choices.length > 0)
+}

@@ -1,5 +1,7 @@
 import type { Weapon } from '@/types'
 import { weaponBaseName, type SquadWeaponSplit } from '@/core/utils/roster'
+import { weaponBadges } from '@/core/utils/weaponBadges'
+import { Badge, WeaponStatBox } from './WeaponProfile'
 
 interface Props {
   weapons: Weapon[]
@@ -9,50 +11,6 @@ interface Props {
   split?: SquadWeaponSplit | null
   /** Battle view: list only the profiles the unit carries. */
   carriedOnly?: boolean
-}
-
-function Badge({ label }: { label: string }) {
-  return (
-    <span className="text-[7px] uppercase font-mono px-1 py-0.5 bg-crimson/20 border border-crimson/40 text-crimson-bright leading-none whitespace-nowrap">
-      {label}
-    </span>
-  )
-}
-
-function WeaponStatBox({ label, value, dim }: { label: string; value: string | number; dim?: boolean }) {
-  return (
-    <div className={`flex flex-col items-center border px-1.5 py-0.5 min-w-[32px] ${dim ? 'border-rim-bright/50 bg-surface-3/40' : 'border-rim-bright bg-surface-3'}`}>
-      <span className={`text-[8px] font-mono uppercase leading-none ${dim ? 'text-parchment-dim/70' : 'text-parchment-dim'}`}>{label}</span>
-      <span className={`text-[11px] font-display leading-tight mt-0.5 whitespace-nowrap ${dim ? 'text-parchment-dim' : 'text-parchment'}`}>{value}</span>
-    </div>
-  )
-}
-
-function weaponBadges(weapon: Weapon): string[] {
-  const badges: string[] = []
-  if (weapon.isTorrent)           badges.push('Torrent')
-  if (weapon.isBlast)             badges.push(weapon.blastValue ? `Blast ${weapon.blastValue}` : 'Blast')
-  if (weapon.isDevastatingWounds) badges.push('Dev. Wounds')
-  if (weapon.isLethalHits)        badges.push('Lethal Hits')
-  if (weapon.isHeavy)             badges.push('Heavy')
-  if (weapon.isTwinLinked)        badges.push('Twin-Linked')
-  if (weapon.isMelta)             badges.push(`Melta ${weapon.meltaValue}`)
-  if (weapon.sustainedHitsValue > 0) badges.push(`Sustained ${weapon.sustainedHitsValue}`)
-  weapon.antiEntries.forEach(e => badges.push(`Anti-${e.keyword} ${e.threshold}+`))
-  if (weapon.isAssault)           badges.push('Assault')
-  if (weapon.rapidFireValue)      badges.push(`Rapid Fire ${weapon.rapidFireValue}`)
-  if (weapon.isHazardous)         badges.push('Hazardous')
-  if (weapon.isPistol)            badges.push('Pistol')
-  if (weapon.isPsychic)           badges.push('Psychic')
-  if (weapon.isPrecision)         badges.push('Precision')
-  if (weapon.isOneShot)           badges.push('One Shot')
-  if (weapon.isIndirectFire)      badges.push('Indirect Fire')
-  if (weapon.isExtraAttacks)      badges.push('Extra Attacks')
-  if (weapon.isLance)             badges.push('Lance')
-  if (weapon.isConversion)        badges.push('Conversion')
-  if (weapon.isCloseQuarters)     badges.push('Close-Quarters')
-  if (weapon.cleaveValue > 0)     badges.push(`Cleave ${weapon.cleaveValue}`)
-  return badges
 }
 
 function WeaponRow({ weapon, qty, alt }: { weapon: Weapon; qty: number; alt: boolean }) {
