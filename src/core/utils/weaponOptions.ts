@@ -310,12 +310,19 @@ export function parseWeaponOptionRules(
   options: UnitOption[],
   slots: UnitSlot[],
   weaponNames: string[] = [],
+  /** The datasheet's own default loadout (`defaultWeaponNames`): lets "This model's excruciator cannons can
+   * be replaced with 2 magma cutters" take away both cannons the model carries, not just one. */
+  defaultWeapons: { name: string; count: number }[] = [],
 ): WeaponOptionRule[] {
   // Weapon profiles whose own name holds " and "/"," must not be split into two weapons.
   const known = weaponNames.map(n => n.toLowerCase().replace(/\s+[-–—]\s+\S.*$/, ''))
   const splitBundle = (text: string): string[] => splitBundleWith(text, known)
   const bundleQuantities = (text: string): number[] => bundleQuantitiesWith(text, known)
   const inlineChoices = (text: string): string[][] => inlineAlternatives(text).map(splitBundle)
+  // How many of `name` (a weapon profile name, plural tolerated) the datasheet's default loadout carries.
+  const weaponKey = (n: string): string => n.trim().toLowerCase().replace(/\s+[-–—]\s+\S.*$/, '').replace(/s$/, '')
+  const defaultCarried = (name: string | undefined): number =>
+    name === undefined ? 0 : defaultWeapons.filter(d => weaponKey(d.name) === weaponKey(name)).reduce((sum, d) => sum + d.count, 0)
   const footnoteLimit = options.map(o => parseChoiceLimit(stripHtml(o.description ?? ''))).find(l => l !== null) ?? null
   const rules = options.map(opt => {
     const raw = opt.description ?? ''
@@ -406,6 +413,16 @@ export function parseWeaponOptionRules(
       const fromWeapons = splitBundle(fromClean)
       const choices = list ? list.items.map(splitBundle) : inlineChoices(firstSentence(tail))
       const fromQty = bundleQuantities(fromClean)
+      // A lone model's weapon written in the plural with no number ("This model's excruciator cannons can be
+      // replaced…") means every one of them: take as many away as the loadout says it carries. "Each of this
+      // model's X" is per weapon, so it stays 1 each.
+      if (scope === 'role' && slots.length === 1 && /^\s*this model\b/i.test(head) && !/\beach\b/i.test(head)) {
+        splitList(fromClean, known).forEach((part, i) => {
+          if (/^\s*(?:up to )?\d+\s/i.test(part)) return
+          const carried = defaultCarried(fromWeapons[i])
+          if (carried > 1) fromQty[i] = carried
+        })
+      }
       const choiceQty = list ? list.items.map(bundleQuantities) : inlineAlternatives(firstSentence(tail)).map(bundleQuantities)
       const hasQty = [...fromQty, ...choiceQty.flat()].some(q => q > 1)
       return makeRule({

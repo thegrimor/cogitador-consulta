@@ -3879,8 +3879,8 @@
         },
         {
           "id": "destroyer-of-futures-once-per-phase-per-unit",
-          "name": "Destroyer of Futures (Once per phase, per unit)",
-          "description": "You can target this unit with the Counteroffensive Stratagem, regardless of any other uses of that Stratagem this phase. If you do, that use is -1 CP and does not prevent any uses of that Stratagem on other units this phase.",
+          "name": "Destroyer of Futures",
+          "description": "When you use the Fire Overwatch / Counteroffensive Stratagem, if you target this unit with that Stratagem, that use is -1 CP.",
           "type": "Datasheet"
         }
       ],

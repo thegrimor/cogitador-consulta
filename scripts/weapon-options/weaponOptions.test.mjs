@@ -11,7 +11,7 @@ const datasheets = fs.readdirSync(DIR).filter(f => f.endsWith('.json')).flatMap(
     .map(d => ({ ...d, key: `${f.replace('.json', '')}/${d.id}` })))
 
 const rulesOf = d =>
-  parseWeaponOptionRules(d.options, parseUnitSlots(d.unitComposition), d.weapons.map(w => w.name))
+  parseWeaponOptionRules(d.options, parseUnitSlots(d.unitComposition), d.weapons.map(w => w.name), d.defaultWeaponNames)
 
 const lower = choices => choices.map(bundle => bundle.map(n => n.toLowerCase()))
 
@@ -71,4 +71,33 @@ test('no choice in any faction is several weapons, or wording, read as one name'
     rule.scope === 'unparsed' ? [] : rule.choices.flat().filter(n => merged.test(n))
       .map(n => `${d.key} #${i}: ${n}`)))
   assert.deepEqual(bad, [])
+})
+
+// "This model's excruciator cannons can be replaced with 2 magma cutters": the Defiler carries two cannons,
+// so the swap takes both away (it used to take one, leaving a stray cannon next to the two cutters).
+const DEFILERS = [
+  'chaos-space-marines/defiler',
+  'death-guard/defiler-death-guard',
+  'emperors-children/defiler-emperors-children',
+  'thousand-sons/defiler-thousand-sons',
+  'world-eaters/defiler-world-eaters',
+]
+
+for (const key of DEFILERS) {
+  test(`${key}: the excruciator cannons swap removes both cannons`, () => {
+    const rule = rulesOf(datasheets.find(d => d.key === key)).find(r => /excruciator cannons/i.test(r.raw))
+    assert.deepEqual(rule.fromWeapons.map(n => n.toLowerCase()), ['excruciator cannons'])
+    assert.deepEqual(rule.fromQty, [2])
+    assert.deepEqual(rule.choiceQty, [[2]])
+  })
+
+  test(`${key}: a single-weapon swap still removes one weapon`, () => {
+    const rule = rulesOf(datasheets.find(d => d.key === key)).find(r => /Hades battle cannon can be replaced/i.test(r.raw))
+    assert.equal(rule.fromQty, undefined)
+  })
+}
+
+test('"Each of this model\'s shuriken catapults" stays one catapult per swap', () => {
+  const rule = rulesOf(datasheets.find(d => d.key === 'aeldari/wraithlord')).find(r => /shuriken catapults/i.test(r.raw))
+  assert.equal(rule.fromQty, undefined)
 })
