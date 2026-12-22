@@ -319,6 +319,17 @@ export function parseWeaponOptionRules(
   const splitBundle = (text: string): string[] => splitBundleWith(text, known)
   const bundleQuantities = (text: string): number[] => bundleQuantitiesWith(text, known)
   const inlineChoices = (text: string): string[][] => inlineAlternatives(text).map(splitBundle)
+  // "its A or B replaced with…": the model carries one of them, the pick takes one away. Only the plain case
+  // (every side of the "or" is a single weapon) is read; "A, B or C" / "A or B and C" stay as they were.
+  const parseFrom = (fromClean: string) => {
+    const orSides = dropAsides(fromClean).split(/\s+or\s+/i)
+    const anyOf = orSides.length > 1 && orSides.every(side => splitList(side, known).length === 1)
+    return {
+      anyOf,
+      fromWeapons: anyOf ? orSides.flatMap(splitBundle) : splitBundle(fromClean),
+      fromQty: anyOf ? orSides.flatMap(bundleQuantities) : bundleQuantities(fromClean),
+    }
+  }
   // How many of `name` (a weapon profile name, plural tolerated) the datasheet's default loadout carries.
   const weaponKey = (n: string): string => n.trim().toLowerCase().replace(/\s+[-–—]\s+\S.*$/, '').replace(/s$/, '')
   const defaultCarried = (name: string | undefined): number =>
@@ -359,7 +370,7 @@ export function parseWeaponOptionRules(
       const [, every, grant, rest] = scalingPrefix
       const clause = matchReplaceClause(rest)
       if (clause) {
-        const fromWeapons = splitBundle(clause.fromText.replace(/\beach\b/i, '').trim())
+        const { anyOf, fromWeapons } = parseFrom(clause.fromText.replace(/\beach\b/i, '').trim())
         const choices = list ? list.items.map(splitBundle) : inlineChoices(firstSentence(clause.tail))
         return makeRule({
           raw,
@@ -368,6 +379,7 @@ export function parseWeaponOptionRules(
           scaleGrant: parseCount(grant),
           kind: 'replace',
           fromWeapons,
+          ...(anyOf ? { fromAnyOf: true } : {}),
           choices,
           exclusive: true,
           maxStack: 1,
@@ -410,13 +422,12 @@ export function parseWeaponOptionRules(
       const { subjectRaw, fromText, tail } = replaceClause
       const { scope, roleName, fixedCount } = parseSubjectScope(subjectRaw, slots)
       const fromClean = fromText.replace(/\beach\b/i, '').trim()
-      const fromWeapons = splitBundle(fromClean)
+      const { anyOf, fromWeapons, fromQty } = parseFrom(fromClean)
       const choices = list ? list.items.map(splitBundle) : inlineChoices(firstSentence(tail))
-      const fromQty = bundleQuantities(fromClean)
       // A lone model's weapon written in the plural with no number ("This model's excruciator cannons can be
       // replaced…") means every one of them: take as many away as the loadout says it carries. "Each of this
       // model's X" is per weapon, so it stays 1 each.
-      if (scope === 'role' && slots.length === 1 && /^\s*this model\b/i.test(head) && !/\beach\b/i.test(head)) {
+      if (!anyOf && scope === 'role' && slots.length === 1 && /^\s*this model\b/i.test(head) && !/\beach\b/i.test(head)) {
         splitList(fromClean, known).forEach((part, i) => {
           if (/^\s*(?:up to )?\d+\s/i.test(part)) return
           const carried = defaultCarried(fromWeapons[i])
@@ -432,6 +443,7 @@ export function parseWeaponOptionRules(
         fixedCount,
         kind: 'replace',
         fromWeapons,
+        ...(anyOf ? { fromAnyOf: true } : {}),
         choices,
         ...(hasQty ? { fromQty, choiceQty } : {}),
         exclusive: true,

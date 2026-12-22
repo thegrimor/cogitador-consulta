@@ -402,6 +402,9 @@ export interface WeaponOptionRule {
   scaleGrant?: number
   kind: 'replace' | 'add'
   fromWeapons: string[]
+  /** true: `fromWeapons` are alternatives ("its Havoc autocannon **or** Havoc lascannon replaced with…"), not a
+   * bundle — a pick takes ONE of them away (the first listed that the unit still carries). */
+  fromAnyOf?: boolean
   /** Each entry is a bundle of weapon names granted together by picking that choice. */
   choices: string[][]
   /** Only set when a clause names quantities > 1 ("its 4 gauss flux arcs replaced with 4 death rays"):

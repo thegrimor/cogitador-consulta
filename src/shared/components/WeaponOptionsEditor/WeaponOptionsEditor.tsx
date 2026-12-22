@@ -106,8 +106,8 @@ function BundleBody({
   )
 }
 
-function bundleLabel(datasheet: Datasheet, keyOf: KeyOf, names: string[]): string {
-  return names.map(n => weaponTitle(profilesOf(datasheet, keyOf, n), n)).join(' + ')
+function bundleLabel(datasheet: Datasheet, keyOf: KeyOf, names: string[], either = false): string {
+  return names.map(n => weaponTitle(profilesOf(datasheet, keyOf, n), n)).join(either ? ' o ' : ' + ')
 }
 
 /** One selectable option of a single-pick group (radio semantics, whole card is the target). */
@@ -220,7 +220,11 @@ function RuleGroup({
   const changed = total > 0
 
   const baseRemaining = baseCount ?? replaceWeaponRemaining(rule, allRules, entry, modelCount)
-  const baseQty = rule.fromWeapons.length === 1 ? defaultQuantities.get(keyOf(rule.fromWeapons[0])) : undefined
+  const baseQty = rule.fromAnyOf
+    ? rule.fromWeapons.reduce((sum, w) => sum + (defaultQuantities.get(keyOf(w)) ?? 0), 0) || undefined
+    : rule.fromWeapons.length === 1
+      ? defaultQuantities.get(keyOf(rule.fromWeapons[0]))
+      : undefined
 
   let body: React.ReactNode
   let right: string
@@ -237,7 +241,7 @@ function RuleGroup({
             selected={picked === -1}
             disabled={false}
             onSelect={() => pick(-1)}
-            label={bundleLabel(datasheet, keyOf, rule.fromWeapons)}
+            label={bundleLabel(datasheet, keyOf, rule.fromWeapons, rule.fromAnyOf)}
             qty={baseQty}
             tag="base"
           >
@@ -279,7 +283,7 @@ function RuleGroup({
           <div className="px-2 py-1.5">
             <div className="flex items-center justify-between gap-2 mb-1">
               <span className="text-[11px] font-mono text-parchment-dim min-w-0">
-                {bundleLabel(datasheet, keyOf, rule.fromWeapons)} (equipo base)
+                {bundleLabel(datasheet, keyOf, rule.fromWeapons, rule.fromAnyOf)} (equipo base)
               </span>
               <span className="text-[11px] font-mono text-parchment-dim shrink-0">x{baseRemaining}</span>
             </div>
@@ -491,7 +495,8 @@ export function WeaponOptionsEditor({ datasheet, entry, wargearCosts, onChangeSe
   const groupBaseCount = (rule: WeaponOptionRule): number | undefined => {
     if (!split || rule.kind !== 'replace' || rule.roleName === undefined || rule.fromWeapons.length === 0) return undefined
     const group = rule.roleName === bossRole ? split.boss : split.normal
-    return Math.min(...rule.fromWeapons.map(w => group.get(keyOf(w)) ?? 0))
+    const carried = rule.fromWeapons.map(w => group.get(keyOf(w)) ?? 0)
+    return rule.fromAnyOf ? carried.reduce((a, b) => a + b, 0) : Math.min(...carried)
   }
 
   // The loadout before any pick, per group: lets a base weapon carried twice print "×2" (the

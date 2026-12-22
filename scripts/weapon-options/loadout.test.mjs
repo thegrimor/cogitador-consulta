@@ -17,8 +17,8 @@ function load(file, id) {
   )
   return { ...json, weaponOptionRules, defaultWeaponGroups: json.defaultWeaponGroups ?? [] }
 }
-const loadout = (datasheet, picks) =>
-  Object.fromEntries(resolveWeaponQuantities(datasheet, { id: 'e', datasheetId: datasheet.id, modelCount: 1, weaponOptionSelections: picks }))
+const loadout = (datasheet, picks, modelCount = 1) =>
+  Object.fromEntries(resolveWeaponQuantities(datasheet, { id: 'e', datasheetId: datasheet.id, modelCount, weaponOptionSelections: picks }))
 
 const DEFILERS = [
   ['chaos-space-marines', 'defiler', 'magma cutters'],
@@ -48,3 +48,30 @@ for (const [file, id, cutters] of DEFILERS) {
     assert.equal(after['excruciator cannon'], 2)
   })
 }
+
+// "its A or B replaced with…" (`fromAnyOf`): a pick takes ONE of the alternatives away, in the order listed.
+for (const [file, id] of [['chaos-space-marines', 'havocs-chaos-space-marines'], ['chaos-daemons', 'havocs']]) {
+  test(`${id}: replacing "autocannon or lascannon" takes one of them away`, () => {
+    const ds = load(file, id)
+    const rule = ds.weaponOptionRules.find(r => r.fromAnyOf)
+    assert.deepEqual(rule.fromWeapons, ['Havoc autocannon', 'Havoc lascannon'])
+    const base = loadout(ds, {}, 5)
+    assert.equal(base['havoc autocannon'], 2)
+    assert.equal(base['havoc lascannon'], 2)
+    const heavyBolter = rule.choices.findIndex(c => c[0] === 'Havoc heavy bolter')
+    const pick = n => ({ [rule.id]: rule.choices.map((_, i) => (i === heavyBolter ? n : 0)) })
+    const one = loadout(ds, pick(1), 5)
+    assert.equal(one['havoc heavy bolter'], 1)
+    assert.equal((one['havoc autocannon'] ?? 0) + (one['havoc lascannon'] ?? 0), 3)
+    const three = loadout(ds, pick(3), 5)
+    assert.equal(three['havoc heavy bolter'], 3)
+    assert.equal(three['havoc autocannon'], undefined)
+    assert.equal(three['havoc lascannon'], 1)
+  })
+}
+
+test('mixed "or" clauses stay as they were (Wulfen Dreadnought, Hernkyn Yaegirs)', () => {
+  for (const [file, id] of [['space-wolves', 'wulfen-dreadnought'], ['leagues-of-votann', 'hernkyn-yaegirs']]) {
+    assert.ok(!load(file, id).weaponOptionRules.some(r => r.fromAnyOf))
+  }
+})

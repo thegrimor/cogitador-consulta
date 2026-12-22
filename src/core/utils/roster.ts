@@ -458,6 +458,18 @@ export function ruleSelectionTotal(selection: number[]): number {
   return selection.reduce((a, b) => a + b, 0)
 }
 
+/** A "replace its A or B" pick (`fromAnyOf`) removes `need` weapons from the alternatives in the order they are
+ * listed, each as far as the unit still carries it (the book does not say which of the two a model gives up). */
+function takeFromAlternatives(keys: string[], need: number, has: (key: string) => number, take: (key: string, n: number) => void): void {
+  let left = need
+  for (const k of keys) {
+    if (left <= 0) return
+    const n = Math.min(has(k), left)
+    if (n > 0) take(k, n)
+    left -= n
+  }
+}
+
 /** Rules whose 'replace' picks draw from the same finite pool of base weapons as `rule`
  * (one instance per model), including `rule` itself. */
 function replacePoolRules(rule: WeaponOptionRule, allRules: WeaponOptionRule[]): WeaponOptionRule[] {
@@ -577,13 +589,17 @@ export function resolveWeaponQuantities(datasheet: Datasheet, entry: RosterEntry
     const total = ruleSelectionTotal(selection)
     if (total === 0) continue
 
+    const dropFromCounts = (key: string, n: number) => {
+      const remaining = Math.max(0, (counts.get(key) ?? 0) - n)
+      if (remaining === 0) counts.delete(key)
+      else counts.set(key, remaining)
+    }
     if (rule.kind === 'replace') {
-      rule.fromWeapons.forEach((w, wi) => {
-        const key = canonicalKey(w)
-        const remaining = Math.max(0, (counts.get(key) ?? 0) - total * (rule.fromQty?.[wi] ?? 1))
-        if (remaining === 0) counts.delete(key)
-        else counts.set(key, remaining)
-      })
+      if (rule.fromAnyOf) {
+        takeFromAlternatives(rule.fromWeapons.map(canonicalKey), total * (rule.fromQty?.[0] ?? 1), k => counts.get(k) ?? 0, dropFromCounts)
+      } else {
+        rule.fromWeapons.forEach((w, wi) => dropFromCounts(canonicalKey(w), total * (rule.fromQty?.[wi] ?? 1)))
+      }
     }
 
     selection.forEach((qty, i) => {
@@ -673,7 +689,16 @@ export function resolveSquadWeaponSplit(datasheet: Datasheet, entry: RosterEntry
     const other = toBoss ? normal : boss
 
     if (rule.kind === 'replace') {
-      rule.fromWeapons.forEach((w, wi) => take(target, other, key(w), total * (rule.fromQty?.[wi] ?? 1)))
+      if (rule.fromAnyOf) {
+        takeFromAlternatives(
+          rule.fromWeapons.map(key),
+          total * (rule.fromQty?.[0] ?? 1),
+          k => (target.get(k) ?? 0) + (other.get(k) ?? 0),
+          (k, n) => take(target, other, k, n),
+        )
+      } else {
+        rule.fromWeapons.forEach((w, wi) => take(target, other, key(w), total * (rule.fromQty?.[wi] ?? 1)))
+      }
     }
     selection.forEach((qty, i) => {
       if (qty <= 0) return

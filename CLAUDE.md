@@ -1165,10 +1165,14 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   in `WORDING_SLIPS` — **fix such a slip there, not in the JSON**, so the option’s text stays as it is. Rules keep
   their count and order and no choice changed position; a saved pick on a rule that gained choices no longer
   matches its length and falls back to the default loadout. `npm run wo-test` covers this.
-  **Not handled:** "replace its A **or** B with…" (`fromWeapons` is read as one unmatched name, so the new weapon
-  is added and nothing removed: Havocs, Corsair Voidreavers, Hearthkyn, Hernkyn Yaegirs, Cthonian Beserks, Einhyr
-  Hesyr, Canoptek Macrocytes, Wulfen Dreadnought), and "Nobs" not matching the `Nobz` role (Boyz’ three Nob
-  options stay unparsed).
+  **"replace its A or B with…" (2026-12-22):** when every side of the "or" is a single weapon, `parseWeaponOptionRules` sets
+  `fromWeapons: [A, B]` + `fromAnyOf: true` (Havocs ×2, Corsair Voidreavers ×2, Hearthkyn Warriors, Einhyr Hearthguard,
+  Cthonian Beserks, Canoptek Macrocytes). A pick then removes ONE of them, taking from the first listed that the unit still
+  carries (`takeFromAlternatives`, `roster.ts`, used by `resolveWeaponQuantities` and `resolveSquadWeaponSplit`), because the book
+  does not say which one the model gives up; the editor labels the base "A o B" and sums their carried counts. Before this the
+  whole phrase was read as one unmatched name, so the new weapon was added and nothing removed. **Still not handled:** mixed
+  clauses ("its bolt revolver and plasma knife **or** its bolt shotgun": Hernkyn Yaegirs; "Fenrisian greataxe or great wolf claw
+  and storm bolter": Wulfen Dreadnought), and "Nobs" not matching the `Nobz` role (Boyz’ three Nob options stay unparsed).
   **Squads with a boss model are shown split into "Jefe" and "Normales" (2026-11-28).** `squadBossRole(unitSlots)`
   (`roster.ts`) returns the one single-model slot (min=max=1) of a unit that also has larger slots — Princeps, Sister
   Superior, Ranger Alpha, Knight Master (233 datasheets). Units with none (lone characters, uniform squads) or with
@@ -1197,9 +1201,8 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   "excruciator cannons → 2 magma cutters") used to leave one cannon after the swap (`fromQty: [1]`); `parseWeaponOptionRules`
   now takes the datasheet's `defaultWeaponNames` as a 4th argument (**every caller must pass it**, `useGameData.ts` does) and
   removes as many as are carried, except for "Each of this model's …" (Aeldari Wraithlord stays 1 each). `scripts/weapon-options/loadout.test.mjs`
-  checks the five Defilers end to end. **Known, not fixed:** an "A or B" base (Havocs' "Havoc autocannon or Havoc lascannon")
-  resolves to no profile, so that group stays on steppers with base "x0".
-  **All 5 Defilers (Chaos Space Marines, Death Guard, Emperor's Children, Thousand Sons, World Eaters) were checked against
+  checks the five Defilers (and the Havocs' "A or B") end to end.
+    **All 5 Defilers (Chaos Space Marines, Death Guard, Emperor's Children, Thousand Sons, World Eaters) were checked against
   Wahapedia 11th ed on 2026-12-21**: stats, weapons, options, points and keywords matched; only two ability texts were fixed
   (Thousand Sons' Destroyer of Futures, World Eaters' Unleash Wrath).
   Points are never cached on a `RosterEntry`/`RosterList` (no `pointsCost`, `wargearSurcharge`, or `totalPoints` fields) — `RosterEntry` only stores the player's choices (`modelCount`, `wargearSelections`, `weaponOptionSelections`, `enhancementId`). Every points figure is resolved fresh from the current `pointsCostMap`/`wargearCostMap`/`enhancements` at read time via `resolveEntryBaseCost` / `resolveEntryWargearSurcharge` / `resolveEntryEnhancementCost` / `resolveEntryPoints` (base + wargear, what the roster editor shows per unit) / `resolveEntryTotalPoints` (+ enhancement, for export text) / `resolveRosterTotalPoints` (whole-roster grand total) — all in `src/core/utils/roster.ts`. This means a correction to a datasheet's points in the JSON data is reflected on every saved roster immediately, with nothing to re-save; it also shrinks what's persisted (backend `PUT /api/rosters/:id`, QR payload).
