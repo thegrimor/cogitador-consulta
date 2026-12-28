@@ -6,6 +6,7 @@ import { createServer } from 'vite'
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' })
 after(() => vite.close())
 const { buildRosterBlocks, resolveCarriedLoadout } = await vite.ssrLoadModule('/src/core/utils/rosterView.ts')
+const { rosterWarnings } = await vite.ssrLoadModule('/src/core/utils/rosterWarnings.ts')
 const { rosterReducer, duplicateEntry, setBattleReady } = await vite.ssrLoadModule('/src/store/rosterSlice.ts')
 
 const item = (id, { to, role = 'Other', abilities = [], name = id } = {}) => ({
@@ -89,4 +90,16 @@ test('gear names drop the rules note glued to them', () => {
   const noted = { ...squad, weaponOptionRules: [{ id: 'r1', kind: 'add', scope: 'unit', fromWeapons: [], choices: [['vox-caster (that model’s lasgun cannot be replaced)']] }] }
   const entry = { id: 'e', datasheetId: 'd', modelCount: 5, weaponOptionSelections: { r1: [1] } }
   assert.deepEqual(resolveCarriedLoadout(noted, entry, []).extras, [{ name: 'vox-caster', qty: 1 }])
+})
+
+test('warns about a missing Warlord and about unattached support units', () => {
+  const items = [item('sup', { abilities: support }), item('squad')]
+  const byId = new Map(items.map(i => [i.datasheet.id, i.datasheet]))
+  const roster = entries => ({ factionId: 'x', entries })
+  const [sup, squadEntry] = items.map(i => i.entry)
+  assert.deepEqual(rosterWarnings(roster([]), byId), [])
+  assert.deepEqual(rosterWarnings(roster([sup, squadEntry]), byId),
+    ['La lista no tiene Warlord.', 'sup: apoyo sin unir a ninguna unidad.'])
+  const attached = { ...sup, attachedToEntryId: 'squad', isWarlord: true }
+  assert.deepEqual(rosterWarnings(roster([attached, squadEntry]), byId), [])
 })
