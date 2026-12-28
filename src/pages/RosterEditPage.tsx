@@ -43,6 +43,7 @@ import {
 import {
   deathwatchAllyProblems, isKillTeamAllyEntry, resolveDeathwatchAllyPoints,
 } from '@/core/utils/deathwatchAllies'
+import { rosterWarnings } from '@/core/utils/rosterWarnings'
 import type { Datasheet, PointsCost, RosterEntry } from '@/types'
 import type { AttachableEntry } from '@/shared/components/RosterEntryRow'
 
@@ -120,6 +121,7 @@ export function RosterEditPage() {
   ]
   const datasheetById = new Map(datasheets.map(d => [d.id, d]))
   const warlordState = resolveWarlord(roster.entries, datasheetById, roster.factionId)
+  const warnings = [...rosterWarnings(roster, datasheetById), ...deathwatchProblems]
   const selectedDetachments = factionDetachments.filter(d => roster.detachmentIds.includes(d.id))
   const selectedDetachmentIds = new Set(roster.detachmentIds)
   // Force Dispositions the selected detachments offer, each with the detachments that grant it.
@@ -519,12 +521,17 @@ export function RosterEditPage() {
         )}
       </div>
 
-      {deathwatchProblems.length > 0 && (
-        <ul role="alert" className="border border-crimson-bright bg-crimson/10 px-3 py-2 mb-4 flex flex-col gap-1">
-          {deathwatchProblems.map((problem, i) => (
-            <li key={i} className="text-[11px] font-mono text-parchment">{problem}</li>
-          ))}
-        </ul>
+      {warnings.length > 0 && (
+        <div role="status" className="border border-amber bg-amber/10 px-3 py-2 mb-4">
+          <p className="text-[10px] font-mono uppercase tracking-widest text-amber mb-1">
+            ⚠ {warnings.length === 1 ? 'Aviso' : `${warnings.length} avisos`}
+          </p>
+          <ul className="flex flex-col gap-1">
+            {warnings.map((warning, i) => (
+              <li key={i} className="text-[11px] font-mono text-parchment">{warning}</li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {/* Unidades */}

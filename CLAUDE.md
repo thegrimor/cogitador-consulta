@@ -1019,6 +1019,9 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
   Personajes with "(líder)"/"(apoyo)" after the name (`buildRosterBlocks`, setting
   `nestAttachedUnits`). `duplicateEntry` copies the loadout but never Enhancement, Warlord or
   attachment; removing a unit asks first (setting `confirmRemoveUnit`).
+- **List warnings** (`rosterWarnings`, `core/utils/rosterWarnings.ts`): an amber box above the units, in both
+  views, with advisory messages (no Warlord; a `Support` unit not attached to any unit) plus the Deathwatch ally
+  problems. Nothing is blocked. Add new checks in that function.
 - `resolveCarriedLoadout` (`core/utils/rosterView.ts`) is what the screen shows as carried: it adds
   paid weapons no option rule grants, which `resolveWeaponQuantities` leaves out.
 - The Kasrkin Sergeant's `power weapon` option **has a profile** (A3, 4+, S4, AP-2, D1; added 2026-12-13 per
