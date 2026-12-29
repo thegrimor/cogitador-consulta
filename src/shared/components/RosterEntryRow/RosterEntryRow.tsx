@@ -14,6 +14,7 @@ import { WeaponSelector } from '@/shared/components/WeaponSelector'
 import { WeaponOptionsEditor } from '@/shared/components/WeaponOptionsEditor'
 import { AbilityList } from '@/shared/components/AbilityList'
 import { RuleTooltip } from '@/shared/components/RuleTooltip'
+import { RuleHtml } from '@/shared/components/RuleHtml'
 
 export interface AttachableEntry {
   entry: RosterEntry
@@ -285,9 +286,11 @@ export function RosterEntryRow({
               <p className="text-[10px] font-mono uppercase tracking-widest text-parchment-dim mb-1">
                 Mejora: <span className="text-parchment">{selectedEnhancement.name}</span>
               </p>
-              <p
-                className="wh-html text-[11px] font-mono text-parchment-dim leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: selectedEnhancement.description }}
+              <RuleHtml
+                as="div"
+                html={selectedEnhancement.description}
+                className="text-[11px] font-mono text-parchment-dim leading-relaxed"
+                factionId={datasheet.factionId}
               />
             </div>
           )}
@@ -310,9 +313,11 @@ export function RosterEntryRow({
                 ))}
               </div>
               {selectedEnhancement && (
-                <p
-                  className="wh-html text-[11px] font-mono text-parchment-dim leading-relaxed mt-1.5"
-                  dangerouslySetInnerHTML={{ __html: selectedEnhancement.description }}
+                <RuleHtml
+                  as="div"
+                  html={selectedEnhancement.description}
+                  className="text-[11px] font-mono text-parchment-dim leading-relaxed mt-1.5"
+                  factionId={datasheet.factionId}
                 />
               )}
             </div>
@@ -371,7 +376,7 @@ export function RosterEntryRow({
             />
           )}
 
-          <AbilityList abilities={datasheet.abilities} />
+          <AbilityList abilities={datasheet.abilities} factionId={datasheet.factionId} />
 
           <div className="flex flex-wrap gap-2 pt-1">
             <NavLink to={datasheetPath(datasheet.id)} className={linkClass}>

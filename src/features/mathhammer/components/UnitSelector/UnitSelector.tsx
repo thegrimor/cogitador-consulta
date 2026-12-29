@@ -3,6 +3,7 @@ import type { GameData } from '@/types'
 import type { PanelState } from '../../hooks/usePanelState'
 import { DetachmentSelectModal } from '@/shared/components/DetachmentSelectModal'
 import { sumDetachmentPoints } from '@/core/utils/roster'
+import { RuleHtml } from '@/shared/components/RuleHtml'
 
 interface Props {
   gameData: GameData
@@ -154,9 +155,12 @@ export function UnitSelector({ gameData, panel }: Props) {
             ))}
           </div>
           {selectedEnhancement && (
-            <p className="wh-html text-[10px] font-mono text-parchment-dim leading-relaxed mt-1.5"
-              dangerouslySetInnerHTML={{ __html: selectedEnhancement.description }}
-            />
+            <RuleHtml
+            as="div"
+            html={selectedEnhancement.description}
+            className="text-[10px] font-mono text-parchment-dim leading-relaxed mt-1.5"
+            factionId={selectedEnhancement.factionId}
+          />
           )}
         </div>
       )}

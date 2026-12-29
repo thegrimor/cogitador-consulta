@@ -1,13 +1,10 @@
 import { useState } from 'react'
 import { stratagemTurnColors } from '@/core/constants/stratagemTurnColors'
 import type { Stratagem } from '@/types'
+import { RuleHtml } from '@/shared/components/RuleHtml'
 
 interface Props {
   stratagems: Stratagem[]
-}
-
-function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 }
 
 export function StratList({ stratagems }: Props) {
@@ -42,9 +39,7 @@ export function StratList({ stratagems }: Props) {
                   <span className="text-gold/60">{s.phase} · </span>
                   <span className={turnColors.text}>{s.turn}</span>
                 </p>
-                <p className="text-[10px] font-mono text-parchment-dim leading-relaxed">
-                  {stripHtml(s.description)}
-                </p>
+                <RuleHtml as="div" html={s.description} className="text-[10px] font-mono text-parchment-dim leading-relaxed" factionId={s.factionId} />
               </div>
             )
           })}

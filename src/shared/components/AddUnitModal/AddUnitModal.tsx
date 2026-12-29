@@ -348,7 +348,7 @@ export function AddUnitModal({
 
                             <StatsBar models={ds.models} />
                             <WeaponSelector weapons={ds.weapons} quantities={defaultQuantities(ds)} split={defaultSplit(ds)} />
-                            <AbilityList abilities={ds.abilities} />
+                            <AbilityList abilities={ds.abilities} factionId={ds.factionId} />
 
                             <div className="flex flex-wrap gap-2 pt-1">
                               <NavLink to={datasheetPath(ds.id)} className={linkClass}>

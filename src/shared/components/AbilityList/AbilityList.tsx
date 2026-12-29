@@ -1,13 +1,11 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Ability } from '@/types'
+import { RuleHtml } from '@/shared/components/RuleHtml'
 
 interface Props {
   abilities: Ability[]
-}
-
-function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+  factionId: string
 }
 
 function AbilityGroup({ label, children }: { label: string; children: ReactNode }) {
@@ -19,7 +17,7 @@ function AbilityGroup({ label, children }: { label: string; children: ReactNode 
   )
 }
 
-function AbilityItem({ ability }: { ability: Ability }) {
+function AbilityItem({ ability, factionId }: { ability: Ability; factionId: string }) {
   return (
     <div className="border-l-2 border-l-rim-bright pl-2">
       <p className="text-[12px] font-display uppercase tracking-widest text-parchment mb-0.5">
@@ -30,12 +28,12 @@ function AbilityItem({ ability }: { ability: Ability }) {
           </span>
         )}
       </p>
-      <p className="prose-copy">{stripHtml(ability.description)}</p>
+      <RuleHtml as="div" html={ability.description} className="prose-copy" factionId={factionId} />
     </div>
   )
 }
 
-export function AbilityList({ abilities }: Props) {
+export function AbilityList({ abilities, factionId }: Props) {
   const [genericOpen, setGenericOpen] = useState(false)
 
   const datasheetAbilities = abilities.filter(a => a.type === 'Datasheet')
@@ -56,7 +54,7 @@ export function AbilityList({ abilities }: Props) {
           <AbilityGroup label="Habilidades de Unidad">
             <div className="space-y-2">
               {datasheetAbilities.map((ab, i) => (
-                <AbilityItem key={i} ability={ab} />
+                <AbilityItem key={i} ability={ab} factionId={factionId} />
               ))}
             </div>
           </AbilityGroup>
@@ -81,7 +79,7 @@ export function AbilityList({ abilities }: Props) {
                 <AbilityGroup label="Habilidades Comunes">
                   <div className="space-y-2">
                     {commonAbilities.map((ab, i) => (
-                      <AbilityItem key={i} ability={ab} />
+                      <AbilityItem key={i} ability={ab} factionId={factionId} />
                     ))}
                   </div>
                 </AbilityGroup>

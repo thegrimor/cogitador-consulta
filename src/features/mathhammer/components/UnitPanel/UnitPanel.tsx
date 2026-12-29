@@ -427,6 +427,7 @@ export function UnitPanel({
 
           <AbilityList
             abilities={selectedUnit.abilities}
+            factionId={selectedUnit.factionId}
             detachmentAbilities={detachmentAbilities}
             relatedRules={visibleRules}
             activeModifierIds={activeModifierIds}
