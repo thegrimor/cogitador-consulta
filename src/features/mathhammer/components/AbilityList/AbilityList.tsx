@@ -1,17 +1,15 @@
 import { useState } from 'react'
 import type { Ability, DetachmentAbility } from '@/types'
 import type { ModifierRule } from '../../types'
+import { RuleHtml } from '@/shared/components/RuleHtml'
 
 interface Props {
   abilities: Ability[]
+  factionId: string
   detachmentAbilities: DetachmentAbility[]
   relatedRules?: ModifierRule[]
   activeModifierIds?: Set<string>
   onModifierToggle?: (id: string) => void
-}
-
-function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 }
 
 function norm(s: string): string {
@@ -59,7 +57,7 @@ function ModifierBadge({
   )
 }
 
-export function AbilityList({ abilities, detachmentAbilities, relatedRules = [], activeModifierIds, onModifierToggle }: Props) {
+export function AbilityList({ abilities, factionId, detachmentAbilities, relatedRules = [], activeModifierIds, onModifierToggle }: Props) {
   const [open, setOpen] = useState(false)
   const total = abilities.length + detachmentAbilities.length
   if (total === 0) return null
@@ -86,9 +84,7 @@ export function AbilityList({ abilities, detachmentAbilities, relatedRules = [],
                     <ModifierBadge rules={matched} activeIds={activeModifierIds} onToggle={onModifierToggle} />
                   )}
                 </p>
-                <p className="text-[10px] font-mono text-parchment-dim leading-relaxed">
-                  {stripHtml(da.description)}
-                </p>
+                <RuleHtml as="div" html={da.description} className="text-[10px] font-mono text-parchment-dim leading-relaxed" factionId={factionId} />
               </div>
             )
           })}
@@ -108,9 +104,7 @@ export function AbilityList({ abilities, detachmentAbilities, relatedRules = [],
                     <ModifierBadge rules={matched} activeIds={activeModifierIds} onToggle={onModifierToggle} />
                   )}
                 </p>
-                <p className="text-[10px] font-mono text-parchment-dim leading-relaxed">
-                  {stripHtml(ab.description)}
-                </p>
+                <RuleHtml as="div" html={ab.description} className="text-[10px] font-mono text-parchment-dim leading-relaxed" factionId={factionId} />
               </div>
             )
           })}
