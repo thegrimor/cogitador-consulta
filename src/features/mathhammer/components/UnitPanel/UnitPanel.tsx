@@ -6,6 +6,7 @@ import { AbilityList } from '../AbilityList'
 import { StratList } from '../StratList'
 import { ModifierPanel } from '../ModifierPanel'
 import { deriveModifierRules, isRuleApplicable } from '../../utils/deriveRules'
+import { defaultWeaponQuantity } from '../../utils/defaults'
 import { parseBcpList } from '../../utils/parseBcpList'
 import type { GameData, Weapon, ModelProfile, CombatType, Datasheet } from '@/types'
 import type { PanelState } from '../../hooks/usePanelState'
@@ -108,7 +109,7 @@ export function UnitPanel({
       onWeaponsChange([...sameType, w])
       // Persist the computed default so DamageCalculator sees it immediately
       if (onQuantityChange && !(wKey(w, owner) in weaponQuantities)) {
-        onQuantityChange(wKey(w, owner), defaultQtyFor(w))
+        onQuantityChange(wKey(w, owner), defaultQtyFor(w, owner))
       }
     }
   }
@@ -130,18 +131,14 @@ export function UnitPanel({
   const unitMax = selectedUnit?.modelCountMax
   const unitMin = selectedUnit?.modelCountMin
 
-  const defaultWeaponCounts = useMemo(
-    () => new Map((selectedUnit?.defaultWeaponNames ?? []).map(d => [d.name, d.count])),
-    [selectedUnit],
-  )
-
-  function defaultQtyFor(w: Weapon): number {
-    const perModel = defaultWeaponCounts.get(w.name.toLowerCase())
-    return perModel !== undefined ? perModel * (unitMin ?? 1) : 1
+  function defaultQtyFor(w: Weapon, owner: WeaponOwner): number {
+    // Un personaje es una sola miniatura y lleva su propio equipo, no el de la unidad.
+    const [datasheet, models] = owner === 'char' ? [characterDatasheet, 1] : [selectedUnit, unitMin ?? 1]
+    return datasheet ? defaultWeaponQuantity(datasheet, w, models) : 1
   }
 
   function getQty(w: Weapon, owner: WeaponOwner): number {
-    return weaponQuantities[wKey(w, owner)] ?? defaultQtyFor(w)
+    return weaponQuantities[wKey(w, owner)] ?? defaultQtyFor(w, owner)
   }
 
   function adjustQty(w: Weapon, owner: WeaponOwner, delta: number, maxQty: number) {

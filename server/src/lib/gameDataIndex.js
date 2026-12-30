@@ -87,17 +87,6 @@ export function listFactions() {
   return factionsIndex.map(({ id, name }) => ({ id, name }))
 }
 
-export function searchDatasheets(query, factionId, limit = 20) {
-  const q = normalize(query)
-  const results = []
-  for (const { factionId: fid, ds } of allDatasheetEntries(factionId)) {
-    if (!normalize(ds.name).includes(q)) continue
-    results.push({ id: ds.id, name: ds.name, factionId: fid, factionName: factionName(fid), role: ds.role })
-    if (results.length >= limit) break
-  }
-  return results
-}
-
 export function getDatasheet(datasheetId) {
   for (const { factionId, ds } of allDatasheetEntries()) {
     if (ds.id === datasheetId) return { factionId, factionName: factionName(factionId), ...ds }

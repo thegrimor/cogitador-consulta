@@ -4,7 +4,6 @@
 // responses grounded in public/data instead of the model's training-data memory of the rules.
 import {
   listFactions,
-  searchDatasheets,
   getDatasheet,
   getDetachments,
   getStratagems,
@@ -18,7 +17,8 @@ import {
   searchMissions,
   getMissionMatchup,
 } from './gameDataIndex.js'
-import { stripHtml } from './textUtils.js'
+import { getAppCore } from './appCore.js'
+import { stripHtml, normalize } from './textUtils.js'
 
 // Some factions (Space Marines especially, with 50+ chapter-specific detachments) have enough
 // detachments/stratagems/enhancements that formatting *all* of them in one tool result would be
@@ -69,6 +69,11 @@ function formatDatasheet(ds) {
     lines.push(`- ${m.name}: M${m.M} T${m.T} Sv${m.Sv} SvInv${m.invSv} H${m.W} Ld${m.Ld} OC${m.OC}`)
   }
 
+  if (ds.unitComposition?.length) {
+    lines.push('', 'Composición:')
+    for (const c of ds.unitComposition) lines.push(`- ${stripHtml(c)}`)
+  }
+
   if (ds.loadout) lines.push('', stripHtml(ds.loadout))
 
   if (ds.weapons?.length) {
@@ -95,8 +100,6 @@ function formatDatasheet(ds) {
     lines.push('', 'Sobrecoste de armamento:')
     for (const w of ds.wargearCosts) lines.push(`- ${w.name}: +${w.points} pts`)
   }
-
-  if (ds.canBeLedBy?.length) lines.push('', `Puede ser liderada por: ${ds.canBeLedBy.join(', ')}`)
 
   if (ds.damagedDescription) {
     lines.push('', `Dañada (≤${ds.damagedW} Heridas restantes): ${stripHtml(ds.damagedDescription)}`)
@@ -163,260 +166,162 @@ function formatPhase(p) {
 
 export const chatTools = [
   {
-    name: 'list_factions',
+    name: 'search_rules',
     description:
-      'Lista todas las facciones disponibles (id y nombre). Úsala para obtener el factionId ' +
-      'exacto antes de llamar a otras herramientas que lo requieren.',
-    input_schema: { type: 'object', properties: {} },
-  },
-  {
-    name: 'search_datasheets',
-    description:
-      'Busca datasheets (unidades) por nombre, en una facción concreta o en todas. Devuelve una ' +
-      'lista corta de coincidencias con su id exacto — usa ese id con get_datasheet para ver el ' +
-      'perfil completo (estadísticas, armamento, habilidades, puntos).',
+      'Reglas generales, no ligadas a una facción. type: "glossary" (qué significa un término; usa ' +
+      'query), "phases" (índice de la secuencia de juego), "phase" (procedimiento completo de una ' +
+      'sección; query = id o nombre en inglés, p. ej. "Shooting Phase"), "core_stratagems" ' +
+      '(estratagemas básicos), "universal_effects" (cobertura, arma pesada...), "mission" (ficha de ' +
+      'una misión; query = nombre) o "mission_matchup" (qué misión primaria toca; ownDeck y ' +
+      'opponentDeck son Take and Hold, Purge the Foe, Disruption, Reconnaissance o Priority Assets).',
     input_schema: {
       type: 'object',
       properties: {
-        query: {
+        type: {
           type: 'string',
-          description: 'Texto a buscar en el nombre de la unidad, p. ej. "Guilliman" o "Tactical Squad".',
+          enum: ['glossary', 'phases', 'phase', 'core_stratagems', 'universal_effects', 'mission', 'mission_matchup'],
         },
-        factionId: {
-          type: 'string',
-          description: 'Opcional: id de facción para limitar la búsqueda (ver list_factions).',
+        query: { type: 'string' },
+        ownDeck: { type: 'string' },
+        opponentDeck: { type: 'string' },
+      },
+      required: ['type'],
+    },
+  },
+  {
+    name: 'army_data',
+    description:
+      'Datos de una facción. type: "factions" (lista de facciones), "army_rules", "detachments" ' +
+      '(con sus reglas), "stratagems" o "enhancements" (todas menos "factions" necesitan faction; ' +
+      'las dos últimas admiten detachment para acotar). Para saber qué puede usar una unidad ' +
+      'concreta usa unit_data.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        type: { type: 'string', enum: ['factions', 'army_rules', 'detachments', 'stratagems', 'enhancements'] },
+        faction: { type: 'string', description: 'Id o nombre de la facción.' },
+        detachment: { type: 'string', description: 'Id o nombre del destacamento.' },
+      },
+      required: ['type'],
+    },
+  },
+  {
+    name: 'unit_data',
+    description:
+      'Ficha completa de una unidad: composición, perfiles, armas, habilidades, opciones, puntos, ' +
+      'quién la lidera, a quién lidera, y qué estratagemas y mejoras puede usar. unit admite nombre ' +
+      '(en inglés, o una parte) o id. Si hay varias coincidencias devuelve la lista. Con detachment ' +
+      'da el texto completo de sus estratagemas y mejoras; sin él, solo los nombres por destacamento. ' +
+      'Para BUSCAR unidades usa keyword y/o ability (o solo faction): devuelve la lista de nombres ' +
+      'que cumplen todos los filtros, p. ej. "unidades de Necrons con Deep Strike".',
+    input_schema: {
+      type: 'object',
+      properties: {
+        unit: { type: 'string', description: 'Nombre o id. Omítelo para buscar con los filtros.' },
+        faction: { type: 'string', description: 'Opcional. Para un capítulo de Marines, ponlo aquí.' },
+        detachment: { type: 'string', description: 'Opcional, con unit.' },
+        keyword: { type: 'string', description: 'Palabra clave en inglés: Infantry, Vehicle, Character, Fly...' },
+        ability: { type: 'string', description: 'Nombre de habilidad en inglés, o una parte: Deep Strike, Stealth...' },
+      },
+    },
+  },
+  {
+    name: 'calculate_damage',
+    description:
+      'Calcula con Mathhammer el daño esperado de una unidad atacando a otra. Úsala siempre que ' +
+      'pidan daño, bajas o probabilidades: no hagas las cuentas tú. Activa sola las habilidades ' +
+      'propias de las unidades; estratagemas, posturas, reglas de ejército y cobertura hay que ' +
+      'pedirlas en rules (la respuesta lista las disponibles). Usa el equipo inicial de la ficha ' +
+      'salvo que indiques weapons.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        attacker: { type: 'string', description: 'Nombre o id de la unidad atacante.' },
+        defender: { type: 'string', description: 'Nombre o id de la unidad objetivo.' },
+        combatType: { type: 'string', enum: ['ranged', 'melee'] },
+        attackerFaction: { type: 'string' },
+        defenderFaction: { type: 'string' },
+        attackerModels: { type: 'integer', description: 'Miniaturas atacantes (por defecto, el mínimo).' },
+        defenderModels: { type: 'integer', description: 'Miniaturas objetivo (por defecto, el mínimo).' },
+        attackerDetachments: { type: 'array', items: { type: 'string' } },
+        defenderDetachments: { type: 'array', items: { type: 'string' } },
+        character: { type: 'string', description: 'Personaje unido a la unidad atacante.' },
+        enhancement: { type: 'string', description: 'Mejora del atacante (nombre).' },
+        weapons: {
+          type: 'array',
+          description: 'Armas concretas en lugar del equipo inicial; incluye todas las que ataquen.',
+          items: {
+            type: 'object',
+            properties: { name: { type: 'string' }, count: { type: 'integer' } },
+            required: ['name'],
+          },
         },
+        rules: { type: 'array', items: { type: 'string' }, description: 'Reglas a activar, por nombre.' },
+        halfRange: { type: 'boolean', description: 'A media distancia (Rapid Fire, Melta).' },
+        overwatch: { type: 'boolean' },
       },
-      required: ['query'],
-    },
-  },
-  {
-    name: 'get_datasheet',
-    description:
-      'Devuelve el perfil completo de una datasheet (unidad): estadísticas de modelo, armamento ' +
-      'con todas sus reglas, habilidades, opciones de equipo, coste en puntos y quién puede ' +
-      'liderarla. Requiere el id exacto (obtenlo primero con search_datasheets).',
-    input_schema: {
-      type: 'object',
-      properties: {
-        datasheetId: { type: 'string', description: 'Id exacto de la datasheet.' },
-      },
-      required: ['datasheetId'],
-    },
-  },
-  {
-    name: 'get_detachments',
-    description: 'Lista los destacamentos de una facción, con sus habilidades de destacamento.',
-    input_schema: {
-      type: 'object',
-      properties: {
-        factionId: { type: 'string', description: 'Id de facción (ver list_factions).' },
-      },
-      required: ['factionId'],
-    },
-  },
-  {
-    name: 'get_stratagems',
-    description:
-      'Lista los estratagemas de una facción, opcionalmente filtrados por destacamento. No ' +
-      'incluye los estratagemas núcleo (comunes a cualquier facción) — usa get_core_stratagems ' +
-      'para esos.',
-    input_schema: {
-      type: 'object',
-      properties: {
-        factionId: { type: 'string' },
-        detachmentId: { type: 'string', description: 'Opcional: id de destacamento para filtrar.' },
-      },
-      required: ['factionId'],
-    },
-  },
-  {
-    name: 'get_core_stratagems',
-    description:
-      'Lista los estratagemas núcleo del reglamento, comunes a cualquier facción y destacamento ' +
-      '(p. ej. Contraataque de Mando).',
-    input_schema: { type: 'object', properties: {} },
-  },
-  {
-    name: 'get_universal_effects',
-    description:
-      'Lista las reglas de combate transversales, no ligadas a ninguna facción, que aplican en ' +
-      'cualquier partida (p. ej. Cobertura, Arma Pesada quieta). Distinto de get_core_stratagems ' +
-      '(esos cuestan PE y hay que jugarlos; esto son condiciones automáticas del combate).',
-    input_schema: { type: 'object', properties: {} },
-  },
-  {
-    name: 'get_enhancements',
-    description: 'Lista las mejoras (enhancements) de una facción, opcionalmente filtradas por destacamento.',
-    input_schema: {
-      type: 'object',
-      properties: {
-        factionId: { type: 'string' },
-        detachmentId: { type: 'string', description: 'Opcional.' },
-      },
-      required: ['factionId'],
-    },
-  },
-  {
-    name: 'get_army_rules',
-    description:
-      'Lista las reglas de ejército (army rules) de una facción, p. ej. "Oath of Moment" para Space Marines.',
-    input_schema: {
-      type: 'object',
-      properties: { factionId: { type: 'string' } },
-      required: ['factionId'],
-    },
-  },
-  {
-    name: 'search_core_rules',
-    description:
-      'Busca en el glosario de terminología del reglamento núcleo (conceptos, habilidades de ' +
-      'arma/unidad) por nombre o resumen. Es un glosario de qué significa cada término (p. ej. ' +
-      '"Sostenido", "Letal", "Cobertura") — no el procedimiento paso a paso de las fases; para eso ' +
-      'usa list_phases / get_phase.',
-    input_schema: {
-      type: 'object',
-      properties: { query: { type: 'string' } },
-      required: ['query'],
-    },
-  },
-  {
-    name: 'list_phases',
-    description:
-      'Lista las secciones del reglamento que describen la secuencia de juego paso a paso: la ' +
-      'ronda de batalla, las cinco fases del turno (Mando, Movimiento, Disparo, Carga, Combate), ' +
-      'terreno, objetivos, momento de uso de estratagemas, vehículos/monstruos, transportes, ' +
-      'unidades adjuntas, reservas estratégicas, aeronaves, etc. Devuelve solo id/nombre/resumen — ' +
-      'usa get_phase con el id para el procedimiento completo de una sección.',
-    input_schema: { type: 'object', properties: {} },
-  },
-  {
-    name: 'get_phase',
-    description:
-      'Devuelve el procedimiento completo de una sección del reglamento (p. ej. la fase de ' +
-      'Disparo), con cada subsección numerada y su texto íntegro — de dónde sale la secuencia ' +
-      'exacta de pasos, no un resumen. Acepta el id (de list_phases) o el nombre en inglés tal ' +
-      'cual aparece ahí (p. ej. "Shooting Phase").',
-    input_schema: {
-      type: 'object',
-      properties: { phaseId: { type: 'string' } },
-      required: ['phaseId'],
-    },
-  },
-  {
-    name: 'search_missions',
-    description:
-      'Busca misiones primarias y secundarias por nombre y devuelve la ficha completa de cada ' +
-      'coincidencia: condiciones y puntos de victoria (PV) de cada tramo de puntuación, cuándo se ' +
-      'puntúa, y la acción asociada si la tiene.',
-    input_schema: {
-      type: 'object',
-      properties: { query: { type: 'string' } },
-      required: ['query'],
-    },
-  },
-  {
-    name: 'get_mission_matchup',
-    description:
-      'Dado el mazo de Disposición de Fuerzas (Force Disposition) de cada jugador — Take and ' +
-      'Hold, Purge the Foe, Disruption, Reconnaissance o Priority Assets — devuelve qué carta de ' +
-      'Misión Primaria toca jugar. Es el mismo cruce que usa el Emparejador de Misiones de la ' +
-      'app; úsala cuando te pregunten "qué misión primaria juego si yo llevo X y el rival Y".',
-    input_schema: {
-      type: 'object',
-      properties: {
-        ownDeck: { type: 'string', description: 'Mazo del propio jugador.' },
-        opponentDeck: { type: 'string', description: 'Mazo del rival.' },
-      },
-      required: ['ownDeck', 'opponentDeck'],
+      required: ['attacker', 'defender', 'combatType'],
     },
   },
 ]
 
-export function executeChatTool(name, input) {
-  switch (name) {
-    case 'list_factions':
-      return JSON.stringify(listFactions())
+// ── Name lookup ──────────────────────────────────────────────────────────────
+// The model (and the user) type names, not ids. Every lookup accepts either and, when it can't
+// settle on one, throws a message listing the options so the model can retry or ask.
 
-    case 'search_datasheets': {
-      const results = searchDatasheets(input.query, input.factionId)
-      return results.length ? JSON.stringify(results) : 'Sin coincidencias.'
-    }
+class LookupError extends Error {}
 
-    case 'get_datasheet': {
-      const ds = getDatasheet(input.datasheetId)
-      return ds ? formatDatasheet(ds) : `No se encontró ninguna datasheet con id "${input.datasheetId}".`
-    }
+function findOne(items, wanted, label, describe = i => i.name) {
+  const q = normalize(wanted)
+  let found = items.filter(i => i.id === wanted)
+  if (!found.length) found = items.filter(i => normalize(i.name) === q)
+  if (!found.length) found = items.filter(i => normalize(i.name).includes(q))
+  if (found.length === 1) return found[0]
+  if (!found.length) throw new LookupError(`No hay ${label} que coincida con "${wanted}".`)
+  throw new LookupError(
+    `Varias coincidencias de ${label} para "${wanted}": ${found.slice(0, 25).map(i => `${describe(i)} [${i.id}]`).join('; ')}.`,
+  )
+}
 
-    case 'get_detachments': {
-      const detachments = getDetachments(input.factionId)
-      if (!detachments) return `Facción desconocida: "${input.factionId}".`
-      if (!detachments.length) return 'Sin destacamentos para esa facción.'
-      return joinCapped(
-        detachments,
-        d =>
-          `${d.name} [${d.id}] (${d.disposition}, ${d.dp} PD)\n` +
-          d.abilities.map(a => `  - ${formatAbility(a)}`).join('\n'),
-        'Pregunta por un destacamento concreto (por nombre) para ver el resto.',
-      )
-    }
+const findFaction = (faction) => findOne(listFactions(), faction, 'facción')
 
-    case 'get_stratagems': {
-      const stratagems = getStratagems(input.factionId, input.detachmentId)
-      if (!stratagems) return `Facción desconocida: "${input.factionId}".`
-      if (!stratagems.length) return 'Sin estratagemas para ese filtro.'
-      return joinCapped(
-        stratagems,
-        formatStratagem,
-        'Vuelve a llamar con detachmentId (ver get_detachments) para acotar el resultado.',
-      )
-    }
+function findUnit(core, unit, faction) {
+  const factionId = faction ? findFaction(faction).id : null
+  const all = core.gameData.datasheets.filter(d => !d.isVirtual)
+  const pool = factionId ? core.datasheetsForFaction(all, factionId) : all
+  const datasheet = findOne(pool, unit, 'unidad', d => `${d.name} (${d.factionId})`)
+  return { datasheet, factionId: factionId ?? datasheet.factionId }
+}
 
-    case 'get_core_stratagems':
-      return joinCapped(getCoreStratagems(), formatStratagem)
+function findDetachments(core, names, factionId) {
+  const available = core.forFaction(core.gameData.detachments, factionId)
+  return (names ?? []).map(n => findOne(available, n, 'destacamento'))
+}
 
-    case 'get_universal_effects':
-      return listUniversalEffects()
-        .map(e => `${e.name}: ${stripHtml(e.description)}`)
-        .join('\n\n')
+// ── Tools ────────────────────────────────────────────────────────────────────
 
-    case 'get_enhancements': {
-      const enhancements = getEnhancements(input.factionId, input.detachmentId)
-      if (!enhancements) return `Facción desconocida: "${input.factionId}".`
-      if (!enhancements.length) return 'Sin mejoras para ese filtro.'
-      return joinCapped(
-        enhancements,
-        formatEnhancement,
-        'Vuelve a llamar con detachmentId (ver get_detachments) para acotar el resultado.',
-      )
-    }
-
-    case 'get_army_rules': {
-      const rules = getArmyRules(input.factionId)
-      if (!rules) return `Facción desconocida: "${input.factionId}".`
-      return rules.map(formatAbility).join('\n\n')
-    }
-
-    case 'search_core_rules': {
-      const rules = searchCoreRules(input.query)
+function searchRules({ type, query = '', ownDeck = '', opponentDeck = '' }) {
+  switch (type) {
+    case 'glossary': {
+      const rules = searchCoreRules(query)
       return rules.length
         ? rules.map(r => `${r.name} [${r.category}]: ${r.summary}\n${stripHtml(r.description)}`).join('\n\n')
         : 'Sin coincidencias.'
     }
-
-    case 'list_phases':
-      return joinCapped(
-        listPhases(),
-        p => `${p.ref} ${p.name} [${p.id}] (${p.group}): ${p.summary}`,
-      )
-
-    case 'get_phase': {
-      const phase = getPhase(input.phaseId)
-      return phase ? formatPhase(phase) : `No se encontró ninguna fase/sección con id "${input.phaseId}".`
+    case 'phases':
+      return joinCapped(listPhases(), p => `${p.ref} ${p.name} [${p.id}] (${p.group}): ${p.summary}`)
+    case 'phase': {
+      const phase = getPhase(query)
+      return phase ? formatPhase(phase) : `No se encontró ninguna fase/sección con id "${query}".`
     }
-
-    case 'search_missions': {
-      const { primary, secondary } = searchMissions(input.query)
+    case 'core_stratagems':
+      return joinCapped(getCoreStratagems(), formatStratagem)
+    case 'universal_effects':
+      return listUniversalEffects()
+        .map(e => `${e.name}: ${stripHtml(e.description)}`)
+        .join('\n\n')
+    case 'mission': {
+      const { primary, secondary } = searchMissions(query)
       if (!primary.length && !secondary.length) return 'Sin coincidencias.'
       const cards = [
         ...primary.map(c => formatMissionCard(c, 'Misión primaria')),
@@ -424,19 +329,209 @@ export function executeChatTool(name, input) {
       ]
       return joinCapped(cards, card => card, 'Acota más el nombre para reducir el resultado.')
     }
-
-    case 'get_mission_matchup': {
-      const { decks, missionName } = getMissionMatchup(input.ownDeck, input.opponentDeck)
-      if (!missionName) {
-        return (
-          `Mazo no reconocido: "${input.ownDeck}" y/o "${input.opponentDeck}". ` +
-          `Mazos válidos: ${decks.join(', ')}.`
-        )
-      }
-      return `Con "${input.ownDeck}" contra "${input.opponentDeck}" se juega: ${missionName}.`
+    case 'mission_matchup': {
+      const { decks, missionName } = getMissionMatchup(ownDeck, opponentDeck)
+      return missionName
+        ? `Con "${ownDeck}" contra "${opponentDeck}" se juega: ${missionName}.`
+        : `Mazo no reconocido: "${ownDeck}" y/o "${opponentDeck}". Mazos válidos: ${decks.join(', ')}.`
     }
-
     default:
-      throw new Error(`Herramienta desconocida: "${name}".`)
+      return `Tipo desconocido: "${type}".`
+  }
+}
+
+function armyData({ type, faction, detachment }) {
+  if (type === 'factions') return JSON.stringify(listFactions())
+  if (!faction) return 'Falta faction.'
+  const { id: factionId } = findFaction(faction)
+  const detachmentId = detachment ? findOne(getDetachments(factionId), detachment, 'destacamento').id : undefined
+  const narrow = 'Vuelve a llamar con detachment para acotar el resultado.'
+
+  switch (type) {
+    case 'army_rules':
+      return joinCapped(getArmyRules(factionId), formatAbility)
+    case 'detachments': {
+      const all = getDetachments(factionId)
+      const list = detachmentId ? all.filter(d => d.id === detachmentId) : all
+      if (!list.length) return 'Sin destacamentos para esa facción.'
+      return joinCapped(
+        list,
+        d =>
+          `${d.name} [${d.id}] (${d.disposition}, ${d.dp} PD)\n` +
+          d.abilities.map(a => `  - ${formatAbility(a)}`).join('\n'),
+        'Vuelve a llamar con detachment para ver el resto.',
+      )
+    }
+    case 'stratagems': {
+      const list = getStratagems(factionId, detachmentId)
+      return list.length ? joinCapped(list, formatStratagem, narrow) : 'Sin estratagemas para ese filtro.'
+    }
+    case 'enhancements': {
+      const list = getEnhancements(factionId, detachmentId)
+      return list.length ? joinCapped(list, formatEnhancement, narrow) : 'Sin mejoras para ese filtro.'
+    }
+    default:
+      return `Tipo desconocido: "${type}".`
+  }
+}
+
+/** Units matching every given filter, grouped by faction: names only, the sheet is a second call. */
+function listUnits(core, { unit, faction, keyword, ability }) {
+  if (!faction && !keyword && !ability) return 'Indica unit, o al menos faction, keyword o ability.'
+  const factionId = faction ? findFaction(faction).id : null
+  const all = core.gameData.datasheets.filter(d => !d.isVirtual)
+  const found = (factionId ? core.datasheetsForFaction(all, factionId) : all).filter(d =>
+    (!unit || normalize(d.name).includes(normalize(unit))) &&
+    (!keyword || [...d.keywords, ...d.factionKeywords].some(k => normalize(k) === normalize(keyword))) &&
+    (!ability || d.abilities.some(a => normalize(a.name).includes(normalize(ability)))),
+  )
+  if (!found.length) return 'Ninguna unidad cumple esos filtros.'
+  const groups = listFactions()
+    .map(f => ({ name: f.name, units: found.filter(d => d.factionId === f.id).map(d => d.name).sort() }))
+    .filter(g => g.units.length)
+  return `${found.length} unidades:\n` + joinCapped(
+    groups,
+    g => `${g.name}: ${g.units.join(', ')}`,
+    'Vuelve a llamar con faction u otro filtro para ver el resto.',
+  )
+}
+
+async function unitData({ unit, faction, detachment, keyword, ability }) {
+  const core = await getAppCore()
+  if (!unit || keyword || ability) return listUnits(core, { unit, faction, keyword, ability })
+  const { gameData } = core
+  const { datasheet, factionId } = findUnit(core, unit, faction)
+  const [chosen] = detachment ? findDetachments(core, [detachment], factionId) : []
+  const detachments = chosen ? [chosen] : core.forFaction(gameData.detachments, factionId)
+  const detachmentIds = detachments.map(d => d.id)
+  const nameOf = id => gameData.datasheets.find(d => d.id === id)?.name
+
+  const lines = [formatDatasheet(getDatasheet(datasheet.id))]
+
+  const names = ids => [...new Set(ids.map(nameOf).filter(Boolean))].join(', ')
+  const leaders = names(gameData.attachedMap[datasheet.id] ?? [])
+  if (leaders) lines.push('', `Puede ser liderada o apoyada por: ${leaders}`)
+  const leads = names(gameData.leaderMap[datasheet.id] ?? [])
+  if (leads) lines.push('', `Puede liderar o apoyar a: ${leads}`)
+
+  const stratagems = core.stratagemsFor(gameData, datasheet, detachmentIds).filter(s => s.detachmentId)
+  const enhancements = core.enhancementsFor(gameData, datasheet, { characterId: null, detachmentIds })
+
+  const section = (title, items, full) => {
+    lines.push('', `${title}${chosen ? ` (${chosen.name})` : ''}:`)
+    if (!items.length) {
+      lines.push('- Ninguno según los datos.')
+    } else if (chosen) {
+      lines.push(joinCapped(items, full))
+    } else {
+      const groups = detachments
+        .map(d => ({ d, own: items.filter(i => i.detachmentId === d.id) }))
+        .filter(g => g.own.length)
+      lines.push(joinCapped(
+        groups,
+        g => `- ${g.d.name}: ${g.own.map(i => i.name).join(', ')}`,
+        'Vuelve a llamar con detachment para ver el resto.',
+      ))
+    }
+  }
+  section('Estratagemas que puede usar', stratagems, formatStratagem)
+  section('Mejoras que puede llevar', enhancements,
+    e => formatEnhancement({ ...e, detachmentName: chosen?.name }))
+
+  return lines.join('\n')
+}
+
+const MAX_LISTED_RULES = 30
+
+async function calculateDamageTool(input) {
+  const core = await getAppCore()
+  const attacker = findUnit(core, input.attacker, input.attackerFaction)
+  const defender = findUnit(core, input.defender, input.defenderFaction)
+  // A chapter army fields the parent's datasheets, so the army faction is not always the sheet's.
+  const attackerDetachments = findDetachments(core, input.attackerDetachments, attacker.factionId)
+  const defenderDetachments = findDetachments(core, input.defenderDetachments, defender.factionId)
+  const character = input.character
+    ? findUnit(core, input.character, attacker.factionId).datasheet
+    : null
+  const enhancement = input.enhancement
+    ? findOne(
+      core.gameData.enhancements.filter(e => attackerDetachments.some(d => d.id === e.detachmentId)),
+      input.enhancement,
+      'mejora (indica attackerDetachments)',
+    )
+    : null
+
+  const result = core.simulate(core.gameData, {
+    attacker: {
+      unit: { ...attacker.datasheet, factionId: attacker.factionId },
+      models: input.attackerModels,
+      detachmentIds: attackerDetachments.map(d => d.id),
+      character,
+      enhancementId: enhancement?.id,
+      weapons: input.weapons,
+    },
+    defender: {
+      unit: { ...defender.datasheet, factionId: defender.factionId },
+      models: input.defenderModels,
+      detachmentIds: defenderDetachments.map(d => d.id),
+    },
+    combatType: input.combatType,
+    rules: input.rules,
+    halfRange: input.halfRange,
+    overwatch: input.overwatch,
+  })
+
+  const n = v => v.toFixed(2)
+  const phase = input.combatType === 'melee' ? 'combate' : 'disparo'
+  const lines = [
+    `${result.attackerModels}× ${attacker.datasheet.name}${character ? ` + ${character.name}` : ''} contra ` +
+      `${result.defenderModels}× ${defender.datasheet.name} (${phase})`,
+  ]
+  if (!result.weapons.length) {
+    lines.push('', `Sin armas de ${phase} con ese equipo.`)
+  } else {
+    lines.push(
+      '',
+      `Daño esperado: ${n(result.totalDamage)} (rango P10–P90: ${n(result.percentile10)}–${n(result.percentile90)})`,
+      `Bajas esperadas: ${n(Math.min(result.totalKills, result.defenderModels))} de ${result.defenderModels}`,
+    )
+    if (result.killProbability !== null) {
+      lines.push(`Probabilidad de destruirla: ${Math.round(result.killProbability * 100)}%`)
+    }
+    lines.push('', 'Armas:')
+    for (const w of result.weapons) {
+      const other = w.otherProfiles.length ? ` (mejor perfil; no usados: ${w.otherProfiles.join(', ')})` : ''
+      lines.push(`- ${w.count}× ${w.name}${w.fromCharacter ? ' [personaje]' : ''}: ${n(w.damage)} de daño${other}`)
+    }
+  }
+  lines.push('', `Reglas aplicadas: ${result.activeRules.join('; ') || 'ninguna'}`)
+  if (result.availableRules.length) {
+    const rest = result.availableRules.length - MAX_LISTED_RULES
+    lines.push(
+      '',
+      `Reglas disponibles sin aplicar: ${result.availableRules.slice(0, MAX_LISTED_RULES).join('; ')}` +
+        (rest > 0 ? `; y ${rest} más` : ''),
+    )
+  }
+  if (result.warnings.length) lines.push('', `Avisos: ${result.warnings.join(' ')}`)
+  return lines.join('\n')
+}
+
+const EXECUTORS = {
+  search_rules: searchRules,
+  army_data: armyData,
+  unit_data: unitData,
+  calculate_damage: calculateDamageTool,
+}
+
+export async function executeChatTool(name, input) {
+  const execute = EXECUTORS[name]
+  if (!execute) throw new Error(`Herramienta desconocida: "${name}".`)
+  try {
+    return await execute(input)
+  } catch (err) {
+    // A name that didn't resolve is an answer for the model, not a failure.
+    if (err instanceof LookupError) return err.message
+    throw err
   }
 }
