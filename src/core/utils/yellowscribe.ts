@@ -17,7 +17,7 @@ export interface YsProfile {
   name: string; m: string; t: string; sv: string; w: string; ld: string; oc: string; insv: string
 }
 export interface YsWeapon {
-  name: string; range: string; a: string; bsws: string; s: string; ap: string; d: string
+  name: string; type: 'Melee' | 'Ranged'; range: string; a: string; bsws: string; s: string; ap: string; d: string
   abilities: string; shortAbilities: string; number: number
 }
 export interface YsModel { name: string; number: number; abilities: string[]; weapons: { name: string; number: number }[] }
@@ -238,6 +238,8 @@ function buildUnit(
     const keywords = weaponKeywords(w)
     weapons[n] = {
       name: n,
+      // Older copies of the mod sort a model's weapons by this and crash without it.
+      type: w.type.toLowerCase() === 'melee' ? 'Melee' : 'Ranged',
       range: cleanStat(/^\d+$/.test(w.range) ? `${w.range}"` : w.range),
       a: cleanName(w.A), bsws: cleanName(plus(w.bsWs)), s: String(w.S), ap: String(w.AP), d: cleanName(w.D),
       abilities: keywords, shortAbilities: keywords, number: 1,
