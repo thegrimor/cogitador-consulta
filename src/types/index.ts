@@ -248,6 +248,9 @@ export interface DefaultWeaponGroup {
 }
 
 export interface Datasheet {
+  /** The Tabletop Simulator export names the figures "<stat line> w/ <melee weapon>": set it only
+   * where an army-spawning mod picks the model by that name. */
+  tabletopNameWithWeapon?: boolean
   id: string
   name: string
   factionId: string

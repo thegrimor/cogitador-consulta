@@ -941,6 +941,8 @@ with Lua injected into `factionKeywords`, which we deliberately don't do. Detach
 stratagems are not sent. The one detachment effect that is: `DetachmentAbility.weaponGrants` (weapon abilities
 given **at all times**, e.g. Starshatter Arsenal's [ASSAULT] on Vehicle/Mounted ranged weapons) is printed on those weapons.
 Conditional grants (on disembarking, by battle round, by choice) don't go there.
+`Datasheet.tabletopNameWithWeapon` names a unit's figures "<name> w/ <melee weapon>" (stat line in `profileID`, as New
+Recruit does), for army-spawning mods that pick the model by name; only Canoptek Wraiths have it.
 `scripts/yellowscribe/mod.test.mjs` runs the mod's Lua (copied in `mod/`, CC0; the current version and a 2025 one still
 on players' tables) through `mod-lua.mjs` (fengari, TTS stubbed): every figure and data card of every datasheet. It
 proves what the mod does with the data, not how TTS draws it, and the server's stored script is not fetched. Refresh
