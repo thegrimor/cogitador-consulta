@@ -26,7 +26,8 @@
     "fp-apply": "node scripts/faction-pack-sync/apply.mjs",
     "fp-update": "node scripts/faction-pack-sync/fetch.mjs && node scripts/faction-pack-sync/extract.mjs && node scripts/faction-pack-sync/apply.mjs",
     "import-unit-images": "node scripts/import-unit-images.mjs",
-    "roster-test": "node --test scripts/roster-view/view.test.mjs"
+    "roster-test": "node --test scripts/roster-view/view.test.mjs",
+    "ys-test": "node --test scripts/yellowscribe/yellowscribe.test.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.12.0",

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { authRouter } from './routes/auth.js'
 import { rostersRouter } from './routes/rosters.js'
 import { chatRouter } from './routes/chat.js'
+import { yellowscribeRouter } from './routes/yellowscribe.js'
 import { unitImagesRouter, unitImagesStatic, unitImagesNotFound, requireImageToken } from './routes/unitImages.js'
 import { requireAuth } from './middleware/requireAuth.js'
 import { ready as dbReady, ping as dbPing, close as dbClose } from './db.js'
@@ -47,6 +48,8 @@ app.use(
       : (origin, callback) => callback(null, !origin || originAllowed(origin)),
   }),
 )
+// Before the global parser: this route has its own, smaller body limit.
+app.use('/api/yellowscribe', requireAuth, yellowscribeRouter)
 app.use(express.json({ limit: '2mb' }))
 
 // Round-trips to Postgres (not just "the process is up") — point Railway's Healthcheck
