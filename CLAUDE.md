@@ -935,7 +935,11 @@ needs its own copy of the cleaning: **every string ends up inside Lua on the tab
 `$`, `[`, `]` are removed character by character; keep both copies in step. The mod finds "Damaged: N-M" inside
 the `Core` ability when there is one, and matches a model to its stat line by exact name. Old copies of the mod on
 players' tables also sort weapons by a `type` field ("Melee"/"Ranged") and crash without it. Detachment rules and
-stratagems are not sent. Not verified inside Tabletop Simulator itself.
+stratagems are not sent.
+`scripts/yellowscribe/mod.test.mjs` runs the mod's Lua (copied in `mod/`, CC0; the current version and a 2025 one still
+on players' tables) through `mod-lua.mjs` (fengari, TTS stubbed): every figure and data card of every datasheet. It
+proves what the mod does with the data, not how TTS draws it, and the server's stored script is not fetched. Refresh
+the copies from their repo when the mod changes.
 
 ### Unit images (portraits)
 
