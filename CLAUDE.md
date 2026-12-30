@@ -30,6 +30,7 @@ npm run server           # backend (Express) with reload, http://localhost:8787
 npm run extract-pdf:install                              # one-time: pip install pymupdf
 npm run extract-pdf -- "path/to/book.pdf" <first> <last> [outFile]  # cheap PDF text-layer dump
 
+npm run ys-test     # checks the Tabletop Simulator export over every datasheet (scripts/yellowscribe/)
 npm run roster-test # node:test over the roster screen's pure logic (scripts/roster-view/)
 npm run strat-map   # lists stratagems no unit offers (DRY RUN; `-- --write` to save); strat-test checks it
 npm run wopt-test   # weapon option ids stay put + the `wor-N` migration, see "Weapon option ids"
@@ -439,7 +440,7 @@ Assault Intercessor, Heavy Intercessor Squad) were missing those four and now ha
 the keyword, not the `Battleline` role, so Victrix, Jump Pack Assault Intercessors and Hellblasters (role only) are not
 included. Other Imperium factions' Battleline units were already covered.
 
-No general test suite: only the narrow `node:test` ones (`roster-test`, `strat-test`, `fp-test`).
+No general test suite: only the narrow `node:test` ones (`roster-test`, `strat-test`, `fp-test`, `ys-test`).
 
 ## Architecture
 
@@ -795,6 +796,9 @@ server: process died without the handler, survived and kept serving `/api/health
 - `GET /api/rosters` / `PUT /api/rosters/:id` / `DELETE /api/rosters/:id` (bearer token, all
   scoped to the authenticated user; `PUT` upserts a full `RosterList` by id) —
   `server/src/routes/rosters.js`
+- `POST /api/yellowscribe` (bearer token, 6 per minute per user) → `{ code }` — forwards an army to
+  Yellowscribe, see "Tabletop Simulator export" below (`server/src/routes/yellowscribe.js`; `YELLOWSCRIBE_URL`
+  overrides the upstream)
 - `POST /api/chat` → Server-Sent Events stream (`text`/`error`/`done`), public (no auth — it's a
   stateless rules lookup, nothing user-scoped) — `server/src/routes/chat.js`. See "Chat
   assistant" below.
@@ -904,6 +908,19 @@ in `AppShell`'s header. Session tokens (`server/src/auth.js`) last 1 year, meant
 per device until an explicit logout rather than silently expiring.
 
 Implemented: create/edit/list rosters with points limits, detachment selection (with Detachment Points cost), enhancements, wargear-option legality enforcement and per-weapon surcharges, multi-tier unit costs, leader attachment, allies for Imperium factions, and import/export in Munitorum text format (plus BattleScribe/Listhammer and newrecruit.eu import) plus QR (scan or photo upload).
+
+### Tabletop Simulator export (Yellowscribe)
+
+The "Código yellowscribe" button in the QR export modal (`YellowscribeCode`) turns the list into a code the
+Yellowscribe mod loads (it expires in about 10 minutes). Nothing is sent until it is pressed. The format is
+**undocumented**: it mirrors their parser and what the Lua mod reads (github.com/ThePants999/Yellowscribe), and
+their service accepts anything and answers with a code, so a wrong body only fails on the table.
+`core/utils/yellowscribe.ts` builds it; `distributeLoadout` hands out weapons model by model, since the app only
+stores totals. The server rebuilds the body from a whitelist (`server/src/lib/yellowscribeArmy.js`) because it
+needs its own copy of the cleaning: **every string ends up inside Lua on the table** (lists arrive by QR), so
+`$`, `[`, `]` are removed character by character; keep both copies in step. The mod finds "Damaged: N-M" inside
+the `Core` ability when there is one, and matches a model to its stat line by exact name. Detachment rules and
+stratagems are not sent. Not verified inside Tabletop Simulator itself.
 
 ### Unit images (portraits)
 

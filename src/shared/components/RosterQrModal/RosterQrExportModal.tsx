@@ -4,6 +4,7 @@ import type { RosterList } from '@/types'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { exportRosterToText } from '@/core/utils/rosterExport'
 import { encodeRosterForQr, QR_PAYLOAD_WARN_THRESHOLD } from '@/core/utils/rosterQrCode'
+import { YellowscribeCode } from './YellowscribeCode'
 
 interface Props {
   roster: RosterList
@@ -70,6 +71,7 @@ export function RosterQrExportModal({ roster, onClose }: Props) {
               Lista grande: si el QR no escanea bien, usa el texto ya copiado
             </p>
           )}
+          <YellowscribeCode roster={roster} />
         </div>
 
         <div className="px-4 py-3 border-t border-rim-bright flex items-center justify-end shrink-0">

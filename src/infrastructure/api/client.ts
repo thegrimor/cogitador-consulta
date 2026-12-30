@@ -1,4 +1,5 @@
 import type { RosterList, UserSettings } from '@/types'
+import type { YsArmy } from '@/core/utils/yellowscribe'
 
 // Same-origin '/api' works whenever the backend serves this frontend (production, single
 // Railway service) or Vite's dev proxy is in front of it (local dev — see vite.config.ts).
@@ -88,6 +89,9 @@ export const api = {
     }),
 
   unitImageToken: (token: string) => request<{ token: string }>('/unit-images/token', { token }),
+
+  yellowscribeCode: (token: string, army: YsArmy) =>
+    request<{ code: string }>('/yellowscribe', { method: 'POST', token, body: JSON.stringify(army) }),
 
   listRosters: (token: string) => request<{ rosters: RosterList[] }>('/rosters', { token }),
 
