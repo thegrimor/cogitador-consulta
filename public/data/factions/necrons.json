@@ -550,9 +550,23 @@
         "isStratagem": true,
         "cpCost": 1,
         "effects": {
-          "hitMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
         }
-      }
+      },
+      "options": [
+        {
+          "name": "Cryptek: ignora también penalizadores a herir",
+          "effect": {
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "ignoreWoundPenalties": true
+            },
+            "requiresAttackerKeyword": "cryptek"
+          }
+        }
+      ]
     },
     {
       "id": "untapped-power",
@@ -10366,8 +10380,9 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1,
-              "woundMod": 1
+              "ignoreBsWsPenalties": true,
+              "ignoreHitPenalties": true,
+              "ignoreWoundPenalties": true
             },
             "combatType": "ranged"
           }

@@ -142,6 +142,9 @@ export function simulate(groups, def, models, { keywords = [], targetModels = mo
       const p = profiles[gi], qty = groups[gi].qty, m = p.m
       const takeLethal = lethal[gi] ?? true
       let normal = 0, mortal = 0
+      // Without mortal wounds each copy keeps its own Damage re-roll (the pool is split per copy).
+      const perCopy = m.rerollOneDamage && !p.dev
+      const copyEnds = []
       let damageTokens = m.rerollOneDamage ? qty : 0
 
       for (let c = 0; c < qty; c++) {
@@ -180,6 +183,7 @@ export function simulate(groups, def, models, { keywords = [], targetModels = mo
             for (let s = 0; s < p.sustained; s++) wound()
           } else wound()
         }
+        copyEnds.push(normal)
       }
 
       const worth = (dmg, q, left) => {
@@ -219,7 +223,10 @@ export function simulate(groups, def, models, { keywords = [], targetModels = mo
           if (current >= W) { dead++; current = 0 }
         }
       }
-      resolve(normal, p.fnp)
+      if (perCopy) {
+        let previous = 0
+        for (const end of copyEnds) { damageTokens = 1; resolve(end - previous, p.fnp); previous = end }
+      } else resolve(normal, p.fnp)
       resolve(mortal, p.mortalFnp)
     }
     if (damageHist) damageHist[total]++

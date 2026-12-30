@@ -4472,7 +4472,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreBsWsPenalties": true,
+              "ignoreHitPenalties": true
             }
           }
         },

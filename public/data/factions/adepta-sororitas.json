@@ -219,7 +219,9 @@
         "isStratagem": true,
         "cpCost": 2,
         "effects": {
-          "hitMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
         }
       }
     },
@@ -751,7 +753,8 @@
       "description": "<span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model only. Each time a model in the bearer’s unit makes an attack, you can ignore any or all modifiers to that attack’s Ballistic Skill or Weapon Skill characteristics and/or any or all modifiers to the Hit roll.",
       "effect": {
         "effects": {
-          "hitMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
         }
       }
     },

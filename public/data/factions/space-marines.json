@@ -2501,7 +2501,16 @@
           "S": 5,
           "AP": -2,
           "D": "1",
-          "rules": {}
+          "rules": {
+            "keywordConditions": {
+              "sustainedHits": {
+                "anyOf": [
+                  "infantry"
+                ]
+              }
+            },
+            "sustainedHitsValue": 1
+          }
         }
       ],
       "abilities": [
@@ -2713,7 +2722,14 @@
           "S": 5,
           "AP": -1,
           "D": "2",
-          "rules": {}
+          "rules": {
+            "antiEntries": [
+              {
+                "keyword": "non-monster/vehicle",
+                "threshold": 2
+              }
+            ]
+          }
         }
       ],
       "abilities": [
@@ -4211,7 +4227,15 @@
           "D": "2",
           "rules": {
             "isTwinLinked": true,
-            "sustainedHitsValue": 2
+            "sustainedHitsValue": 2,
+            "keywordConditions": {
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         }
       ],
@@ -5479,7 +5503,14 @@
               }
             ],
             "isDevastatingWounds": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "anyOf": [
+                  "infantry"
+                ]
+              }
+            }
           }
         },
         {
@@ -5714,7 +5745,15 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "isDevastatingWounds": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -5729,7 +5768,16 @@
           "AP": -2,
           "D": "1",
           "rules": {
-            "isExtraAttacks": true
+            "isExtraAttacks": true,
+            "keywordConditions": {
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            },
+            "sustainedHitsValue": 1
           }
         },
         {
@@ -16001,7 +16049,15 @@
           "D": "2",
           "rules": {
             "cleaveValue": 1,
-            "isLethalHits": true
+            "isLethalHits": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -17128,7 +17184,15 @@
           "rules": {
             "isLethalHits": true,
             "isPrecision": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -19253,7 +19317,15 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "isDevastatingWounds": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -20331,7 +20403,21 @@
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
-            "sustainedHitsValue": 2
+            "sustainedHitsValue": 2,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              },
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -20618,7 +20704,22 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "isDevastatingWounds": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              },
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            },
+            "sustainedHitsValue": 2
           }
         },
         {
@@ -21682,7 +21783,21 @@
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
-            "sustainedHitsValue": 2
+            "sustainedHitsValue": 2,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              },
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -21748,7 +21863,15 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "isDevastatingWounds": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -22272,7 +22395,15 @@
           "rules": {
             "cleaveValue": 2,
             "isTwinLinked": true,
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "keywordConditions": {
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         }
       ],
@@ -22741,7 +22872,15 @@
           "D": "1",
           "rules": {
             "isDevastatingWounds": true,
-            "isIgnoresCover": true
+            "isIgnoresCover": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -23376,7 +23515,15 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "isDevastatingWounds": true
+            "isDevastatingWounds": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -23788,7 +23935,21 @@
           "rules": {
             "isDevastatingWounds": true,
             "isTwinLinked": true,
-            "sustainedHitsValue": 2
+            "sustainedHitsValue": 2,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              },
+              "sustainedHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {

@@ -140,6 +140,10 @@ export interface CombatModifiers {
   woundMod: number
   /** Same, for penalties to the Wound roll (negative woundMod). */
   ignoreWoundPenalties: boolean
+  /** Same, for penalties to Strength, AP and Damage (incl. damage reduction); never `saveMod`. */
+  ignoreStrengthPenalties: boolean
+  ignoreApPenalties: boolean
+  ignoreDamagePenalties: boolean
   rerollWoundsOf1: boolean
   rerollAllWounds: boolean
   /** Same idea as rerollOneHit, for the Wound roll. */

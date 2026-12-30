@@ -1100,7 +1100,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -3662,7 +3662,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -5843,7 +5843,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -6168,7 +6168,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
             "combatType": "ranged"
           }
@@ -7947,7 +7947,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -8658,7 +8658,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
             "combatType": "ranged"
           }

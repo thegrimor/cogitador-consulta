@@ -355,7 +355,7 @@ Weapon conditionals like `[LETHAL HITS: MONSTER/VEHICLE]` set the plain boolean 
 keywords); `calculateDamage` only applies the ability when the defender satisfies it. Custodes' four conditional
 weapons carry it (Galatus Warblade and Iliastus Accelerator Cannon `sustainedHits` noneOf monster/vehicle, Arachnus
 Blaze Carronade `lethalHits` anyOf monster/vehicle, Executioner Greatblade `devastatingWounds` anyOf psyker); other
-factions' conditional weapons are still stored unconditional (overstated) until someone adds the same field.
+every faction's conditional weapons carry it (a test checks it).
 `Weapon.blastValue` (N of "Blast N") is derived from the weapon description in `reconstructWeapon` (no JSON field) and drives the badge ("Blast 2") and the math: Blast N adds N attacks per 5 models in the target (`floor(models/5) × N`, N defaulting to 1).
 `[CLOSE-QUARTERS]` weapons carry `rules.isCloseQuarters` (set from the weapon description for every faction: 106 weapons) and
 show a "Close-Quarters" badge; it is display-only, the damage calculator does not model close-quarters shooting.
@@ -383,7 +383,7 @@ Emperor; Rhino faction keyword `Anathema Psykana`, Hunter-killer Missile D3+3, S
 Transport (12 ANATHEMA PSYKANA INFANTRY) replacing Self Repair/One Shot. **Unreadable in the photo, left as they were
 (old values, may be wrong): the Flamer's range, Attacks and BS column** (currently 12"/D6/N/A).
 **Martial Ka'tah (2026-10-17)**: the army rule is now the Command-phase "readied" text only; the six ka'tah abilities (Rendax, Kaptaris, Dacatarai, Calistus, Salvus, Conservai) are their own `armyRules` entries (`group: "Ka’tah"`) and carry the effects. The old stance `options` on `martial-katah` (and its 18 datasheet copies) were removed — they duplicated Dacatarai/Rendax.
-**"Ignore modifiers" (Salvus Ka'tah)** uses `ignoreBsWsPenalties`/`ignoreHitPenalties`/`ignoreWoundPenalties` (CombatModifiers): they drop the attacker's penalties (e.g. Cover's `hitMod: -1`) and keep its bonuses, so they change nothing when no penalty applies. Do not model "ignore modifiers" as an opposite `hitMod`/`bsMod` bonus.
+**"Ignore modifiers"** rules use the `ignore*Penalties` flags, never an opposite bonus (see the CombatEffect convention).
 **Known gap**: Shield-Captain and Trajann list the army rule **Aquila Commander** in the photos, but its text was
 never photographed, so it exists nowhere in `armyRules` yet.
 
@@ -1293,6 +1293,9 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 - `utils/distribution.ts` `damageDistribution` — walks the defender's state: excess damage of an attack is lost, the wounded model keeps taking damage, Devastating mortals go after the normal damage and reach one model each. Weapons resolve in list order. "Re-roll one Damage roll" is pooled as one per copy of the group.
 - Rules that look optional are decisions taken once per weapon: [LETHAL HITS] rolls to wound instead when Devastating makes that better; a die is never re-rolled twice (CO068); the same weapon ability from two sources does not stack (CO067, `max`); snap shooting (overwatch) allows no Hit re-rolls.
 - **Cover and Stealth** do the same thing (+1 to the attacker's BS against ranged attacks) and never add up: `effects.benefitOfCover` / `effects.stealth` on a defender effect — **never `hitMod: -1` or `bsMod: 1`** (`hitMod: -1` is only a real "-1 to the Hit roll"). **[IGNORES COVER]** (weapon keyword, or `effects.ignoresCover: true` on a rule — never `bsMod: -1`, which is only a real BS improvement) cancels cover but never Stealth (WA016).
+- A compound ANTI keyword (`monster/vehicle`, `non-monster/vehicle`) is matched by `antiApplies`.
+- "Re-roll one Damage roll" is one per weapon copy (pooled over the group when there are mortal wounds), so a per-unit ability is still overstated.
+- Saved toggles store `knownDefaults` so a new own ability turns on; default weapon counts come from `defaultWeaponQuantity` (`roster.ts`); the defender's model profile and model count live in `MathhammerPage`.
 - **Known approximations**: the automatic [LETHAL HITS] choice with Devastating judges one critical on its own (up to ~2% off); re-rolls only re-roll failures (never fishing for criticals); "re-roll one Hit/Wound" is granted per weapon copy, overstating per-unit abilities.
 - **Not modelled**: Psychic, Indirect Fire, Conversion, per-weapon Heavy/Lance, mixed defender profiles, a defender's attached character, Precision, halved damage.
 - Tests: `npm run mh-test` (`scripts/mathhammer/`).
@@ -1474,10 +1477,11 @@ value look plausible."
 - "[IGNORES COVER]" on the bearer's own attacks → `ignoresCover: true`, no `target` (defaults to attacker).
   "Stealth" → `stealth: true`, "Benefit of Cover" → `benefitOfCover: true`, both `target: "defender"`,
   `combatType: "ranged"`. A "Stealth, and -1 to Hit in melee" card needs both: the effect plus an `options[]` melee `hitMod: -1` with `"always": true` (an option that is part of the card, not a choice: it defaults on like the ability itself).
-- "You can ignore any or all modifiers to the Hit roll [and/or BS/WS]" → `hitMod: 1` only. If the
-  *same sentence* also explicitly extends the ignore-modifiers grant to the Wound roll and/or AP,
-  add `woundMod: 1`/`apMod: 1` too — but only for what's explicitly named in that sentence, never
-  invented from a broader "ignore any modifiers to ... any roll or test" phrasing.
+- **"Ignore (any or all) modifiers to X" is never a `+1`**: use the matching flag, only for what the text names —
+  `ignoreBsWsPenalties` (BS/WS), `ignoreHitPenalties`, `ignoreWoundPenalties`, `ignoreStrengthPenalties`,
+  `ignoreApPenalties`, `ignoreDamagePenalties`. "WS/BS … any roll or test (excluding saves)" = BS/WS + Hit + Wound.
+  A conditional extra ("if you spend 1YP" / "if CRYPTEK") is an `options[]` entry. They drop penalties only (so
+  also Cover/Stealth for BS), and `mergeMods` drops them per source.
 - A stratagem worded "WHEN: opponent's Shooting/Fight phase, just after the enemy selected
   targets... EFFECT: your unit has a X+ invulnerable save" is a **reactive** grant → always
   `saveMod: 1` regardless of the stated X, never `feelNoPainThreshold`. An ability granting a

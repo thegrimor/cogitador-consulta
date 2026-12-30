@@ -601,7 +601,9 @@
         "isStratagem": true,
         "cpCost": 1,
         "effects": {
-          "hitMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
         }
       }
     },

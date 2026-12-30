@@ -394,8 +394,11 @@
         "isStratagem": true,
         "cpCost": 1,
         "effects": {
-          "hitMod": 1,
-          "apMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreStrengthPenalties": true,
+          "ignoreApPenalties": true,
+          "ignoreDamagePenalties": true,
+          "ignoreHitPenalties": true
         }
       }
     },
@@ -8762,7 +8765,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreBsWsPenalties": true,
+              "ignoreHitPenalties": true
             },
             "combatType": "ranged"
           }

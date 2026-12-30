@@ -142,6 +142,9 @@ export const DEFAULT_MODS: CombatModifiers = {
   ignoreBsWsPenalties: false,
   ignoreHitPenalties: false,
   ignoreWoundPenalties: false,
+  ignoreStrengthPenalties: false,
+  ignoreApPenalties: false,
+  ignoreDamagePenalties: false,
   rerollHitsOf1: false,
   rerollAllHits: false,
   rerollOneHit: false,
@@ -187,6 +190,9 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
   if (e.ignoreBsWsPenalties)  result.ignoreBsWsPenalties  = true
   if (e.ignoreHitPenalties)   result.ignoreHitPenalties   = true
   if (e.ignoreWoundPenalties) result.ignoreWoundPenalties = true
+  if (e.ignoreStrengthPenalties) result.ignoreStrengthPenalties = true
+  if (e.ignoreApPenalties)       result.ignoreApPenalties       = true
+  if (e.ignoreDamagePenalties)   result.ignoreDamagePenalties   = true
   if (e.rerollHitsOf1)       result.rerollHitsOf1        = true
   if (e.rerollAllHits)       result.rerollAllHits        = true
   if (e.rerollOneHit)        result.rerollOneHit         = true
@@ -240,17 +246,30 @@ export function mergeMods(
   attackerRuleMods: CombatModifiers,
   defenderRuleMods: CombatModifiers,
 ): CombatModifiers {
+  // "Ignore modifiers" drops each source's penalty before adding, so a defender's -1 cannot
+  // cancel the attacker's own +1.
+  const sources = [base, attackerRuleMods, defenderRuleMods]
+  const flag = (k: 'ignoreBsWsPenalties' | 'ignoreHitPenalties' | 'ignoreWoundPenalties'
+    | 'ignoreStrengthPenalties' | 'ignoreApPenalties' | 'ignoreDamagePenalties') => base[k] || attackerRuleMods[k]
+  type Numeric = 'hitMod' | 'bsMod' | 'wsMod' | 'woundMod' | 'apMod' | 'strengthMod' | 'damageMod' | 'damageReduction'
+  /** `penalty`: the sign of this field that is bad for the attacker. */
+  const sum = (k: Numeric, ignore: boolean, penalty: 1 | -1, from = sources) =>
+    from.reduce((total, x) => total + (ignore && x[k] * penalty > 0 ? 0 : x[k]), 0)
+
   return {
-    hitMod:             base.hitMod             + attackerRuleMods.hitMod             + defenderRuleMods.hitMod,
-    bsMod:              base.bsMod              + attackerRuleMods.bsMod              + defenderRuleMods.bsMod,
-    wsMod:              base.wsMod              + attackerRuleMods.wsMod              + defenderRuleMods.wsMod,
-    woundMod:           base.woundMod           + attackerRuleMods.woundMod           + defenderRuleMods.woundMod,
-    apMod:              base.apMod              + attackerRuleMods.apMod              + defenderRuleMods.apMod,
+    hitMod:             sum('hitMod', flag('ignoreHitPenalties'), -1),
+    bsMod:              sum('bsMod', flag('ignoreBsWsPenalties'), 1),
+    wsMod:              sum('wsMod', flag('ignoreBsWsPenalties'), 1),
+    woundMod:           sum('woundMod', flag('ignoreWoundPenalties'), -1),
+    apMod:              sum('apMod', flag('ignoreApPenalties'), -1),
     saveMod:            base.saveMod            + attackerRuleMods.saveMod            + defenderRuleMods.saveMod,
-    strengthMod:        base.strengthMod        + attackerRuleMods.strengthMod        + defenderRuleMods.strengthMod,
+    strengthMod:        sum('strengthMod', flag('ignoreStrengthPenalties'), -1),
     attacksMod:         base.attacksMod         + attackerRuleMods.attacksMod,
-    damageMod:          base.damageMod          + attackerRuleMods.damageMod          + defenderRuleMods.damageMod,
-    damageReduction:    base.damageReduction    + attackerRuleMods.damageReduction    + defenderRuleMods.damageReduction,
+    damageMod:          sum('damageMod', flag('ignoreDamagePenalties'), -1),
+    damageReduction:    sum('damageReduction', flag('ignoreDamagePenalties'), 1),
+    ignoreStrengthPenalties: flag('ignoreStrengthPenalties'),
+    ignoreApPenalties:       flag('ignoreApPenalties'),
+    ignoreDamagePenalties:   flag('ignoreDamagePenalties'),
     ignoreBsWsPenalties:  base.ignoreBsWsPenalties  || attackerRuleMods.ignoreBsWsPenalties,
     ignoreHitPenalties:   base.ignoreHitPenalties   || attackerRuleMods.ignoreHitPenalties,
     ignoreWoundPenalties: base.ignoreWoundPenalties || attackerRuleMods.ignoreWoundPenalties,
@@ -283,6 +302,13 @@ export function mergeMods(
         ? defenderRuleMods.feelNoPainMortalThreshold
         : base.feelNoPainMortalThreshold,
   }
+}
+
+/** "monster/vehicle" = either; "non-monster/vehicle" = neither of them. */
+export function antiApplies(keyword: string, defenderKeywords: string[]): boolean {
+  const negated = keyword.startsWith('non-')
+  const any = (negated ? keyword.slice(4) : keyword).split('/').some(k => defenderKeywords.includes(k))
+  return negated ? !any : any
 }
 
 const clamp = (p: number) => Math.min(5 / 6, Math.max(1 / 6, p))
@@ -409,7 +435,7 @@ export function weaponAttack(
   let critOn = mods.woundCritThreshold
   if (devastating) critOn = Math.min(critOn, 6)
   for (const entry of weapon.antiEntries) {
-    if (defKw.includes(entry.keyword)) critOn = Math.min(critOn, entry.threshold)
+    if (antiApplies(entry.keyword, defKw)) critOn = Math.min(critOn, entry.threshold)
   }
   const rerollAllWounds = weapon.isTwinLinked || mods.rerollAllWounds
   const woundDie = die(

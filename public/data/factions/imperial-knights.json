@@ -140,7 +140,7 @@
           "effect": {
             "effects": {
               "sustainedHitsBonus": 1,
-              "hitMod": 1
+              "ignoreHitPenalties": true
             }
           }
         }
@@ -954,8 +954,8 @@
       "effect": {
         "combatType": "melee",
         "effects": {
-          "hitMod": 1,
-          "woundMod": 1
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
         },
         "requiresAttackerKeyword": "armiger"
       }

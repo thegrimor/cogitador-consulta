@@ -34,6 +34,9 @@ interface Props {
   onOverwatchToggle?: () => void
   /** Swaps attacker/defender selection so the reverse matchup can be checked. Omitted → no button shown. */
   onSwapSides?: () => void
+  /** Models in the target, owned by the page (this component is mounted twice). */
+  defenderModels: number
+  onDefenderModelsChange: (n: number) => void
 }
 
 function Row({ label, value, detail, highlight }: { label: string; value: string; detail?: string; highlight?: boolean }) {
@@ -248,17 +251,10 @@ export function DamageCalculator({
   weapons, weaponQuantities = {}, defenderModel, defenderKeywords = [], attackerName, defenderName, mods,
   leaderMods, leaderWeapons, combatType, onCombatTypeChange,
   unitMin, unitMax, defenderMin, defenderMax, meltaActiveKeys = [], rapidFireActiveKeys = [], overwatchActive = false, onOverwatchToggle,
-  onSwapSides,
+  onSwapSides, defenderModels, onDefenderModelsChange,
 }: Props) {
   function modsFor(w: Weapon): CombatModifiers {
     return leaderMods && leaderWeapons?.includes(w) ? leaderMods : mods
-  }
-
-  const [defenderModels, setDefenderModels] = useState(defenderMin ?? 1)
-  const [syncedDefenderMin, setSyncedDefenderMin] = useState(defenderMin)
-  if (defenderMin !== syncedDefenderMin) {
-    setSyncedDefenderMin(defenderMin)
-    setDefenderModels(defenderMin ?? 1)
   }
 
   function getQty(w: Weapon): number {
@@ -394,12 +390,12 @@ export function DamageCalculator({
         </div>
         <div className="flex items-center gap-3">
           <button
-            onClick={() => setDefenderModels(n => Math.max(1, defenderMax !== undefined ? Math.min(defenderMax, n - 1) : n - 1))}
+            onClick={() => onDefenderModelsChange(Math.max(1, defenderMax !== undefined ? Math.min(defenderMax, defenderModels - 1) : defenderModels - 1))}
             className="w-8 h-8 border border-gold/40 text-parchment hover:border-gold hover:text-gold font-mono text-lg flex items-center justify-center transition-colors"
           >−</button>
           <span className="text-xl font-mono font-bold text-parchment w-8 text-center">{defenderModels}</span>
           <button
-            onClick={() => setDefenderModels(n => defenderMax !== undefined ? Math.min(defenderMax, n + 1) : n + 1)}
+            onClick={() => onDefenderModelsChange(defenderMax !== undefined ? Math.min(defenderMax, defenderModels + 1) : defenderModels + 1)}
             className="w-8 h-8 border border-gold/40 text-parchment hover:border-gold hover:text-gold font-mono text-lg flex items-center justify-center transition-colors"
           >+</button>
         </div>

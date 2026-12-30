@@ -541,6 +541,13 @@ export function weaponKeyResolver(datasheet: Datasheet): (name: string) => strin
   }
 }
 
+/** How many of a weapon the datasheet carries by default at `modelCount` models (profiles of the
+ * same weapon share the count; mixed-role units follow `defaultWeaponGroups`). 0 if not default. */
+export function defaultWeaponQuantity(datasheet: Datasheet, weaponName: string, modelCount: number): number {
+  const entry = { modelCount, weaponOptionSelections: {} } as unknown as RosterEntry
+  return resolveWeaponQuantities(datasheet, entry).get(weaponBaseName(weaponName)) ?? 0
+}
+
 /** Resolves the unit's actual weapon loadout as instance counts, decrementing replaced weapons
  * by however many picks were made rather than dropping them entirely (other models in the unit
  * may still carry the unmodified weapon). */

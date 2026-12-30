@@ -118,19 +118,13 @@ export function damageDistribution(
   const M = Math.max(1, models)
   const W = Math.max(1, Number(defender.W) || 1)
   const size = M * W + 1
-  let state = new Float64Array(size)
+  let state: Float64Array = new Float64Array(size)
   state[0] = 1
 
-  for (const g of groups) {
-    if (g.qty < 1) continue
-    const a = weaponAttack(g.weapon, defender, g.mods, { ...options, targetModels: M, extraAttacks: g.extraAttacks })
-    const one: Packets = new Map(copyOutcome(a).packets.map(([n, m, p]) => [n * 4096 + m, p]))
-    const all = repeat(one, g.qty)
-
-    // A single "re-roll one Damage roll" per copy, pooled over the group.
-    const budgets = a.rerollOneDamage ? g.qty : 0
+  /** The defender's states after suffering `all` with `budgets` unused damage re-rolls. */
+  function resolve(a: WeaponAttack, from: Float64Array, all: Packets, budgets: number): Float64Array<ArrayBuffer> {
     const start = new Float64Array(size * (budgets + 1))
-    start.set(state, size * budgets)
+    start.set(from, size * budgets)
     const normalStep = packetStep(a, a.fnp, M, W, budgets)
     const mortalStep = packetStep(a, a.mortalFnp, M, W, budgets)
 
@@ -155,8 +149,24 @@ export function damageDistribution(
       for (let i = 0; i < total.length; i++) total[i] += byMortal[m][i]
     }
 
-    state = new Float64Array(size)
-    for (let i = 0; i < total.length; i++) state[i % size] += total[i]
+    const out = new Float64Array(size)
+    for (let i = 0; i < total.length; i++) out[i % size] += total[i]
+    return out
+  }
+
+  for (const g of groups) {
+    if (g.qty < 1) continue
+    const a = weaponAttack(g.weapon, defender, g.mods, { ...options, targetModels: M, extraAttacks: g.extraAttacks })
+    const one: Packets = new Map(copyOutcome(a).packets.map(([n, m, p]) => [n * 4096 + m, p]))
+
+    // A single "re-roll one Damage roll" per copy. Copy by copy that is exact; with mortal wounds
+    // (which wait for all the normal damage) the re-rolls stay pooled over the group.
+    const hasMortals = [...one.keys()].some(k => k % 4096 > 0)
+    if (a.rerollOneDamage && !hasMortals) {
+      for (let c = 0; c < g.qty; c++) state = resolve(a, state, one, 1)
+    } else {
+      state = resolve(a, state, repeat(one, g.qty), a.rerollOneDamage ? g.qty : 0)
+    }
   }
 
   // Pruned tails lose a negligible amount of probability; renormalise.

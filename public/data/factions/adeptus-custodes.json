@@ -519,11 +519,13 @@
       "description": "<b>WHEN:</b> Your Shooting phase, when a friendly GRAV-ASSAULT unit is selected to shoot.<br><b>TARGET:</b> That GRAV-ASSAULT unit.<br><b>EFFECT:</b> Your unit can ignore modifiers to BS and Hit rolls.",
       "effect": {
         "effects": {
-          "hitMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
         },
         "isStratagem": true,
         "cpCost": 1,
-        "requiresAttackerKeyword": "grav-assault"
+        "requiresAttackerKeyword": "grav-assault",
+        "combatType": "ranged"
       }
     },
     {
@@ -798,8 +800,8 @@
       "description": "<b>WHEN:</b> Fight phase, when a friendly ADEPTUS CUSTODES unit is selected to fight.<br><b>TARGET:</b> That unit.<br><b>EFFECT:</b> Your unit’s melee attacks can ignore modifiers to Hit rolls and Wound rolls.",
       "effect": {
         "effects": {
-          "hitMod": 1,
-          "woundMod": 1
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
         },
         "isStratagem": true,
         "cpCost": 1,

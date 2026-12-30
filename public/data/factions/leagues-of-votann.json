@@ -556,11 +556,23 @@
         "isStratagem": true,
         "cpCost": 2,
         "effects": {
-          "hitMod": 1,
-          "woundMod": 1,
-          "apMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
         }
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 1 YP: ignora también penalizadores a herir",
+          "effect": {
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 2,
+            "effects": {
+              "ignoreWoundPenalties": true
+            }
+          }
+        }
+      ]
     },
     {
       "id": "wall-of-steel",
@@ -3679,7 +3691,7 @@
           "effect": {
             "combatType": "ranged",
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             }
           }
         }
@@ -4411,7 +4423,8 @@
             "combatType": "ranged",
             "bearerOnly": true,
             "effects": {
-              "hitMod": 1
+              "ignoreBsWsPenalties": true,
+              "ignoreHitPenalties": true
             }
           }
         },

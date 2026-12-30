@@ -7,10 +7,11 @@ import { UnitPanel } from '@/features/mathhammer/components/UnitPanel'
 import { DamageCalculator } from '@/features/mathhammer/components/DamageCalculator'
 import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS, getInnateFeelNoPain } from '@/features/mathhammer/utils/mathhammer'
 import { deriveModifierRules, isRuleApplicable } from '@/features/mathhammer/utils/deriveRules'
-import { weaponKey, restoreUnitWeapons } from '@/features/mathhammer/utils/weaponKey'
+import { weaponKey, restoreUnitWeapons, cleanSavedQuantities } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
 import { selectRosterById } from '@/store/rosterSlice'
-import type { Datasheet, Weapon, ModelProfile, CombatType } from '@/types'
+import { defaultWeaponQuantity } from '@/core/utils/roster'
+import type { Datasheet, Weapon, CombatType } from '@/types'
 import type { CombatModifiers, ModifierRule } from '@/features/mathhammer/types'
 
 type MobileTab = 'attacker' | 'result' | 'defender'
@@ -22,6 +23,12 @@ type MobileTab = 'attacker' | 'result' | 'defender'
 function ownAbilityIds(rules: ModifierRule[], key: 'datasheetId' | 'leaderDatasheetId', id: string | null): string[] {
   if (!id) return []
   return rules.filter(r => r[key] === id && !r.isOption).map(r => r.id)
+}
+
+/** Saved toggles plus any own ability that did not exist as a default when they were saved. */
+function withNewDefaults(saved: { activeModIds?: string[]; knownDefaults?: string[] }, own: string[]): string[] {
+  const added = own.filter(id => !saved.knownDefaults?.includes(id))
+  return Array.from(new Set([...(saved.activeModIds ?? []), ...added]))
 }
 
 /** For abilities that are a bare Core stub with no `effect` of their own (Stealth). */
@@ -86,7 +93,9 @@ export function MathhammerPage() {
 
   const [selectedWeapons, setSelectedWeapons] = useState<Weapon[]>([])
   const [weaponQuantities, setWeaponQuantities] = useState<Record<string, number>>({})
-  const [defenderModel, setDefenderModel] = useState<ModelProfile | null>(null)
+  // Keyed by the defender they were chosen for, and dropped as soon as the defender changes.
+  const [chosenModel, setChosenModel] = useState<{ id: string; idx: number } | null>(null)
+  const [chosenCount, setChosenCount] = useState<{ id: string; n: number } | null>(null)
   const [mobileTab, setMobileTab] = useState<MobileTab>('attacker')
   const [combatType, setCombatType] = useLocalStorage<CombatType>('mathhammer-combat-type', 'ranged')
   const [attackerIdsArr, setAttackerIdsArr] = useState<string[]>([])
@@ -186,6 +195,8 @@ export function MathhammerPage() {
           .filter(w => !leftPanel.selectedCharacter?.weapons.includes(w))
           .map(weaponKey),
         activeModIds: attackerIdsArr,
+        knownDefaults: ownAbilityIds(leftRules, 'datasheetId', id),
+        qtyVersion: 2,
         meltaActiveKeys,
         rapidFireActiveKeys,
         overwatchActive,
@@ -207,16 +218,11 @@ export function MathhammerPage() {
       weapons: Weapon[],
     ): Record<string, number> {
       const result = { ...qty }
-      const defaultCounts = new Map(unit.defaultWeaponNames.map(d => [d.name, d.count]))
-      const unitMin = unit.modelCountMin
       for (const w of weapons) {
         // Matches UnitPanel/DamageCalculator's wKey scheme — these are always unit weapons
         // (restoredWeapons is filtered from unit.weapons below), never the attached character's.
         const key = `unit:${w.line}:${w.name}`
-        if (!(key in result)) {
-          const perModel = defaultCounts.get(w.name.toLowerCase())
-          result[key] = perModel !== undefined ? perModel * unitMin : 1
-        }
+        if (!(key in result)) result[key] = defaultWeaponQuantity(unit, w.name, unit.modelCountMin) || 1
       }
       return result
     }
@@ -227,11 +233,13 @@ export function MathhammerPage() {
         const saved = JSON.parse(raw)
         const restoredWeapons = restoreUnitWeapons(unit.weapons, saved)
         setSelectedWeapons(restoredWeapons)
-        setAttackerIdsArr(saved.activeModIds ?? [])
+        setAttackerIdsArr(withNewDefaults(saved, ownAbilityIds(leftRules, 'datasheetId', unit.id)))
         setMeltaActiveKeys(saved.meltaActiveKeys ?? [])
         setRapidFireActiveKeys(saved.rapidFireActiveKeys ?? [])
         setOverwatchActive(saved.overwatchActive ?? false)
-        setWeaponQuantities(fillMissingQtys(saved.weaponQuantities ?? {}, restoredWeapons))
+        const quantities = cleanSavedQuantities(saved, unit.weapons,
+          w => defaultWeaponQuantity(unit, w.name, unit.modelCountMin))
+        setWeaponQuantities(fillMissingQtys(quantities, restoredWeapons))
       } else {
         setSelectedWeapons([])
         setAttackerIdsArr(ownAbilityIds(leftRules, 'datasheetId', unit.id))
@@ -255,7 +263,10 @@ export function MathhammerPage() {
     const id = rightPanel.selection.datasheetId
     if (!id) return
     try {
-      localStorage.setItem(`mathhammer-defender-${id}`, JSON.stringify({ activeModIds: defenderIdsArr }))
+      localStorage.setItem(`mathhammer-defender-${id}`, JSON.stringify({
+        activeModIds: defenderIdsArr,
+        knownDefaults: ownAbilityIds(rightRules, 'datasheetId', id),
+      }))
     } catch {
       // ignore storage errors (quota exceeded, private browsing)
     }
@@ -278,7 +289,7 @@ export function MathhammerPage() {
       const raw = localStorage.getItem(`mathhammer-defender-${rightPanel.selection.datasheetId}`)
       if (raw) {
         const saved = JSON.parse(raw)
-        setDefenderIdsArr(saved.activeModIds ?? [])
+        setDefenderIdsArr(withNewDefaults(saved, defaultDefenderIds()))
       } else {
         setDefenderIdsArr(defaultDefenderIds())
       }
@@ -375,7 +386,8 @@ export function MathhammerPage() {
     rightPanel.replaceSelection(prevLeftSelection)
     leftPanel.setRosterIds(prevRightRosterIds)
     rightPanel.setRosterIds(prevLeftRosterIds)
-    setDefenderModel(null)
+    setChosenModel(null)
+    setChosenCount(null)
   }
 
   // Split attacker rules into "applies to any selected weapon" vs "bearer-only" (e.g.
@@ -434,7 +446,18 @@ export function MathhammerPage() {
   }
   const leaderWeapons = hasAttachedCharacter ? leftPanel.selectedCharacter?.weapons : undefined
 
-  const effectiveDefenderModel = defenderModel ?? rightPanel.selectedUnit?.models[0] ?? null
+  const defenderId = rightPanel.selection.datasheetId
+  if ((chosenModel && chosenModel.id !== defenderId) || (chosenCount && chosenCount.id !== defenderId)) {
+    setChosenModel(null)
+    setChosenCount(null)
+  }
+  const defenderModelIdx = chosenModel && chosenModel.id === defenderId ? chosenModel.idx : 0
+  const effectiveDefenderModel = rightPanel.selectedUnit?.models[defenderModelIdx]
+    ?? rightPanel.selectedUnit?.models[0] ?? null
+  const defenderModels = chosenCount && chosenCount.id === defenderId
+    ? chosenCount.n : rightPanel.selectedUnit?.modelCountMin ?? 1
+  const chooseModel = (idx: number) => { if (defenderId) setChosenModel({ id: defenderId, idx }) }
+  const chooseCount = (n: number) => { if (defenderId) setChosenCount({ id: defenderId, n }) }
   const attackerName = leftPanel.selectedUnit?.name ?? ''
   const defenderName = rightPanel.selectedUnit?.name ?? ''
 
@@ -506,6 +529,8 @@ export function MathhammerPage() {
             unitMax={leftPanel.selectedUnit?.modelCountMax}
             meltaActiveKeys={meltaActiveKeys}
             rapidFireActiveKeys={rapidFireActiveKeys}
+            defenderModels={defenderModels}
+            onDefenderModelsChange={chooseCount}
             defenderMin={rightPanel.selectedUnit?.modelCountMin}
             defenderMax={rightPanel.selectedUnit?.modelCountMax}
             overwatchActive={overwatchActive}
@@ -518,7 +543,8 @@ export function MathhammerPage() {
             gameData={gameData}
             panel={rightPanel}
             side="right"
-            onModelChange={setDefenderModel}
+            modelIdx={defenderModelIdx}
+            onModelIdxChange={chooseModel}
             combatType={combatType}
             activeModifierIds={defenderActiveIds}
             onModifierToggle={toggleDefenderModifier}
@@ -567,6 +593,8 @@ export function MathhammerPage() {
               unitMax={leftPanel.selectedUnit?.modelCountMax}
               meltaActiveKeys={meltaActiveKeys}
               rapidFireActiveKeys={rapidFireActiveKeys}
+              defenderModels={defenderModels}
+              onDefenderModelsChange={chooseCount}
               defenderMin={rightPanel.selectedUnit?.modelCountMin}
               defenderMax={rightPanel.selectedUnit?.modelCountMax}
               overwatchActive={overwatchActive}
@@ -580,7 +608,8 @@ export function MathhammerPage() {
             gameData={gameData}
             panel={rightPanel}
             side="right"
-            onModelChange={setDefenderModel}
+            modelIdx={defenderModelIdx}
+            onModelIdxChange={chooseModel}
             combatType={combatType}
             activeModifierIds={defenderActiveIds}
             onModifierToggle={toggleDefenderModifier}
