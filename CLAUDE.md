@@ -827,29 +827,35 @@ walkthrough.
 ### Chat assistant
 
 A floating rules-assistant widget (`ChatWidget`, in-character as "Grimor Inferior", mounted
-globally in `AppShell` — bottom-right, every page) answers questions about datasheets,
-stratagems, enhancements, the core-rules glossary, the phase-by-phase sequence of play, and
-missions. It's a thin tool-use loop, not a RAG index: `server/src/routes/chat.js` calls the
-Claude API (`@anthropic-ai/sdk`, model `claude-haiku-4-5` — tool-calling + formatting JSON into
-prose, not deep reasoning, so Haiku's cost fits the task) with a fixed set of tools
-(`server/src/lib/chatTools.js` — `list_factions`, `search_datasheets`/`get_datasheet`,
-`get_detachments`, `get_stratagems`/`get_core_stratagems`, `get_universal_effects` (faction-agnostic
-combat rules with a math effect, e.g. Cover — distinct from `get_core_stratagems`, which cost CP),
-`get_enhancements`, `get_army_rules`, `search_core_rules` (terminology glossary), `list_phases`/
-`get_phase` (sequence-of-play procedure — a distinct data source from the glossary, see "Core
-rules & missions" above), `search_missions`, `get_mission_matchup` (Force Disposition matchup →
-Primary Mission card, same lookup as `MissionMatcherPage`'s `missions.matrix.grid`)) that
-search/read `public/data/*.json` on demand — the ~15MB of game data is
-never sent as context, only the specific datasheet/stratagem/etc. the model asks for, via
-`server/src/lib/gameDataIndex.js` (loads and indexes all faction JSON into memory once at
-startup; searches are case/accent-insensitive substring matches, and faction-scoped lookups
-walk the parent/child family — see "Faction inheritance" above). List-returning tools
-(`get_stratagems`, `get_enhancements`, `get_detachments`, `list_phases`) cap their formatted
-output at ~12k chars, since chapter-heavy factions like Space Marines have 50+ detachments — the
-model is told to re-call with a narrower `detachmentId` instead of getting a silently truncated
-wall of text. `ChatWidget`'s empty-conversation state also shows a static, zero-cost greeting
-(never sent to the API) phrased in the same cogitator-boot-log voice the system prompt gives the
-model for its own real self-introductions.
+globally in `AppShell` — bottom-right, every page). It's a thin tool-use loop, not a RAG index:
+`server/src/routes/chat.js` calls the Claude API (`@anthropic-ai/sdk`, model `claude-haiku-4-5`)
+with four tools (`server/src/lib/chatTools.js`). The game data is never sent as context; the model
+only sees the plain text a tool formats.
+
+- `search_rules` — glossary, phases, core stratagems, universal effects, mission cards and matchup.
+- `army_data` — factions, army rules, detachments, stratagems, enhancements (of a whole faction).
+- `unit_data` — one datasheet with composition, who leads it / whom it leads, and the stratagems and
+  enhancements **that unit** can use (names per detachment; full text when `detachment` is given).
+- `calculate_damage` — runs Mathhammer, so the model never does the maths.
+
+Tools take names as well as ids; an ambiguous or unknown name comes back as a list/message for the
+model, not an error. List results are capped at ~12k chars with a hint to narrow the query.
+
+**The backend runs the frontend's TypeScript** (`server/src/lib/appCore.js`): a resolve hook for `@/`
+and extensionless imports plus Node's own type stripping (**Node ≥ 22.18**, `engines` in the root
+`package.json`), loaded on the first `unit_data`/`calculate_damage` call, so an older Node breaks only
+those two. It reuses `buildGameData`, and from `src/features/mathhammer/utils/`: `panelScope.ts`
+(characters/stratagems/enhancements a selection can use, shared with `usePanelState`), `defaults.ts`
+(rules on by default, shared with `MathhammerPage`) and `simulate.ts` (the page's calculation without
+the UI). Anything imported from there must stay free of React, the DOM and `import.meta.env`.
+`simulate` differs from the page in three ways: weapons come from the datasheet's default loadout
+(or `weapons`), a weapon with several profiles uses the best one against that target, and rules that
+need a choice (stratagems, stances, cover) are applied only when named in `rules`. A change to how
+`MathhammerPage` combines modifiers must be repeated in `simulate.ts`.
+
+The other lookups use `server/src/lib/gameDataIndex.js` (all faction JSON indexed in memory at
+startup; faction-scoped lookups walk the parent/child family — see "Faction inheritance" above).
+`ChatWidget`'s empty-conversation state shows a static greeting that is never sent to the API.
 
 The route is public (no `requireAuth`) and stateless — conversation history lives only in the
 browser tab (`useChatStream` hook), round-tripped in full on every request; nothing is
