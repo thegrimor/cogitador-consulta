@@ -41,8 +41,7 @@ function record(v, key, map) {
 const fields = (spec, v) => Object.fromEntries(Object.entries(spec).map(([k, clean]) => [k, clean(v[k])]))
 
 const PROFILE = { name, m: stat, t: name, sv: name, w: name, ld: name, oc: name, insv: name }
-const type = v => (v === 'Melee' ? 'Melee' : 'Ranged')
-const WEAPON = { name, type, range: stat, a: name, bsws: name, s: name, ap: name, d: name, abilities: name, shortAbilities: name, number: count }
+const WEAPON = { name, type: name, range: stat, a: name, bsws: name, s: name, ap: name, d: name, abilities: name, shortAbilities: name, number: count }
 
 function unit(v) {
   const weapons = record(v.weapons, name, w => fields(WEAPON, w))

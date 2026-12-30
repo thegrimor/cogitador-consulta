@@ -17,7 +17,7 @@ export interface YsProfile {
   name: string; m: string; t: string; sv: string; w: string; ld: string; oc: string; insv: string
 }
 export interface YsWeapon {
-  name: string; type: 'Melee' | 'Ranged'; range: string; a: string; bsws: string; s: string; ap: string; d: string
+  name: string; type: string; range: string; a: string; bsws: string; s: string; ap: string; d: string
   abilities: string; shortAbilities: string; number: number
 }
 export interface YsModel { name: string; number: number; abilities: string[]; weapons: { name: string; number: number }[] }
@@ -236,12 +236,17 @@ function buildUnit(
     const clash = profiles.some(o => o !== w && cleanName(o.name) === clean && o.type !== w.type)
     const n = unique(weapons, clash ? `${clean} (${w.type.toLowerCase() === 'melee' ? 'melee' : 'ranged'})` : clean)
     const keywords = weaponKeywords(w)
+    const melee = w.type.toLowerCase() === 'melee'
+    const a = cleanName(w.A)
+    const bsws = cleanName(plus(w.bsWs))
     weapons[n] = {
       name: n,
-      // Older copies of the mod sort a model's weapons by this and crash without it.
-      type: w.type.toLowerCase() === 'melee' ? 'Melee' : 'Ranged',
-      range: cleanStat(/^\d+$/.test(w.range) ? `${w.range}"` : w.range),
-      a: cleanName(w.A), bsws: cleanName(plus(w.bsWs)), s: String(w.S), ap: String(w.AP), d: cleanName(w.D),
+      // Older copies of the mod don't know "11e": on the figure they write only range and type
+      // (just "Melee" if the range is exactly that), then S, AP and D. Like New Recruit, A and
+      // WS/BS travel in `type` and melee is lowercase. Those copies also crash without a type.
+      type: `A:${a} ${melee ? 'WS' : 'BS'}:${bsws}`,
+      range: melee ? 'melee' : cleanStat(/^\d+$/.test(w.range) ? `${w.range}"` : w.range),
+      a, bsws, s: String(w.S), ap: String(w.AP), d: cleanName(w.D),
       abilities: keywords, shortAbilities: keywords, number: 1,
     }
     const k = key(w.name)

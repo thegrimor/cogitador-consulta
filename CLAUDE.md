@@ -934,7 +934,10 @@ stores totals. The server rebuilds the body from a whitelist (`server/src/lib/ye
 needs its own copy of the cleaning: **every string ends up inside Lua on the table** (lists arrive by QR), so
 `$`, `[`, `]` are removed character by character; keep both copies in step. The mod finds "Damaged: N-M" inside
 the `Core` ability when there is one, and matches a model to its stat line by exact name. Old copies of the mod on
-players' tables also sort weapons by a `type` field ("Melee"/"Ranged") and crash without it. Detachment rules and
+players' tables don't know `edition: "11e"`: they write each weapon on the figure as `range` + `type`, so, like New
+Recruit, `type` carries `A:x WS:y` (they also crash without it) and a melee `range` is lowercase `melee`; table weapon
+bars (e.g. LCT's `statHelper`) read those lines. Their data card has no 11e weapon table either; New Recruit patches it
+with Lua injected into `factionKeywords`, which we deliberately don't do. Detachment rules and
 stratagems are not sent.
 `scripts/yellowscribe/mod.test.mjs` runs the mod's Lua (copied in `mod/`, CC0; the current version and a 2025 one still
 on players' tables) through `mod-lua.mjs` (fengari, TTS stubbed): every figure and data card of every datasheet. It

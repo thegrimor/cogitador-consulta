@@ -27,7 +27,7 @@ function check(unit) {
     for (const w of card.weapons) assert.ok(unit.weapons[w.name], `no weapon ${w.name}`)
   }
   for (const p of Object.values(unit.modelProfiles)) for (const v of Object.values(p)) assert.equal(typeof v, 'string')
-  for (const w of Object.values(unit.weapons)) assert.ok(w.shortAbilities && w.abilities && ['Melee', 'Ranged'].includes(w.type))
+  for (const w of Object.values(unit.weapons)) assert.ok(w.shortAbilities && w.abilities && /^A:\S+ (WS|BS):\S+$/.test(w.type))
 }
 
 test('every datasheet, at both sizes, gives a unit the mod can read and the server accepts', () => {

@@ -52,6 +52,15 @@ test('the data card of every unit lists its profiles, weapons and abilities', ()
   }
 })
 
+test('an older mod still writes attacks and WS/BS on the figures, which table weapon bars read', () => {
+  for (const { factionId, army } of armies) {
+    const lines = createArmy(army, { version: '2025' }).flatMap(f => f.description.split('\n'))
+    for (const line of lines.filter(l => / S:\S* AP:/.test(l))) {
+      assert.match(line, /A:\S+ (WS|BS):\S+ S:/, `${factionId}: ${line}`)
+    }
+  }
+})
+
 test('an older mod fails on weapons without a type, as it did on the table', () => {
   const army = structuredClone(armies[0].army)
   for (const unit of Object.values(army.units)) for (const w of Object.values(unit.weapons)) delete w.type
