@@ -42,3 +42,10 @@ test('calculate_damage applies a requested rule', async () => {
   const damage = async extra => Number(/Daño esperado: ([\d.]+)/.exec(await executeChatTool('calculate_damage', { ...input, ...extra }))[1])
   assert.ok(await damage({ rules: ['Cobertura'] }) < await damage({}))
 })
+
+test('unit_data lists the units matching every filter', async () => {
+  const text = await executeChatTool('unit_data', { faction: 'Necrons', ability: 'deep strike' })
+  assert.match(text, /^\d+ unidades:\nNecrons: /)
+  const vehicles = await executeChatTool('unit_data', { faction: 'Necrons', ability: 'deep strike', keyword: 'Vehicle' })
+  assert.ok(parseInt(vehicles) < parseInt(text))
+})

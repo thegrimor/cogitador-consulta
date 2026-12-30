@@ -836,6 +836,7 @@ only sees the plain text a tool formats.
 - `army_data` — factions, army rules, detachments, stratagems, enhancements (of a whole faction).
 - `unit_data` — one datasheet with composition, who leads it / whom it leads, and the stratagems and
   enhancements **that unit** can use (names per detachment; full text when `detachment` is given).
+  With `keyword` and/or `ability` (or only `faction`) it instead lists the unit names matching all of them.
 - `calculate_damage` — runs Mathhammer, so the model never does the maths.
 
 Tools take names as well as ids; an ambiguous or unknown name comes back as a list/message for the

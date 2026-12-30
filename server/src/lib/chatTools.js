@@ -211,15 +211,18 @@ export const chatTools = [
       'Ficha completa de una unidad: composición, perfiles, armas, habilidades, opciones, puntos, ' +
       'quién la lidera, a quién lidera, y qué estratagemas y mejoras puede usar. unit admite nombre ' +
       '(en inglés, o una parte) o id. Si hay varias coincidencias devuelve la lista. Con detachment ' +
-      'da el texto completo de sus estratagemas y mejoras; sin él, solo los nombres por destacamento.',
+      'da el texto completo de sus estratagemas y mejoras; sin él, solo los nombres por destacamento. ' +
+      'Para BUSCAR unidades usa keyword y/o ability (o solo faction): devuelve la lista de nombres ' +
+      'que cumplen todos los filtros, p. ej. "unidades de Necrons con Deep Strike".',
     input_schema: {
       type: 'object',
       properties: {
-        unit: { type: 'string' },
+        unit: { type: 'string', description: 'Nombre o id. Omítelo para buscar con los filtros.' },
         faction: { type: 'string', description: 'Opcional. Para un capítulo de Marines, ponlo aquí.' },
-        detachment: { type: 'string', description: 'Opcional.' },
+        detachment: { type: 'string', description: 'Opcional, con unit.' },
+        keyword: { type: 'string', description: 'Palabra clave en inglés: Infantry, Vehicle, Character, Fly...' },
+        ability: { type: 'string', description: 'Nombre de habilidad en inglés, o una parte: Deep Strike, Stealth...' },
       },
-      required: ['unit'],
     },
   },
   {
@@ -372,8 +375,30 @@ function armyData({ type, faction, detachment }) {
   }
 }
 
-async function unitData({ unit, faction, detachment }) {
+/** Units matching every given filter, grouped by faction: names only, the sheet is a second call. */
+function listUnits(core, { unit, faction, keyword, ability }) {
+  if (!faction && !keyword && !ability) return 'Indica unit, o al menos faction, keyword o ability.'
+  const factionId = faction ? findFaction(faction).id : null
+  const all = core.gameData.datasheets.filter(d => !d.isVirtual)
+  const found = (factionId ? core.datasheetsForFaction(all, factionId) : all).filter(d =>
+    (!unit || normalize(d.name).includes(normalize(unit))) &&
+    (!keyword || [...d.keywords, ...d.factionKeywords].some(k => normalize(k) === normalize(keyword))) &&
+    (!ability || d.abilities.some(a => normalize(a.name).includes(normalize(ability)))),
+  )
+  if (!found.length) return 'Ninguna unidad cumple esos filtros.'
+  const groups = listFactions()
+    .map(f => ({ name: f.name, units: found.filter(d => d.factionId === f.id).map(d => d.name).sort() }))
+    .filter(g => g.units.length)
+  return `${found.length} unidades:\n` + joinCapped(
+    groups,
+    g => `${g.name}: ${g.units.join(', ')}`,
+    'Vuelve a llamar con faction u otro filtro para ver el resto.',
+  )
+}
+
+async function unitData({ unit, faction, detachment, keyword, ability }) {
   const core = await getAppCore()
+  if (!unit || keyword || ability) return listUnits(core, { unit, faction, keyword, ability })
   const { gameData } = core
   const { datasheet, factionId } = findUnit(core, unit, faction)
   const [chosen] = detachment ? findDetachments(core, [detachment], factionId) : []

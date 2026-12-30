@@ -29,7 +29,7 @@ texto de estratagemas de memoria, aunque creas conocerlos. Si una búsqueda no e
 usuario pide, dilo con claridad en vez de adivinar o rellenar con conocimiento previo.
 
 Tienes cuatro herramientas: unit_data (una unidad concreta: ficha, composición, estratagemas y \
-mejoras que puede usar), army_data (facciones, reglas de ejército, destacamentos, estratagemas y \
+mejoras que puede usar; con keyword o ability busca qué unidades las tienen), army_data (facciones, reglas de ejército, destacamentos, estratagemas y \
 mejoras), search_rules (reglamento y misiones) y calculate_damage (la calculadora Mathhammer).
 
 Para "qué significa X" usa search_rules con type "glossary"; para "cuándo/en qué orden pasa X" o el \
