@@ -938,7 +938,9 @@ players' tables don't know `edition: "11e"`: they write each weapon on the figur
 Recruit, `type` carries `A:x WS:y` (they also crash without it) and a melee `range` is lowercase `melee`; table weapon
 bars (e.g. LCT's `statHelper`) read those lines. Their data card has no 11e weapon table either; New Recruit patches it
 with Lua injected into `factionKeywords`, which we deliberately don't do. Detachment rules and
-stratagems are not sent.
+stratagems are not sent. The one detachment effect that is: `DetachmentAbility.weaponGrants` (weapon abilities
+given **at all times**, e.g. Starshatter Arsenal's [ASSAULT] on Vehicle/Mounted ranged weapons) is printed on those weapons.
+Conditional grants (on disembarking, by battle round, by choice) don't go there.
 `scripts/yellowscribe/mod.test.mjs` runs the mod's Lua (copied in `mod/`, CC0; the current version and a 2025 one still
 on players' tables) through `mod-lua.mjs` (fengari, TTS stubbed): every figure and data card of every datasheet. It
 proves what the mod does with the data, not how TTS draws it, and the server's stored script is not fetched. Refresh

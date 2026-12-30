@@ -175,6 +175,7 @@
       "abilities": [
         {
           "id": "relentless-onslaught",
+          "weaponGrants": [{"weapons": "ranged", "abilities": ["Assault"], "anyKeywords": ["vehicle", "mounted"], "excludeKeywords": ["titanic"]}],
           "name": "Relentless Onslaught",
           "description": "Each time a <span class=\"kwb\">NECRONS</span> model (excluding Monster models) from your army makes an attack that targets a unit within range of one or more objective markers, add 1 to the Hit roll. In addition, ranged weapons equipped by Necrons Vehicle and Necrons Mounted models (excluding Titanic models) from your army have the [ASSAULT] ability.",
           "effect": {
@@ -194,6 +195,7 @@
       "abilities": [
         {
           "id": "technosorcerous-augmentations",
+          "weaponGrants": [{"weapons": "ranged", "abilities": ["Assault"], "anyKeywords": ["cryptek"]}],
           "name": "Technosorcerous Augmentations",
           "description": "<ul><li>Ranged weapons equipped by Cryptek models from your army have the [ASSAULT] ability.</li><li>In your Shooting phase, each time a Cryptek unit from your army is selected to shoot, select one of the following abilities: [ANTI-INFANTRY 3+], [ANTI-MOUNTED 4+], [ASSAULT], [HEAVY], [IGNORES COVER]. Until the end of the phase, ranged weapons equipped by models in that unit have that ability.</li></ul>"
         }

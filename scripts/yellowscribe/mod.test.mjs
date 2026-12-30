@@ -15,7 +15,7 @@ const data = await loadData(vite)
 /** One army per faction holding every one of its datasheets at its largest size. */
 const armies = [...Map.groupBy(data.datasheets, d => d.factionId)].map(([factionId, sheets]) => {
   const entries = sheets.map((d, i) => ({ id: `e${i}`, datasheetId: d.id, modelCount: d.modelCountMax }))
-  return { factionId, army: sanitizeArmy(buildYellowscribeArmy({ factionId, entries }, data).army) }
+  return { factionId, army: sanitizeArmy(buildYellowscribeArmy({ factionId, detachmentIds: [], entries }, data).army) }
 })
 
 for (const version of ['current', '2025']) {
