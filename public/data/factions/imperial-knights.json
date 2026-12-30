@@ -866,9 +866,10 @@
       "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. At the end of your Movement phase, select one other <span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model from your army that is within 12\" of and visible to the bearer. Until the start of your next Movement phase, that selected model has the Stealth ability.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1995,7 +1996,7 @@
               "name": "Ignores Cover (ranged)",
               "effect": {
                 "effects": {
-                  "bsMod": -1
+                  "ignoresCover": true
                 },
                 "combatType": "ranged",
                 "appliesToNearby": true
@@ -8084,7 +8085,7 @@
           "effect": {
             "effects": {
               "feelNoPainThreshold": 4,
-              "hitMod": -1
+              "benefitOfCover": true
             },
             "combatType": "ranged",
             "target": "defender",

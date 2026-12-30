@@ -439,7 +439,7 @@
         "cpCost": 1,
         "effects": {
           "hitMod": 1,
-          "bsMod": -1
+          "ignoresCover": true
         }
       }
     },
@@ -616,7 +616,7 @@
       "effect": {
         "effects": {
           "sustainedHitsBonus": 1,
-          "bsMod": -1
+          "ignoresCover": true
         },
         "isStratagem": true,
         "cpCost": 1
@@ -1150,10 +1150,11 @@
       "description": "<span class=\"kwb\">TYRANIDS</span> model only. At the start of the first battle round, select up to three friendly Endless Multitude units within 9\" of the bearer. Until the end of the battle round, each time a ranged attack targets one of those units, models in that unit have the Benefit of Cover against that attack.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "benefitOfCover": true
         },
         "target": "defender",
-        "requiresTargetKeyword": "endless multitude"
+        "requiresTargetKeyword": "endless multitude",
+        "combatType": "ranged"
       }
     },
     {
@@ -1243,9 +1244,10 @@
       "description": "Vanguard Invader model only. This unit has Stealth.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {

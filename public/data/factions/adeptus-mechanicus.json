@@ -279,7 +279,8 @@
       "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One LEGIO CYBERNETICA or ADEPTUS MECHANICUS VEHICLE unit from your army, and one objective marker.<br><br><b>EFFECT:</b> Until the start of your next Command phase, ranged weapons equipped by models in your unit have a Ballistic Skill characteristic of 3+ and the [IGNORES COVER] ability, but they can only target units within range of the selected objective marker.",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "bsMod": -1,
+          "ignoresCover": true
         },
         "combatType": "ranged",
         "isStratagem": true,
@@ -1265,9 +1266,10 @@
       "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> model only. While the bearer is leading a unit, models in that unit have the Stealth ability.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1511,9 +1513,10 @@
       "description": "<span class=\"kwb\">TECH-PRIEST</span> model only. This unit has Stealth.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     }
   ],

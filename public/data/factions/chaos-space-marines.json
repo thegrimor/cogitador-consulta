@@ -550,7 +550,7 @@
       "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">HERETIC ASTARTES PSYKER</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">HERETIC ASTARTES PSYKER</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged",
         "requiresAttackerKeyword": "psyker",
@@ -1806,9 +1806,10 @@
       "description": "Chaos Lord model only. Models in the bearer’s unit have the Stealth ability.<br><br>While the bearer’s unit is within range of one or more objective markers you control, that unit can only be selected as the target of a ranged attack if the attacking model is within 18\".",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1927,7 +1928,7 @@
       "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability.",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged"
       }
@@ -1941,9 +1942,10 @@
       "description": "CHAOS LORD model only (excluding TERMINATOR models). Models in the bearer’s unit have the Stealth ability.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -2137,10 +2139,11 @@
       "description": "HERETIC ASTARTES INFANTRY model only. The bearer has the Stealth and Lone Operative abilities.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "combatType": "ranged"
       }
     },
     {
@@ -2336,7 +2339,7 @@
       "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Shooting phase, after the bearer has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged"
       }

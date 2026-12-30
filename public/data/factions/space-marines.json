@@ -1359,7 +1359,7 @@
         "cpCost": 1,
         "effects": {
           "rerollWoundsOf1": true,
-          "bsMod": -1
+          "ignoresCover": true
         }
       }
     },

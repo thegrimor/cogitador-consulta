@@ -972,9 +972,10 @@
       "description": "<span class=\"kwb\">DRUKHARI</span> model only. While the bearer’s unit is wholly within 6\" of a friendly Drukhari Transport:<br><ul><li>Models in the bearer’s unit have the Stealth ability.</li><li>Each time a ranged attack targets the bearer’s unit, models in that unit have the Benefit of Cover against that attack.</li></ul>",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1069,9 +1070,10 @@
       "description": "Harlequins model only. Models in the bearer’s unit have the Stealth and Infiltrators abilities.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -6816,7 +6818,7 @@
               "name": "Ignores Cover",
               "effect": {
                 "effects": {
-                  "bsMod": -1
+                  "ignoresCover": true
                 },
                 "combatType": "ranged"
               }
@@ -7718,10 +7720,24 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": -1
+              "stealth": true
             },
-            "target": "defender"
-          }
+            "target": "defender",
+            "combatType": "ranged"
+          },
+          "options": [
+            {
+              "name": "-1 a impactar en CaC recibido",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
+            }
+          ]
         }
       ],
       "keywords": [

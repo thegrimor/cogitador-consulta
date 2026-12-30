@@ -2246,7 +2246,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -2533,7 +2533,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -2716,7 +2716,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -3074,7 +3074,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "bearerOnly": true

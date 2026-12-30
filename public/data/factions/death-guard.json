@@ -38,8 +38,9 @@
           "effect": {
             "target": "defender",
             "effects": {
-              "hitMod": -1
-            }
+              "benefitOfCover": true
+            },
+            "combatType": "ranged"
           }
         }
       ]
@@ -748,7 +749,7 @@
       "description": "<span class=\"kwb\">DEATH</span> <span class=\"kwb\">GUARD</span> model only. Ranged weapons equipped by models in the bearer’s unit have the [ignores cover] ability while targeting an Afflicted enemy unit.",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged"
       }

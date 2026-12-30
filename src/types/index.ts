@@ -34,7 +34,7 @@ export interface DetachmentAbility {
   name: string
   description: string
   effect?: CombatEffect
-  options?: { name: string; effect?: CombatEffect }[]
+  options?: { name: string; effect?: CombatEffect; always?: boolean }[]
   /** Id of a faction-level `armyRules` entry this ability references but doesn't repeat in full
    * (e.g. a "Favoured Ka'tah" granting access to a specific Ka'tah stance already fully written
    * out elsewhere) — lets the UI offer the referenced rule's own text on demand instead of making
@@ -163,6 +163,13 @@ export interface CombatModifiers {
   feelNoPainMortalThreshold: number | null
   woundCritThreshold: number
   devastatingWoundsBonus: boolean
+  /** [IGNORES COVER] granted by a rule: cancels the defender's cover (never a BS bonus). */
+  ignoresCover: boolean
+  /** Defender has the Benefit of Cover against ranged attacks: +1 to the attacker's BS
+   * characteristic, never cumulative, cancelled by [IGNORES COVER]. */
+  benefitOfCover: boolean
+  /** Defender has Stealth: same as cover (not cumulative with it), but [IGNORES COVER] cannot remove it. */
+  stealth: boolean
 }
 
 /** A combat-math effect embedded directly on the ability/stratagem/enhancement it belongs to. */
@@ -192,7 +199,7 @@ export interface Ability {
   type: 'Core' | 'Faction' | 'Datasheet'
   model?: string
   effect?: CombatEffect
-  options?: { name: string; effect?: CombatEffect }[]
+  options?: { name: string; effect?: CombatEffect; always?: boolean }[]
   /** Groups related army rules under one section heading on FactionArmyRulesPage (e.g. every
    * Ka'tah stance under "Ka'tah") instead of each rendering as its own standalone card mixed in
    * alphabetically with unrelated rules. Rules without a `group` render exactly as before. */
@@ -213,7 +220,7 @@ export interface Stratagem {
   /** Mutually-exclusive variants (e.g. "select Lethal Hits or Sustained Hits 1") — same shape
    * as Ability's `options`, for stratagems whose single `effect` can't represent every branch
    * of the text at once. */
-  options?: { name: string; effect?: CombatEffect }[]
+  options?: { name: string; effect?: CombatEffect; always?: boolean }[]
 }
 
 export interface DefaultWeaponQuantity {
@@ -372,7 +379,7 @@ export interface Enhancement {
   /** Mutually-exclusive variants (e.g. a different invulnerable save against ranged vs. melee
    * attacks) — same shape as Ability's `options`, for enhancements whose single `effect` can't
    * represent every condition in the text at once. */
-  options?: { name: string; effect?: CombatEffect }[]
+  options?: { name: string; effect?: CombatEffect; always?: boolean }[]
 }
 
 export interface UnitOption {

@@ -989,9 +989,10 @@
       "description": "Grey Knights Infantry model only. Models in the bearer’s unit have the Stealth ability.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1119,9 +1120,10 @@
       "description": "<span class=\"kwb\">INTERCEPTOR SQUAD</span> unit only. This unit has Stealth.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     }
   ],
@@ -1223,10 +1225,24 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": -1
+              "stealth": true
             },
-            "target": "defender"
-          }
+            "target": "defender",
+            "combatType": "ranged"
+          },
+          "options": [
+            {
+              "name": "-1 a impactar en CaC recibido",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
+            }
+          ]
         },
         {
           "id": "hammer-aflame-psychic",

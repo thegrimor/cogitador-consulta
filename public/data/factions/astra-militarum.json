@@ -110,7 +110,7 @@
               "name": "Enemy Position Identified (ignora Cobertura)",
               "effect": {
                 "effects": {
-                  "bsMod": -1
+                  "ignoresCover": true
                 },
                 "combatType": "ranged",
                 "requiresAttackerKeyword": "astra militarum"
@@ -247,7 +247,7 @@
           "description": "<ul><li>Friendly <span class=\"kwb\">BULLGRYN SQUAD</span>/<span class=\"kwb\">OGRYN SQUAD</span>/<span class=\"kwb\">RATLINGS</span> units have <span class=\"kwb\">ABHUMAN</span>.</li><li>Friendly <span class=\"kwb\">COMMISSAR</span> models can:<ul><li>Issue the Take Aim! Order.</li><li>Issue 1 Order to a friendly <span class=\"kwb\">ABHUMAN</span> unit.</li></ul></li></ul><br>Friendly <span class=\"kwb\">COMMISSAR</span>/<span class=\"kwb\">RATLINGS</span> units have the following ability:<br><br><b>Enemy Position Identified (Once per phase, per army):</b> In your Shooting phase, you can select one <b>visible</b> enemy unit within 18\" of this unit. Friendly <span class=\"kwb\">ASTRA MILITARUM</span> units’ ranged attacks that target that enemy unit have [IGNORES COVER].<br><br><span class=\"hi_custom\">RESTRICTIONS</span><br>This detachment has the ABHUMAN tag and cannot be taken with another ABHUMAN detachment.",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "requiresAttackerKeyword": "astra militarum"
@@ -269,7 +269,7 @@
           "description": "Friendly <span class=\"kwb\">SCOUT SENTINEL</span>/<span class=\"kwb\">ASTRA MILITARUM INFANTRY SMOKE</span> units have the following abilities:<br><br><b>Signal Flares:</b> In your Shooting phase, this unit can select one <b>visible</b> enemy unit within 24\". That enemy unit is designated:<ul><li>While a unit is designated, that unit has +3\" detection range.</li></ul><b>Enemy Position Identified (Once per phase, per army):</b> In your Shooting phase, you can select one <b>visible</b> enemy unit within 18\" of this unit. Friendly <span class=\"kwb\">ASTRA MILITARUM</span> units’ ranged attacks that target that enemy unit have [IGNORES COVER].<br><br><span class=\"hi_custom\">RESTRICTIONS</span><br>This detachment has the RECON tag and cannot be taken with another RECON detachment.",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "requiresAttackerKeyword": "astra militarum"
@@ -406,7 +406,7 @@
       "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">MILITARUM TEMPESTUS</span> unit has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">MILITARUM TEMPESTUS</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by those ranged attacks. Friendly <span class=\"kwb\">MILITARUM TEMPESTUS</span> units’ ranged attacks that target that enemy unit have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged",
         "requiresAttackerKeyword": "militarum tempestus",
@@ -1248,9 +1248,10 @@
       "description": "Infantry Officer model only. The bearer’s unit has the Benefit of Cover and the Stealth ability while the bearer’s unit is wholly within 3\" of one or more friendly TRANSPORT models.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1270,9 +1271,10 @@
       "description": "Astra Militarum Infantry officer model only. Each time you select an Order for the bearer to issue, you can select the Order below:<br><br><b>Move to the Shadows (Order):</b> Each time a ranged attack targets this unit, until those attacks are resolved, models in this unit have the Stealth ability.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {

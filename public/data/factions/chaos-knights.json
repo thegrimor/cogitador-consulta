@@ -16,12 +16,13 @@
           }
         },
         {
-          "name": "Darkness — Stealth (-1 impactar a distancia recibido, Def)",
+          "name": "Darkness — Stealth (-1 BS del atacante a distancia)",
           "effect": {
             "target": "defender",
             "effects": {
-              "hitMod": -1
-            }
+              "stealth": true
+            },
+            "combatType": "ranged"
           }
         }
       ]
@@ -983,10 +984,11 @@
       "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. The bearer has the Stealth ability. In addition, once per battle, after you make a saving throw for the bearer, you can change the Damage characteristic of that attack to 0.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "combatType": "ranged"
       }
     },
     {
@@ -1024,7 +1026,7 @@
       "description": "<span class=\"kwb\">EXECUTIONER</span> unit only. This unit's ranged attacks have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged"
       }

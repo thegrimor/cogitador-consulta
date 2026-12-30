@@ -765,7 +765,7 @@
       "description": "Kroot model only. Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability, and enemy units that are set up on the battlefield as Reinforcements cannot be set up within 12\" horizontally of the bearer.",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged"
       }
@@ -10083,7 +10083,7 @@
           "effect": {
             "effects": {
               "sustainedHitsBonus": 1,
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged"
           }

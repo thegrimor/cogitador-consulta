@@ -24,13 +24,7 @@ function ownAbilityIds(rules: ModifierRule[], key: 'datasheetId' | 'leaderDatash
   return rules.filter(r => r[key] === id && !r.isOption).map(r => r.id)
 }
 
-/** Whether `unit` carries an ability literally named `name` (case-insensitive) — used to check
- * for Stealth, since that ability is stored as a bare Core-rules stub with no `effect` of its
- * own — Mathhammer has no dedicated Stealth rule to toggle (the earlier `unit-stealth` universal
- * effect was removed entirely, per explicit instruction, over the same Benefit of Cover rule
- * being represented twice and double-stacking with the plain "Cobertura" toggle — see git log on
- * `public/data/catalog/core-rules.json`). A Stealth unit's benefit of cover is unconditional
- * rather than terrain-dependent, so this defaults the "cover" rule on for it instead. */
+/** For abilities that are a bare Core stub with no `effect` of their own (Stealth). */
 function hasAbilityNamed(unit: Datasheet | null, name: string): boolean {
   return unit?.abilities.some(a => a.name.trim().toLowerCase() === name.toLowerCase()) ?? false
 }
@@ -275,18 +269,9 @@ export function MathhammerPage() {
     // Default-active for a defender with no saved state: its own abilities (this already
     // covers the unit's own Feel No Pain if that's how the datasheet models it, e.g. "Feel No
     // Pain 5+" or "Living Fortress" — a FNP grant from a Detachment Ability or Army Rule stays
-    // a manual toggle, deliberately not defaulted here), and — since a unit having Stealth is a
-    // fixed property of the datasheet, not a battlefield situation like actual terrain — the
-    // universal "Cobertura" (Cover) rule if the unit has the Stealth ability (Mathhammer has no
-    // separate Stealth toggle of its own; see `hasAbilityNamed` above).
+    // a manual toggle, deliberately not defaulted here). Stealth needs no toggle: see `merged*.stealth`.
     function defaultDefenderIds(): string[] {
-      const coverIds = hasAbilityNamed(rightPanel.selectedUnit, 'Stealth')
-        ? applicableRightRules.filter(r => r.id === 'cover').map(r => r.id)
-        : []
-      return Array.from(new Set([
-        ...ownAbilityIds(rightRules, 'datasheetId', rightPanel.selection.datasheetId),
-        ...coverIds,
-      ]))
+      return Array.from(new Set(ownAbilityIds(rightRules, 'datasheetId', rightPanel.selection.datasheetId)))
     }
 
     try {
@@ -419,6 +404,11 @@ export function MathhammerPage() {
   // merge here silently dropped.
   const mergedUnit = mergeMods(DEFAULT_MODS, attackerEffectiveUnitMods, defenderMods)
   const mergedLeader = mergeMods(DEFAULT_MODS, attackerLeaderMods, defenderMods)
+  // A unit's own Stealth is a bare Core ability with no `effect`, so it is read by name.
+  if (hasAbilityNamed(rightPanel.selectedUnit, 'Stealth')) {
+    mergedUnit.stealth = true
+    mergedLeader.stealth = true
+  }
 
   // A model's own 'Feel No Pain X+' Core ability (CSV-driven) is unconditional — it always
   // applies while that unit is the defender, unlike stratagem/leader/aura FNP which are opt-in

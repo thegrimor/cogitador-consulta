@@ -5281,10 +5281,24 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": -1
+              "stealth": true
             },
-            "target": "defender"
-          }
+            "target": "defender",
+            "combatType": "ranged"
+          },
+          "options": [
+            {
+              "name": "-1 a impactar en CaC recibido",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
+            }
+          ]
         },
         {
           "id": "tactical-leader",

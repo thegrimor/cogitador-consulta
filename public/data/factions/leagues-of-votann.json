@@ -994,7 +994,7 @@
       "description": "<b>WHEN:</b> Start of your Shooting phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">HERNKYN</span> unit.<br><br><b>EFFECT:</b> Select one visible enemy unit within 12\" of your unit. Friendly <span class=\"kwb\">LEAGUES OF VOTANN</span> units' attacks that target that enemy unit have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged",
         "isStratagem": true,
@@ -1358,7 +1358,7 @@
       "description": "<span class=\"kwb\">SAGITAUR</span> unit only. This unit's ranged attacks have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged"
       }
@@ -4127,7 +4127,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "appliesToNearby": true

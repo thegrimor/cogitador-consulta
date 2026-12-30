@@ -1,8 +1,10 @@
-import { useState } from 'react'
-import { calculateDamage, getBlastBonusAttacks, parseDiceAverage } from '../../utils/mathhammer'
+import { useMemo, useState } from 'react'
+import { calculateDamage, getBlastBonusAttacks } from '../../utils/mathhammer'
 import type { Weapon, ModelProfile, CombatType } from '@/types'
 import type { CombatModifiers } from '../../types'
-import { GaussianChart } from './GaussianChart'
+import { damageDistribution } from '../../utils/distribution'
+import type { WeaponGroup } from '../../utils/distribution'
+import { DistributionChart } from './DistributionChart'
 
 interface Props {
   weapons: Weapon[]
@@ -69,10 +71,10 @@ function wKey(w: Weapon, leaderWeapons?: Weapon[]): string {
 /** [RAPID FIRE X] / [MELTA X]: X is per-weapon (1, 2, 3, D3...) so neither can be a
  * fixed modifier effect — each selected weapon gets its own half-range toggle, keyed
  * by wKey, and the bonus is read directly from that weapon's own value. */
-function rapidFireBonusAttacks(weapon: Weapon, activeKeys: string[] = [], leaderWeapons?: Weapon[]): number {
+function rapidFireDice(weapon: Weapon, activeKeys: string[] = [], leaderWeapons?: Weapon[]): string {
   return weapon.rapidFireValue !== '' && activeKeys.includes(wKey(weapon, leaderWeapons))
-    ? parseDiceAverage(weapon.rapidFireValue)
-    : 0
+    ? String(weapon.rapidFireValue)
+    : ''
 }
 
 function meltaBonusDamage(weapon: Weapon, activeKeys: string[] = [], leaderWeapons?: Weapon[]): number {
@@ -166,9 +168,9 @@ function WeaponBreakdown({ weapon, defenderModel, mods, qty, blastTargetModels, 
   const effectiveMods = {
     ...mods,
     damageMod: mods.damageMod + meltaBonusDamage(weapon, meltaActiveKeys, leaderWeapons),
-    attacksMod: mods.attacksMod + rapidFireBonusAttacks(weapon, rapidFireActiveKeys, leaderWeapons),
   }
-  const calc = calculateDamage(weapon, defenderModel, effectiveMods, defenderKeywords ?? [], blastTargetModels)
+  const calc = calculateDamage(weapon, defenderModel, effectiveMods, defenderKeywords ?? [], blastTargetModels,
+    rapidFireDice(weapon, rapidFireActiveKeys, leaderWeapons))
   // Todas las cantidades del desglose se escalan ×qty: representan el grupo de armas
   // completo (todas las copias en la unidad), no una sola mini.
   const total = calc.expectedTotalDamage * qty
@@ -235,6 +237,7 @@ function WeaponBreakdown({ weapon, defenderModel, mods, qty, blastTargetModels, 
             detail={`${fmt(calc.expectedWounds * qty)} × ${pct(calc.saveFailProbability)}`}
           />
           <Row label="Daño/herida" value={fmt(calc.avgDamagePerWound)} detail={weapon.D} />
+          <Row label="Daño bruto" value={fmt(total)} detail="sin descontar el sobrante" />
         </div>
       )}
     </div>
@@ -273,7 +276,7 @@ export function DamageCalculator({
       m.strengthMod !== 0 || m.rerollWoundsOf1 || m.rerollAllWounds || m.rerollOneWound ||
       m.woundMod !== 0 || m.apMod !== 0 || m.saveMod !== 0 ||
       m.attacksMod !== 0 || m.rerollOneDamage || m.rerollDamageOf1 || m.rerollAllDamage ||
-      m.feelNoPainThreshold !== null || m.feelNoPainMortalThreshold !== null
+      m.feelNoPainThreshold !== null || m.feelNoPainMortalThreshold !== null || m.ignoresCover || m.benefitOfCover || m.stealth
     )
   }
   const hasActiveMods = weapons.some(w => isActive(modsFor(w)))
@@ -287,6 +290,24 @@ export function DamageCalculator({
 
   const canOverwatch = combatType === 'ranged'
 
+  const groups: WeaponGroup[] = weapons.map(w => {
+    const base = modsFor(w)
+    return {
+      weapon: w,
+      mods: { ...base, damageMod: base.damageMod + meltaBonusDamage(w, meltaActiveKeys, leaderWeapons) },
+      qty: getQty(w),
+      extraAttacks: rapidFireDice(w, rapidFireActiveKeys, leaderWeapons),
+    }
+  })
+  // The props are new objects on every render: recompute only when their content changes.
+  const inputKey = defenderModel ? JSON.stringify([groups, defenderModel, defenderModels, defenderKeywords]) : ''
+  const result = useMemo(
+    () => defenderModel && groups.length > 0
+      ? damageDistribution(groups, defenderModel, defenderModels, { defenderKeywords })
+      : null,
+    [inputKey], // eslint-disable-line react-hooks/exhaustive-deps
+  )
+
   // Shown in both the empty and the full-breakdown views below.
   const namesHeader = (
     <p className="text-xs font-mono text-parchment-dim flex items-center justify-center gap-2">
@@ -296,7 +317,7 @@ export function DamageCalculator({
     </p>
   )
 
-  if (weapons.length === 0 || !defenderModel) {
+  if (weapons.length === 0 || !defenderModel || !result) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[300px] p-6 gap-4">
         {(attackerName || defenderName) && namesHeader}
@@ -317,28 +338,10 @@ export function DamageCalculator({
     )
   }
 
-  const breakdowns = weapons.map(w => {
-    const baseMods = modsFor(w)
-    const wMods = {
-      ...baseMods,
-      damageMod: baseMods.damageMod + meltaBonusDamage(w, meltaActiveKeys, leaderWeapons),
-      attacksMod: baseMods.attacksMod + rapidFireBonusAttacks(w, rapidFireActiveKeys, leaderWeapons),
-    }
-    return calculateDamage(w, defenderModel, wMods, defenderKeywords, defenderModels)
-  })
-  const totalDamage = breakdowns.reduce((s, b, i) => s + b.expectedTotalDamage * getQty(weapons[i]), 0)
-  const totalKills = breakdowns.reduce((s, b, i) => s + b.expectedKills * getQty(weapons[i]), 0)
-
   const isSingle = weapons.length === 1
-  const calc = breakdowns[0]
+  const calc = isSingle ? calculateDamage(weapons[0], defenderModel, groups[0].mods, defenderKeywords, defenderModels, groups[0].extraAttacks) : null
   const singleQty = getQty(weapons[0])
-
-  const sigmaTotal = isSingle
-    ? calc.standardDeviation * Math.sqrt(singleQty)
-    : Math.sqrt(breakdowns.reduce((s, b, i) => s + b.standardDeviation * b.standardDeviation * getQty(weapons[i]), 0))
-  const p10Total = Math.max(0, totalDamage - 1.2816 * sigmaTotal)
-  const p90Total = totalDamage + 1.2816 * sigmaTotal
-
+  const oneModel = result.models === 1
   return (
     <div className="p-4 flex flex-col gap-4">
       {/* Combat type selector */}
@@ -404,26 +407,23 @@ export function DamageCalculator({
 
       {/* Big number */}
       <div className="flex flex-col items-center py-2">
-        <span className="text-xs font-display uppercase tracking-[3px] text-gold-bright mb-1">
-          {isSingle
-            ? `Daño esperado · ×${singleQty} modelo${singleQty !== 1 ? 's' : ''}`
-            : 'Daño esperado total'
-          }
+        <span className="text-xs font-display uppercase tracking-[3px] text-gold-bright mb-1 text-center">
+          {oneModel ? 'Heridas que quita' : 'Bajas esperadas'}
+          {isSingle && ` · ×${singleQty} arma${singleQty !== 1 ? 's' : ''}`}
         </span>
         <span
           className="text-6xl font-display font-black text-crimson-bright leading-none"
           style={{ textShadow: '0 0 20px #ff2222, 0 0 50px #c41e1e' }}
         >
-          {fmt(totalDamage)}
+          {fmt(oneModel ? result.expectedDamage : result.expectedKills)}
         </span>
-        {sigmaTotal > 0 && (
-          <span className="text-xs font-mono text-parchment-dim mt-1">
-            ±{sigmaTotal.toFixed(1)} σ
-            <span className="text-parchment-dim/60 ml-2">({p10Total.toFixed(1)}–{p90Total.toFixed(1)} rango P10–P90)</span>
-          </span>
-        )}
         <span className="text-xs font-mono text-gold mt-1">
-          ≈ {fmt(totalKills)} bajas{defenderModels > 1 ? ` de ${defenderModels}` : ''}
+          {oneModel
+            ? `de ${result.wounds} · destruirlo ${pct(result.pWipe)}`
+            : `de ${result.models} · aniquilar ${pct(result.pWipe)} · ${fmt(result.expectedDamage)} heridas`}
+        </span>
+        <span className="text-xs font-mono text-parchment-dim mt-1">
+          Sin hacer daño: {pct(result.pNoDamage)}
         </span>
         {hasActiveMods && (
           <span className="text-xs font-mono text-gold mt-1 uppercase tracking-wider">
@@ -431,6 +431,19 @@ export function DamageCalculator({
           </span>
         )}
       </div>
+
+      <DistributionChart
+        title={oneModel ? 'Probabilidad de heridas' : 'Probabilidad de bajas'}
+        unit={oneModel ? 'heridas' : 'bajas'}
+        values={oneModel ? result.damage : result.kills}
+      />
+
+      {!isSingle && (
+        <p className="text-[9px] font-mono text-parchment-dim">
+          Las armas se resuelven en el orden de esta lista; el daño que sobra de cada ataque se pierde.
+          Se usa un único perfil de defensor.
+        </p>
+      )}
 
       {/* Desglose por grupo de armas — cada arma es su propio grupo colapsable; el daño
           total del grupo (todas sus copias en la unidad) se ve sin necesidad de abrirlo. */}
@@ -469,14 +482,9 @@ export function DamageCalculator({
         </div>
       )}
 
-      {/* Campana de Gauss */}
-      {sigmaTotal > 0.05 && (
-        <GaussianChart mean={totalDamage} sigma={sigmaTotal} targetWounds={defenderModel.W * defenderModels} />
-      )}
-
       {/* Context */}
       <div className="text-xs font-mono text-parchment-dim border border-rim-bright p-3 space-y-1 leading-relaxed">
-        {isSingle && (() => {
+        {calc && (() => {
           const displayMods = modsFor(weapons[0])
           return (
           <p>
@@ -494,13 +502,13 @@ export function DamageCalculator({
             {weapons[0].isTorrent && ' [Torrent]'}
             {(weapons[0].isDevastatingWounds || displayMods.devastatingWoundsBonus) && ' [Devastating Wounds]'}
             {(weapons[0].isLethalHits || displayMods.lethalHitsBonus) && ' [Lethal Hits]'}
-            {(weapons[0].sustainedHitsValue + displayMods.sustainedHitsBonus) > 0
-              && ` [Sustained ${weapons[0].sustainedHitsValue + displayMods.sustainedHitsBonus}]`}
-            {(weapons[0].cleaveValue + displayMods.cleaveBonus) > 0
-              && ` [Cleave ${weapons[0].cleaveValue + displayMods.cleaveBonus}]`}
+            {Math.max(weapons[0].sustainedHitsValue, displayMods.sustainedHitsBonus) > 0
+              && ` [Sustained ${Math.max(weapons[0].sustainedHitsValue, displayMods.sustainedHitsBonus)}]`}
+            {Math.max(weapons[0].cleaveValue, displayMods.cleaveBonus) > 0
+              && ` [Cleave ${Math.max(weapons[0].cleaveValue, displayMods.cleaveBonus)}]`}
             {weapons[0].isHeavy && ' [Heavy]'}
             {meltaBonusDamage(weapons[0], meltaActiveKeys, leaderWeapons) > 0 && ` [Melta ½ dist. +${weapons[0].meltaValue}D]`}
-            {rapidFireBonusAttacks(weapons[0], rapidFireActiveKeys, leaderWeapons) > 0 && ` [Rapid Fire ½ dist. +${weapons[0].rapidFireValue}A]`}
+            {rapidFireDice(weapons[0], rapidFireActiveKeys, leaderWeapons) !== '' && ` [Rapid Fire ½ dist. +${weapons[0].rapidFireValue}A]`}
             {displayMods.attacksMod !== 0 && ` [+${displayMods.attacksMod}A]`}
             {(displayMods.rerollOneDamage || displayMods.rerollDamageOf1 || displayMods.rerollAllDamage) && ' [RR Daño]'}
             {overwatchActive && ' [Overwatch 6+]'}
@@ -511,7 +519,8 @@ export function DamageCalculator({
           <span className="text-gold">Defensor</span> — T:{defenderModel.T}
           {' '}Sv:{defenderModel.Sv}
           {defenderModel.invSv && ` Inv:${defenderModel.invSv}`}
-          {mods.saveMod < 0 && ' [Cobertura]'}
+          {combatType === 'ranged' && mods.benefitOfCover && ' [Cobertura]'}
+          {mods.stealth && ' [Stealth]'}
           {mods.feelNoPainThreshold !== null && ` FNP:${mods.feelNoPainThreshold}+`}
           {mods.feelNoPainMortalThreshold !== null && ` FNP mortales:${mods.feelNoPainMortalThreshold}+`}
         </p>

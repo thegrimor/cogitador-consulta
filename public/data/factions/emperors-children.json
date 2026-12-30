@@ -1229,7 +1229,7 @@
       "description": "<span class=\"kwb\">LORD KAKOPHONIST</span> model only. This model has Deep Strike. This unit's ranged attacks have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged"
       }

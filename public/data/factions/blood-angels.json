@@ -87,12 +87,13 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">SANGUINARY GUARD</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">SANGUINARY GUARD</span> unit.<br><br><b>EFFECT:</b> Your unit has the Stealth ability.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
         "target": "defender",
         "requiresTargetKeyword": "sanguinary guard",
         "isStratagem": true,
-        "cpCost": 1
+        "cpCost": 1,
+        "combatType": "ranged"
       }
     },
     {

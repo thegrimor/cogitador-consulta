@@ -45,7 +45,7 @@ interface EffectBearer {
   name: string
   description: string
   effect?: CombatEffect
-  options?: { name: string; effect?: CombatEffect }[]
+  options?: { name: string; effect?: CombatEffect; always?: boolean }[]
 }
 
 /** An ability's (or detachment ability's) own effect, plus one rule per mutually-exclusive
@@ -56,7 +56,7 @@ function abilityRules(ability: EffectBearer, extra: Partial<ModifierRule>): Modi
   if (ability.effect) rules.push(effectToRule(ability.id, ability.name, ability.description, ability.effect, extra))
   ability.options?.forEach((opt, i) => {
     if (opt.effect) {
-      rules.push(effectToRule(`${ability.id}::${i}`, `${ability.name} — ${opt.name}`, ability.description, opt.effect, { ...extra, isOption: true }))
+      rules.push(effectToRule(`${ability.id}::${i}`, `${ability.name} — ${opt.name}`, ability.description, opt.effect, { ...extra, isOption: !opt.always }))
     }
   })
   return rules

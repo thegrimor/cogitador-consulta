@@ -13,6 +13,9 @@ function signed(n: number): string {
 export function describeEffects(effects: Partial<CombatModifiers>, combatType?: CombatType): string {
   const parts: string[] = []
 
+  if (effects.ignoresCover)        parts.push('[Ignores Cover]')
+  if (effects.benefitOfCover)      parts.push('[Cobertura]')
+  if (effects.stealth)             parts.push('[Stealth]')
   if (effects.hitMod)              parts.push(`[${signed(effects.hitMod)} impactar]`)
   if (effects.bsMod)                parts.push(`[BS ${signed(effects.bsMod)}]`)
   if (effects.wsMod)                parts.push(`[WS ${signed(effects.wsMod)}]`)

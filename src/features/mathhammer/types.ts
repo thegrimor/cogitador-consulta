@@ -70,10 +70,5 @@ export interface DamageBreakdown {
   feelNoPainThreshold: number | null
   fnpProbability: number
   expectedTotalDamage: number
-  expectedKills: number
   effectiveAP: number
-  standardDeviation: number
-  percentile10: number
-  percentile90: number
-  killProbability: number
 }
