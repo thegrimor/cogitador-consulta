@@ -7,33 +7,14 @@ import { UnitPanel } from '@/features/mathhammer/components/UnitPanel'
 import { DamageCalculator } from '@/features/mathhammer/components/DamageCalculator'
 import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS, getInnateFeelNoPain } from '@/features/mathhammer/utils/mathhammer'
 import { deriveModifierRules, isRuleApplicable } from '@/features/mathhammer/utils/deriveRules'
+import { ownAbilityIds, hasAbilityNamed } from '@/features/mathhammer/utils/defaults'
 import { weaponKey, restoreUnitWeapons } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
 import { selectRosterById } from '@/store/rosterSlice'
-import type { Datasheet, Weapon, ModelProfile, CombatType } from '@/types'
-import type { CombatModifiers, ModifierRule } from '@/features/mathhammer/types'
+import type { Weapon, ModelProfile, CombatType } from '@/types'
+import type { CombatModifiers } from '@/features/mathhammer/types'
 
 type MobileTab = 'attacker' | 'result' | 'defender'
-
-/** Ids of a datasheet's own (non-`isOption`) ability rules — these are the "habilidades
- * propias" that should be active out of the box instead of requiring a manual toggle, unlike
- * stratagems/enhancements/army rules or a mutually-exclusive option variant (e.g. a Ka'tah
- * stance) that still needs the player to pick one. */
-function ownAbilityIds(rules: ModifierRule[], key: 'datasheetId' | 'leaderDatasheetId', id: string | null): string[] {
-  if (!id) return []
-  return rules.filter(r => r[key] === id && !r.isOption).map(r => r.id)
-}
-
-/** Whether `unit` carries an ability literally named `name` (case-insensitive) — used to check
- * for Stealth, since that ability is stored as a bare Core-rules stub with no `effect` of its
- * own — Mathhammer has no dedicated Stealth rule to toggle (the earlier `unit-stealth` universal
- * effect was removed entirely, per explicit instruction, over the same Benefit of Cover rule
- * being represented twice and double-stacking with the plain "Cobertura" toggle — see git log on
- * `public/data/catalog/core-rules.json`). A Stealth unit's benefit of cover is unconditional
- * rather than terrain-dependent, so this defaults the "cover" rule on for it instead. */
-function hasAbilityNamed(unit: Datasheet | null, name: string): boolean {
-  return unit?.abilities.some(a => a.name.trim().toLowerCase() === name.toLowerCase()) ?? false
-}
 
 export function MathhammerPage() {
   const gameData = useGameDataContext()

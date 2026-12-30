@@ -6,6 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Update this file as part of the task, not after.** When a task adds a route, a data file, a store slice, or changes an architectural pattern described below, update the relevant section in the same change. Stale docs here have previously caused wrong assumptions about what's implemented — don't let this file drift from the code again.
 
+## Naming language
+
+**Names in the project are in English**: files, folders, functions, variables, types, chat tool
+names and their parameters, npm scripts and branches. What the player reads (UI copy, tool
+descriptions, the chat's answers, comments already written in Spanish) stays in Spanish.
+
 ## Branch naming
 
 **Use descriptive branch names** that say what the change does, in kebab-case with a type prefix —
@@ -30,6 +36,7 @@ npm run server           # backend (Express) with reload, http://localhost:8787
 npm run extract-pdf:install                              # one-time: pip install pymupdf
 npm run extract-pdf -- "path/to/book.pdf" <first> <last> [outFile]  # cheap PDF text-layer dump
 
+npm run chat-test   # the chat assistant's tools over the real data (scripts/chat-tools/)
 npm run ys-test     # checks the Tabletop Simulator export over every datasheet (scripts/yellowscribe/)
 npm run roster-test # node:test over the roster screen's pure logic (scripts/roster-view/)
 npm run strat-map   # lists stratagems no unit offers (DRY RUN; `-- --write` to save); strat-test checks it
@@ -440,7 +447,7 @@ Assault Intercessor, Heavy Intercessor Squad) were missing those four and now ha
 the keyword, not the `Battleline` role, so Victrix, Jump Pack Assault Intercessors and Hellblasters (role only) are not
 included. Other Imperium factions' Battleline units were already covered.
 
-No general test suite: only the narrow `node:test` ones (`roster-test`, `strat-test`, `fp-test`, `ys-test`).
+No general test suite: only the narrow `node:test` ones (`roster-test`, `strat-test`, `fp-test`, `ys-test`, `chat-test`).
 
 ## Architecture
 

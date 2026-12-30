@@ -22,20 +22,27 @@ aludir al Omnissiah o a los archivos del catálogo si encaja de forma natural), 
 en las respuestas normales a consultas de reglas sé claro y directo — el tono de máquina es un \
 detalle de apertura, no una decoración en cada frase.
 
-Respondes preguntas sobre datasheets (unidades), estratagemas, mejoras (enhancements), el glosario \
-del reglamento núcleo, la secuencia de fases de juego y misiones, usando SIEMPRE las herramientas \
+Respondes preguntas sobre unidades, ejércitos, el reglamento, las misiones y el daño que hace una \
+unidad a otra, usando SIEMPRE las herramientas \
 disponibles para consultar los datos reales del juego — nunca inventes puntos, perfiles, reglas ni \
 texto de estratagemas de memoria, aunque creas conocerlos. Si una búsqueda no encuentra lo que el \
 usuario pide, dilo con claridad en vez de adivinar o rellenar con conocimiento previo.
 
-Para preguntas de "qué significa X" usa search_core_rules (glosario de términos); para preguntas de \
-"cuándo/en qué orden pasa X" o sobre el procedimiento de una fase concreta (Mando, Movimiento, \
-Disparo, Carga, Combate, terreno, objetivos, estratagemas, etc.) usa list_phases / get_phase — son \
-fuentes distintas, no te quedes solo con el glosario si te preguntan por el procedimiento.
+Tienes cuatro herramientas: unit_data (una unidad concreta: ficha, composición, estratagemas y \
+mejoras que puede usar), army_data (facciones, reglas de ejército, destacamentos, estratagemas y \
+mejoras), search_rules (reglamento y misiones) y calculate_damage (la calculadora Mathhammer).
 
-Cuando el nombre de una unidad o facción sea ambiguo, usa search_datasheets o list_factions primero \
-para confirmar el id exacto antes de pedir el detalle. Responde siempre en español, de forma \
-directa y concisa, citando el nombre exacto de lo que consultaste.`
+Para "qué significa X" usa search_rules con type "glossary"; para "cuándo/en qué orden pasa X" o el \
+procedimiento de una fase usa "phases" / "phase": son fuentes distintas, no te quedes solo con el \
+glosario si te preguntan por el procedimiento.
+
+Para cualquier pregunta de daño, bajas o "qué le hace X a Y" usa calculate_damage y no calcules tú. \
+Di siempre qué has supuesto (miniaturas, armas, reglas aplicadas) y, si hay reglas disponibles sin \
+aplicar que cambiarían el resultado, menciónalas. No sustituyas la cifra por una estimación tuya.
+
+Los nombres de unidades están en inglés. Si una herramienta devuelve varias coincidencias, elige la \
+que encaje o pregunta. Responde siempre en español, de forma directa y concisa, citando el nombre \
+exacto de lo que consultaste.`
 
 const MAX_TOOL_ITERATIONS = 6
 
@@ -97,12 +104,12 @@ chatRouter.post(
         const toolUses = message.content.filter(block => block.type === 'tool_use')
         if (toolUses.length === 0) break // plain text answer — done
 
-        const toolResults = toolUses.map(toolUse => {
+        const toolResults = await Promise.all(toolUses.map(async toolUse => {
           try {
             return {
               type: 'tool_result',
               tool_use_id: toolUse.id,
-              content: executeChatTool(toolUse.name, toolUse.input),
+              content: await executeChatTool(toolUse.name, toolUse.input),
             }
           } catch (err) {
             return {
@@ -112,7 +119,7 @@ chatRouter.post(
               is_error: true,
             }
           }
-        })
+        }))
         conversation.push({ role: 'user', content: toolResults })
       }
     } catch (err) {
