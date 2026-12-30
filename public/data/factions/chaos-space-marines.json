@@ -157,6 +157,7 @@
       "abilities": [
         {
           "id": "raiders-and-reavers",
+          "weaponGrants": [{"weapons": "ranged", "abilities": ["Assault"], "anyKeywords": ["heretic astartes"]}],
           "name": "Raiders and Reavers",
           "description": "Ranged weapons equipped by <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> models from your army have the [ASSAULT] ability, and each time a <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model from your army makes an attack that targets a unit within range of an objective marker, improve the Armour Penetration characteristic of that attack by 1.",
           "effect": {
@@ -422,6 +423,7 @@
       "abilities": [
         {
           "id": "slaves-to-none",
+          "weaponGrants": [{"weapons": "ranged", "abilities": ["Assault"], "anyKeywords": ["heretic astartes"]}],
           "name": "Slaves to None",
           "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> models from your army lose the Dark Pacts ability.<br><br>Ranged weapons equipped by <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> models from your army have the [ASSAULT] ability.<br><br>When mustering your army, you cannot use the Cults of the Dark Gods rule."
         },

@@ -13,8 +13,8 @@ const data = await loadData(vite)
 
 const sheet = (faction, id) => data.datasheets.find(d => d.factionId === faction && d.id === id)
 const entry = (datasheet, modelCount, extra = {}) => ({ id: 'e1', datasheetId: datasheet.id, modelCount, ...extra })
-const build = (datasheet, entries) =>
-  buildYellowscribeArmy({ factionId: datasheet.factionId, entries }, { ...data, datasheets: [datasheet] })
+const build = (datasheet, entries, detachmentIds = []) =>
+  buildYellowscribeArmy({ factionId: datasheet.factionId, detachmentIds, entries }, { ...data, datasheets: [datasheet] })
 const only = army => army.units[army.order[0]]
 const cards = unit => Object.values(unit.models.models)
 
@@ -27,7 +27,7 @@ function check(unit) {
     for (const w of card.weapons) assert.ok(unit.weapons[w.name], `no weapon ${w.name}`)
   }
   for (const p of Object.values(unit.modelProfiles)) for (const v of Object.values(p)) assert.equal(typeof v, 'string')
-  for (const w of Object.values(unit.weapons)) assert.ok(w.shortAbilities && w.abilities && ['Melee', 'Ranged'].includes(w.type))
+  for (const w of Object.values(unit.weapons)) assert.ok(w.shortAbilities && w.abilities && /^A:\S+ (WS|BS):\S+$/.test(w.type))
 }
 
 test('every datasheet, at both sizes, gives a unit the mod can read and the server accepts', () => {
@@ -133,5 +133,25 @@ test('no ability is dropped', () => {
     for (const a of d.abilities.filter(a => a.type !== 'Core' && a.type !== 'Faction')) {
       assert.ok(Object.keys(unit.abilities).some(n => n.startsWith(a.name.slice(0, 4).replace(/[["]/g, ''))), `${d.id}: ${a.name}`)
     }
+  }
+})
+
+test('permanent detachment weapon abilities reach the weapons they name, and no others', () => {
+  const weapons = (id) => {
+    const d = sheet('necrons', id)
+    return Object.values(only(build(d, [entry(d, d.modelCountMin)], ['starshatter-arsenal']).army).weapons)
+  }
+  for (const w of weapons('doomsday-ark')) assert.equal(w.abilities.includes('Assault'), w.range !== 'melee', w.name)
+  const monster = data.datasheets.find(d => d.factionId === 'necrons' && d.name.includes('Nightbringer'))
+  assert.ok(weapons(monster.id).every(w => !w.abilities.includes('Assault')))
+  const ark = sheet('necrons', 'doomsday-ark')
+  const without = only(build(ark, [entry(ark, 1)]).army).weapons
+  assert.ok(Object.values(without).every(w => !w.abilities.includes('Assault')))
+})
+
+test('every keyword a weapon grant names exists on a datasheet', () => {
+  const known = new Set(data.datasheets.flatMap(d => [...d.keywords, ...d.factionKeywords]).map(k => k.toLowerCase()))
+  for (const a of data.detachmentAbilities) for (const g of a.weaponGrants ?? []) {
+    for (const k of [...g.anyKeywords, ...(g.allKeywords ?? []), ...(g.excludeKeywords ?? [])]) assert.ok(known.has(k), `${a.id}: ${k}`)
   }
 })

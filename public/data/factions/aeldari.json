@@ -215,6 +215,7 @@
       "abilities": [
         {
           "id": "boons-of-the-brood",
+          "weaponGrants": [{"weapons": "all", "abilities": ["Sustained Hits 1"], "anyKeywords": ["mounted", "vehicle"], "allKeywords": ["harlequins"]}],
           "name": "Boons of the Brood",
           "description": "Weapons equipped by Harlequins Mounted and Harlequins Vehicle models from your army have the [SUSTAINED HITS 1] ability.<br><br>Each time a Harlequins unit from your army disembarks from a Transport, until the end of the turn, that unit’s weapons have the [SUSTAINED HITS 1] ability.<br><br><span class=\"hi_custom\">TRAVELLING PLAYERS</span><br><ul><li>Troupe units from your army gain the <span class=\"kwb\">BATTLELINE</span> keyword, and <span class=\"kwb\">TROUPE</span> models in those units have an Objective Control characteristic of 2.</li><li>You can include up to three of each of the following models in your army: Death Jester, Shadowseer, Troupe Master.</li><li>When mustering your army, you can select a friendly Harlequins Character model to be your Warlord.</li></ul>",
           "effect": {

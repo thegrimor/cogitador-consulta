@@ -16,7 +16,7 @@ const BUTTON =
 
 /** Nothing leaves the app until the button is pressed. */
 export function YellowscribeCode({ roster }: { roster: RosterList }) {
-  const { datasheets, enhancements, wargearCostMap } = useGameDataContext()
+  const { datasheets, enhancements, detachmentAbilities, wargearCostMap } = useGameDataContext()
   const token = useAppSelector(s => s.auth.token)
   const [state, setState] = useState<State>({ step: 'idle' })
   const [copied, setCopied] = useState(false)
@@ -26,7 +26,7 @@ export function YellowscribeCode({ roster }: { roster: RosterList }) {
     setState({ step: 'sending' })
     setCopied(false)
     try {
-      const { army, warnings } = buildYellowscribeArmy(roster, { datasheets, enhancements, wargearCostMap })
+      const { army, warnings } = buildYellowscribeArmy(roster, { datasheets, enhancements, detachmentAbilities, wargearCostMap })
       if (army.order.length === 0) {
         setState({ step: 'error', message: 'La lista no tiene unidades que enviar.' })
         return
@@ -63,7 +63,7 @@ export function YellowscribeCode({ roster }: { roster: RosterList }) {
             {copied ? '¡Código copiado!' : 'Toca el código para copiarlo'} · caduca en unos 10 minutos
           </p>
           <p className="text-[10px] font-mono text-parchment-dim text-center">
-            Pégalo en el mod Yellowscribe de Tabletop Simulator. No incluye reglas de destacamento ni estratagemas.
+            Pégalo en el mod Yellowscribe de Tabletop Simulator. Del destacamento solo incluye las habilidades de arma permanentes; no sus otras reglas ni las estratagemas.
           </p>
           {state.warnings.length > 0 && (
             <ul className="w-full text-[10px] font-mono text-parchment-dim border border-rim-bright px-2 py-1.5">
