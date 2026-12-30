@@ -933,7 +933,8 @@ their service accepts anything and answers with a code, so a wrong body only fai
 stores totals. The server rebuilds the body from a whitelist (`server/src/lib/yellowscribeArmy.js`) because it
 needs its own copy of the cleaning: **every string ends up inside Lua on the table** (lists arrive by QR), so
 `$`, `[`, `]` are removed character by character; keep both copies in step. The mod finds "Damaged: N-M" inside
-the `Core` ability when there is one, and matches a model to its stat line by exact name. Detachment rules and
+the `Core` ability when there is one, and matches a model to its stat line by exact name. Old copies of the mod on
+players' tables also sort weapons by a `type` field ("Melee"/"Ranged") and crash without it. Detachment rules and
 stratagems are not sent. Not verified inside Tabletop Simulator itself.
 
 ### Unit images (portraits)
