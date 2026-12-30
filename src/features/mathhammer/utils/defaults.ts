@@ -1,4 +1,5 @@
-import type { Datasheet } from '@/types'
+import type { Datasheet, Weapon } from '@/types'
+import { weaponKeyResolver } from '@/core/utils/roster'
 import type { ModifierRule } from '../types'
 
 // Qué reglas salen activadas sin que nadie las pida (página de Mathhammer y chat).
@@ -21,4 +22,13 @@ export function ownAbilityIds(rules: ModifierRule[], key: 'datasheetId' | 'leade
  * rather than terrain-dependent, so this defaults the "cover" rule on for it instead. */
 export function hasAbilityNamed(unit: Datasheet | null, name: string): boolean {
   return unit?.abilities.some(a => a.name.trim().toLowerCase() === name.toLowerCase()) ?? false
+}
+
+/** Cuántas copias de `weapon` salen por defecto con `models` miniaturas. El equipo inicial nombra
+ * el arma sin el perfil («bolt rifle» para «Bolt Rifle - Focused Fire»), así que se compara por el
+ * nombre base. Un arma que no está en el equipo inicial sale con 1. */
+export function defaultWeaponQuantity(datasheet: Datasheet, weapon: Weapon, models: number): number {
+  const keyOf = weaponKeyResolver(datasheet)
+  const perModel = datasheet.defaultWeaponNames.find(d => keyOf(d.name) === keyOf(weapon.name))?.count
+  return perModel !== undefined ? perModel * models : 1
 }

@@ -7,7 +7,7 @@ import { UnitPanel } from '@/features/mathhammer/components/UnitPanel'
 import { DamageCalculator } from '@/features/mathhammer/components/DamageCalculator'
 import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS, getInnateFeelNoPain } from '@/features/mathhammer/utils/mathhammer'
 import { deriveModifierRules, isRuleApplicable } from '@/features/mathhammer/utils/deriveRules'
-import { ownAbilityIds, hasAbilityNamed } from '@/features/mathhammer/utils/defaults'
+import { ownAbilityIds, hasAbilityNamed, defaultWeaponQuantity } from '@/features/mathhammer/utils/defaults'
 import { weaponKey, restoreUnitWeapons } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
 import { selectRosterById } from '@/store/rosterSlice'
@@ -194,16 +194,11 @@ export function MathhammerPage() {
       weapons: Weapon[],
     ): Record<string, number> {
       const result = { ...qty }
-      const defaultCounts = new Map(unit.defaultWeaponNames.map(d => [d.name, d.count]))
-      const unitMin = unit.modelCountMin
       for (const w of weapons) {
         // Matches UnitPanel/DamageCalculator's wKey scheme — these are always unit weapons
         // (restoredWeapons is filtered from unit.weapons below), never the attached character's.
         const key = `unit:${w.line}:${w.name}`
-        if (!(key in result)) {
-          const perModel = defaultCounts.get(w.name.toLowerCase())
-          result[key] = perModel !== undefined ? perModel * unitMin : 1
-        }
+        if (!(key in result)) result[key] = defaultWeaponQuantity(unit, w, unit.modelCountMin)
       }
       return result
     }
