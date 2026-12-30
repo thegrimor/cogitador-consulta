@@ -7513,7 +7513,27 @@
           "id": "fluxmaster",
           "name": "Fluxmaster",
           "description": "This unit has Stealth. Melee attacks that target this unit have -1 to Hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "stealth": true
+            },
+            "target": "defender",
+            "combatType": "ranged"
+          },
+          "options": [
+            {
+              "name": "-1 a impactar en CaC recibido",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
+            }
+          ]
         },
         {
           "id": "altered-reality-psychic",
