@@ -278,7 +278,7 @@ export function MathhammerPage() {
         const restoredWeapons = restoreUnitWeapons(unit.weapons, saved)
         setSelectedWeapons(restoredWeapons)
         setAttackerTurnedOff(savedOff(saved))
-        setAttackerIdsArr(withNewDefaults(saved, ownAbilityIds(leftRules, 'datasheetId', unit.id)))
+        setAttackerIdsArr(withNewDefaults(saved, autoIds(leftRules, leftPanel.selection)))
         setMeltaActiveKeys(saved.meltaActiveKeys ?? [])
         setRapidFireActiveKeys(saved.rapidFireActiveKeys ?? [])
         setOverwatchActive(saved.overwatchActive ?? false)
@@ -287,7 +287,7 @@ export function MathhammerPage() {
         setWeaponQuantities(fillMissingQtys(quantities, restoredWeapons))
       } else {
         setSelectedWeapons([])
-        setAttackerIdsArr(ownAbilityIds(leftRules, 'datasheetId', unit.id))
+        setAttackerIdsArr(autoIds(leftRules, leftPanel.selection))
         setMeltaActiveKeys([])
         setRapidFireActiveKeys([])
         setOverwatchActive(false)
@@ -295,7 +295,7 @@ export function MathhammerPage() {
       }
     } catch {
       setSelectedWeapons([])
-      setAttackerIdsArr(ownAbilityIds(leftRules, 'datasheetId', unit.id))
+      setAttackerIdsArr(autoIds(leftRules, leftPanel.selection))
       setMeltaActiveKeys([])
       setRapidFireActiveKeys([])
       setOverwatchActive(false)
@@ -356,16 +356,16 @@ export function MathhammerPage() {
 
   // Restore defender modifier IDs when defender unit resolves
   const [restoredDefenderId, setRestoredDefenderId] = useState<string | null>(null)
+  if (!rightPanel.selectedUnit && restoredDefenderId !== null) setRestoredDefenderId(null)
   if (rightPanel.selectedUnit && rightPanel.selection.datasheetId && rightPanel.selection.datasheetId !== restoredDefenderId) {
     setRestoredDefenderId(rightPanel.selection.datasheetId)
     setDefenderTurnedOff(NOTHING_OFF)
 
-    // Default-active for a defender with no saved state: its own abilities (this already
-    // covers the unit's own Feel No Pain if that's how the datasheet models it, e.g. "Feel No
-    // Pain 5+" or "Living Fortress" — a FNP grant from a Detachment Ability or Army Rule stays
-    // a manual toggle, deliberately not defaulted here). Stealth needs no toggle: see `merged*.stealth`.
+    // Default-active for a defender with no saved state: whatever turns on by itself for its unit,
+    // character and enhancement. A FNP from a Detachment Ability or Army Rule stays a manual toggle.
+    // Stealth needs no toggle: see `merged*.stealth`.
     function defaultDefenderIds(): string[] {
-      return Array.from(new Set(ownAbilityIds(rightRules, 'datasheetId', rightPanel.selection.datasheetId)))
+      return Array.from(new Set(autoIds(rightRules, rightPanel.selection)))
     }
 
     try {
@@ -487,7 +487,7 @@ export function MathhammerPage() {
     const prevLeftRosterIds = leftPanel.rosterIds
     const prevRightRosterIds = rightPanel.rosterIds
     // The same datasheet on both sides: nothing gets restored, so the rules travel with the unit.
-    if (prevLeftSelection.datasheetId === prevRightSelection.datasheetId) {
+    if (prevLeftSelection.datasheetId && prevLeftSelection.datasheetId === prevRightSelection.datasheetId) {
       const off = (rules: ModifierRule[], selection: typeof prevLeftSelection, on: string[]): TurnedOff => ({
         ids: new Set(autoIds(rules, selection).filter(id => !on.includes(id))),
         characterId: selection.characterId,
