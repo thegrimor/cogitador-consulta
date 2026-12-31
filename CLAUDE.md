@@ -1331,6 +1331,8 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
   `bearerOnly` rule from a character or enhancement is hidden when a character is attached (the app has no
   separate defender character model).
 - [SUSTAINED HITS D3] rolls the D3 (`Weapon.sustainedHitsDice`, derived from the description; no JSON field).
+- A bare `Feel No Pain X+` Core ability is also read by name and always applies; one that carries its own `effect`
+  is only a toggle (auto-on unless `optIn`). Identical auras from two datasheets are one button (`withoutCopies`).
 - **Stealth** has no toggle and no `effect` on the datasheet ability: `MathhammerPage` reads it by name
   (`hasAbilityNamed`) and sets `stealth` on the merged modifiers.
 - **A weapon's `line` is not unique** inside a datasheet (plasma profiles share one; many copied datasheets are all

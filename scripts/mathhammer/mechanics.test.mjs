@@ -132,3 +132,9 @@ for (const [name, m, w] of DICE) {
     assert.ok(maxZ(exact.damage, sim.damage, 100000) < 4.5, `${exact.expectedDamage} vs ${sim.expectedDamage}`)
   })
 }
+
+test('a Feel No Pain with its own effect is left to its toggle', () => {
+  const sheet = abilities => ({ abilities })
+  assert.equal(E.getInnateFeelNoPain(sheet([{ name: 'Feel No Pain 5+' }])), 5)
+  assert.equal(E.getInnateFeelNoPain(sheet([{ name: 'Feel No Pain 5+', effect: { effects: {} } }])), null)
+})

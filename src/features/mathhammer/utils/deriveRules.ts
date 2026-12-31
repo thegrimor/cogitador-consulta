@@ -240,6 +240,16 @@ function withoutCopies(rules: ModifierRule[]): ModifierRule[] {
     seen.add(key)
     return true
   })
+  // Two datasheets printing the same aura are one button: it does not add up.
+  const auras = new Set<string>()
+  rules = rules.filter(r => {
+    if (!r.sourceDatasheetId) return true
+    const key = JSON.stringify([r.label, r.effects, r.target, r.combatType, r.requiresAttackerKeyword,
+      r.excludesAttackerKeywords, r.requiresTargetKeyword, r.excludesTargetKeywords, r.characterAlone, r.perModel])
+    if (auras.has(key)) return false
+    auras.add(key)
+    return true
+  })
   const best = new Map<string, ModifierRule>()
   for (const rule of rules) {
     const kept = best.get(rule.id)

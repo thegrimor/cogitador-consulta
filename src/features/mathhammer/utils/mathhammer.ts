@@ -3,14 +3,14 @@ import type { DamageBreakdown, CombatModifiers, ModifierRule } from '../types'
 
 const FNP_ABILITY_RE = /^Feel No Pain\s*(\d)\+$/i
 
-/** A model's own unconditional "Feel No Pain X+" ability (as opposed to a stratagem/leader/aura
- * FNP toggle, which the player opts into separately) — always applies while defending. */
+/** A model's own "Feel No Pain X+" that is a bare Core ability, read by name: always applies while
+ * defending. One with its own `effect` is a toggle like any rule, so it is left to the toggle. */
 export function getInnateFeelNoPain(datasheet: Datasheet | null | undefined): number | null {
   if (!datasheet) return null
   let best: number | null = null
   for (const ab of datasheet.abilities) {
     const match = ab.name.match(FNP_ABILITY_RE)
-    if (!match) continue
+    if (!match || ab.effect || ab.options) continue
     const threshold = parseInt(match[1])
     if (best === null || threshold < best) best = threshold
   }
