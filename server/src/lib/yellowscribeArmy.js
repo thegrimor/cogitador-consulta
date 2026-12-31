@@ -47,6 +47,7 @@ function unit(v) {
   const weapons = record(v.weapons, name, w => fields(WEAPON, w))
   const models = record(object(v.models).models, id, m => ({
     name: name(m.name),
+    ...(m.profileID === undefined ? {} : { profileID: name(m.profileID) }),
     number: count(m.number),
     abilities: list(m.abilities, name),
     weapons: list(m.weapons, w => {

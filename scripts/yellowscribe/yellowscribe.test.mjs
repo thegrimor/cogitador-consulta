@@ -23,7 +23,7 @@ function check(unit) {
   assert.equal(unit.models.totalNumberOfModels, total)
   for (const card of cards(unit)) {
     assert.equal(typeof card.number, 'number')
-    assert.ok(unit.modelProfiles[card.name], `no profile for ${card.name}`)
+    assert.ok(unit.modelProfiles[card.profileID ?? card.name], `no profile for ${card.name}`)
     for (const w of card.weapons) assert.ok(unit.weapons[w.name], `no weapon ${w.name}`)
   }
   for (const p of Object.values(unit.modelProfiles)) for (const v of Object.values(p)) assert.equal(typeof v, 'string')
@@ -154,4 +154,15 @@ test('every keyword a weapon grant names exists on a datasheet', () => {
   for (const a of data.detachmentAbilities) for (const g of a.weaponGrants ?? []) {
     for (const k of [...g.anyKeywords, ...(g.allKeywords ?? []), ...(g.excludeKeywords ?? [])]) assert.ok(known.has(k), `${a.id}: ${k}`)
   }
+})
+
+test('Canoptek Wraiths are named after their melee weapon, keeping their stat line', () => {
+  const d = sheet('necrons', 'canoptek-wraiths')
+  const [, whipCoils] = d.weaponOptionRules
+  const { army } = build(d, [entry(d, 6, { weaponOptionSelections: { [whipCoils.id]: [2] } })])
+  const sent = only(sanitizeArmy(army))
+  assert.deepEqual(cards(sent).map(c => [c.name, c.number, c.profileID]).sort(), [
+    ['Canoptek Wraiths w/ claws', 4, 'Canoptek Wraiths'],
+    ['Canoptek Wraiths w/ coils', 2, 'Canoptek Wraiths'],
+  ])
 })

@@ -20,7 +20,7 @@ export interface YsWeapon {
   name: string; type: string; range: string; a: string; bsws: string; s: string; ap: string; d: string
   abilities: string; shortAbilities: string; number: number
 }
-export interface YsModel { name: string; number: number; abilities: string[]; weapons: { name: string; number: number }[] }
+export interface YsModel { name: string; profileID?: string; number: number; abilities: string[]; weapons: { name: string; number: number }[] }
 export interface YsUnit {
   uuid: string
   name: string
@@ -286,8 +286,18 @@ function buildUnit(
       .sort((a, b) => a.name.localeCompare(b.name))
     const signature = JSON.stringify([profileName, carried])
     const card = cards.get(signature)
-    if (card) card.number++
-    else cards.set(signature, { name: profileName, number: 1, abilities: Object.keys(abilities), weapons: carried })
+    if (card) {
+      card.number++
+      continue
+    }
+    const next: YsModel = { name: profileName, number: 1, abilities: Object.keys(abilities), weapons: carried }
+    if (datasheet.tabletopNameWithWeapon) {
+      // Like New Recruit: "… w/ claws", with the stat line named apart in `profileID`.
+      const melee = carried.find(c => weapons[c.name].range === 'melee')?.name.split(' ').at(-1)?.toLowerCase()
+      if (melee) next.name = cleanName(`${profileName} w/ ${melee}`)
+      next.profileID = profileName
+    }
+    cards.set(signature, next)
   }
 
   return {
