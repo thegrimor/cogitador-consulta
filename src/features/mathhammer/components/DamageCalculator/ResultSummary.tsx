@@ -62,7 +62,7 @@ function LifeBar({ damage, wounds }: { damage: number[]; wounds: number }) {
           const p = atLeast[wounds - i]
           return (
             <div key={i} className="flex-1 min-w-0">
-              <div className="h-10 flex flex-col bg-emerald-700">
+              <div className="h-10 flex flex-col justify-end bg-emerald-700">
                 {p >= 0.005 && <div className="bg-red-600" style={{ height: `${Math.max(8, p * 100)}%` }} />}
               </div>
               {numbered && <span className="block text-center text-[9px] font-mono text-gold mt-1">{p < 0.005 ? '' : pct(p)}</span>}
