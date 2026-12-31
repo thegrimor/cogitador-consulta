@@ -8,10 +8,10 @@
       "description": "<div class=\"BreakInsideAvoid\">If your Army Faction is <span class=\"kwb\">DEATH</span> <span class=\"kwb\">GUARD</span>, while an enemy unit is within Contagion Range of one or more Death Guard models from your army, it is Afflicted (see below).<br><br><span class=\"hi_custom\">CONTAGION RANGE</span><br>Contagion Range changes over the course of the battle:<br><br><div class=\" img-opa\"><img border=\"0\" src=\"/wh40k10ed/img/ContagionRange1.png\" style=\"margin:0px\"></div><br><div class=\" img-opa\"><img border=\"0\" src=\"/wh40k10ed/img/ContagionRange2.png\" style=\"margin:0px\"></div><br><div class=\" img-opa\"><img border=\"0\" src=\"/wh40k10ed/img/ContagionRange3.png\" style=\"margin:0px\"></div><br>Contagion Range cannot be greater than 12\" after modifiers.<br><br></div><span class=\"hi_custom\">AFFLICTED</span><br>During the Declare Battle Formations step, select one of the Plagues below. Until the end of the battle, while an enemy unit is Afflicted, subtract 1 from the Toughness characteristic of models in that unit, and that unit has the effect of your chosen Plague.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Skullsquirm Blight</p><p><ul><li>Each time a model in this unit makes a ranged attack, enemy units have the benefit of cover against that attack.</li><li>Each time a model in this unit makes a melee attack, subtract 1 from the <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span>.</li></ul></p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Rattlejoint Ague</p><p>Worsen the Save characteristic of models in this unit by 1.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Scabrous Soulrot</p><p>Worsen the Move, Leadership, and Objective Control characteristics of models in this unit by 1 (this rule can only worsen a model’s Objective Control characteristic to a minimum of 1).</p></td></tr></tbody></tbody></table></div>",
       "options": [
         {
-          "name": "−1 Resistencia enemiga (aprox. +1 Fuerza atacante)",
+          "name": "−1 Resistencia enemiga",
           "effect": {
             "effects": {
-              "strengthMod": 1
+              "toughnessMod": -1
             }
           }
         },
@@ -276,7 +276,11 @@
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 1,
-        "requiresAttackerKeyword": "terminator"
+        "requiresAttackerKeyword": "terminator",
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ]
       }
     },
     {
@@ -374,7 +378,10 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1,
-        "requiresAttackerKeyword": "death guard"
+        "requiresAttackerKeyword": "death guard",
+        "excludesTargetKeywords": [
+          "aircraft"
+        ]
       }
     },
     {
@@ -669,8 +676,7 @@
           "rerollWoundsOf1": true
         },
         "isStratagem": true,
-        "cpCost": 1,
-        "requiresAttackerKeyword": "contagion engine"
+        "cpCost": 1
       }
     },
     {
@@ -751,7 +757,8 @@
         "effects": {
           "ignoresCover": true
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -806,7 +813,8 @@
         "effects": {
           "rerollWoundsOf1": true
         },
-        "requiresAttackerKeyword": "plague marines"
+        "requiresAttackerKeyword": "plague marines",
+        "optIn": true
       }
     },
     {
@@ -875,7 +883,8 @@
       "effect": {
         "effects": {
           "rerollAllWounds": true
-        }
+        },
+        "optIn": true
       }
     },
     {
@@ -922,7 +931,8 @@
           "damageMod": 1
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1023,7 +1033,7 @@
       "description": "<span class=\"kwb\">DEATH GUARD INFANTRY</span> model only (excluding <span class=\"kwb\">TERMINATOR</span> models). Attacks that target this unit with a S greater than this unit’s T have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "target": "defender"
       }
@@ -1669,7 +1679,8 @@
           "effect": {
             "effects": {
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -1681,7 +1692,8 @@
             "effects": {
               "attacksMod": 2
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -1897,7 +1909,8 @@
               "rerollAllWounds": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -3020,11 +3033,21 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "sustainedHitsBonus": 1,
-              "woundMod": 1
+              "sustainedHitsBonus": 1
             },
             "combatType": "melee"
-          }
+          },
+          "options": [
+            {
+              "name": "[Lance] (cargó este turno)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "combatType": "melee"
+              }
+            }
+          ]
         },
         {
           "id": "unholy-resilience",
@@ -3236,7 +3259,8 @@
           "effect": {
             "effects": {
               "sustainedHitsBonus": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -4949,7 +4973,8 @@
               "strengthMod": 1,
               "apMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -6128,7 +6153,12 @@
             },
             "combatType": "ranged",
             "requiresAttackerKeyword": "death guard",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true,
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
           }
         }
       ],
@@ -7140,7 +7170,8 @@
             },
             "combatType": "melee",
             "requiresAttackerKeyword": "plague legions",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -7656,7 +7687,8 @@
               "rerollAllWounds": true
             },
             "requiresAttackerKeyword": "plague legions",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {

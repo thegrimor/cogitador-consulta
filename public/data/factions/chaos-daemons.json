@@ -131,7 +131,7 @@
               "name": "Gloam Rot (Nurgle)",
               "effect": {
                 "effects": {
-                  "woundMod": -1
+                  "woundModIfStronger": -1
                 },
                 "target": "defender",
                 "requiresAttackerKeyword": "nurgle"
@@ -256,8 +256,7 @@
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">LEGIONES</span> <span class=\"kwb\">DAEMONICA</span> unit from your army that has not been selected to shoot or fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, improve the Armour Penetration characteristic of weapons equipped by models in that unit by 1. In addition, until the end of the phase, each time such a weapon targets a unit that is Battle-shocked, you can re-roll the Wound roll.",
       "effect": {
         "effects": {
-          "apMod": 1,
-          "rerollAllWounds": true
+          "apMod": 1
         },
         "isStratagem": true,
         "cpCost": 1
@@ -367,7 +366,20 @@
       "type": "Legion of Excess – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting or Fight phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">LEGIONES DAEMONICA SLAANESH</span> unit (excluding Monster/Vehicle units).<br><br><b>TARGET:</b> That <span class=\"kwb\">LEGIONES DAEMONICA SLAANESH</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit with a Strength greater than your unit's Toughness have -1 to wound rolls."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">LEGIONES DAEMONICA SLAANESH</span> unit (excluding Monster/Vehicle units).<br><br><b>TARGET:</b> That <span class=\"kwb\">LEGIONES DAEMONICA SLAANESH</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit with a Strength greater than your unit's Toughness have -1 to wound rolls.",
+      "effect": {
+        "effects": {
+          "woundModIfStronger": -1
+        },
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "requiresAttackerKeyword": "slaanesh",
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ]
+      }
     },
     {
       "id": "sensory-excruciation",
@@ -593,7 +605,21 @@
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Khorne: AP +1",
+          "effect": {
+            "effects": {
+              "apMod": 1
+            },
+            "combatType": "melee",
+            "requiresAttackerKeyword": "khorne",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "spiteful-demise",
@@ -732,7 +758,7 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">LEGIONES DAEMONICA BATTLELINE</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">LEGIONES DAEMONICA BATTLELINE</span> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit with a Strength greater than your unit's Toughness have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "combatType": "ranged",
         "target": "defender",
@@ -794,7 +820,8 @@
           "woundMod": 1
         },
         "combatType": "melee",
-        "requiresAttackerKeyword": "khorne"
+        "requiresAttackerKeyword": "khorne",
+        "optIn": true
       }
     },
     {
@@ -806,28 +833,26 @@
       "description": "Khorne Legiones Daemonica model only. Add 1 to the Attacks and Strength characteristics of the bearer’s melee weapons. While the bearer is within your army’s Shadow of Chaos, add 2 to the Attacks and Strength characteristics of the bearer’s melee weapons instead.",
       "options": [
         {
-          "name": "Base (+1/+1)",
+          "name": "En Shadow of Chaos (+2/+2 en total)",
           "effect": {
             "combatType": "melee",
             "bearerOnly": true,
+            "optIn": true,
             "effects": {
               "attacksMod": 1,
               "strengthMod": 1
             }
           }
-        },
-        {
-          "name": "En Shadow of Chaos (+2/+2)",
-          "effect": {
-            "combatType": "melee",
-            "bearerOnly": true,
-            "effects": {
-              "attacksMod": 2,
-              "strengthMod": 2
-            }
-          }
         }
-      ]
+      ],
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "attacksMod": 1,
+          "strengthMod": 1
+        }
+      }
     },
     {
       "id": "soulstealer",
@@ -874,7 +899,8 @@
           "rerollAllWounds": true
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -966,26 +992,24 @@
       "description": "Tzeentch Legiones Daemonica model only. Add 1 to the Strength characteristic of the bearer’s ranged weapons and increase the Range characteristic of such weapons by 3\". While the bearer is within your army’s Shadow of Chaos, add 2 to the Strength characteristic of the bearer’s ranged weapons and increase the Range characteristic of such weapons by 6\" instead.",
       "options": [
         {
-          "name": "Fuerza +1",
+          "name": "En Shadow of Chaos (S +2 en total)",
           "effect": {
             "combatType": "ranged",
             "bearerOnly": true,
+            "optIn": true,
             "effects": {
               "strengthMod": 1
             }
           }
-        },
-        {
-          "name": "Fuerza +2 (en Shadow of Chaos)",
-          "effect": {
-            "combatType": "ranged",
-            "bearerOnly": true,
-            "effects": {
-              "strengthMod": 2
-            }
-          }
         }
-      ]
+      ],
+      "effect": {
+        "combatType": "ranged",
+        "bearerOnly": true,
+        "effects": {
+          "strengthMod": 1
+        }
+      }
     },
     {
       "id": "soul-glutton",
@@ -1188,7 +1212,8 @@
             "effects": {
               "rerollAllWounds": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -1505,7 +1530,8 @@
               "rerollAllHits": true,
               "rerollAllWounds": true
             },
-            "requiresTargetKeyword": "character"
+            "requiresTargetKeyword": "character",
+            "bearerOnly": true
           }
         }
       ],
@@ -1642,7 +1668,8 @@
             },
             "combatType": "melee",
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "khorne"
+            "requiresAttackerKeyword": "khorne",
+            "optIn": true
           }
         },
         {
@@ -2705,14 +2732,7 @@
           "id": "mischief-and-confusion",
           "name": "Mischief and Confusion",
           "description": "At the start of your opponent’s Shooting phase, select one enemy unit within 12\" of and visible to this model and roll one D6: on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, that enemy unit is not eligible to shoot this phase.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -2839,13 +2859,7 @@
           "id": "ptarixs-sorcerous-syphon-aura",
           "name": "P’tarix’s Sorcerous Syphon (Aura)",
           "description": "While an enemy unit is within 12\" of this model, each time a model in that unit makes a Psychic Attack, subtract 1 from the Wound roll.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "woundMod": -1
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "xiratps-sorcerous-barrages-psychic",
@@ -4709,7 +4723,8 @@
               "rerollAllWounds": true
             },
             "requiresAttackerKeyword": "nurgle",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -4867,29 +4882,15 @@
           "name": "The Eternal Dance",
           "description": "At the start of the Fight phase, select one enemy unit within 6\" of this model. Until the end of the phase: <br><ul><li>Each time a friendly Slaanesh Legiones Daemonica model makes a melee attack that targets that enemy unit, add 1 to the Wound roll. </li><li>Each time a model in that enemy unit makes a melee attack, subtract 1 from the Wound roll.</li></ul>",
           "type": "Datasheet",
-          "options": [
-            {
-              "name": "Bono a atacantes Slaanesh",
-              "effect": {
-                "effects": {
-                  "woundMod": 1
-                },
-                "combatType": "melee",
-                "requiresAttackerKeyword": "slaanesh",
-                "appliesToNearby": true
-              }
+          "effect": {
+            "effects": {
+              "woundMod": 1
             },
-            {
-              "name": "Penalizacion al enemigo marcado",
-              "effect": {
-                "effects": {
-                  "woundMod": -1
-                },
-                "combatType": "melee",
-                "target": "defender"
-              }
-            }
-          ]
+            "combatType": "melee",
+            "requiresAttackerKeyword": "slaanesh",
+            "appliesToNearby": true,
+            "optIn": true
+          }
         },
         {
           "id": "dazzling-acrobatics",
@@ -6919,7 +6920,8 @@
             "effects": {
               "devastatingWoundsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -7725,7 +7727,8 @@
             },
             "combatType": "melee",
             "requiresAttackerKeyword": "nurgle",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -7989,13 +7992,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -8924,14 +8921,7 @@
           "id": "horrible-fascination-psychic",
           "name": "Horrible Fascination(Psychic)",
           "description": "At the start of your opponent’s Shooting phase, one Psyker model from your army with this ability can use it. If it does, select one enemy unit within 12\" of and visible to that <span class=\"kwb\">PSYKER</span> model and roll one D6: on a 1, that <span class=\"kwb\">PSYKER</span> model suffers D3 mortal wounds; on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, that enemy unit is not eligible to shoot this phase.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -9158,7 +9148,8 @@
               "rerollAllHits": true,
               "rerollAllWounds": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -10227,7 +10218,8 @@
             "effects": {
               "attacksMod": 3
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -10482,7 +10474,9 @@
               "apMod": 1,
               "damageMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -11271,7 +11265,8 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -11970,7 +11965,8 @@
             "effects": {
               "hitMod": 1,
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -14659,7 +14655,9 @@
             "effects": {
               "hitMod": 1,
               "woundMod": 1
-            }
+            },
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -14798,7 +14796,8 @@
           "effect": {
             "effects": {
               "devastatingWoundsBonus": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -15604,7 +15603,8 @@
             "effects": {
               "apMod": 1
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],

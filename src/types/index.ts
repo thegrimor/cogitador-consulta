@@ -138,6 +138,12 @@ export interface CombatModifiers {
   overwatchThreshold: number
   strengthMod: number
   woundMod: number
+  /** Wound roll modifiers that depend on the attack's S against the target's T: S > T, S <= T, S < T. */
+  woundModIfStronger: number
+  woundModIfNotStronger: number
+  woundModIfWeaker: number
+  /** Modifier to the target's Toughness. */
+  toughnessMod: number
   /** Same, for penalties to the Wound roll (negative woundMod). */
   ignoreWoundPenalties: boolean
   /** Same, for penalties to Strength, AP and Damage (incl. damage reduction); never `saveMod`. */

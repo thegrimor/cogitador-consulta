@@ -112,8 +112,15 @@ export function woundProbabilityWithMods(S: number, T: number, mods: CombatModif
   // strengthMod shifts which wound-chart bracket applies (2+/3+/4+/5+/6+ vs T); woundMod is a
   // modifier to the Wound roll itself, applied on top of that threshold with a capped ±1 net
   // (same rule as hitMod), since "+1 to the Wound roll" isn't the same mechanic as +1 Strength.
-  const baseThreshold = woundThreshold(S + mods.strengthMod, T)
-  const woundModNet = mods.ignoreWoundPenalties ? Math.max(0, mods.woundMod) : mods.woundMod
+  const strength = S + mods.strengthMod
+  const toughness = Math.max(1, T + mods.toughnessMod)
+  const baseThreshold = woundThreshold(strength, toughness)
+  const conditional =
+    (strength > toughness ? mods.woundModIfStronger : 0) +
+    (strength <= toughness ? mods.woundModIfNotStronger : 0) +
+    (strength < toughness ? mods.woundModIfWeaker : 0)
+  const woundModNet = (mods.ignoreWoundPenalties ? Math.max(0, mods.woundMod) : mods.woundMod)
+    + (mods.ignoreWoundPenalties ? Math.max(0, conditional) : conditional)
   const cappedWoundMod = Math.max(-1, Math.min(1, woundModNet))
   const effectiveThreshold = Math.min(6, Math.max(2, baseThreshold - cappedWoundMod))
   const baseP = Math.min(5 / 6, Math.max(1 / 6, (7 - effectiveThreshold) / 6))
@@ -161,6 +168,10 @@ export const DEFAULT_MODS: CombatModifiers = {
   overwatchThreshold: 6,
   strengthMod: 0,
   woundMod: 0,
+  woundModIfStronger: 0,
+  woundModIfNotStronger: 0,
+  woundModIfWeaker: 0,
+  toughnessMod: 0,
   rerollWoundsOf1: false,
   rerollAllWounds: false,
   rerollOneWound: false,
@@ -190,6 +201,10 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
   if (e.bsMod)               result.bsMod               += e.bsMod
   if (e.wsMod)               result.wsMod               += e.wsMod
   if (e.woundMod)            result.woundMod            += e.woundMod
+  if (e.woundModIfStronger)    result.woundModIfStronger    += e.woundModIfStronger
+  if (e.woundModIfNotStronger) result.woundModIfNotStronger += e.woundModIfNotStronger
+  if (e.woundModIfWeaker)      result.woundModIfWeaker      += e.woundModIfWeaker
+  if (e.toughnessMod)          result.toughnessMod          += e.toughnessMod
   if (e.apMod)               result.apMod               += e.apMod
   if (e.saveMod)             result.saveMod             += e.saveMod
   if (e.strengthMod)         result.strengthMod         += e.strengthMod
@@ -241,8 +256,8 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
 export function resolveModifiers(activeIds: string[], rules: ModifierRule[]): CombatModifiers {
   const result = { ...DEFAULT_MODS }
   for (const id of new Set(activeIds)) {
-    const rule = rules.find(r => r.id === id)
-    if (rule) applyEffects(result, rule.effects)
+    const distinct = new Map(rules.filter(r => r.id === id).map(r => [JSON.stringify(r.effects), r.effects]))
+    for (const effects of distinct.values()) applyEffects(result, effects)
   }
   return result
 }
@@ -275,6 +290,10 @@ export function mergeMods(
     bsMod:              sum('bsMod', flag('ignoreBsWsPenalties'), 1),
     wsMod:              sum('wsMod', flag('ignoreBsWsPenalties'), 1),
     woundMod:           sum('woundMod', flag('ignoreWoundPenalties'), -1),
+    woundModIfStronger:    sources.reduce((t, x) => t + x.woundModIfStronger, 0),
+    woundModIfNotStronger: sources.reduce((t, x) => t + x.woundModIfNotStronger, 0),
+    woundModIfWeaker:      sources.reduce((t, x) => t + x.woundModIfWeaker, 0),
+    toughnessMod:          sources.reduce((t, x) => t + x.toughnessMod, 0),
     apMod:              sum('apMod', flag('ignoreApPenalties'), -1),
     saveMod:            base.saveMod            + attackerRuleMods.saveMod            + defenderRuleMods.saveMod,
     strengthMod:        sum('strengthMod', flag('ignoreStrengthPenalties'), -1),

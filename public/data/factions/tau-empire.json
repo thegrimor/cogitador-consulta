@@ -199,7 +199,8 @@
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">KROOT</span>/<span class=\"kwb\">VESPID STINGWINGS</span> unit.<br><br><b>EFFECT:</b> Your unit’s attacks have +1 AP and S.",
       "effect": {
         "effects": {
-          "apMod": 1
+          "apMod": 1,
+          "strengthMod": 1
         },
         "isStratagem": true,
         "cpCost": 1
@@ -634,7 +635,8 @@
           "damageMod": 1
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -659,13 +661,7 @@
       "cost": 30,
       "detachmentId": "montka",
       "detachmentName": "Mont’ka",
-      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [SUSTAINED HITS 1] ability while targeting their Spotted unit.",
-      "effect": {
-        "effects": {
-          "sustainedHitsBonus": 1
-        },
-        "combatType": "ranged"
-      }
+      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [SUSTAINED HITS 1] ability while targeting their Spotted unit."
     },
     {
       "id": "exemplar-of-the-kauyon",
@@ -689,7 +685,8 @@
           "damageMod": 1
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -722,14 +719,18 @@
       "detachmentId": "retaliation-cadre",
       "detachmentName": "Retaliation Cadre",
       "description": "T’au Empire Battlesuit model only. Each time the bearer is selected to shoot, select either the [LETHAL HITS] or [SUSTAINED HITS 1] ability. Until those attacks are resolved, ranged weapons equipped by the bearer have the selected ability.",
-      "effect": {
-        "effects": {
-          "lethalHitsBonus": true
-        },
-        "combatType": "ranged",
-        "bearerOnly": true
-      },
       "options": [
+        {
+          "name": "Lethal Hits",
+          "effect": {
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "combatType": "ranged",
+            "bearerOnly": true,
+            "optIn": true
+          }
+        },
         {
           "name": "Sustained Hits 1",
           "effect": {
@@ -737,7 +738,8 @@
               "sustainedHitsBonus": 1
             },
             "combatType": "ranged",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         }
       ]
@@ -753,7 +755,8 @@
         "effects": {
           "lethalHitsBonus": true
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -785,7 +788,8 @@
           "damageMod": 1
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -834,13 +838,7 @@
       "cost": 30,
       "detachmentId": "kauyon",
       "detachmentName": "Kauyon",
-      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [LETHAL HITS] ability while targeting their Spotted unit.",
-      "effect": {
-        "effects": {
-          "lethalHitsBonus": true
-        },
-        "combatType": "ranged"
-      }
+      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [LETHAL HITS] ability while targeting their Spotted unit."
     },
     {
       "id": "strike-swiftly",
@@ -1090,7 +1088,8 @@
             "effects": {
               "invulnerableSave": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         },
         {
@@ -1610,7 +1609,8 @@
           "effect": {
             "effects": {
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -2392,7 +2392,8 @@
             "effects": {
               "rerollAllWounds": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3121,7 +3122,8 @@
               "rerollWoundsOf1": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -3398,13 +3400,7 @@
           "id": "stealth-drones",
           "name": "Stealth Drones",
           "description": "Twice per battle, after an attack has been allocated to this model, you can change the Damage characteristic of that attack to 0. <br><br><b>Designer’s Note:</b> <i>Place two Stealth Drone tokens next to the unit, removing one each time this ability has been used.</i>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "damageReduction": 1
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -3652,7 +3648,8 @@
             "effects": {
               "devastatingWoundsBonus": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -4599,7 +4596,10 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "fly"
+            ]
           }
         },
         {
@@ -5175,7 +5175,8 @@
             "effects": {
               "rerollAllHits": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -5612,7 +5613,19 @@
               "hitMod": 1
             },
             "requiresTargetKeyword": "vehicle"
-          }
+          },
+          "options": [
+            {
+              "name": "vs Monster",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "requiresTargetKeyword": "monster"
+              },
+              "always": true
+            }
+          ]
         },
         {
           "id": "targeting-array",
@@ -5846,7 +5859,8 @@
               "ignoreHitPenalties": true
             },
             "combatType": "ranged",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -6184,7 +6198,20 @@
             },
             "combatType": "ranged",
             "requiresTargetKeyword": "towering"
-          }
+          },
+          "options": [
+            {
+              "name": "vs Titanic",
+              "effect": {
+                "effects": {
+                  "rerollAllHits": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "titanic"
+              },
+              "always": true
+            }
+          ]
         }
       ],
       "keywords": [
@@ -6335,14 +6362,7 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is only within Engagement Range of one or more Fortifications from your army: <br><ul><li>That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll. </li><li>Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.</li></ul>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "tidewall-cover",
@@ -6450,14 +6470,7 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is only within Engagement Range of one or more Fortifications from your army: <br><ul><li>That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll. </li><li>Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.</li></ul>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "tidewall-cover",
@@ -6593,14 +6606,7 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is only within Engagement Range of one or more Fortifications from your army: <br><ul><li>That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll. </li><li>Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.</li></ul>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "tidewall-cover",
@@ -6866,7 +6872,8 @@
             "effects": {
               "rerollHitsOf1": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -7648,7 +7655,8 @@
               "rerollAllWounds": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -7950,7 +7958,8 @@
               "ignoreHitPenalties": true
             },
             "combatType": "ranged",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -8243,7 +8252,8 @@
           "effect": {
             "effects": {
               "lethalHitsBonus": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -8468,7 +8478,21 @@
             },
             "combatType": "ranged",
             "requiresTargetKeyword": "vehicle"
-          }
+          },
+          "options": [
+            {
+              "name": "vs Monster",
+              "effect": {
+                "effects": {
+                  "rerollAllWounds": true,
+                  "rerollAllDamage": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster"
+              },
+              "always": true
+            }
+          ]
         }
       ],
       "keywords": [
@@ -8847,7 +8871,11 @@
             "effects": {
               "apMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
           }
         },
         {
@@ -9643,7 +9671,8 @@
               "rerollAllHits": true
             },
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "kroot"
+            "requiresAttackerKeyword": "kroot",
+            "optIn": true
           }
         },
         {
@@ -10085,7 +10114,8 @@
               "sustainedHitsBonus": 1,
               "ignoresCover": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {

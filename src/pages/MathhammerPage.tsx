@@ -25,8 +25,12 @@ function ownAbilityIds(rules: ModifierRule[], key: 'datasheetId' | 'leaderDatash
   return rules.filter(r => r[key] === id && !r.isOption && !r.optIn).map(r => r.id)
 }
 
+/** Bump when rule ids or their defaults change: saved toggles are then dropped (weapons are kept). */
+const RULES_VERSION = 2
+
 /** Saved toggles plus any own ability that did not exist as a default when they were saved. */
-function withNewDefaults(saved: { activeModIds?: string[]; knownDefaults?: string[] }, own: string[]): string[] {
+function withNewDefaults(saved: { activeModIds?: string[]; knownDefaults?: string[]; rulesVersion?: number }, own: string[]): string[] {
+  if (saved.rulesVersion !== RULES_VERSION) return own
   const added = own.filter(id => !saved.knownDefaults?.includes(id))
   return Array.from(new Set([...(saved.activeModIds ?? []), ...added]))
 }
@@ -201,6 +205,7 @@ export function MathhammerPage() {
         activeModIds: attackerIdsArr,
         knownDefaults: ownAbilityIds(leftRules, 'datasheetId', id),
         qtyVersion: 2,
+        rulesVersion: RULES_VERSION,
         meltaActiveKeys,
         rapidFireActiveKeys,
         overwatchActive,
@@ -289,6 +294,7 @@ export function MathhammerPage() {
     try {
       localStorage.setItem(`mathhammer-defender-${id}`, JSON.stringify({
         activeModIds: defenderIdsArr,
+        rulesVersion: RULES_VERSION,
         knownDefaults: ownAbilityIds(rightRules, 'datasheetId', id),
       }))
     } catch {
@@ -354,30 +360,38 @@ export function MathhammerPage() {
   // character is attached (or swapped/detached), its own (non-option) ability rules turn on
   // by default — "habilidades propias del personaje" shouldn't need a manual toggle click.
   const prevAttackerCharacterId = useRef<string | null>(null)
+  // What attaching turned on: the rules of a detached character are no longer in `leftRules`.
+  const attackerCharacterRuleIds = useRef<string[]>([])
   useEffect(() => {
     const characterId = leftPanel.selection.characterId
     if (characterId === prevAttackerCharacterId.current) return
-    const prevRuleIds = ownAbilityIds(leftRules, 'leaderDatasheetId', prevAttackerCharacterId.current)
+    const unitIds = ownAbilityIds(leftRules, 'datasheetId', leftPanel.selection.datasheetId)
+    const prevRuleIds = attackerCharacterRuleIds.current.filter(id => !unitIds.includes(id))
     const nextRuleIds = ownAbilityIds(leftRules, 'leaderDatasheetId', characterId)
+    attackerCharacterRuleIds.current = nextRuleIds
     prevAttackerCharacterId.current = characterId
     setAttackerIdsArr(prev => {
       const withoutOld = prev.filter(id => !prevRuleIds.includes(id))
       return Array.from(new Set([...withoutOld, ...nextRuleIds]))
     })
-  }, [leftPanel.selection.characterId, leftRules])
+  }, [leftPanel.selection.characterId, leftPanel.selection.datasheetId, leftRules])
 
   const prevDefenderCharacterId = useRef<string | null>(null)
+  // What attaching turned on: the rules of a detached character are no longer in `rightRules`.
+  const defenderCharacterRuleIds = useRef<string[]>([])
   useEffect(() => {
     const characterId = rightPanel.selection.characterId
     if (characterId === prevDefenderCharacterId.current) return
-    const prevRuleIds = ownAbilityIds(rightRules, 'leaderDatasheetId', prevDefenderCharacterId.current)
+    const unitIds = ownAbilityIds(rightRules, 'datasheetId', rightPanel.selection.datasheetId)
+    const prevRuleIds = defenderCharacterRuleIds.current.filter(id => !unitIds.includes(id))
     const nextRuleIds = ownAbilityIds(rightRules, 'leaderDatasheetId', characterId)
+    defenderCharacterRuleIds.current = nextRuleIds
     prevDefenderCharacterId.current = characterId
     setDefenderIdsArr(prev => {
       const withoutOld = prev.filter(id => !prevRuleIds.includes(id))
       return Array.from(new Set([...withoutOld, ...nextRuleIds]))
     })
-  }, [rightPanel.selection.characterId, rightRules])
+  }, [rightPanel.selection.characterId, rightPanel.selection.datasheetId, rightRules])
 
   function toggleAttackerModifier(id: string) {
     setAttackerIdsArr(prev => {

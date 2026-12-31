@@ -210,7 +210,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -219,7 +220,8 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ]
@@ -236,7 +238,8 @@
           "damageMod": 1
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -367,12 +370,7 @@
           "id": "warden-of-the-imperium-nihilus",
           "name": "Warden of the Imperium Nihilus",
           "description": "This model is treated as being in the Assault Doctrine and the Tactical Doctrine, in addition to any other Doctrine active for it.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
-            }
-          }
+          "type": "Datasheet"
         },
         {
           "id": "death-mask-of-sanguinius",
@@ -1448,7 +1446,12 @@
             "effects": {
               "devastatingWoundsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
           }
         }
       ],
@@ -2195,13 +2198,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -2611,7 +2608,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "combatType": "melee",
             "target": "defender"
@@ -3055,13 +3052,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "black-rage",
@@ -3908,13 +3899,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "black-rage",
@@ -4413,13 +4398,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "black-rage",
@@ -4864,7 +4843,9 @@
               "attacksMod": 3,
               "devastatingWoundsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -5328,13 +5309,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -5354,10 +5329,10 @@
           "description": "Each time a model in this unit makes a melee attack, you can re-roll a Hit roll of 1. While this unit is not within 6\" of one or more friendly Blood Angels Character models, or not within 12\" of one or more friendly Chaplain models, it cannot be selected to Fall Back and its Objective Control characteristic is 0.",
           "type": "Datasheet",
           "effect": {
+            "combatType": "melee",
             "effects": {
-              "rerollAllHits": true
-            },
-            "combatType": "melee"
+              "rerollHitsOf1": true
+            }
           }
         },
         {
@@ -5878,13 +5853,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",

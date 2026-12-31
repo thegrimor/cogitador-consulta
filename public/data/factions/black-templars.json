@@ -14,7 +14,7 @@
           "name": "Accept Any Challenge, No Matter the Odds",
           "effect": {
             "effects": {
-              "woundMod": 1
+              "woundModIfNotStronger": 1
             },
             "combatType": "melee"
           }
@@ -205,7 +205,16 @@
       "type": "Fist of the God-Emperor – Battle Tactic Stratagem",
       "turn": "Opponent's turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">CRUSADER SQUAD</span> unit with an attack whose Strength characteristic is greater than that unit's Toughness characteristic.<br><br><b>TARGET:</b> That attack.<br><br><b>EFFECT:</b> Until the end of the phase, subtract 1 from the Wound roll for that attack."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">CRUSADER SQUAD</span> unit with an attack whose Strength characteristic is greater than that unit's Toughness characteristic.<br><br><b>TARGET:</b> That attack.<br><br><b>EFFECT:</b> Until the end of the phase, subtract 1 from the Wound roll for that attack.",
+      "effect": {
+        "effects": {
+          "woundModIfStronger": -1
+        },
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "requiresAttackerKeyword": "crusader squad"
+      }
     },
     {
       "id": "avowed-destruction",
@@ -500,7 +509,8 @@
             "effects": {
               "invulnerableSave": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         },
         {
@@ -1312,13 +1322,28 @@
           "name": "Priority Target Acquisition",
           "description": "Each time this model makes an attack with its twin las-talon that targets the closest eligible <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, add 1 to the Hit roll.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Las-talon, MONSTER más cercano",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
             },
-            "combatType": "ranged",
-            "requiresTargetKeyword": "vehicle"
-          }
+            {
+              "name": "Las-talon, VEHICLE más cercano",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -1718,7 +1743,8 @@
               "sustainedHitsBonus": 2
             },
             "requiresTargetKeyword": "infantry",
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -2201,7 +2227,8 @@
             "effects": {
               "rerollAllHits": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3024,13 +3051,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -3478,7 +3499,8 @@
               "effect": {
                 "effects": {
                   "rerollAllHits": true
-                }
+                },
+                "combatType": "melee"
               }
             },
             {
@@ -3486,7 +3508,8 @@
               "effect": {
                 "effects": {
                   "rerollHitsOf1": true
-                }
+                },
+                "combatType": "melee"
               }
             }
           ]
@@ -7301,7 +7324,8 @@
           "effect": {
             "effects": {
               "rerollWoundsOf1": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -8241,7 +8265,8 @@
               "rerollHitsOf1": true,
               "rerollWoundsOf1": true
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {

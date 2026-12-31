@@ -271,8 +271,16 @@
           "name": "Wardens of the Dark Cells",
           "description": "While a friendly ADEPTUS CUSTODES unit (excluding MONSTER/VEHICLE units) is within range of an objective, melee attacks that target that unit with a Strength greater than that unit’s Toughness have -1 to Wound rolls.",
           "effect": {
-            "effects": {},
-            "target": "defender"
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender",
+            "combatType": "melee",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "optIn": true
           }
         },
         {
@@ -377,8 +385,16 @@
           "name": "Gilded Guardians",
           "description": "While a friendly ADEPTUS CUSTODES unit (excluding MONSTER/VEHICLE units) is within range of an objective, ranged attacks that target that unit with a Strength greater than that unit’s Toughness have -1 to Wound rolls.",
           "effect": {
-            "effects": {},
-            "target": "defender"
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender",
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "optIn": true
           }
         },
         {
@@ -940,16 +956,7 @@
       "type": "Guardians of the Throne Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Start of the Fight phase.<br><b>TARGET:</b> One friendly ADEPTUS CUSTODES INFANTRY/MOUNTED unit.<br><b>EFFECT:</b> When an enemy model engaged with your unit selects targets, if that enemy model does not select your unit as the target of all of its attacks, that enemy model’s attacks have -1 to Hit rolls and -1 to Wound rolls.",
-      "effect": {
-        "effects": {
-          "hitMod": -1,
-          "woundMod": -1
-        },
-        "isStratagem": true,
-        "cpCost": 1,
-        "target": "defender"
-      }
+      "description": "<b>WHEN:</b> Start of the Fight phase.<br><b>TARGET:</b> One friendly ADEPTUS CUSTODES INFANTRY/MOUNTED unit.<br><b>EFFECT:</b> When an enemy model engaged with your unit selects targets, if that enemy model does not select your unit as the target of all of its attacks, that enemy model’s attacks have -1 to Hit rolls and -1 to Wound rolls."
     },
     {
       "id": "prime-target-adeptus-custodes",
@@ -1035,25 +1042,20 @@
       "description": "ANATHEMA PSYKANA model only. This unit’s attacks have +1 to Hit rolls, or +1 to Hit rolls and +1 to Wound rolls if this unit targets a PSYKER/battle-shocked unit.",
       "options": [
         {
-          "name": "+1 Hit",
+          "name": "+1 Wound adicional (vs Psyker/Battle-shocked)",
           "effect": {
             "effects": {
-              "hitMod": 1
-            },
-            "bearerOnly": true
-          }
-        },
-        {
-          "name": "+1 Hit y +1 Wound (vs Psyker/Battle-shocked)",
-          "effect": {
-            "effects": {
-              "hitMod": 1,
               "woundMod": 1
             },
-            "bearerOnly": true
+            "optIn": true
           }
         }
-      ]
+      ],
+      "effect": {
+        "effects": {
+          "hitMod": 1
+        }
+      }
     },
     {
       "id": "huntress-eye-adeptus-custodes",
@@ -1201,7 +1203,8 @@
           "feelNoPainThreshold": 5
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1262,7 +1265,8 @@
           "rerollHitsOf1": true,
           "rerollWoundsOf1": true
         },
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1314,8 +1318,7 @@
         "effects": {
           "attacksMod": 1
         },
-        "combatType": "ranged",
-        "bearerOnly": true
+        "combatType": "ranged"
       }
     },
     {
@@ -1475,7 +1478,8 @@
             "excludesTargetKeywords": [
               "monster",
               "vehicle"
-            ]
+            ],
+            "optIn": true
           }
         },
         {
@@ -1639,13 +1643,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "type": "Core",
-          "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>"
         },
         {
           "id": "leader",
@@ -1701,7 +1699,14 @@
               }
             },
             {
-              "name": "3+ InSv"
+              "name": "3+ InSv",
+              "effect": {
+                "effects": {
+                  "invulnerableSave": 3
+                },
+                "target": "defender",
+                "optIn": true
+              }
             }
           ]
         },
@@ -1959,7 +1964,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -2806,7 +2812,8 @@
             "effects": {
               "woundMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -3016,7 +3023,8 @@
               "sustainedHitsBonus": 1
             },
             "combatType": "melee",
-            "bearerOnly": false
+            "bearerOnly": false,
+            "optIn": true
           }
         }
       ],
@@ -3233,7 +3241,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "target": "defender"
           }
@@ -3659,7 +3667,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "target": "defender"
           }
@@ -3842,7 +3850,8 @@
             "effects": {
               "woundMod": 1
             },
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         }
       ],
@@ -4041,7 +4050,8 @@
             "effects": {
               "apMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -4217,7 +4227,8 @@
             "effects": {
               "rerollAllHits": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -4892,7 +4903,8 @@
             "excludesTargetKeywords": [
               "monster",
               "vehicle"
-            ]
+            ],
+            "optIn": true
           }
         },
         {
@@ -4902,7 +4914,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "target": "defender"
           }

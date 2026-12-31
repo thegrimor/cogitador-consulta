@@ -194,7 +194,7 @@
           "description": "Each time a ranged attack targets a <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit from your army (excluding DAMNED units), if the Strength characteristic of that attack is greater than the Toughness characteristic of that unit, subtract 1 from the Wound roll.",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "combatType": "ranged",
             "target": "defender"
@@ -372,13 +372,23 @@
           "id": "terror-made-manifest",
           "name": "Terror Made Manifest",
           "description": "In the Battle-shock step of your opponent’s Command phase, if an enemy unit that is below its Starting Strength is within 12\" of one or more <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> units from your army, that enemy unit must take a Battle-shock test, subtracting 1 from the result. Enemy units affected by this Detachment rule do not need to take any other Battle-shock tests in the same phase.<br><br>Each time a <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model from your army makes an attack that targets a unit that is Below Half-strength, add 1 to the Hit roll.<br><br>Each time an attack targets a <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit from your army, if the attacking model is Battle‐shocked, subtract 1 from the Hit roll.<br><br>Each time a <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model from your army makes an attack that targets a Battle‐shocked unit, add 1 to the Wound roll.",
-          "effect": {
-            "effects": {
-              "hitMod": 1,
-              "woundMod": 1
-            }
-          },
           "options": [
+            {
+              "name": "+1 al Hit (objetivo bajo la mitad)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "+1 al Wound (objetivo acobardado)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                }
+              }
+            },
             {
               "name": "Defensiva (vs atacante aturdido)",
               "effect": {
@@ -1728,7 +1738,7 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">HAVOCS</span>/<span class=\"kwb\">OBLITERATORS</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">HAVOCS</span>/<span class=\"kwb\">OBLITERATORS</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit with a Strength greater than your unit's Toughness have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "combatType": "ranged",
         "target": "defender",
@@ -1882,14 +1892,7 @@
       "cost": 20,
       "detachmentId": "soulforged-warpack",
       "detachmentName": "Soulforged Warpack",
-      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Command phase, select one friendly HERETIC ASTARTES VEHICLE unit within 12\" of the bearer. Until the start of your next Command phase, that unit has the Feel No Pain 6+ ability.",
-      "effect": {
-        "effects": {
-          "feelNoPainThreshold": 6
-        },
-        "target": "defender",
-        "requiresAttackerKeyword": "vehicle"
-      }
+      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Command phase, select one friendly HERETIC ASTARTES VEHICLE unit within 12\" of the bearer. Until the start of your next Command phase, that unit has the Feel No Pain 6+ ability."
     },
     {
       "id": "cursed-fang",
@@ -1916,7 +1919,8 @@
       "effect": {
         "effects": {
           "hitMod": 1
-        }
+        },
+        "optIn": true
       }
     },
     {
@@ -1968,7 +1972,8 @@
           "feelNoPainThreshold": 5
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1984,7 +1989,8 @@
           "rerollAllWounds": true
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -2007,7 +2013,8 @@
           "feelNoPainThreshold": 5
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -2096,7 +2103,8 @@
         "effects": {
           "rerollAllHits": true
         },
-        "requiresAttackerKeyword": "terminator"
+        "requiresAttackerKeyword": "terminator",
+        "optIn": true
       }
     },
     {
@@ -2113,7 +2121,8 @@
             "effects": {
               "rerollOneHit": true
             },
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -2122,7 +2131,8 @@
             "effects": {
               "rerollOneWound": true
             },
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -2143,7 +2153,8 @@
         },
         "target": "defender",
         "bearerOnly": true,
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -2182,13 +2193,7 @@
       "cost": 40,
       "detachmentId": "soulforged-warpack",
       "detachmentName": "Soulforged Warpack",
-      "description": "HERETIC ASTARTES model only. Each time a HERETIC ASTARTES DAEMON VEHICLE unit from your army invokes its contract while within 3\" of the bearer:<br><ul><li>If it suffers one or more mortal wounds as a result  of that Dark Pact, add 1 to the number of mortal wounds it suffers.</li><li>Until the end of the phase, each time a model in that unit makes an attack, you can re-roll the Hit roll.</li></ul>",
-      "effect": {
-        "effects": {
-          "rerollAllHits": true
-        },
-        "requiresAttackerKeyword": "vehicle"
-      }
+      "description": "HERETIC ASTARTES model only. Each time a HERETIC ASTARTES DAEMON VEHICLE unit from your army invokes its contract while within 3\" of the bearer:<br><ul><li>If it suffers one or more mortal wounds as a result  of that Dark Pact, add 1 to the number of mortal wounds it suffers.</li><li>Until the end of the phase, each time a model in that unit makes an attack, you can re-roll the Hit roll.</li></ul>"
     },
     {
       "id": "ironbound-enmity",
@@ -2201,7 +2206,8 @@
         "effects": {
           "woundMod": 1
         },
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -2219,14 +2225,31 @@
       "detachmentId": "chaos-cult",
       "detachmentName": "Chaos Cult",
       "description": "DARK APOSTLE or DAMNED model only. While the bearer’s unit is below its Starting Strength, add 1 to the Strength characteristic of melee weapons equipped by <span class=\"kwb\">DAMNED</span> models in that unit, and while that unit is Below Half-strength, add 1 to the Attacks characteristic of those weapons as well.",
-      "effect": {
-        "effects": {
-          "strengthMod": 1,
-          "attacksMod": 1
+      "options": [
+        {
+          "name": "Bajo su Fuerza Inicial (+1 F)",
+          "effect": {
+            "combatType": "melee",
+            "requiresAttackerKeyword": "damned",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 1
+            }
+          }
         },
-        "combatType": "melee",
-        "requiresAttackerKeyword": "damned"
-      }
+        {
+          "name": "Bajo la mitad (+1 F, +1 A)",
+          "effect": {
+            "combatType": "melee",
+            "requiresAttackerKeyword": "damned",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 1,
+              "attacksMod": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "helm-of-all-seeing",
@@ -2279,7 +2302,8 @@
         "effects": {
           "woundCritThreshold": 5
         },
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -2336,13 +2360,7 @@
       "cost": 20,
       "detachmentId": "fellhammer-siege-host",
       "detachmentName": "Fellhammer Siege-host",
-      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Shooting phase, after the bearer has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
-      "effect": {
-        "effects": {
-          "ignoresCover": true
-        },
-        "combatType": "ranged"
-      }
+      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Shooting phase, after the bearer has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover."
     },
     {
       "id": "warped-foresight",
@@ -2396,7 +2414,8 @@
           "woundMod": 1
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -2795,13 +2814,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -3285,13 +3298,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -3625,7 +3632,8 @@
               "damageMod": 1
             },
             "combatType": "melee",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -4576,7 +4584,8 @@
             "effects": {
               "strengthMod": 2
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -4588,7 +4597,8 @@
             "effects": {
               "attacksMod": 3
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -5165,7 +5175,8 @@
             "effects": {
               "apMod": 1
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -6030,7 +6041,8 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -6572,7 +6584,8 @@
           "effect": {
             "effects": {
               "devastatingWoundsBonus": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -6953,7 +6966,8 @@
             "effects": {
               "attacksMod": 2
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -7538,7 +7552,8 @@
             "effects": {
               "strengthMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -8289,13 +8304,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "dark-pacts",
@@ -9259,9 +9268,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -10176,7 +10186,8 @@
             "effects": {
               "devastatingWoundsBonus": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -10714,7 +10725,8 @@
           "effect": {
             "effects": {
               "rerollWoundsOf1": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -11486,7 +11498,8 @@
               "hitMod": 1,
               "woundMod": 1
             },
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         }
       ],
@@ -11811,7 +11824,9 @@
               "rerollWoundsOf1": true
             },
             "requiresTargetKeyword": "vehicle",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true,
+            "combatType": "ranged"
           }
         },
         {
@@ -12054,13 +12069,27 @@
           "name": "Warp-sighted Butcher",
           "description": "While this model is leading a unit, each time a model in that unit makes a melee attack that targets a unit that is below its Starting Strength, you can re-roll the Hit roll. If that unit is Below Half-strength, you can re-roll the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "rerollAllHits": true,
-              "rerollAllWounds": true
+          "options": [
+            {
+              "name": "Objetivo bajo su Fuerza Inicial (repetir Hit)",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "rerollAllHits": true
+                }
+              }
             },
-            "combatType": "melee"
-          }
+            {
+              "name": "Objetivo bajo la mitad (repetir Hit y Wound)",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "rerollAllHits": true,
+                  "rerollAllWounds": true
+                }
+              }
+            }
+          ]
         },
         {
           "id": "trophy-taker",
@@ -12296,7 +12325,8 @@
           "effect": {
             "effects": {
               "attacksMod": 1
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -12469,14 +12499,7 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is only within Engagement Range of one or more <span class=\"kwb\">FORTIFICATIONS</span> from your army:<br><ul><li>That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol weapon, subtract 1 from the Hit roll. </li><li>Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.</li></ul>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -13041,7 +13064,8 @@
             "effects": {
               "hitMod": 1,
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -15293,7 +15317,8 @@
             "effects": {
               "strengthMod": 2
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -15305,7 +15330,8 @@
             "effects": {
               "attacksMod": 3
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -17384,12 +17410,25 @@
           "name": "Visions of Suffering (Psychic)",
           "description": "Each time a model in this unit makes an attack that targets an enemy unit that is below its Starting Strength, add 1 to the Hit roll. If that enemy unit is Below Half-strength, add 1 to the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1,
-              "woundMod": 1
+          "options": [
+            {
+              "name": "Objetivo bajo su Fuerza Inicial (+1 Hit)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "Objetivo bajo la mitad (+1 Hit, +1 Wound)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                }
+              }
             }
-          }
+          ]
         },
         {
           "id": "voice-eater",
@@ -18709,7 +18748,8 @@
               "apMod": 1
             },
             "combatType": "melee",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -19007,7 +19047,8 @@
           "effect": {
             "effects": {
               "apMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -19019,7 +19060,8 @@
             "effects": {
               "rerollAllWounds": true
             },
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {

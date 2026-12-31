@@ -19,7 +19,7 @@
           "name": "Fortify Takeover — −1 herir recibido (S>T, no VEHICLE)",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "target": "defender"
           }
@@ -152,7 +152,6 @@
                 "effects": {
                   "rerollHitsOf1": true
                 },
-                "combatType": "ranged",
                 "requiresAttackerKeyword": "brôkhyr"
               }
             },
@@ -162,7 +161,6 @@
                 "effects": {
                   "rerollHitsOf1": true
                 },
-                "combatType": "ranged",
                 "requiresAttackerKeyword": "ironkin steeljacks"
               }
             },
@@ -172,8 +170,16 @@
                 "effects": {
                   "rerollHitsOf1": true
                 },
-                "combatType": "ranged",
                 "requiresAttackerKeyword": "arkanyst evaluator"
+              }
+            },
+            {
+              "name": "Gastar 1 YP",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "combatType": "ranged"
               }
             }
           ]
@@ -336,16 +342,7 @@
       "type": "Brandfast Oathband – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, just after a Leagues of Votann Vehicle unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the phase, each time a Leagues of Votann Infantry model from your army makes an attack that targets that enemy unit, re-roll a Hit roll of 1.",
-      "effect": {
-        "effects": {
-          "rerollHitsOf1": true
-        },
-        "combatType": "ranged",
-        "isStratagem": true,
-        "cpCost": 1,
-        "requiresAttackerKeyword": "infantry"
-      }
+      "description": "<b>WHEN:</b> Your Shooting phase, just after a Leagues of Votann Vehicle unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the phase, each time a Leagues of Votann Infantry model from your army makes an attack that targets that enemy unit, re-roll a Hit roll of 1."
     },
     {
       "id": "cyberstimm-infusion",
@@ -474,7 +471,20 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 1 YP: Sustained Hits 1",
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "superior-craftsmanship",
@@ -986,7 +996,7 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">SAGITAUR</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">SAGITAUR</span> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit with a S greater than your unit's T have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "combatType": "ranged",
         "target": "defender",
@@ -1067,7 +1077,20 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 1 YP: Sustained Hits 1",
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "materialisation-matrices-leagues-of-votann",
@@ -1092,7 +1115,18 @@
         "effects": {
           "rerollWoundsOf1": true
         }
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 3 YP: +1 herir",
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "eye-for-weakness",
@@ -1104,7 +1138,8 @@
       "effect": {
         "effects": {
           "woundMod": 1
-        }
+        },
+        "optIn": true
       }
     },
     {
@@ -1151,7 +1186,8 @@
           "apMod": -1
         },
         "combatType": "ranged",
-        "target": "defender"
+        "target": "defender",
+        "optIn": true
       }
     },
     {
@@ -1197,7 +1233,8 @@
         "effects": {
           "sustainedHitsBonus": 2
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1235,7 +1272,18 @@
         "effects": {
           "rerollHitsOf1": true
         }
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 3 YP: Sustained Hits 1",
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "quake-supervisor",
@@ -1243,14 +1291,7 @@
       "cost": 20,
       "detachmentId": "delve-assault-shift",
       "detachmentName": "Dêlve Assault Shift",
-      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. While the bearer is within 3\" of one or more friendly Leagues of Votann Artillery units, the bearer has the Lone Operative ability, and each time one of those <span class=\"kwb\">ARTILLERY</span> units makes a ranged attack that targets an enemy unit visible to the bearer, add 1 to the Hit roll.",
-      "effect": {
-        "effects": {
-          "hitMod": 1
-        },
-        "combatType": "ranged",
-        "requiresAttackerKeyword": "artillery"
-      }
+      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. While the bearer is within 3\" of one or more friendly Leagues of Votann Artillery units, the bearer has the Lone Operative ability, and each time one of those <span class=\"kwb\">ARTILLERY</span> units makes a ranged attack that targets an enemy unit visible to the bearer, add 1 to the Hit roll."
     },
     {
       "id": "surgical-saboteur",
@@ -1272,7 +1313,8 @@
           "damageMod": 3
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1286,7 +1328,8 @@
         "effects": {
           "overwatchThreshold": 5
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1317,7 +1360,8 @@
           "damageMod": 2
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -3194,7 +3238,8 @@
             "effects": {
               "rerollHitsOf1": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3420,13 +3465,7 @@
           "id": "feel-no-pain-4",
           "name": "Feel No Pain 4+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "prioritised-efficiency",
@@ -3680,7 +3719,8 @@
             "effects": {
               "rerollHitsOf1": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3692,7 +3732,8 @@
             "combatType": "ranged",
             "effects": {
               "ignoreHitPenalties": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -4142,7 +4183,8 @@
               "ignoresCover": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -4154,7 +4196,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -4437,7 +4480,8 @@
             "effects": {
               "rerollHitsOf1": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -4449,7 +4493,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -5236,7 +5281,8 @@
               "sustainedHitsBonus": 1
             },
             "combatType": "ranged",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -5909,7 +5955,8 @@
             "effects": {
               "rerollAllWounds": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -6463,13 +6510,7 @@
           "id": "feel-no-pain-4",
           "name": "Feel No Pain 4+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",

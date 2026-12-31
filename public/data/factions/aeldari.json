@@ -513,7 +513,8 @@
             "cpCost": 1,
             "effects": {
               "rerollAllWounds": true
-            }
+            },
+            "requiresAttackerKeyword": "anhrathe"
           }
         }
       ]
@@ -689,7 +690,7 @@
       "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Anhrathe, Rangers or Shroud Runners unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes an attack, if the Strength characteristic of that attack is less than the highest Toughness characteristic of models in the target unit, add 1 to the Wound roll.",
       "effect": {
         "effects": {
-          "woundMod": 1
+          "woundModIfWeaker": 1
         },
         "combatType": "ranged",
         "isStratagem": true,
@@ -1140,13 +1141,25 @@
       "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Asuryani unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [SUSTAINED HITS 1] ability while targeting an enemy unit within 12\". If such a weapon already has that ability, until the end of the phase, each time an attack is made with that weapon, an unmodified Hit roll of 5+ scores a Critical Hit.",
       "effect": {
         "effects": {
-          "sustainedHitsBonus": 1,
-          "critThreshold": 5
+          "sustainedHitsBonus": 1
         },
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Arma que ya tiene Sustained Hits: críticos a 5+",
+          "effect": {
+            "effects": {
+              "critThreshold": 5
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "skyborne-sanctuary-aeldari",
@@ -1203,7 +1216,8 @@
         },
         "target": "defender",
         "isStratagem": true,
-        "cpCost": 1
+        "cpCost": 1,
+        "combatType": "ranged"
       }
     },
     {
@@ -1480,14 +1494,7 @@
       "cost": 25,
       "detachmentId": "armoured-warhost",
       "detachmentName": "Armoured Warhost",
-      "description": "<span class=\"kwb\">AELDARI PSYKER</span> model only. At the start of your Shooting phase, select one visible friendly <span class=\"kwb\">AELDARI VEHICLE</span> unit within 6\" of this model. That <span class=\"kwb\">VEHICLE</span> unit's ranged attacks have +1 to hit rolls.",
-      "effect": {
-        "effects": {
-          "hitMod": 1
-        },
-        "combatType": "ranged",
-        "requiresAttackerKeyword": "vehicle"
-      }
+      "description": "<span class=\"kwb\">AELDARI PSYKER</span> model only. At the start of your Shooting phase, select one visible friendly <span class=\"kwb\">AELDARI VEHICLE</span> unit within 6\" of this model. That <span class=\"kwb\">VEHICLE</span> unit's ranged attacks have +1 to hit rolls."
     },
     {
       "id": "webway-pathstone",
@@ -1592,7 +1599,8 @@
         "effects": {
           "woundMod": 1
         },
-        "combatType": "melee"
+        "combatType": "melee",
+        "optIn": true
       }
     },
     {
@@ -1606,7 +1614,8 @@
         "effects": {
           "rerollHitsOf1": true,
           "rerollWoundsOf1": true
-        }
+        },
+        "requiresAttackerKeyword": "aspect warriors"
       }
     },
     {
@@ -1645,7 +1654,20 @@
         },
         "combatType": "ranged",
         "requiresTargetKeyword": "vehicle"
-      }
+      },
+      "options": [
+        {
+          "name": "vs Monster",
+          "effect": {
+            "effects": {
+              "woundCritThreshold": 5
+            },
+            "combatType": "ranged",
+            "requiresTargetKeyword": "monster"
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "murders-jest",
@@ -1658,7 +1680,8 @@
         "effects": {
           "critThreshold": 2
         },
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1689,7 +1712,8 @@
           "benefitOfCover": true
         },
         "target": "defender",
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1715,7 +1739,8 @@
             "combatType": "ranged",
             "effects": {
               "overwatchThreshold": 4
-            }
+            },
+            "optIn": true
           }
         }
       ]
@@ -1733,7 +1758,20 @@
         },
         "requiresTargetKeyword": "vehicle",
         "bearerOnly": true
-      }
+      },
+      "options": [
+        {
+          "name": "vs Monster",
+          "effect": {
+            "effects": {
+              "woundCritThreshold": 2
+            },
+            "requiresTargetKeyword": "monster",
+            "bearerOnly": true
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "fanged-leer",
@@ -1775,7 +1813,8 @@
           "woundMod": -1
         },
         "combatType": "ranged",
-        "target": "defender"
+        "target": "defender",
+        "requiresAttackerKeyword": "aspect warriors"
       }
     },
     {
@@ -1850,7 +1889,8 @@
         "effects": {
           "rerollAllDamage": true
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "storm guardians"
       }
     },
     {
@@ -2072,7 +2112,8 @@
             "effects": {
               "woundMod": 1
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -2396,7 +2437,8 @@
             "effects": {
               "rerollAllWounds": true
             },
-            "requiresTargetKeyword": "character"
+            "requiresTargetKeyword": "character",
+            "bearerOnly": true
           }
         }
       ],
@@ -2724,7 +2766,9 @@
             "effects": {
               "critThreshold": 2
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -3510,7 +3554,8 @@
             "effects": {
               "hitMod": 1
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -3982,7 +4027,8 @@
             "effects": {
               "woundMod": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         },
         {
@@ -4211,7 +4257,9 @@
               "attacksMod": 1,
               "strengthMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -4459,7 +4507,8 @@
               "attacksMod": 1,
               "strengthMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -5747,7 +5796,8 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -6285,7 +6335,8 @@
             "effects": {
               "critThreshold": 5
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -6580,7 +6631,22 @@
             },
             "combatType": "ranged",
             "requiresTargetKeyword": "vehicle"
-          }
+          },
+          "options": [
+            {
+              "name": "vs Monster",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "rerollAllHits": true,
+                  "rerollAllWounds": true,
+                  "rerollAllDamage": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster"
+              }
+            }
+          ]
         },
         {
           "id": "aspect-shrine-token",
@@ -6792,7 +6858,8 @@
           "effect": {
             "effects": {
               "hitMod": 1
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -6923,7 +6990,8 @@
           "effect": {
             "effects": {
               "hitMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -7174,7 +7242,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "combatType": "ranged",
             "target": "defender"
@@ -8026,7 +8094,8 @@
             "effects": {
               "invulnerableSave": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -9038,7 +9107,8 @@
             "effects": {
               "rerollAllWounds": true
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -9645,7 +9715,8 @@
               "apMod": 1
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -10165,7 +10236,8 @@
               "damageReduction": 1,
               "invulnerableSave": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -11277,7 +11349,8 @@
           "effect": {
             "effects": {
               "lethalHitsBonus": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -11861,7 +11934,8 @@
               "rerollHitsOf1": true,
               "woundMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "bearerOnly": true
           }
         },
         {
@@ -12528,13 +12602,16 @@
           "name": "Cruel Amusement",
           "description": "In your Shooting phase, each time this model is selected to shoot, select one of the abilities below. Until the end of the phase, this model’s shrieker cannon has that ability.<br><ul><li>[IGNORES COVER]</li><li>[PRECISION]</li><li>[SUSTAINED HITS 3]</li></ul>",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "sustainedHitsBonus": 3
-            },
-            "combatType": "ranged"
-          },
           "options": [
+            {
+              "name": "[SUSTAINED HITS 3]",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 3
+                },
+                "combatType": "ranged"
+              }
+            },
             {
               "name": "[IGNORES COVER]",
               "effect": {
@@ -12710,7 +12787,8 @@
             "effects": {
               "attacksMod": 3
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -13471,10 +13549,12 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "rerollWoundsOf1": true
+              "rerollWoundsOf1": true,
+              "rerollHitsOf1": true
             },
             "combatType": "melee",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -14273,7 +14353,8 @@
             "effects": {
               "critThreshold": 5
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -14446,7 +14527,8 @@
                 "combatType": "ranged",
                 "effects": {
                   "rerollAllDamage": true
-                }
+                },
+                "requiresTargetKeyword": "titanic"
               }
             }
           ]
@@ -14765,7 +14847,8 @@
               "apMod": 1,
               "damageMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -14968,7 +15051,8 @@
               "damageReduction": 1,
               "invulnerableSave": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -16960,7 +17044,8 @@
             "effects": {
               "strengthMod": 1
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],

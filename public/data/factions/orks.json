@@ -68,8 +68,25 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "melee"
-          }
+            "combatType": "melee",
+            "requiresAttackerKeyword": "boyz"
+          },
+          "options": [
+            {
+              "name": "Carga (ORKS INFANTRY): Lethal Hits",
+              "effect": {
+                "effects": {
+                  "lethalHitsBonus": true
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "infantry",
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -84,12 +101,28 @@
           "id": "displays-of-savagery",
           "name": "Displays of Savagery",
           "description": "Nobz have a position of dominance to maintain, and do so in vicious eruptions of violence. Friendly <span class=\"kwb\">MEGANOBZ/NOBZ</span> units' melee attacks have <span class=\"kwb\">[SUSTAINED HITS 1]</span>.",
-          "effect": {
-            "effects": {
-              "sustainedHitsBonus": 1
+          "options": [
+            {
+              "name": "Meganobz",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "meganobz"
+              }
             },
-            "combatType": "melee"
-          }
+            {
+              "name": "Nobz",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "nobz"
+              }
+            }
+          ]
         }
       ]
     },
@@ -146,12 +179,38 @@
           "id": "wreckin-and-lootin",
           "name": "Wreckin' and Lootin'",
           "description": "Whether piratical or merely larcenous, Orks with an eye for loot react forcefully to rival claims. In your Shooting phase, when a friendly <span class=\"kwb\">BREAKA BOYZ/FLASH GITZ/TANKBUSTAS</span> unit is selected to shoot, if that unit or its target is within range of an objective, that unit's attacks can re-roll hit rolls of 1.",
-          "effect": {
-            "effects": {
-              "rerollHitsOf1": true
+          "options": [
+            {
+              "name": "Breaka Boyz",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "breaka boyz"
+              }
             },
-            "combatType": "ranged"
-          }
+            {
+              "name": "Flash Gitz",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "flash gitz"
+              }
+            },
+            {
+              "name": "Tankbustas",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "tankbustas"
+              }
+            }
+          ]
         }
       ]
     },
@@ -258,13 +317,28 @@
           "id": "skyborne-loons",
           "name": "Skyborne Loons",
           "description": "When attacking en masse, crazed and excitable Flyboyz unleash torrential quantities of dakka.<ul><li>Friendly <span class=\"kwb\">ORKS AIRCRAFT</span> units do not count towards the combined points value of your strategic reserves units.</li><li>While a friendly <span class=\"kwb\">ORKS AIRCRAFT/DEFFKOPTAS</span> unit is riled up, this unit's ranged attacks have +1 to hit rolls.</li></ul>",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Aircraft",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "aircraft"
+              }
             },
-            "combatType": "ranged",
-            "requiresAttackerKeyword": "aircraft"
-          }
+            {
+              "name": "Deffkoptas",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "deffkoptas"
+              }
+            }
+          ]
         }
       ]
     },
@@ -475,7 +549,7 @@
           "name": "Base",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "combatType": "ranged",
             "target": "defender",
@@ -543,7 +617,11 @@
         },
         "combatType": "ranged",
         "isStratagem": true,
-        "cpCost": 1
+        "cpCost": 1,
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ]
       }
     },
     {
@@ -622,16 +700,7 @@
       "type": "Wreckas – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS TRANSPORT</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS TRANSPORT</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks with weapons selected for the Firing Deck ability have +1 to hit rolls.",
-      "effect": {
-        "effects": {
-          "hitMod": 1
-        },
-        "combatType": "ranged",
-        "isStratagem": true,
-        "cpCost": 1,
-        "requiresAttackerKeyword": "transport"
-      }
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS TRANSPORT</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS TRANSPORT</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks with weapons selected for the Firing Deck ability have +1 to hit rolls."
     },
     {
       "id": "grab-it",
@@ -872,7 +941,8 @@
           "apMod": 1
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -908,26 +978,24 @@
       "description": "<span class=\"kwb\">ORKS INFANTRY</span> model only. This model's melee attacks have +1 A, or: if this unit has 11+ models, +2 A.",
       "options": [
         {
-          "name": "Base",
+          "name": "11+ modelos (+1 A adicional)",
           "effect": {
             "effects": {
               "attacksMod": 1
             },
             "combatType": "melee",
-            "bearerOnly": true
-          }
-        },
-        {
-          "name": "11+ modelos",
-          "effect": {
-            "effects": {
-              "attacksMod": 2
-            },
-            "combatType": "melee",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         }
-      ]
+      ],
+      "effect": {
+        "effects": {
+          "attacksMod": 1
+        },
+        "combatType": "melee",
+        "bearerOnly": true
+      }
     },
     {
       "id": "ardboyz",
@@ -986,7 +1054,21 @@
         },
         "combatType": "ranged",
         "bearerOnly": true
-      }
+      },
+      "options": [
+        {
+          "name": "Anti-Infantry 4+",
+          "effect": {
+            "effects": {
+              "woundCritThreshold": 4
+            },
+            "combatType": "ranged",
+            "bearerOnly": true,
+            "requiresTargetKeyword": "infantry"
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "targetin-squigs",
@@ -1016,7 +1098,11 @@
         "effects": {
           "lethalHitsBonus": true
         },
-        "combatType": "melee"
+        "combatType": "melee",
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ]
       }
     },
     {
@@ -1894,7 +1980,8 @@
               "hitMod": 1
             },
             "combatType": "ranged",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -1908,7 +1995,8 @@
               "strengthMod": 2
             },
             "combatType": "melee",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -2613,7 +2701,8 @@
               "invulnerableSave": 4
             },
             "combatType": "ranged",
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -2977,7 +3066,8 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3522,13 +3612,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -5418,7 +5502,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "target": "defender"
           }
@@ -6135,7 +6219,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -6147,7 +6232,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -6790,7 +6876,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -7117,7 +7204,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -7131,7 +7219,7 @@
               "rerollAllWounds": true
             },
             "combatType": "melee",
-            "bearerOnly": true
+            "optIn": true
           }
         }
       ],
@@ -7471,7 +7559,8 @@
           "effect": {
             "effects": {
               "hitMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -7692,7 +7781,8 @@
             "effects": {
               "apMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -7910,7 +8000,8 @@
               "attacksMod": 1,
               "strengthMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -8984,7 +9075,8 @@
               "strengthMod": 1,
               "damageMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -9408,7 +9500,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -10130,7 +10223,8 @@
           "effect": {
             "effects": {
               "damageMod": 1
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -10630,7 +10724,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "damageMod": -1
+              "damageReduction": 1
             },
             "combatType": "ranged",
             "target": "defender"
@@ -11937,7 +12031,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "damageMod": -1
+              "damageReduction": 1
             },
             "target": "defender"
           }
@@ -13307,7 +13401,10 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "fly"
+            ]
           }
         }
       ],
@@ -13759,7 +13856,8 @@
             "effects": {
               "invulnerableSave": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],

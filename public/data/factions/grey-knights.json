@@ -150,7 +150,13 @@
         {
           "id": "dauntless-champions",
           "name": "Dauntless Champions",
-          "description": "When a friendly <span class=\"kwb\">PALADIN SQUAD</span> unit is selected to fight, if the Strength of those attacks is lower than the Toughness of the target, those attacks have +1 to wound rolls."
+          "description": "When a friendly <span class=\"kwb\">PALADIN SQUAD</span> unit is selected to fight, if the Strength of those attacks is lower than the Toughness of the target, those attacks have +1 to wound rolls.",
+          "effect": {
+            "effects": {
+              "woundModIfWeaker": 1
+            },
+            "combatType": "melee"
+          }
         }
       ]
     },
@@ -466,7 +472,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights Infantry unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, each time an attack targets your unit, if the Strength characteristic of that attack is greater than the Toughness characteristic of your unit, subtract 1 from the Wound roll.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "combatType": "ranged",
         "target": "defender",
@@ -867,7 +873,8 @@
           "strengthMod": 4
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1005,7 +1012,8 @@
         "effects": {
           "rerollAllWounds": true
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1466,7 +1474,9 @@
               "attacksMod": 3,
               "strengthMod": 3
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -1917,7 +1927,9 @@
             "effects": {
               "attacksMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -2122,7 +2134,8 @@
             "effects": {
               "attacksMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -2134,7 +2147,8 @@
             "effects": {
               "rerollAllHits": true
             },
-            "requiresTargetKeyword": "character"
+            "requiresTargetKeyword": "character",
+            "bearerOnly": true
           }
         },
         {
@@ -2578,7 +2592,11 @@
             "effects": {
               "apMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
           }
         },
         {
@@ -3112,7 +3130,8 @@
             "effects": {
               "damageMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -4737,7 +4756,9 @@
             "effects": {
               "apMod": 1
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "infantry",
+            "optIn": true
           }
         },
         {
@@ -5697,7 +5718,8 @@
               "hitMod": 1
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -7216,7 +7238,10 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "fly"
+            ]
           }
         }
       ],

@@ -660,7 +660,11 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1,
-        "requiresAttackerKeyword": "fly"
+        "requiresAttackerKeyword": "fly",
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ]
       }
     },
     {
@@ -735,14 +739,44 @@
       "detachmentId": "bringers-of-flame",
       "detachmentName": "Bringers of Flame",
       "description": "<span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model only. Each time the bearer is selected to fight, you can first discard up to 3 Miracle dice. For each Miracle dice just discarded, until the end of the phase, add 1 to the Attacks and Strength characteristics of the bearer’s melee weapons.",
-      "effect": {
-        "effects": {
-          "attacksMod": 1,
-          "strengthMod": 1
+      "options": [
+        {
+          "name": "1 Miracle dice (+1 A, +1 S)",
+          "effect": {
+            "effects": {
+              "attacksMod": 1,
+              "strengthMod": 1
+            },
+            "combatType": "melee",
+            "bearerOnly": true,
+            "optIn": true
+          }
         },
-        "combatType": "melee",
-        "bearerOnly": true
-      }
+        {
+          "name": "2 Miracle dice (+2 A, +2 S)",
+          "effect": {
+            "effects": {
+              "attacksMod": 2,
+              "strengthMod": 2
+            },
+            "combatType": "melee",
+            "bearerOnly": true,
+            "optIn": true
+          }
+        },
+        {
+          "name": "3 Miracle dice (+3 A, +3 S)",
+          "effect": {
+            "effects": {
+              "attacksMod": 3,
+              "strengthMod": 3
+            },
+            "combatType": "melee",
+            "bearerOnly": true,
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "triptych-of-judgement",
@@ -767,27 +801,25 @@
       "description": "<span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model only. Add 1 to the Attacks characteristic of the bearer’s melee weapons. While the bearer’s unit is Righteous, add 2 to the Attacks characteristic and add 1 to the Damage characteristic of the bearer’s melee weapons instead.",
       "options": [
         {
-          "name": "Ataques +1",
+          "name": "Righteous: +1 A y +1 D adicionales (activar junto a la base)",
           "effect": {
             "combatType": "melee",
             "bearerOnly": true,
             "effects": {
-              "attacksMod": 1
-            }
-          }
-        },
-        {
-          "name": "Ataques +2, Daño +1 (si Righteous)",
-          "effect": {
-            "combatType": "melee",
-            "bearerOnly": true,
-            "effects": {
-              "attacksMod": 2,
+              "attacksMod": 1,
               "damageMod": 1
-            }
+            },
+            "optIn": true
           }
         }
-      ]
+      ],
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "manual-of-saint-griselda",
@@ -806,7 +838,7 @@
       "description": "<span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model only. Add 1 to the Attacks, Strength and Damage characteristics of the bearer’s  melee weapons. If the bearer has lost one or more wounds, add 2 to the Attacks, Strength and Damage characteristics of the bearer’s melee weapons instead.",
       "options": [
         {
-          "name": "Base (+1/+1/+1)",
+          "name": "Herida perdida: +1/+1/+1 adicional (activar junto a la base)",
           "effect": {
             "combatType": "melee",
             "bearerOnly": true,
@@ -814,22 +846,20 @@
               "attacksMod": 1,
               "strengthMod": 1,
               "damageMod": 1
-            }
-          }
-        },
-        {
-          "name": "Herida perdida (+2/+2/+2)",
-          "effect": {
-            "combatType": "melee",
-            "bearerOnly": true,
-            "effects": {
-              "attacksMod": 2,
-              "strengthMod": 2,
-              "damageMod": 2
-            }
+            },
+            "optIn": true
           }
         }
-      ]
+      ],
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "attacksMod": 1,
+          "strengthMod": 1,
+          "damageMod": 1
+        }
+      }
     },
     {
       "id": "verse-of-holy-piety",
@@ -943,7 +973,8 @@
           "feelNoPainThreshold": 5
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1002,16 +1033,18 @@
           "effect": {
             "effects": {
               "strengthMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
           "name": "Chorus of Repudiation",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ]
@@ -1495,14 +1528,7 @@
           "id": "lifewards",
           "name": "Lifewards",
           "description": "While this unit contains one or more Geminae Superia models, Celestine has the Feel No Pain 4+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender",
-            "bearerOnly": true
-          }
+          "type": "Datasheet"
         },
         {
           "id": "miraculous-intervention",
@@ -6649,7 +6675,8 @@
             "effects": {
               "woundMod": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -7328,7 +7355,8 @@
               "apMod": 1
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -8133,7 +8161,9 @@
               "attacksMod": 3,
               "devastatingWoundsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -8820,7 +8850,8 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -9087,7 +9118,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {

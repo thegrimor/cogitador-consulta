@@ -270,7 +270,8 @@ export function DamageCalculator({
       m.critThreshold !== 6 || m.sustainedHitsBonus !== 0 || m.lethalHitsBonus ||
       m.cleaveBonus !== 0 || m.devastatingWoundsBonus ||
       m.strengthMod !== 0 || m.rerollWoundsOf1 || m.rerollAllWounds || m.rerollOneWound ||
-      m.woundMod !== 0 || m.apMod !== 0 || m.saveMod !== 0 ||
+      m.woundMod !== 0 || m.woundModIfStronger !== 0 || m.woundModIfNotStronger !== 0 ||
+      m.woundModIfWeaker !== 0 || m.toughnessMod !== 0 || m.apMod !== 0 || m.saveMod !== 0 ||
       m.attacksMod !== 0 || m.rerollOneDamage || m.rerollDamageOf1 || m.rerollAllDamage ||
       m.invulnerableSave !== null || m.feelNoPainThreshold !== null || m.feelNoPainMortalThreshold !== null || m.ignoresCover || m.benefitOfCover || m.stealth
     )
@@ -494,6 +495,10 @@ export function DamageCalculator({
             {(displayMods.apMod !== 0 || displayMods.saveMod !== 0)
               ? ` (PA ef.${calc.effectiveAP})`
               : ''}
+            {displayMods.woundModIfStronger !== 0 && ` [${displayMods.woundModIfStronger} herir si F>R]`}
+            {displayMods.woundModIfNotStronger !== 0 && ` [+${displayMods.woundModIfNotStronger} herir si F≤R]`}
+            {displayMods.woundModIfWeaker !== 0 && ` [+${displayMods.woundModIfWeaker} herir si F<R]`}
+            {displayMods.toughnessMod !== 0 && ` [${displayMods.toughnessMod} R]`}
             {displayMods.woundMod !== 0 && ` [${displayMods.woundMod > 0 ? '+' : ''}${displayMods.woundMod} herir]`}
             {weapons[0].isTwinLinked && ' [Twin-Linked]'}
             {weapons[0].isTorrent && ' [Torrent]'}

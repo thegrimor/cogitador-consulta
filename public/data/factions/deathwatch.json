@@ -761,7 +761,8 @@
             "effects": {
               "feelNoPainThreshold": 6
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         },
         {
@@ -1497,11 +1498,25 @@
           "name": "Fortis Doctrines",
           "description": "Each time a model in this unit makes an attack that targets a unit that is below its Starting Strength, add 1 to the Hit roll. If that attack targets a unit that is Below Half-strength, add 1 to the Hit roll and add 1 to the Wound roll instead.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Objetivo bajo su Fuerza Inicial (+1 Hit)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "Objetivo bajo la mitad (+1 Hit, +1 Wound)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                }
+              }
             }
-          }
+          ]
         },
         {
           "id": "attached-unit",
@@ -2140,8 +2155,9 @@
           "description": "Each time a model in this unit makes a ranged attack that targets the closest eligible target, or makes a melee attack in a turn in which it made a Charge move, improve the Strength characteristic of that attack by 1.",
           "type": "Datasheet",
           "effect": {
+            "optIn": true,
             "effects": {
-              "strengthMod": 2
+              "strengthMod": 1
             }
           }
         },
@@ -2736,7 +2752,11 @@
               "effect": {
                 "effects": {
                   "rerollAllHits": true
-                }
+                },
+                "excludesTargetKeywords": [
+                  "imperium",
+                  "chaos"
+                ]
               }
             }
           ]
@@ -3556,13 +3576,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -3583,7 +3597,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "lethalHitsBonus": true
+              "sustainedHitsBonus": 1
             }
           }
         },
@@ -4625,7 +4639,8 @@
           "effect": {
             "effects": {
               "apMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -5333,7 +5348,11 @@
               "effect": {
                 "effects": {
                   "rerollAllHits": true
-                }
+                },
+                "excludesTargetKeywords": [
+                  "imperium",
+                  "chaos"
+                ]
               }
             }
           ]

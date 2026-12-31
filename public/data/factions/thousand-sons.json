@@ -461,7 +461,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Charge phase, just after an enemy unit ends a Charge move.<br><br><b>TARGET:</b> One Rubric Marines unit from your army within Engagement Range of that enemy unit.<br><br><b>EFFECT:</b> Until the end of the turn, attacks that target your unit with a Strength characteristic greater than your unit’s Toughness characteristic have -1 to Wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "target": "defender",
         "isStratagem": true,
@@ -757,7 +757,7 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">SEKHETAR ROBOTS</span> unit within 12\" of a friendly <span class=\"kwb\">THOUSAND SONS PSYKER</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">SEKHETAR ROBOTS</span> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit with a Strength greater than your unit's Toughness have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "target": "defender",
         "isStratagem": true,
@@ -843,15 +843,17 @@
           "effect": {
             "effects": {
               "strengthMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
-          "name": "Fuerza +2 (dentro de Flow of Magic)",
+          "name": "Fuerza +1 adicional (dentro de Flow of Magic, junto a la base)",
           "effect": {
             "effects": {
-              "strengthMod": 2
-            }
+              "strengthMod": 1
+            },
+            "optIn": true
           }
         }
       ]
@@ -968,7 +970,8 @@
           "attacksMod": 3
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -991,7 +994,8 @@
           "invulnerableSave": 2
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1006,7 +1010,8 @@
           "strengthMod": 1,
           "damageMod": 1
         },
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1021,7 +1026,8 @@
           "feelNoPainThreshold": 4
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1086,14 +1092,7 @@
       "cost": 20,
       "detachmentId": "sekhetar-cohort",
       "detachmentName": "Sekhetar Cohort",
-      "description": "<span class=\"kwb\">SORCERER/EXALTED SORCERER</span> model only. In your Movement phase, at the start or end of this unit's move, you can select one friendly <span class=\"kwb\">SEKHETAR ROBOTS</span> unit within 6\" of this unit. That unit's ranged attacks have +1 BS until the start of your next turn.",
-      "effect": {
-        "effects": {
-          "bsMod": -1
-        },
-        "combatType": "ranged",
-        "requiresAttackerKeyword": "sekhetar robots"
-      }
+      "description": "<span class=\"kwb\">SORCERER/EXALTED SORCERER</span> model only. In your Movement phase, at the start or end of this unit's move, you can select one friendly <span class=\"kwb\">SEKHETAR ROBOTS</span> unit within 6\" of this unit. That unit's ranged attacks have +1 BS until the start of your next turn."
     },
     {
       "id": "unravelled-fates",
@@ -2174,7 +2173,8 @@
             "effects": {
               "attacksMod": 2
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -2363,7 +2363,9 @@
               "hitMod": 1,
               "woundMod": 1
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "infantry",
+            "optIn": true
           }
         },
         {
@@ -3072,7 +3074,12 @@
               "strengthMod": 1,
               "apMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true,
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
           }
         }
       ],
@@ -3268,9 +3275,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -6628,7 +6636,8 @@
           "effect": {
             "effects": {
               "sustainedHitsBonus": 2
-            }
+            },
+            "optIn": true
           }
         },
         {

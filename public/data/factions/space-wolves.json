@@ -741,11 +741,12 @@
           "description": "While this model is leading a Blood Claws unit, that unit's melee attacks have +1 to their Strength characteristic and the [SUSTAINED HITS 1] ability. While this model is leading a Wolf Guard Headtakers unit, that unit is eligible to declare a charge in a turn in which it Advanced.",
           "type": "Datasheet",
           "effect": {
-            "effects": {
-              "rerollAllWounds": true
-            },
             "combatType": "melee",
-            "requiresAttackerKeyword": "blood claws"
+            "requiresAttackerKeyword": "blood claws",
+            "effects": {
+              "strengthMod": 1,
+              "sustainedHitsBonus": 1
+            }
           }
         },
         {
@@ -1483,13 +1484,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -1917,7 +1912,13 @@
           "id": "legendary-tenacity",
           "name": "Legendary Tenacity",
           "description": "Each time an attack targets this model, if the Strength characteristic of that attack is greater than this model’s Toughness characteristic, subtract 1 from the Wound roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender"
+          }
         },
         {
           "id": "ancient-tactician",
@@ -2680,24 +2681,14 @@
           "name": "Cunning Hunters",
           "description": "While this unit is within range of an objective marker, melee attacks made by models in this unit have +1 to their Strength and Armour Penetration characteristics.",
           "type": "Datasheet",
-          "options": [
-            {
-              "name": "Reroll Wound de 1",
-              "effect": {
-                "effects": {
-                  "rerollWoundsOf1": true
-                }
-              }
-            },
-            {
-              "name": "Reroll Wound completo (cerca de objetivo)",
-              "effect": {
-                "effects": {
-                  "rerollAllWounds": true
-                }
-              }
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 1,
+              "apMod": 1
             }
-          ]
+          }
         },
         {
           "id": "old-greymanes",
@@ -3874,13 +3865,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "curse-of-the-wulfen",
@@ -4229,12 +4214,13 @@
           "description": "Each time this model makes a melee attack that targets a CHARACTER unit, you can re-roll a Hit roll of 1 and you can re-roll a Wound roll of 1.",
           "type": "Datasheet",
           "effect": {
-            "effects": {
-              "rerollAllHits": true,
-              "rerollAllWounds": true
-            },
             "combatType": "melee",
-            "requiresTargetKeyword": "character"
+            "requiresTargetKeyword": "character",
+            "bearerOnly": true,
+            "effects": {
+              "rerollHitsOf1": true,
+              "rerollWoundsOf1": true
+            }
           }
         }
       ],
@@ -4632,7 +4618,13 @@
           "id": "rugged-resilience",
           "name": "Rugged Resilience",
           "description": "Each time an attack targets this unit, if the Strength characteristic of that attack is greater than the Toughness characteristic of this unit, subtract 1 from the Wound roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender"
+          }
         },
         {
           "id": "storm-shield",
@@ -5093,10 +5085,12 @@
           "description": "Each time a model in this unit makes a melee attack with its Wolf Guard weapon, if it made a Charge move this turn, add 1 to the Strength characteristic and add 1 to the Damage characteristic of that attack.",
           "type": "Datasheet",
           "effect": {
+            "combatType": "melee",
+            "optIn": true,
             "effects": {
+              "strengthMod": 1,
               "damageMod": 1
-            },
-            "combatType": "melee"
+            }
           }
         },
         {
@@ -5810,7 +5804,8 @@
             "effects": {
               "invulnerableSave": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -6128,7 +6123,8 @@
             "effects": {
               "woundMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -6616,10 +6612,19 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "sustainedHitsBonus": 1,
-              "rerollHitsOf1": true
+              "sustainedHitsBonus": 1
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Repetir Hit de 1 (objetivo a 6\")",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                }
+              }
+            }
+          ]
         },
         {
           "id": "heroic-last-stand",
@@ -7109,7 +7114,8 @@
           "effect": {
             "effects": {
               "devastatingWoundsBonus": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -7127,7 +7133,8 @@
             "effects": {
               "invulnerableSave": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -7931,13 +7938,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "curse-of-the-wulfen",
@@ -7966,7 +7967,8 @@
             "effects": {
               "invulnerableSave": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -8433,7 +8435,8 @@
           "effect": {
             "effects": {
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {

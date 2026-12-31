@@ -280,7 +280,6 @@
       "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One LEGIO CYBERNETICA or ADEPTUS MECHANICUS VEHICLE unit from your army, and one objective marker.<br><br><b>EFFECT:</b> Until the start of your next Command phase, ranged weapons equipped by models in your unit have a Ballistic Skill characteristic of 3+ and the [IGNORES COVER] ability, but they can only target units within range of the selected objective marker.",
       "effect": {
         "effects": {
-          "bsMod": -1,
           "ignoresCover": true
         },
         "combatType": "ranged",
@@ -699,7 +698,6 @@
               "rerollWoundsOf1": true,
               "rerollHitsOf1": true
             },
-            "requiresAttackerKeyword": "halo override",
             "isStratagem": true,
             "cpCost": 0
           }
@@ -1068,7 +1066,8 @@
               "bsMod": -1,
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -1079,7 +1078,8 @@
             },
             "combatType": "melee",
             "target": "defender",
-            "requiresTargetKeyword": "battleline"
+            "requiresTargetKeyword": "battleline",
+            "optIn": true
           }
         },
         {
@@ -1088,7 +1088,8 @@
             "effects": {
               "wsMod": -1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -1097,7 +1098,8 @@
             "effects": {
               "apMod": 1
             },
-            "requiresAttackerKeyword": "battleline"
+            "requiresAttackerKeyword": "battleline",
+            "optIn": true
           }
         }
       ]
@@ -1111,13 +1113,23 @@
       "description": "Skitarii Marshal model only. The Conqueror Imperative and Protector Imperative are both active for the bearer’s unit.",
       "options": [
         {
-          "name": "Protector — +1 BS, [HEAVY] (disparo)",
+          "name": "Protector — +1 BS (disparo)",
           "effect": {
             "effects": {
-              "bsMod": -1,
-              "hitMod": 1
+              "bsMod": -1
             },
             "combatType": "ranged"
+          },
+          "always": true
+        },
+        {
+          "name": "Protector — [HEAVY] sin moverse (+1 impactar)",
+          "effect": {
+            "effects": {
+              "hitMod": 1
+            },
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -1138,7 +1150,8 @@
               "wsMod": -1
             },
             "combatType": "melee"
-          }
+          },
+          "always": true
         },
         {
           "name": "Conqueror — +1 PA",
@@ -1178,7 +1191,8 @@
         "effects": {
           "invulnerableSave": 4
         },
-        "target": "defender"
+        "target": "defender",
+        "optIn": true
       }
     },
     {
@@ -1187,14 +1201,7 @@
       "cost": 10,
       "detachmentId": "data-psalm-conclave",
       "detachmentName": "Data-Psalm Conclave",
-      "description": "TECH-PRIEST model only. Each time an attack is allocated to the bearer, change the Damage characteristic of that attack to 1.",
-      "effect": {
-        "effects": {
-          "damageReduction": 1
-        },
-        "target": "defender",
-        "bearerOnly": true
-      }
+      "description": "TECH-PRIEST model only. Each time an attack is allocated to the bearer, change the Damage characteristic of that attack to 1."
     },
     {
       "id": "martial-signatum-amplificator",
@@ -1213,13 +1220,23 @@
       "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> model only (excluding Cybernetica Datasmith models). The Conqueror Imperative and Protector Imperative are both active for the bearer’s unit.",
       "options": [
         {
-          "name": "Protector — +1 BS, [HEAVY] (disparo)",
+          "name": "Protector — +1 BS (disparo)",
           "effect": {
             "effects": {
-              "bsMod": -1,
-              "hitMod": 1
+              "bsMod": -1
             },
             "combatType": "ranged"
+          },
+          "always": true
+        },
+        {
+          "name": "Protector — [HEAVY] sin moverse (+1 impactar)",
+          "effect": {
+            "effects": {
+              "hitMod": 1
+            },
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -1240,7 +1257,8 @@
               "wsMod": -1
             },
             "combatType": "melee"
-          }
+          },
+          "always": true
         },
         {
           "name": "Conqueror — +1 PA",
@@ -1274,15 +1292,7 @@
       "cost": 15,
       "detachmentId": "cohort-cybernetica",
       "detachmentName": "Cohort Cybernetica",
-      "description": "TECH-PRIEST model only. Once per turn, at the start of your opponent’s Shooting phase, select one enemy VEHICLE unit within 12\" of and visible to the bearer. That unit must take a Leadership test: if that test is passed, until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll; if that test is failed, that unit is not eligible to shoot this phase.",
-      "effect": {
-        "effects": {
-          "hitMod": -1
-        },
-        "target": "defender",
-        "requiresAttackerKeyword": "vehicle",
-        "combatType": "ranged"
-      }
+      "description": "TECH-PRIEST model only. Once per turn, at the start of your opponent’s Shooting phase, select one enemy VEHICLE unit within 12\" of and visible to the bearer. That unit must take a Leadership test: if that test is passed, until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll; if that test is failed, that unit is not eligible to shoot this phase."
     },
     {
       "id": "data-blessed-autosermon",
@@ -1324,7 +1334,8 @@
       "effect": {
         "effects": {
           "hitMod": 1
-        }
+        },
+        "optIn": true
       }
     },
     {
@@ -1649,7 +1660,8 @@
               "rerollAllHits": true
             },
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "adeptus mechanicus"
+            "requiresAttackerKeyword": "adeptus mechanicus",
+            "optIn": true
           }
         },
         {
@@ -2728,7 +2740,8 @@
             "effects": {
               "woundMod": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -3270,20 +3283,25 @@
           "name": "Battle Protocols",
           "description": "At the start of the battle, if this model is leading a KASTELAN ROBOTS unit, that unit enters Aegis Protocols (see below). In your Command phase, if this model is leading a <span class=\"kwb\">KASTELAN</span> <span class=\"kwb\">ROBOTS</span> unit, you can select one protocol from those listed below for that unit to enter. Once a unit enters a protocol, it remains in that protocol until it enters a different one.<br><ul><li><b>Protector Protocol:</b> Add 2 to the Attacks characteristic of ranged weapons equipped by <span class=\"kwb\">KASTELAN</span> <span class=\"kwb\">ROBOT</span> models in that unit.</li><li><b>Conqueror Protocol:</b> Add 2 to the Attacks characteristic of melee weapons equipped by <span class=\"kwb\">KASTELAN</span> <span class=\"kwb\">ROBOT</span> models in that unit.</li><li><b>Aegis Protocol:</b> Add 1 to the Toughness characteristic of <span class=\"kwb\">KASTELAN</span> <span class=\"kwb\">ROBOT</span> models in that unit.</li></ul>",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "attacksMod": 2
-            },
-            "combatType": "ranged"
-          },
           "options": [
+            {
+              "name": "Protector Protocol (disparo)",
+              "effect": {
+                "effects": {
+                  "attacksMod": 2
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "kastelan robots"
+              }
+            },
             {
               "name": "Conqueror Protocol (melee)",
               "effect": {
                 "effects": {
                   "attacksMod": 2
                 },
-                "combatType": "melee"
+                "combatType": "melee",
+                "requiresAttackerKeyword": "kastelan robots"
               }
             }
           ]
@@ -5304,7 +5322,8 @@
               "rerollAllWounds": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -5514,12 +5533,38 @@
           "name": "Blistering Salvoes",
           "description": "Each time this model makes an attack with a belleros energy cannon that targets an <span class=\"kwb\">INFANTRY</span> unit, add 1 to the Hit roll. Each time this model makes an attack with a ferrumite cannon that targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, add 1 to the Hit roll.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Belleros vs Infantry",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "infantry"
+              }
             },
-            "combatType": "ranged"
-          }
+            {
+              "name": "Ferrumite vs Monster",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster"
+              }
+            },
+            {
+              "name": "Ferrumite vs Vehicle",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -6858,7 +6903,10 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "fly"
+            ]
           }
         }
       ],
@@ -7561,7 +7609,8 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -7787,12 +7836,38 @@
           "name": "Achillan Eye",
           "description": "Each time this model makes an attack with a radium jezzail that targets an <span class=\"kwb\">INFANTRY</span> unit, you can re-roll the Wound roll. Each time this model makes an attack with a Skatros transuranic arquebus that targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, you can re-roll the Wound roll.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "rerollAllWounds": true
+          "options": [
+            {
+              "name": "Jezzail vs Infantry",
+              "effect": {
+                "effects": {
+                  "rerollAllWounds": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "infantry"
+              }
             },
-            "combatType": "ranged"
-          }
+            {
+              "name": "Arquebus vs Monster",
+              "effect": {
+                "effects": {
+                  "rerollAllWounds": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster"
+              }
+            },
+            {
+              "name": "Arquebus vs Vehicle",
+              "effect": {
+                "effects": {
+                  "rerollAllWounds": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         },
         {
           "id": "sydonian-sentinel",
@@ -8572,7 +8647,12 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "optIn": true
           }
         },
         {

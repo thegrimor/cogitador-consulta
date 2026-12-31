@@ -1501,6 +1501,12 @@ value look plausible."
   wording says "until the end of the turn" (rather than "until the end of the phase") carries over
   into whichever phase comes next before that turn ends, so a `combatType` restricting it to only
   the triggering phase's attack type is usually wrong.
+- **`optIn: true`** on a `CombatEffect`: conditional (once per battle, needs a roll, distance or state) or only some
+  models/optional wargear. It is offered but never turned on by itself. Options never turn on by themselves unless
+  `always: true`.
+- **Strength against Toughness** is representable: `woundModIfStronger` (S > T), `woundModIfNotStronger` (S <= T),
+  `woundModIfWeaker` (S < T), compared per weapon. `toughnessMod` changes the target's Toughness (Death Guard's -1).
+  Never use a flat `woundMod` for these.
 - Army-rule-shaped abilities (`Ability`/`DetachmentAbility` entries that apply to the whole
   faction, e.g. Doctrina Imperatives, Harbingers of Dread, Cabal of Sorcerers, Code Chivalric) are
   frequently **denormalized** — the same `id` repeats once per datasheet that carries the ability,

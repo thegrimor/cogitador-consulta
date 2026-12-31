@@ -1074,7 +1074,15 @@
       "type": "Blade of Ultramar – Battle Tactic Stratagem",
       "turn": "Opponent's turn",
       "phase": "Any phase",
-      "description": "TARGET: One friendly unit under attack. EFFECT: Subtract 1 from Wound rolls for attacks that target that unit this phase, if the attack's Strength is greater than that unit's Toughness."
+      "description": "TARGET: One friendly unit under attack. EFFECT: Subtract 1 from Wound rolls for attacks that target that unit this phase, if the attack's Strength is greater than that unit's Toughness.",
+      "effect": {
+        "effects": {
+          "woundModIfStronger": -1
+        },
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "exemplary-vigilance",
@@ -1244,7 +1252,39 @@
       "type": "Ceramite Sentinels – Battle Tactic Stratagem",
       "turn": "Opponent's turn",
       "phase": "Opponent's Shooting phase or the Fight phase",
-      "description": "TARGET: One friendly non-MONSTER, non-VEHICLE unit under attack. EFFECT: Subtract 1 from Wound rolls for attacks with a Strength characteristic greater than that unit's Toughness this phase; if that unit is Entrenched, subtract 1 from all Wound rolls that target it this phase instead."
+      "description": "TARGET: One friendly non-MONSTER, non-VEHICLE unit under attack. EFFECT: Subtract 1 from Wound rolls for attacks with a Strength characteristic greater than that unit's Toughness this phase; if that unit is Entrenched, subtract 1 from all Wound rolls that target it this phase instead.",
+      "options": [
+        {
+          "name": "S > T",
+          "effect": {
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
+          }
+        },
+        {
+          "name": "Entrenched: −1 herir siempre",
+          "effect": {
+            "effects": {
+              "woundMod": -1
+            },
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "evasive-repositioning",

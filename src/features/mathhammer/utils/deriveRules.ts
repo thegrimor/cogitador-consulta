@@ -122,10 +122,17 @@ export function deriveModifierRules(gameData: GameData, panel: ModifierRuleScope
     ? gameData.datasheets.filter(d => panel.rosterIds!.includes(d.id))
     : datasheetsForFaction(gameData.datasheets, factionId)
   for (const ds of auraSourceDatasheets) {
+    // The bearer already has these as its own rules; a second copy would count them twice.
+    if (ds.id === panel.selectedUnit?.id || ds.id === panel.selectedCharacter?.id) continue
+    const source = { sourceDatasheetId: ds.id, sourceUnitName: ds.name }
     for (const ab of ds.abilities) {
       if (ab.effect?.appliesToNearby) {
-        rules.push(effectToRule(`${ds.id}::${ab.id}`, ab.name, ab.description, ab.effect, { sourceDatasheetId: ds.id, sourceUnitName: ds.name }))
+        rules.push(effectToRule(`${ds.id}::${ab.id}`, ab.name, ab.description, ab.effect, source))
       }
+      ab.options?.forEach((opt, i) => {
+        if (!opt.effect?.appliesToNearby) return
+        rules.push(effectToRule(`${ds.id}::${ab.id}::${i}`, `${ab.name} — ${opt.name}`, ab.description, opt.effect, { ...source, isOption: !opt.always }))
+      })
     }
   }
 

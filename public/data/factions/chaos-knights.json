@@ -140,12 +140,26 @@
           "id": "marked-prey",
           "name": "Marked Prey",
           "description": "In your Command phase, select up to one enemy unit. That enemy unit is marked prey until the end of the turn:<br><ul><li>When a friendly <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOGS</span> unit is selected to attack, that unit’s attacks that target a marked prey unit have:<ul><li>[LETHAL HITS].</li><li>Or: [SUSTAINED HITS 1].</li></ul></li></ul><br><br><span class=\"h_custom\">KEYWORDS</span><br>While using the Houndpack Lance Detachment, the following rules apply:<br><ul><li>Your army must include three or more <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> units.</li><li><span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> units from your army have the <span class=\"kwb\">BATTLELINE</span> keyword.</li><li>When mustering your army, select three <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> units from your army. Until the end of the battle, those units have the <span class=\"kwb\">CHARACTER</span> keyword and the Strategic Commander army rule.</li></ul><br>*<b>Designer’s Note:</b> <i>This means that the selected units can be given Enhancements and one of them can be selected as your <span class=\"kwb\">WARLORD</span>.</i>",
-          "effect": {
-            "effects": {
-              "sustainedHitsBonus": 1
+          "options": [
+            {
+              "name": "[Lethal Hits]",
+              "effect": {
+                "effects": {
+                  "lethalHitsBonus": true
+                },
+                "requiresAttackerKeyword": "war dog"
+              }
             },
-            "requiresAttackerKeyword": "war dog"
-          }
+            {
+              "name": "[Sustained Hits 1]",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "war dog"
+              }
+            }
+          ]
         }
       ]
     },
@@ -766,7 +780,7 @@
       "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. Improve the Weapon Skill characteristic of the bearer’s melee weapons by 1. While the bearer is using the Diabolic Power ability, its melee weapons have the [LANCE] ability.",
       "effect": {
         "effects": {
-          "wsMod": 1
+          "wsMod": -1
         },
         "combatType": "melee",
         "bearerOnly": true
@@ -2366,7 +2380,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3015,7 +3030,7 @@
               "name": "Seething Hatred — Reroll Hit",
               "effect": {
                 "effects": {
-                  "rerollAllHits": true
+                  "rerollOneHit": true
                 }
               }
             },
@@ -3023,7 +3038,7 @@
               "name": "Seething Hatred — Reroll Wound",
               "effect": {
                 "effects": {
-                  "rerollAllWounds": true
+                  "rerollOneWound": true
                 }
               }
             }
@@ -4169,7 +4184,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -4427,7 +4443,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -4629,7 +4646,8 @@
           "effect": {
             "effects": {
               "hitMod": 1
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -4872,7 +4890,8 @@
           "effect": {
             "effects": {
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -6095,7 +6114,8 @@
             "effects": {
               "hitMod": 1,
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {

@@ -601,14 +601,7 @@
       "cost": 25,
       "detachmentId": "ordo-xenos-alien-hunters",
       "detachmentName": "Ordo Xenos Alien Hunters",
-      "description": "<span class=\"kwb\">WATCH</span> <span class=\"kwb\">MASTER</span> model only. At the start of your opponents Shooting phase, select one enemy <span class=\"kwb\">VEHICLE</span> unit (excluding <span class=\"kwb\">TITANIC</span> units) within 12\" of and visible to the bearer. That unit must take a Leadership test. If that test is passed, until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll; if that test is failed, that unit is not eligible to shoot this phase.",
-      "effect": {
-        "effects": {
-          "hitMod": -1
-        },
-        "target": "defender",
-        "requiresAttackerKeyword": "vehicle"
-      }
+      "description": "<span class=\"kwb\">WATCH</span> <span class=\"kwb\">MASTER</span> model only. At the start of your opponents Shooting phase, select one enemy <span class=\"kwb\">VEHICLE</span> unit (excluding <span class=\"kwb\">TITANIC</span> units) within 12\" of and visible to the bearer. That unit must take a Leadership test. If that test is passed, until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll; if that test is failed, that unit is not eligible to shoot this phase."
     },
     {
       "id": "ignis-judicium",
@@ -646,7 +639,21 @@
         },
         "combatType": "melee",
         "bearerOnly": true
-      }
+      },
+      "options": [
+        {
+          "name": "ANTI-DAEMON 3+",
+          "effect": {
+            "effects": {
+              "woundCritThreshold": 3
+            },
+            "combatType": "melee",
+            "requiresTargetKeyword": "daemon",
+            "bearerOnly": true
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "clandestine-operation",
@@ -708,7 +715,8 @@
           "feelNoPainThreshold": 4
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -759,7 +767,8 @@
             },
             "combatType": "ranged",
             "requiresTargetKeyword": "vehicle",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -770,7 +779,8 @@
             },
             "combatType": "ranged",
             "requiresTargetKeyword": "monster",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         }
       ]
@@ -788,7 +798,7 @@
           "woundMod": -1
         },
         "target": "defender",
-        "requiresAttackerKeyword": "daemon"
+        "optIn": true
       }
     },
     {
@@ -1304,7 +1314,8 @@
             "effects": {
               "attacksMod": 3
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -1671,7 +1682,8 @@
           "effect": {
             "effects": {
               "hitMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -1871,8 +1883,7 @@
                 "effects": {
                   "invulnerableSave": 4
                 },
-                "target": "defender",
-                "requiresAttackerKeyword": "daemon"
+                "target": "defender"
               }
             }
           ]
@@ -2317,7 +2328,11 @@
           "effect": {
             "effects": {
               "hitMod": 1
-            }
+            },
+            "excludesTargetKeywords": [
+              "imperium",
+              "chaos"
+            ]
           }
         },
         {
@@ -2529,7 +2544,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3289,7 +3305,8 @@
             "effects": {
               "woundMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3815,7 +3832,8 @@
           "effect": {
             "effects": {
               "lethalHitsBonus": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -4659,7 +4677,8 @@
             "effects": {
               "woundMod": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         },
         {
@@ -5111,7 +5130,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -5289,13 +5309,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -8243,7 +8257,8 @@
               "rerollAllHits": true
             },
             "requiresAttackerKeyword": "agents of the imperium",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {

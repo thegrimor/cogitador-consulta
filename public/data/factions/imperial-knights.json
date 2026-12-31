@@ -103,12 +103,23 @@
           "description": "Friendly <span class=\"kwb\">IMPERIAL KNIGHTS</span> models have the following ability:<br><br><b>Assisted Targeting (Aura):</b> While a friendly <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit is within 6\" of this model, that <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit's ranged attacks have:<ul><li>+1 BS.</li><li>[HEAVY].</li></ul>Friendly <span class=\"kwb\">TECH-PRIEST</span> models have the following ability:<br><br><b>Sacristan Pledge:</b> In your Command phase, you can select one friendly <span class=\"kwb\">IMPERIAL KNIGHTS</span> model within 3\" of this model that has not been selected by this ability this phase. If you do, that model heals D3 wounds.<br><br><span class=\"hi_custom\">MECHANICUS ALLIES</span><br>You can include <span class=\"kwb\">TECH-PRIEST DOMINUS</span>/<span class=\"kwb\">TECH-PRIEST MANIPULUS</span>/<span class=\"kwb\">MARSHAL</span>/<span class=\"kwb\">RANGERS</span>/<span class=\"kwb\">VANGUARD</span> units in your army (see Codex: Adeptus Mechanicus). The combined points value of such units cannot exceed 500 points.",
           "effect": {
             "effects": {
-              "bsMod": -1,
-              "hitMod": 1
+              "bsMod": -1
             },
             "combatType": "ranged",
             "requiresAttackerKeyword": "adeptus mechanicus"
-          }
+          },
+          "options": [
+            {
+              "name": "[HEAVY] (sin mover): +1 a impactar",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "adeptus mechanicus"
+              }
+            }
+          ]
         }
       ]
     },
@@ -269,7 +280,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Imperial Knights unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, each time an attack targets your unit, if the Strength characteristic of that attack is greater than the Toughness characteristic of your unit, subtract 1 from the Wound roll.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "combatType": "ranged",
         "target": "defender",
@@ -401,7 +412,7 @@
       "description": "<b>WHEN:</b> Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Imperial Knights unit from your army that was selected as the target of one or more of the attacking unit’s attacks and is on your defensive line.<br><br><b>EFFECT:</b> Until the end of the phase, each time an attack targets your unit, if the Strength characteristic of that attack is greaterthan the Toughness characteristic of your unit, subtract 1 from the Wound roll",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "combatType": "melee",
         "target": "defender",
@@ -825,13 +836,7 @@
       "cost": 20,
       "detachmentId": "spearhead-at-arms",
       "detachmentName": "Spearhead-At-Arms",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearers Bondsman ability, each time each of those <span class=\"kwb\">ARMIGER</span> models makes an attack, you can re-roll a Hit roll of 1.",
-      "effect": {
-        "effects": {
-          "rerollHitsOf1": true
-        },
-        "requiresAttackerKeyword": "armiger"
-      }
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearers Bondsman ability, each time each of those <span class=\"kwb\">ARMIGER</span> models makes an attack, you can re-roll a Hit roll of 1."
     },
     {
       "id": "herald-of-triumph",
@@ -863,14 +868,7 @@
       "cost": 15,
       "detachmentId": "valourstrike-lance",
       "detachmentName": "Valourstrike Lance",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. At the end of your Movement phase, select one other <span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model from your army that is within 12\" of and visible to the bearer. Until the start of your next Movement phase, that selected model has the Stealth ability.",
-      "effect": {
-        "effects": {
-          "stealth": true
-        },
-        "target": "defender",
-        "combatType": "ranged"
-      }
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. At the end of your Movement phase, select one other <span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model from your army that is within 12\" of and visible to the bearer. Until the start of your next Movement phase, that selected model has the Stealth ability."
     },
     {
       "id": "fables-of-nightmare",
@@ -893,7 +891,8 @@
         },
         "combatType": "ranged",
         "requiresTargetKeyword": "fly",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -902,15 +901,7 @@
       "cost": 15,
       "detachmentId": "questor-forgepact",
       "detachmentName": "Questor Forgepact",
-      "description": "<span class=\"kwb\">IMPERIAL KNIGHTS</span> model only. While a friendly <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit is within 6\" of this model, that <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit's melee attacks have +1 WS and AP.",
-      "effect": {
-        "effects": {
-          "wsMod": -1,
-          "apMod": 1
-        },
-        "combatType": "melee",
-        "requiresAttackerKeyword": "adeptus mechanicus"
-      }
+      "description": "<span class=\"kwb\">IMPERIAL KNIGHTS</span> model only. While a friendly <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit is within 6\" of this model, that <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit's melee attacks have +1 WS and AP."
     },
     {
       "id": "purgations-hand",
@@ -925,7 +916,8 @@
           "rerollWoundsOf1": true
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -950,15 +942,7 @@
       "cost": 10,
       "detachmentId": "spearhead-at-arms",
       "detachmentName": "Spearhead-At-Arms",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearer’s Bondsman ability, each time one of those <span class=\"kwb\">ARMIGER</span> models makes a melee attack, you can ignore any or all modifiers to the Hit roll and/or the Wound roll.",
-      "effect": {
-        "combatType": "melee",
-        "effects": {
-          "ignoreHitPenalties": true,
-          "ignoreWoundPenalties": true
-        },
-        "requiresAttackerKeyword": "armiger"
-      }
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearer’s Bondsman ability, each time one of those <span class=\"kwb\">ARMIGER</span> models makes a melee attack, you can ignore any or all modifiers to the Hit roll and/or the Wound roll."
     },
     {
       "id": "magos-questoris",
@@ -980,7 +964,8 @@
           "sustainedHitsBonus": 2
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1276,7 +1261,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "armiger"
           }
         },
         {
@@ -1288,7 +1274,8 @@
             "effects": {
               "apMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -1636,7 +1623,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -1982,27 +1970,14 @@
           "name": "Warden’s Duty (Bondsman)",
           "description": "While a model is affected by this ability, weapons equipped by that model have the [SUSTAINED HITS 1] ability, and ranged weapons equipped by that model have the [IGNORES COVER] ability.",
           "type": "Datasheet",
-          "options": [
-            {
-              "name": "Sustained Hits 1",
-              "effect": {
-                "effects": {
-                  "sustainedHitsBonus": 1
-                },
-                "appliesToNearby": true
-              }
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1,
+              "ignoresCover": true
             },
-            {
-              "name": "Ignores Cover (ranged)",
-              "effect": {
-                "effects": {
-                  "ignoresCover": true
-                },
-                "combatType": "ranged",
-                "appliesToNearby": true
-              }
-            }
-          ]
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "armiger"
+          }
         },
         {
           "id": "thin-their-ranks",
@@ -2341,7 +2316,8 @@
               "rerollAllHits": true
             },
             "combatType": "melee",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "armiger"
           }
         },
         {
@@ -2688,7 +2664,8 @@
               "hitMod": 1
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "armiger"
           }
         },
         {
@@ -2700,7 +2677,8 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -2994,7 +2972,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3489,7 +3468,8 @@
                   "rerollAllWounds": true
                 },
                 "requiresTargetKeyword": "titanic",
-                "appliesToNearby": true
+                "appliesToNearby": true,
+                "requiresAttackerKeyword": "armiger"
               }
             },
             {
@@ -3500,7 +3480,8 @@
                   "rerollAllWounds": true
                 },
                 "requiresTargetKeyword": "towering",
-                "appliesToNearby": true
+                "appliesToNearby": true,
+                "requiresAttackerKeyword": "armiger"
               }
             }
           ]
@@ -3762,7 +3743,8 @@
               "apMod": 1
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "armiger"
           }
         },
         {
@@ -4974,12 +4956,26 @@
           "name": "Impetuous Glory",
           "description": "Each time this model makes a Charge move, until the end of the turn, add 1 to the Attacks characteristic of this model’s reaper chain-cleaver - strike profile, and add 2 to the Attacks characteristic of this model’s reaper chain-cleaver - sweep profile.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "attacksMod": 1
+          "options": [
+            {
+              "name": "Strike (tras cargar): +1 A",
+              "effect": {
+                "effects": {
+                  "attacksMod": 1
+                },
+                "combatType": "melee"
+              }
             },
-            "combatType": "melee"
-          }
+            {
+              "name": "Sweep (tras cargar): +2 A",
+              "effect": {
+                "effects": {
+                  "attacksMod": 2
+                },
+                "combatType": "melee"
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -5294,7 +5290,8 @@
             "effects": {
               "rerollAllWounds": true
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "armiger"
           }
         },
         {
@@ -5305,7 +5302,8 @@
           "effect": {
             "effects": {
               "rerollAllWounds": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -6440,7 +6438,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -6711,7 +6710,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -8089,7 +8089,8 @@
             },
             "combatType": "ranged",
             "target": "defender",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -8101,7 +8102,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -8407,7 +8409,8 @@
             "effects": {
               "attacksMod": 2
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {

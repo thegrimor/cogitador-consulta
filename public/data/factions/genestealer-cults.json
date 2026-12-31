@@ -494,11 +494,11 @@
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">GENESTEALER CULTS</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">GENESTEALER CULTS</span> unit.<br><br><b>EFFECT:</b> Your unit’s attacks have +1 S.",
       "effect": {
-        "effects": {
-          "critThreshold": 5
-        },
         "isStratagem": true,
-        "cpCost": 2
+        "cpCost": 2,
+        "effects": {
+          "strengthMod": 1
+        }
       }
     },
     {
@@ -588,7 +588,8 @@
       "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> <span class=\"kwb\">MOUNTED</span>/<span class=\"kwb\">VEHICLE</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> <span class=\"kwb\">MOUNTED</span>/<span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Your unit’s ranged attacks that target an enemy unit within 18\" have:<ul><li>[LETHAL HITS].</li><li>[SUSTAINED HITS 1].</li></ul>",
       "effect": {
         "effects": {
-          "lethalHitsBonus": true
+          "lethalHitsBonus": true,
+          "sustainedHitsBonus": 1
         },
         "combatType": "ranged",
         "isStratagem": true,
@@ -877,29 +878,7 @@
       "cost": 25,
       "detachmentId": "brood-brother-auxilia",
       "detachmentName": "Brood Brothers Auxilia",
-      "description": "GENESTEALER CULTS INFANTRy model only. Once per turn, when a friendly ASTRA MILITARUm INFANTRy or ASTRA MILITARUm MOUNTED unit within 9\" of the bearer is selected to shoot, the bearer can use this Enhancement. If it does, until the end of the phase, improve the Armour Penetration characteristic of ranged weapons equipped by models in that unit by 1.",
-      "options": [
-        {
-          "name": "Infantry",
-          "effect": {
-            "effects": {
-              "apMod": 1
-            },
-            "combatType": "ranged",
-            "requiresAttackerKeyword": "infantry"
-          }
-        },
-        {
-          "name": "Mounted",
-          "effect": {
-            "effects": {
-              "apMod": 1
-            },
-            "combatType": "ranged",
-            "requiresAttackerKeyword": "mounted"
-          }
-        }
-      ]
+      "description": "GENESTEALER CULTS INFANTRy model only. Once per turn, when a friendly ASTRA MILITARUm INFANTRy or ASTRA MILITARUm MOUNTED unit within 9\" of the bearer is selected to shoot, the bearer can use this Enhancement. If it does, until the end of the phase, improve the Armour Penetration characteristic of ranged weapons equipped by models in that unit by 1."
     },
     {
       "id": "serpentine-tactics",
@@ -991,7 +970,8 @@
         "effects": {
           "lethalHitsBonus": true
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1000,13 +980,7 @@
       "cost": 10,
       "detachmentId": "outlander-claw",
       "detachmentName": "Outlander Claw",
-      "description": "GENESTEALER CULTS model only. While the bearer is embarked within a TRANSPORT, each time that <span class=\"kwb\">TRANSPORT</span> is selected to shoot, until the end of the phase, improve the Ballistic Skill characteristic of ranged weapons equipped by that <span class=\"kwb\">TRANSPORT</span> as a result of the Firing Deck ability by 1.",
-      "effect": {
-        "effects": {
-          "bsMod": -1
-        },
-        "combatType": "ranged"
-      }
+      "description": "GENESTEALER CULTS model only. While the bearer is embarked within a TRANSPORT, each time that <span class=\"kwb\">TRANSPORT</span> is selected to shoot, until the end of the phase, improve the Ballistic Skill characteristic of ranged weapons equipped by that <span class=\"kwb\">TRANSPORT</span> as a result of the Firing Deck ability by 1."
     },
     {
       "id": "adaptive-reprisal",
@@ -1022,12 +996,7 @@
       "cost": 10,
       "detachmentId": "outlander-claw",
       "detachmentName": "Outlander Claw",
-      "description": "GENESTEALER CULTS MOUNTED model only. In your Shooting phase, after the bearer has shot, select one enemy unit hit by one or more of those attacks made with a cult sniper rifle. Until the start of your next Shooting phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll.",
-      "effect": {
-        "effects": {
-          "hitMod": -1
-        }
-      }
+      "description": "GENESTEALER CULTS MOUNTED model only. In your Shooting phase, after the bearer has shot, select one enemy unit hit by one or more of those attacks made with a cult sniper rifle. Until the start of your next Shooting phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll."
     },
     {
       "id": "the-hero-returned",
@@ -1096,7 +1065,8 @@
         "effects": {
           "rerollAllHits": true
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1131,7 +1101,8 @@
       "effect": {
         "effects": {
           "sustainedHitsBonus": 1
-        }
+        },
+        "optIn": true
       }
     },
     {
@@ -1485,28 +1456,7 @@
           "id": "mind-control-psychic",
           "name": "Mind Control (Psychic)",
           "description": "At the start of your opponent’s Shooting phase, one Psyker model from your army with this ability can use it. If used, select one enemy unit within 18\" of that <span class=\"kwb\">PSYKER</span> model and roll one D6: on a 1, that <span class=\"kwb\">PSYKER</span> model suffers D3 mortal wounds; on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll and subtract 1 from the Wound roll.",
-          "type": "Datasheet",
-          "options": [
-            {
-              "name": "Resultado 2-5 (Impacto -1)",
-              "effect": {
-                "effects": {
-                  "hitMod": -1
-                },
-                "combatType": "ranged"
-              }
-            },
-            {
-              "name": "Resultado 6 (Impacto -1 y Herida -1)",
-              "effect": {
-                "effects": {
-                  "hitMod": -1,
-                  "woundMod": -1
-                },
-                "combatType": "ranged"
-              }
-            }
-          ]
+          "type": "Datasheet"
         },
         {
           "id": "psychic-familiar",
@@ -2635,13 +2585,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "scouts-6",
@@ -2841,13 +2785,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "cult-ambush",
@@ -2862,9 +2800,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -3182,7 +3121,8 @@
               "rerollAllWounds": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -3527,13 +3467,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -3726,7 +3660,8 @@
             },
             "combatType": "ranged",
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "genestealer cults"
+            "requiresAttackerKeyword": "genestealer cults",
+            "optIn": true
           }
         },
         {
@@ -4223,7 +4158,8 @@
             "effects": {
               "rerollAllHits": true,
               "rerollAllWounds": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -4926,7 +4862,8 @@
               "apMod": 1
             },
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "genestealer cults"
+            "requiresAttackerKeyword": "genestealer cults",
+            "optIn": true
           }
         },
         {
@@ -7171,24 +7108,24 @@
           "type": "Datasheet",
           "options": [
             {
-              "name": "Maldicion sobre unidad enemiga cercana",
+              "name": "Atacante Battle-shocked a 12\" (-1 impactar)",
               "effect": {
+                "target": "defender",
                 "effects": {
                   "hitMod": -1
-                }
-              }
-            },
-            {
-              "name": "Bono de herida contra esa unidad",
-              "effect": {
-                "effects": {
-                  "woundMod": 1
                 },
-                "appliesToNearby": true,
-                "requiresAttackerKeyword": "tyranids"
+                "optIn": true
               }
             }
-          ]
+          ],
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "tyranids",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -10618,7 +10555,8 @@
             "effects": {
               "woundMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -10999,12 +10937,25 @@
           "name": "Grim Demeanour",
           "description": "Each time a model in this unit makes an attack, add 1 to the Hit roll if this unit is below its Starting Strength, and add 1 to the Wound roll as well if this unit is Below Half-strength.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1,
-              "woundMod": 1
+          "options": [
+            {
+              "name": "Bajo Fuerza Inicial (+1 impactar)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "Bajo Mitad de Fuerza (+1 impactar y +1 herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                }
+              }
             }
-          }
+          ]
         },
         {
           "id": "vox-caster",
@@ -11712,7 +11663,8 @@
               "rerollAllHits": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -11846,15 +11798,7 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is only within Engagement Range of one or more FORTIFICATIONS from your army: <br><ul><li>That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll. </li><li>Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.</li></ul>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender",
-            "appliesToNearby": true
-          }
+          "type": "Datasheet"
         },
         {
           "id": "deployment",
@@ -14550,7 +14494,8 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -14776,9 +14721,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -16730,9 +16676,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -17033,7 +16980,8 @@
               "damageReduction": 1
             },
             "target": "defender",
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -17348,7 +17296,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -17650,7 +17599,8 @@
             },
             "combatType": "ranged",
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "astra militarum"
+            "requiresAttackerKeyword": "astra militarum",
+            "optIn": true
           }
         },
         {
@@ -17947,7 +17897,12 @@
             "effects": {
               "devastatingWoundsBonus": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "optIn": true
           }
         },
         {
@@ -19014,7 +18969,8 @@
             },
             "combatType": "ranged",
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "astra militarum"
+            "requiresAttackerKeyword": "astra militarum",
+            "optIn": true
           }
         },
         {
@@ -20642,6 +20598,16 @@
                 },
                 "combatType": "melee",
                 "requiresTargetKeyword": "beast"
+              }
+            },
+            {
+              "name": "vs Beasts (keyword BEASTS)",
+              "effect": {
+                "effects": {
+                  "woundCritThreshold": 2
+                },
+                "combatType": "melee",
+                "requiresTargetKeyword": "beasts"
               }
             }
           ]

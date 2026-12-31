@@ -31,7 +31,29 @@
         {
           "id": "dutiful-tenacity",
           "name": "Dutiful Tenacity",
-          "description": "Each time an attack targets a friendly ADEPTUS ASTARTES INFANTRY or MOUNTED unit, if that attack's Strength characteristic is greater than that unit's Toughness characteristic, subtract 1 from the Wound roll."
+          "description": "Each time an attack targets a friendly ADEPTUS ASTARTES INFANTRY or MOUNTED unit, if that attack's Strength characteristic is greater than that unit's Toughness characteristic, subtract 1 from the Wound roll.",
+          "options": [
+            {
+              "name": "Infantry",
+              "effect": {
+                "effects": {
+                  "woundModIfStronger": -1
+                },
+                "target": "defender",
+                "requiresAttackerKeyword": "infantry"
+              }
+            },
+            {
+              "name": "Mounted",
+              "effect": {
+                "effects": {
+                  "woundModIfStronger": -1
+                },
+                "target": "defender",
+                "requiresAttackerKeyword": "mounted"
+              }
+            }
+          ]
         }
       ],
       "exclusivityTag": "UNIQUE TERMINATOR"
@@ -5304,7 +5326,13 @@
           "id": "the-emperors-shield",
           "name": "The Emperor’s Shield",
           "description": "Each time an attack targets this model, if the Strength characteristic of that attack is greater than the Toughness characteristic of this model, subtract 1 from the Wound roll.<br><br>(Once per battle, per army) When attacks are allocated to this model, you can use this ability. If you do, this model has a 3+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender"
+          }
         },
         {
           "id": "dark-angels-bodyguard",

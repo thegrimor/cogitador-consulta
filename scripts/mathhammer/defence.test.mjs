@@ -85,3 +85,13 @@ test('data: invulnerable saves are stored as such', () => {
   for (const f of readdirSync(dir)) walk(JSON.parse(readFileSync(new URL(f, dir), 'utf8')), f, '')
   assert.deepEqual(bad, [])
 })
+
+test('wound modifiers that compare S with T apply weapon by weapon', () => {
+  const def = model({ T: 4, Sv: '6+', W: 1 })
+  const stronger = mods({ woundModIfStronger: -1 })
+  assert.ok(mean(attack({ S: 5 }), def, stronger) < mean(attack({ S: 5 }), def, mods()))
+  assert.equal(mean(attack({ S: 4 }), def, stronger), mean(attack({ S: 4 }), def, mods()))
+  assert.ok(mean(attack({ S: 4 }), def, mods({ woundModIfNotStronger: 1 })) > mean(attack({ S: 4 }), def, mods()))
+  assert.equal(mean(attack({ S: 4 }), def, mods({ woundModIfWeaker: 1 })), mean(attack({ S: 4 }), def, mods()))
+  assert.equal(mean(attack({ S: 4 }), def, mods({ toughnessMod: -1 })), mean(attack({ S: 4 }), model({ T: 3, Sv: '6+', W: 1 }), mods()))
+})
