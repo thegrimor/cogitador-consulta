@@ -1501,6 +1501,8 @@ value look plausible."
   wording says "until the end of the turn" (rather than "until the end of the phase") carries over
   into whichever phase comes next before that turn ends, so a `combatType` restricting it to only
   the triggering phase's attack type is usually wrong.
+- **Rule ids in Mathhammer**: stratagem rules are `strat:<id>`; any other two different rules sharing an id get an
+  `@source` suffix on the later one (`withDistinctIds`, `deriveRules.ts`).
 - **`optIn: true`** on a `CombatEffect`: conditional (once per battle, needs a roll, distance or state) or only some
   models/optional wargear. It is offered but never turned on by itself. Options never turn on by themselves unless
   `always: true`.

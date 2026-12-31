@@ -93,7 +93,8 @@ export function deriveModifierRules(gameData: GameData, panel: ModifierRuleScope
   }
 
   for (const s of panel.applicableStratagems) {
-    rules.push(...abilityRules(s, {}))
+    // Prefixed so that an ability with the same id keeps it whatever detachment is selected.
+    rules.push(...abilityRules(s, {}).map(r => ({ ...r, id: `strat:${r.id}` })))
   }
 
   // Every enhancement for this faction (not just the selected one) — the enhancement
@@ -148,7 +149,8 @@ function withDistinctIds(rules: ModifierRule[]): ModifierRule[] {
   const seen = new Map<string, string>()
   return rules.map(rule => {
     const what = JSON.stringify([rule.effects, rule.target, rule.combatType, rule.isStratagem, rule.optIn,
-      rule.requiresAttackerKeyword, rule.requiresTargetKeyword])
+      rule.requiresAttackerKeyword, rule.requiresTargetKeyword, rule.excludesTargetKeywords,
+      rule.requiresAntiKeyword, rule.bearerOnly])
     const first = seen.get(rule.id)
     if (first === undefined) seen.set(rule.id, what)
     if (first === undefined || first === what) return rule

@@ -95,3 +95,17 @@ test('wound modifiers that compare S with T apply weapon by weapon', () => {
   assert.equal(mean(attack({ S: 4 }), def, mods({ woundModIfWeaker: 1 })), mean(attack({ S: 4 }), def, mods()))
   assert.equal(mean(attack({ S: 4 }), def, mods({ toughnessMod: -1 })), mean(attack({ S: 4 }), model({ T: 3, Sv: '6+', W: 1 }), mods()))
 })
+
+test('a rule id does not change with the selected stratagems, and is never shared by different rules', async () => {
+  const { deriveModifierRules } = await E.vite.ssrLoadModule('/src/features/mathhammer/utils/deriveRules.ts')
+  const ability = (id, effects) => ({ id, name: id, description: '', effect: { effects } })
+  const game = { coreCombatEffects: [], armyRulesByFaction: {}, enhancements: [], datasheets: [] }
+  const panel = stratagems => ({
+    selection: { factionId: 'x' }, detachmentAbilities: [], applicableStratagems: stratagems, rosterIds: [],
+    selectedUnit: { id: 'unit', abilities: [ability('same', { ignoresCover: true })] },
+    selectedCharacter: { id: 'boss', name: 'Boss', abilities: [ability('same', { woundMod: 1 })] },
+  })
+  const ids = list => deriveModifierRules(game, panel(list)).map(r => r.id)
+  assert.deepEqual(ids([]), ['same', 'same@boss'])
+  assert.deepEqual(ids([ability('same', { hitMod: 1 })]), ['strat:same', 'same', 'same@boss'])
+})
