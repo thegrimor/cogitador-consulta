@@ -1294,12 +1294,21 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 - `utils/mathhammer.ts` `weaponAttack` / `copyOutcome` — the attack sequence of one weapon copy (hit and wound dice, re-rolls, Lethal/Sustained/Devastating); shared by the per-weapon table (`calculateDamage`, **gross** damage: overkill not discarded) and by
 - `utils/distribution.ts` `damageDistribution` — walks the defender's state: excess damage of an attack is lost, the wounded model keeps taking damage, Devastating mortals go after the normal damage and reach one model each. Weapons resolve in list order. "Re-roll one Damage roll" is pooled as one per copy of the group.
 - Rules that look optional are decisions taken once per weapon: [LETHAL HITS] rolls to wound instead when Devastating makes that better; a die is never re-rolled twice ; the same weapon ability from two sources does not stack (`max`) — both confirmed by the user, neither is in `core-rules.json`; snap shooting (overwatch) allows no Hit re-rolls.
+- **Damage allocation** (`utils/allocation.ts`, `utils/defenderGroups.ts`, core rules 05.02.01/05.03/06.02/24.28):
+  whenever the defender has more than one kind of model (model lines, attached character, wargear bearers) the damage
+  is walked group by group with each group's own W/Sv/InSv/FNP, saves resolved from the lowest die up, Toughness the
+  bodyguards' highest. **Always in the defender's favour**: the best order per weapon and the best single order for the
+  whole attack are both computed and the one losing fewest characters, then models, then wounds is shown; the player
+  can fix an order. Four or more kinds of non-character model only search the first two places. Model counts per line
+  are guessed from `unitComposition` (`modelLines`) and editable, as is which line is a Character. Characters without
+  the keyword only count as such when the sheet is a lone model (Wardens of Ultramar are bodyguard-like soakers).
+  Attacks are not split per model when choosing within a group.
 - **Cover and Stealth** do the same thing (+1 to the attacker's BS against ranged attacks) and never add up: `effects.benefitOfCover` / `effects.stealth` on a defender effect — **never `hitMod: -1` or `bsMod: 1`** (`hitMod: -1` is only a real "-1 to the Hit roll"). **[IGNORES COVER]** (weapon keyword, or `effects.ignoresCover: true` on a rule — never `bsMod: -1`, which is only a real BS improvement) cancels cover but never Stealth (WA016).
 - A compound ANTI keyword (`monster/vehicle`, `non-monster/vehicle`) is matched by `antiApplies`.
 - "Re-roll one Damage roll" is one per weapon copy (pooled over the group when there are mortal wounds), so a per-unit ability is still overstated.
 - Saved toggles store `knownDefaults` so a new own ability turns on; default weapon counts come from `defaultWeaponQuantity` (`roster.ts`); the defender's model profile and model count live in `MathhammerPage`.
 - **Known approximations**: the automatic [LETHAL HITS] choice with Devastating judges one critical on its own (up to ~2% off); re-rolls only re-roll failures (never fishing for criticals); "re-roll one Hit/Wound" is granted per weapon copy, overstating per-unit abilities.
-- **Not modelled**: returning fire, Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, mixed defender profiles, a defender's attached character, Precision.
+- **Not modelled**: returning fire, Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, a second attached defender unit (leader and support at once).
 - Tests: `npm run mh-test` (`scripts/mathhammer/`).
 
 - `types.ts` — `CombatModifiers` (every numeric/boolean modifier a rule can apply), `ModifierRule` (a single rule's targeting conditions + effects, keyed by faction/detachment/enhancement/datasheet/leader/keyword), `DamageBreakdown` (per-weapon calculation output).
@@ -1328,8 +1337,7 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
   swap and reload in the browser after touching it.
 - **Attached units and keywords** (`utils/unitKeywords.ts`): an attached character adds its keywords to the unit;
   a `perModel: true` effect only applies to models whose own datasheet has the required keyword. A defender's
-  `bearerOnly` rule from a character or enhancement is hidden when a character is attached (the app has no
-  separate defender character model).
+  `bearerOnly` rule from a character or enhancement reaches only the character's allocation group.
 - [SUSTAINED HITS D3] rolls the D3 (`Weapon.sustainedHitsDice`, derived from the description; no JSON field).
 - A bare `Feel No Pain X+` Core ability is also read by name and always applies; one that carries its own `effect`
   is only a toggle (auto-on unless `optIn`). Identical auras from two datasheets are one button (`withoutCopies`).
@@ -1486,8 +1494,11 @@ value look plausible."
   the per-weapon table, and with dice damage it is a heuristic. "Ignore Damage penalties" cancels halve/set/zero.
   `saveModDamage1` is "+1 to the armour save against Damage 1 attacks" (printed D; armour only, not InSv), and
   `psychicWoundMod` a Wound-roll penalty that only reaches [PSYCHIC] weapons (used with `onMarkedEnemy`).
-- **`characterAlone: true`**: "this CHARACTER has Feel No Pain" is only offered when the defender is a Character with
-  nothing attached (a simplification: the app has no per-model allocation).
+- **`characterAlone: true`**: "this CHARACTER has Feel No Pain" is offered when a Character is in the defending unit
+  and reaches only the Character model.
+- **`bearerModel: true`** (+ `optIn`): defensive wargear only some models carry ("The bearer has a 4+ invulnerable
+  save"); the player says how many and they are allocated as models of their own. `setWounds` / `woundsMod` change the
+  Wounds characteristic (Storm Shield, Slabshield, Relic Shield).
 - If the ability's own wording is "this model"/"the bearer" (not "models in this unit") **and**
   the bearer's datasheet has the Leader ability (can attach to and lead another unit), set
   `bearerOnly: true` — otherwise the Mathhammer calculator lets the bonus leak onto the whole

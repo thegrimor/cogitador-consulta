@@ -5941,7 +5941,8 @@
             "optIn": true,
             "effects": {
               "setSave": 3
-            }
+            },
+            "bearerModel": true
           }
         }
       ],

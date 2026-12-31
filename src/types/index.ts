@@ -192,6 +192,10 @@ export interface CombatModifiers {
   /** "Change the Damage of one attack to 0", once. `firstSave`: the first failed save, no choice.
    * `highestSave`: the player picks, on a failed save. `highestAny`: picked on allocation, so it may
    * also be a mortal wound from Devastating Wounds. */
+  /** The bearer's Wounds characteristic ("a Wounds characteristic of 4"). */
+  setWounds: number | null
+  /** Added to the Wounds characteristic. */
+  woundsMod: number
   zeroOneDamage: 'firstSave' | 'highestSave' | 'highestAny' | null
   woundCritThreshold: number
   devastatingWoundsBonus: boolean
@@ -219,6 +223,9 @@ export interface CombatEffect {
   othersOnly?: boolean
   /** Protects only a Character: offered when the defender is a Character unit on its own. */
   characterAlone?: boolean
+  /** Wargear carried by only some models of the unit ("the bearer has..."): the defender says how
+   * many, and they are allocated as models of their own. */
+  bearerModel?: boolean
   /** A penalty this unit puts on an enemy: offered to the attacker when this side is the defender.
    * `effects` are attacker-side modifiers; never set `target`. */
   onMarkedEnemy?: boolean

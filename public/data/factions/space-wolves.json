@@ -4870,7 +4870,15 @@
           "id": "storm-shield",
           "name": "Storm Shield",
           "description": "The bearer has a Wounds characteristic of 4.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "setWounds": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -5349,7 +5357,8 @@
             "effects": {
               "invulnerableSave": 4
             },
-            "bearerOnly": true
+            "bearerOnly": true,
+            "bearerModel": true
           }
         }
       ],
@@ -7409,7 +7418,8 @@
             },
             "target": "defender",
             "optIn": true,
-            "bearerOnly": true
+            "bearerOnly": true,
+            "bearerModel": true
           }
         }
       ],

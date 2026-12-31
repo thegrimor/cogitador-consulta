@@ -8243,14 +8243,23 @@
             },
             "target": "defender",
             "optIn": true,
-            "bearerOnly": true
+            "bearerOnly": true,
+            "bearerModel": true
           }
         },
         {
           "id": "slabshield",
           "name": "Slabshield",
           "description": "The bearer has a Wounds characteristic of 4.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "setWounds": 4
+            }
+          }
         }
       ],
       "keywords": [

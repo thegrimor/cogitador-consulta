@@ -5863,7 +5863,15 @@
           "id": "shimmershield",
           "name": "Shimmershield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         },
         {
           "id": "aspect-shrine-token",
@@ -7057,7 +7065,15 @@
           "id": "forceshield",
           "name": "Forceshield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -8156,7 +8172,8 @@
             },
             "target": "defender",
             "optIn": true,
-            "bearerOnly": true
+            "bearerOnly": true,
+            "bearerModel": true
           }
         }
       ],
@@ -11037,7 +11054,15 @@
           "id": "mistshield",
           "name": "Mistshield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -11460,7 +11485,15 @@
           "id": "mistshield",
           "name": "Mistshield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         }
       ],
       "keywords": [

@@ -7256,7 +7256,15 @@
           "id": "relic-shield",
           "name": "Relic Shield",
           "description": "This model has +1 W.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerOnly": true,
+            "effects": {
+              "woundsMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -7630,7 +7638,15 @@
           "id": "relic-shield",
           "name": "Relic Shield",
           "description": "This model has +1 W.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerOnly": true,
+            "effects": {
+              "woundsMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -10726,7 +10742,15 @@
           "id": "relic-shield",
           "name": "Relic Shield",
           "description": "This model has +1 W.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerOnly": true,
+            "effects": {
+              "woundsMod": 1
+            }
+          }
         }
       ],
       "keywords": [

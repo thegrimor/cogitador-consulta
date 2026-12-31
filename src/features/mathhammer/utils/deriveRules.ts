@@ -37,6 +37,7 @@ function effectToRule(
     requiresAttackerKeyword: effect.requiresAttackerKeyword,
     excludesAttackerKeywords: effect.excludesAttackerKeywords,
     characterAlone: effect.characterAlone,
+    bearerModel: effect.bearerModel,
     othersOnly: effect.othersOnly,
     onMarkedEnemy: effect.onMarkedEnemy,
     bearerOnly: effect.bearerOnly,
@@ -215,7 +216,7 @@ function withDistinctIds(rules: ModifierRule[]): ModifierRule[] {
     const what = JSON.stringify([rule.effects, rule.target, rule.combatType, rule.isStratagem, rule.optIn,
       rule.requiresAttackerKeyword, rule.requiresTargetKeyword, rule.excludesTargetKeywords,
       rule.requiresAntiKeyword, rule.bearerOnly, rule.perModel, rule.excludesAttackerKeywords,
-      rule.characterAlone])
+      rule.characterAlone, rule.bearerModel])
     const first = seen.get(rule.id)
     if (first === undefined) seen.set(rule.id, what)
     if (first === undefined || first === what) return rule
@@ -245,7 +246,7 @@ function withoutCopies(rules: ModifierRule[]): ModifierRule[] {
   rules = rules.filter(r => {
     if (!r.sourceDatasheetId) return true
     const key = JSON.stringify([r.label, r.effects, r.target, r.combatType, r.requiresAttackerKeyword,
-      r.excludesAttackerKeywords, r.requiresTargetKeyword, r.excludesTargetKeywords, r.characterAlone, r.perModel])
+      r.excludesAttackerKeywords, r.requiresTargetKeyword, r.excludesTargetKeywords, r.characterAlone, r.perModel, r.bearerModel])
     if (auras.has(key)) return false
     auras.add(key)
     return true
@@ -294,12 +295,10 @@ export function isRuleApplicable(rule: ModifierRule, ctx: RuleVisibilityContext)
   const ruleTarget = rule.target ?? 'attacker'
   if (ctx.isAttacker && ruleTarget === 'defender') return false
   if (!ctx.isAttacker && ruleTarget === 'attacker') return false
-  // A defender has one profile for the whole unit, so what protects only the attached character
-  // or the bearer of its enhancement cannot be applied while someone is attached.
-  if (!ctx.isAttacker && ctx.hasCharacter && rule.bearerOnly && (rule.leaderDatasheetId || rule.enhancementId)) return false
   if (rule.enhancementId && rule.enhancementId !== ctx.enhancementId) return false
   if (rule.auraEnhancementId && rule.auraEnhancementId === ctx.enhancementId) return false
-  if (rule.characterAlone && (ctx.isAttacker || ctx.hasCharacter || !ctx.isCharacterUnit)) return false
+  // "This CHARACTER has...": reaches the Character model only, so one has to be there.
+  if (rule.characterAlone && (ctx.isAttacker || !(ctx.hasCharacter || ctx.isCharacterUnit))) return false
   if (rule.excludesAttackerKeywords?.length) {
     const own = ctx.attackerKeywords.map(k => k.toLowerCase())
     if (rule.excludesAttackerKeywords.some(k => own.includes(k.toLowerCase()))) return false

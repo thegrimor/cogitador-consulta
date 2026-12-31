@@ -1916,7 +1916,15 @@
           "id": "collar-of-khorne",
           "name": "Collar of Khorne",
           "description": "The bearer has the Feel No Pain 3+ ability against Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "feelNoPainPsychicThreshold": 3
+            }
+          }
         },
         {
           "id": "hunters-from-the-warp",

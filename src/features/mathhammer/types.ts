@@ -37,7 +37,8 @@ export interface ModifierRule {
   excludesTargetKeywords?: string[] // regla NO aparece si el defensor tiene alguna de estas keywords
   requiresAttackerKeyword?: string  // regla solo aparece si la unidad atacante tiene esta keyword
   excludesAttackerKeywords?: string[] // regla NO aparece si la unidad propia tiene alguna de estas
-  characterAlone?: boolean          // defensor: solo con un Personaje sin unidad
+  characterAlone?: boolean          // defensor: solo alcanza al modelo Personaje
+  bearerModel?: boolean             // defensor: solo los modelos que llevan ese equipo
   othersOnly?: boolean              // aura de Mejora para "otro modelo": nunca para quien la lleva
   onMarkedEnemy?: boolean           // penalizador que el defensor pone al atacante
   auraEnhancementId?: string        // aura de una Mejora de otra unidad: oculta a quien la lleva

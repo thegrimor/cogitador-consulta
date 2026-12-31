@@ -209,6 +209,8 @@ export const DEFAULT_MODS: CombatModifiers = {
   setDamage: null,
   setSave: null,
   zeroOneDamage: null,
+  setWounds: null,
+  woundsMod: 0,
   saveModDamage1: 0,
   psychicWoundMod: 0,
   woundCritThreshold: 7,
@@ -274,6 +276,8 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
       : Math.min(result.feelNoPainMortalThreshold, e.feelNoPainMortalThreshold)
   }
   if (e.halveDamage) result.halveDamage = true
+  if (e.setWounds != null) result.setWounds = Math.max(result.setWounds ?? 0, e.setWounds)
+  if (e.woundsMod) result.woundsMod += e.woundsMod
   if (e.saveModDamage1) result.saveModDamage1 = Math.max(result.saveModDamage1, e.saveModDamage1)
   if (e.psychicWoundMod) result.psychicWoundMod += e.psychicWoundMod
   result.feelNoPainPsychicThreshold = best(result.feelNoPainPsychicThreshold, e.feelNoPainPsychicThreshold)
@@ -336,6 +340,8 @@ export function mergeMods(
     wsMod:              sum('wsMod', flag('ignoreBsWsPenalties'), 1),
     woundMod:           sum('woundMod', flag('ignoreWoundPenalties'), -1),
     saveModDamage1:     Math.max(base.saveModDamage1, defenderRuleMods.saveModDamage1),
+    setWounds: defenderRuleMods.setWounds ?? base.setWounds,
+    woundsMod: base.woundsMod + defenderRuleMods.woundsMod,
     psychicWoundMod:    flag('ignoreWoundPenalties') ? 0 : sources.reduce((t, x) => t + x.psychicWoundMod, 0),
     woundModIfStronger:    sources.reduce((t, x) => t + x.woundModIfStronger, 0),
     woundModIfNotStronger: sources.reduce((t, x) => t + x.woundModIfNotStronger, 0),

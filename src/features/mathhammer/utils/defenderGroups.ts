@@ -1,0 +1,156 @@
+/**
+ * The defending unit split into the groups damage is allocated to (core rules 05.03): one per
+ * CHARACTER model and one per kind of other model, plus whoever carries wargear of their own.
+ */
+import type { Datasheet, ModelProfile } from '@/types'
+import type { CombatModifiers, ModifierRule } from '../types'
+import { parseUnitSlots } from '@/core/utils/weaponOptions'
+import { getInnateFeelNoPain, mergeMods, resolveModifiers, DEFAULT_MODS } from './mathhammer'
+import { reachesModels } from './unitKeywords'
+import type { DefenderGroup } from './allocation'
+
+export interface ModelLine {
+  name: string
+  model: ModelProfile
+  count: number
+  character: boolean
+}
+
+const singularWord = (w: string) => w.replace(/men$/, 'man').replace(/ves$/, 'f').replace(/ies$/, 'y').replace(/[sz]$/, '')
+/** A role or profile name, comparable: no keywords after a dash, no punctuation, singular. */
+const singular = (s: string) => s.split(/\s+[–—]\s+/)[0].toLowerCase().replace(/[^a-zà-ÿ0-9]+/g, ' ').trim()
+  .split(' ').filter(w => w !== 'model' && w !== 'models').map(singularWord).join(' ')
+
+/** How many models of each profile line a unit of `total` models has, read from its composition. */
+export function modelLines(sheet: Datasheet, total: number = sheet.modelCountMin || 1): ModelLine[] {
+  const models = sheet.models
+  if (!models.length) return []
+  // Models with the Character keyword; some character sheets lack it, so a lone model of the
+  // "Characters" role counts too. A squad listed under that role (Wardens of Ultramar) does not.
+  const isCharacter = sheet.keywords.some(k => k.toLowerCase() === 'character')
+    || (sheet.role === 'Characters' && sheet.modelCountMax === 1)
+  const named = models.findIndex(m => singular(m.name) === singular(sheet.name))
+  const characterLine = isCharacter ? Math.max(0, named) : -1
+  if (models.length === 1) return [{ name: models[0].name || sheet.name, model: models[0], count: total as number, character: isCharacter }]
+
+  const slots = parseUnitSlots(sheet.unitComposition)
+  const counts: number[] = models.map(() => 0)
+  const variable: number[] = []
+  const used = new Set<number>()
+  const take = (i: number, s: number) => {
+    used.add(s)
+    counts[i] += slots[s].min
+    if (slots[s].max > slots[s].min) variable.push(i)
+  }
+  const roles = slots.map(slot => singular(slot.role))
+  const names = models.map(m => m.name.split(/[/&]/).map(singular).filter(Boolean))
+  // Exact names first, so "Howling Banshee" does not take the Exarch's place.
+  for (const fits of [
+    (role: string, part: string) => role === part,
+    (role: string, part: string) => role.endsWith(` ${part}`) || part.endsWith(` ${role}`),
+  ]) {
+    names.forEach((parts, i) => parts.forEach(part => {
+      const found = roles.findIndex((role, s) => !used.has(s) && fits(role, part))
+      if (found >= 0) take(i, found)
+    }))
+  }
+  // "Other models" (or the only line left without a name in the composition) takes what is left.
+  const unnamed = models.map((_, i) => i).filter(i => counts[i] === 0)
+  if (unnamed.length === 1) slots.forEach((_, s) => { if (!used.has(s)) take(unnamed[0], s) })
+  // A line the composition does not name has at least one model; the rest go to the main line.
+  const main = variable[0] ?? Math.max(0, counts.indexOf(Math.max(...counts)))
+  if (!counts.some(c => c > 0)) counts.fill(1)
+  const rest = total - counts.reduce((t, c) => t + c, 0)
+  counts[main] = Math.max(0, counts[main] + rest)
+  return models.map((model, i) => ({ name: model.name, model, count: counts[i], character: i === characterLine }))
+}
+
+export interface GroupWithMods extends DefenderGroup {
+  /** Everything that applies to the attacker's unit weapons, and to the attached character's. */
+  unit: CombatModifiers
+  leader: CombatModifiers
+}
+
+export interface DefenderGroupsInput {
+  unit: Datasheet
+  unitLines: ModelLine[]
+  character: Datasheet | null
+  characterLines: ModelLine[]
+  /** Rules applicable to the defender, and which are on. */
+  rules: ModifierRule[]
+  activeIds: string[]
+  /** How many models carry the wargear of the `bearerModel` rules that are on. */
+  bearers: number
+  attackerUnit: CombatModifiers
+  attackerLeader: CombatModifiers
+  debuffs: CombatModifiers
+  stealth: boolean
+}
+
+export function defenderGroups(input: DefenderGroupsInput): GroupWithMods[] {
+  const { unit, character, rules, activeIds, attackerUnit, attackerLeader, debuffs, stealth } = input
+  const hasBearerRule = rules.some(r => r.bearerModel && activeIds.includes(r.id))
+
+  /** The rules that reach one kind of model. */
+  const modsFor = (sheet: Datasheet, isCharacter: boolean, bearer: boolean) => {
+    const own = sheet === character
+    const reaching = rules.filter(r => {
+      if (!reachesModels(r, sheet)) return false
+      if (r.bearerModel) return bearer && sheet === unit
+      if (r.characterAlone) return isCharacter
+      if (!r.bearerOnly) return true
+      // "This model": the attached character's own rules and enhancement are its alone.
+      if (r.leaderDatasheetId) return own
+      // An attached unit with no Character model (none is marked) keeps its enhancement.
+      if (r.enhancementId) {
+        return character ? isCharacter || (own && !input.characterLines.some(l => l.character)) : true
+      }
+      return !own
+    })
+    const mods = resolveModifiers(activeIds, reaching)
+    const fnp = getInnateFeelNoPain(sheet)
+    if (fnp !== null) mods.feelNoPainThreshold = Math.min(fnp, mods.feelNoPainThreshold ?? fnp)
+    return mods
+  }
+
+  const out: GroupWithMods[] = []
+  const push = (sheet: Datasheet, line: ModelLine, count: number, bearer: boolean, bodyguard: boolean) => {
+    if (count <= 0) return
+    const defence = modsFor(sheet, line.character, bearer)
+    const merge = (attacker: CombatModifiers) => {
+      const m = mergeMods(DEFAULT_MODS, attacker, defence, debuffs)
+      if (stealth) m.stealth = true
+      return m
+    }
+    const W = (defence.setWounds ?? (Number(line.model.W) || 1)) + defence.woundsMod
+    const label = `${line.name || sheet.name}${bearer ? ' (con equipo)' : ''}`
+    const group: GroupWithMods = {
+      id: `${sheet.id}:${line.model.line}:${line.name}:${bearer ? 'b' : ''}`,
+      label, count, W,
+      T: line.model.T, Sv: line.model.Sv, invSv: line.model.invSv,
+      character: line.character, bodyguard,
+      unit: merge(attackerUnit), leader: merge(attackerLeader),
+    }
+    // Models that defend alike are one group.
+    const same = !line.character && out.find(g => !g.character && g.bodyguard === bodyguard && g.T === group.T
+      && g.W === group.W && g.Sv === group.Sv && g.invSv === group.invSv
+      && JSON.stringify([g.unit, g.leader]) === JSON.stringify([group.unit, group.leader]))
+    if (same) {
+      same.count += count
+      same.label = `${same.label} + ${label}`
+    } else out.push(group)
+  }
+
+  let carriers = hasBearerRule ? Math.max(0, input.bearers) : 0
+  // The wargear sits on the most numerous kind of model.
+  const biggest = input.unitLines.reduce((b, l, i) => (l.count > input.unitLines[b].count ? i : b), 0)
+  input.unitLines.forEach((line, i) => {
+    const with_ = i === biggest ? Math.min(carriers, line.count) : 0
+    carriers -= with_
+    push(unit, line, line.count - with_, false, true)
+    push(unit, line, with_, true, true)
+  })
+  if (character) for (const line of input.characterLines) push(character, line, line.count, false, false)
+  return out
+}
+

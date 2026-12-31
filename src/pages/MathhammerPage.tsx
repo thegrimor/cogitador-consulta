@@ -1,4 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
+import { defenderGroups, modelLines } from '../features/mathhammer/utils/defenderGroups'
+import type { ModelLine } from '../features/mathhammer/utils/defenderGroups'
 import { unitKeywords, reachesModels } from '../features/mathhammer/utils/unitKeywords'
 import { useSearchParams } from 'react-router-dom'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
@@ -6,14 +8,14 @@ import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
 import { usePanelState } from '@/features/mathhammer/hooks/usePanelState'
 import { UnitPanel } from '@/features/mathhammer/components/UnitPanel'
 import { DamageCalculator } from '@/features/mathhammer/components/DamageCalculator'
-import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS, getInnateFeelNoPain } from '@/features/mathhammer/utils/mathhammer'
+import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS } from '@/features/mathhammer/utils/mathhammer'
 import { deriveModifierRules, deriveDebuffRules, isRuleApplicable } from '@/features/mathhammer/utils/deriveRules'
 import { weaponKey, restoreUnitWeapons, cleanSavedQuantities, ownedWeapons, withoutCharacterKeys } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
 import { selectRosterById } from '@/store/rosterSlice'
 import { defaultWeaponQuantity, isCharacterDatasheet } from '@/core/utils/roster'
 import type { Datasheet, Weapon, CombatType } from '@/types'
-import type { CombatModifiers, ModifierRule } from '@/features/mathhammer/types'
+import type { ModifierRule } from '@/features/mathhammer/types'
 
 type MobileTab = 'attacker' | 'result' | 'defender'
 
@@ -65,6 +67,15 @@ function withNewDefaults(saved: { activeModIds?: string[]; knownDefaults?: strin
 }
 
 /** For abilities that are a bare Core stub with no `effect` of their own (Stealth). */
+interface AllocationChoice {
+  key: string
+  lines: Record<string, Partial<Pick<ModelLine, 'count' | 'character'>>>
+  bearers: number
+  order: string[] | null
+  precision: boolean
+}
+const NO_CHOICE: AllocationChoice = { key: '', lines: {}, bearers: 1, order: null, precision: false }
+
 function hasAbilityNamed(unit: Datasheet | null, name: string): boolean {
   return unit?.abilities.some(a => a.name.trim().toLowerCase() === name.toLowerCase()) ?? false
 }
@@ -148,6 +159,7 @@ export function MathhammerPage() {
   const [combatType, setCombatType] = useLocalStorage<CombatType>('mathhammer-combat-type', 'ranged')
   const [attackerIdsArr, setAttackerIdsArr] = useState<string[]>([])
   const [defenderIdsArr, setDefenderIdsArr] = useState<string[]>([])
+  const [allocationChoice, setAllocationChoice] = useState<AllocationChoice>(NO_CHOICE)
   const [meltaActiveKeys, setMeltaActiveKeys] = useState<string[]>([])
   const [rapidFireActiveKeys, setRapidFireActiveKeys] = useState<string[]>([])
   const [overwatchActive, setOverwatchActive] = useState(false)
@@ -550,9 +562,6 @@ export function MathhammerPage() {
   const attackerCharacterMods = resolveModifiers(attackerIdsList,
     ownRules.filter(r => !r.bearerOnly && reachesModels(r, leftPanel.selectedCharacter)))
   const attackerBearerMods = resolveModifiers(attackerIdsList, ownRules.filter(r => r.bearerOnly))
-  const defenderMods = resolveModifiers(Array.from(defenderActiveIds),
-    applicableRightRules.filter(r => reachesModels(r, rightPanel.selectedUnit)))
-
   // When no character is attached, the selected unit IS the bearer — bearer-only effects
   // apply to it directly, same as a unit-wide effect would.
   const hasAttachedCharacter = leftPanel.selection.characterId !== null
@@ -565,42 +574,6 @@ export function MathhammerPage() {
     ? combineAttackerMods(attackerCharacterMods, attackerBearerMods)
     : attackerEffectiveUnitMods
 
-  // Merge: defender contributes penalty modifiers into the attacker's calculation.
-  // mergeMods also folds in bsMod/wsMod/strengthMod/damageMod from the defender side
-  // (e.g. Stealth, Cover, and similar defensive abilities), which the previous inline
-  // merge here silently dropped.
-  const mergedUnit = mergeMods(DEFAULT_MODS, attackerEffectiveUnitMods, defenderMods, debuffMods)
-  const mergedLeader = mergeMods(DEFAULT_MODS, attackerLeaderMods, defenderMods, debuffMods)
-  // A unit's own Stealth is a bare Core ability with no `effect`, so it is read by name.
-  if (hasAbilityNamed(rightPanel.selectedUnit, 'Stealth')) {
-    mergedUnit.stealth = true
-    mergedLeader.stealth = true
-  }
-
-  // A model's own 'Feel No Pain X+' Core ability (CSV-driven) is unconditional — it always
-  // applies while that unit is the defender, unlike stratagem/leader/aura FNP which are opt-in
-  // toggles above. Combine with whichever is best if both are active (only one FNP applies).
-  // This doesn't depend on which attacker weapon is selected, so it's folded into both variants.
-  const innateFnp = getInnateFeelNoPain(rightPanel.selectedUnit)
-  function withInnateFnp(m: CombatModifiers): CombatModifiers {
-    const combinedFnp = innateFnp === null
-      ? m.feelNoPainThreshold
-      : m.feelNoPainThreshold === null
-        ? innateFnp
-        : Math.min(m.feelNoPainThreshold, innateFnp)
-    return { ...m, feelNoPainThreshold: combinedFnp }
-  }
-
-  const mods = {
-    ...withInnateFnp(mergedUnit),
-    overwatchHit: overwatchActive,
-  }
-  const leaderMods = {
-    ...withInnateFnp(mergedLeader),
-    overwatchHit: overwatchActive,
-  }
-  const leaderWeapons = hasAttachedCharacter ? leftPanel.selectedCharacter?.weapons : undefined
-
   const defenderId = rightPanel.selection.datasheetId
   if ((chosenModel && chosenModel.id !== defenderId) || (chosenCount && chosenCount.id !== defenderId)) {
     setChosenModel(null)
@@ -609,8 +582,67 @@ export function MathhammerPage() {
   const defenderModelIdx = chosenModel && chosenModel.id === defenderId ? chosenModel.idx : 0
   const effectiveDefenderModel = rightPanel.selectedUnit?.models[defenderModelIdx]
     ?? rightPanel.selectedUnit?.models[0] ?? null
-  const defenderModels = chosenCount && chosenCount.id === defenderId
+  const chosenModels = chosenCount && chosenCount.id === defenderId
     ? chosenCount.n : rightPanel.selectedUnit?.modelCountMin ?? 1
+
+  // The defender as the kinds of model that damage is allocated to. The player's choices about
+  // them are kept per unit and attached character.
+  const defenderKey = `${defenderId}|${rightPanel.selection.characterId}`
+  const choice = allocationChoice.key === defenderKey ? allocationChoice : { ...NO_CHOICE, key: defenderKey }
+  const choose = (patch: Partial<AllocationChoice>) => setAllocationChoice({ ...choice, ...patch })
+  const withChoices = (sheet: Datasheet | null, total?: number) => {
+    if (!sheet) return []
+    return modelLines(sheet, total).map(line => ({ ...line, ...choice.lines[`${sheet.id}:${line.model.line}:${line.name}`] }))
+  }
+  // A unit with a single kind of model keeps the plain counter.
+  const singleLine = (rightPanel.selectedUnit?.models.length ?? 0) < 2
+  const rawUnitLines = withChoices(rightPanel.selectedUnit, singleLine ? chosenModels : undefined)
+  // One model per profile is picked by the panel's selector when there is nothing to split.
+  const unitLines = singleLine && rawUnitLines.length
+    ? [{ ...rawUnitLines[0], model: rightPanel.selectedUnit!.models[0] }]
+    : rawUnitLines
+  const characterLines = withChoices(rightPanel.selectedCharacter)
+  const steppers = [
+    ...(singleLine ? (rightPanel.selectedCharacter ? [[rightPanel.selectedUnit, unitLines] as const] : [])
+      : [[rightPanel.selectedUnit, unitLines] as const]),
+    ...(rightPanel.selectedCharacter ? [[rightPanel.selectedCharacter, characterLines] as const] : []),
+  ].flatMap(([sheet, lines]) => (lines as ModelLine[]).map(line => ({
+    key: `${sheet!.id}:${line.model.line}:${line.name}`,
+    label: line.name || sheet!.name, count: line.count, character: line.character,
+  })))
+  const hasBearerRule = applicableRightRules.some(r => r.bearerModel && defenderActiveIds.has(r.id))
+  const groups = rightPanel.selectedUnit ? defenderGroups({
+    unit: rightPanel.selectedUnit,
+    unitLines,
+    character: rightPanel.selectedCharacter,
+    characterLines,
+    rules: applicableRightRules,
+    activeIds: Array.from(defenderActiveIds),
+    bearers: choice.bearers,
+    attackerUnit: attackerEffectiveUnitMods,
+    attackerLeader: attackerLeaderMods,
+    debuffs: debuffMods,
+    // A unit's own Stealth is a bare Core ability with no `effect`, so it is read by name.
+    stealth: hasAbilityNamed(rightPanel.selectedUnit, 'Stealth'),
+  }) : []
+  const defenderModels = groups.reduce((t, g) => t + g.count, 0) || chosenModels
+  // The per-weapon table is computed against the first group of bodyguards.
+  const front = groups.find(g => g.bodyguard) ?? groups[0]
+  const frontModel = front && { ...effectiveDefenderModel!, T: front.T, W: front.W, Sv: front.Sv, invSv: front.invSv }
+  const mods = { ...(front?.unit ?? mergeMods(DEFAULT_MODS, attackerEffectiveUnitMods, DEFAULT_MODS, debuffMods)), overwatchHit: overwatchActive }
+  const leaderMods = { ...(front?.leader ?? mergeMods(DEFAULT_MODS, attackerLeaderMods, DEFAULT_MODS, debuffMods)), overwatchHit: overwatchActive }
+  const leaderWeapons = hasAttachedCharacter ? leftPanel.selectedCharacter?.weapons : undefined
+  const allocation = {
+    groups,
+    lines: steppers,
+    onLineChange: (key: string, patch: Partial<ModelLine>) => choose({ lines: { ...choice.lines, [key]: { ...choice.lines[key], ...patch } }, order: null }),
+    bearers: hasBearerRule ? choice.bearers : null,
+    onBearersChange: (bearers: number) => choose({ bearers, order: null }),
+    order: choice.order,
+    onOrderChange: (order: string[] | null) => choose({ order }),
+    precision: choice.precision,
+    onPrecisionChange: (precision: boolean) => choose({ precision }),
+  }
   const chooseModel = (idx: number) => { if (defenderId) setChosenModel({ id: defenderId, idx }) }
   const chooseCount = (n: number) => { if (defenderId) setChosenCount({ id: defenderId, n }) }
   const attackerName = leftPanel.selectedUnit?.name ?? ''
@@ -672,7 +704,8 @@ export function MathhammerPage() {
           <DamageCalculator
             weapons={selectedWeapons}
             weaponQuantities={weaponQuantities}
-            defenderModel={effectiveDefenderModel}
+            defenderModel={frontModel ?? null}
+            allocation={allocation}
             defenderKeywords={defenderKeywords}
             attackerName={attackerName}
             defenderName={defenderName}
@@ -738,7 +771,8 @@ export function MathhammerPage() {
             <DamageCalculator
               weapons={selectedWeapons}
               weaponQuantities={weaponQuantities}
-              defenderModel={effectiveDefenderModel}
+              defenderModel={frontModel ?? null}
+            allocation={allocation}
               defenderKeywords={defenderKeywords}
               attackerName={attackerName}
               defenderName={defenderName}

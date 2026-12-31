@@ -63,6 +63,8 @@ export function describeEffects(effects: Partial<CombatModifiers>, combatType?: 
   if (effects.setDamage != null)   parts.push(`[Daño pasa a ${effects.setDamage}]`)
   if (effects.saveModDamage1)      parts.push(`[+${effects.saveModDamage1} Salv. contra daño 1]`)
   if (effects.psychicWoundMod)     parts.push(`[${signed(effects.psychicWoundMod)} herir (ataques psíquicos)]`)
+  if (effects.setWounds != null)   parts.push(`[W ${effects.setWounds}]`)
+  if (effects.woundsMod)           parts.push(`[${signed(effects.woundsMod)} W]`)
   if (effects.setSave != null)     parts.push(`[Salvación ${effects.setSave}+]`)
   if (effects.zeroOneDamage)       parts.push(effects.zeroOneDamage === 'firstSave'
     ? '[Daño 0: primera salvación fallada]' : '[Daño 0: un ataque, el más fuerte]')
