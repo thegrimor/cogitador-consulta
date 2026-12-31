@@ -30,7 +30,8 @@ interface Props {
   gameData: GameData
   panel: PanelState
   side: 'left' | 'right'
-  onWeaponsChange?: (ws: Weapon[]) => void
+  /** `added` carries the default quantity of a weapon picked for the first time. */
+  onWeaponsChange?: (ws: Weapon[], added?: { key: string; qty: number }) => void
   /** Defender only: the chosen model profile is owned by the page, so it survives remounts. */
   modelIdx?: number
   onModelIdxChange?: (i: number) => void
@@ -115,11 +116,9 @@ export function UnitPanel({
     } else {
       const isMelee = w.range === 'Melee'
       const sameType = selectedWeapons.filter(x => (x.range === 'Melee') === isMelee)
-      onWeaponsChange([...sameType, w])
-      // Persist the computed default so DamageCalculator sees it immediately
-      if (onQuantityChange && !(wKey(w, owner) in weaponQuantities)) {
-        onQuantityChange(wKey(w, owner), defaultQtyFor(w, owner))
-      }
+      // The default goes along so the calculator sees it immediately.
+      const key = wKey(w, owner)
+      onWeaponsChange([...sameType, w], key in weaponQuantities ? undefined : { key, qty: defaultQtyFor(w, owner) })
     }
   }
 

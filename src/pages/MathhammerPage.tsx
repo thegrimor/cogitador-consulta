@@ -15,6 +15,7 @@ import { useAppSelector } from '@/store/hooks'
 import { selectRosterById } from '@/store/rosterSlice'
 import { isCharacterDatasheet } from '@/core/utils/roster'
 import { ownAbilityIds, hasAbilityNamed, defaultWeaponQuantity } from '@/features/mathhammer/utils/defaults'
+import { legalShots } from '@/features/mathhammer/utils/closeQuarters'
 import type { Datasheet, Weapon, CombatType } from '@/types'
 import type { ModifierRule } from '@/features/mathhammer/types'
 
@@ -163,8 +164,31 @@ export function MathhammerPage() {
   const [rapidFireActiveKeys, setRapidFireActiveKeys] = useState<string[]>([])
   const [overwatchActive, setOverwatchActive] = useState(false)
 
+  // Matches UnitPanel/DamageCalculator's wKey scheme.
+  const quantityKey = (w: Weapon) => `${leftPanel.selectedCharacter?.weapons.includes(w) ? 'char' : 'unit'}:${w.line}:${w.name}`
+
+  /** Keeps the selection to what the models can actually fire; `latest` is what the player just asked for. */
+  function selectShots(weapons: Weapon[], quantities: Record<string, number>, latest?: Weapon) {
+    const unit = leftPanel.selectedUnit
+    const shots = weapons.map(weapon => ({
+      weapon,
+      count: quantities[quantityKey(weapon)] ?? 1,
+      fromCharacter: !!leftPanel.selectedCharacter?.weapons.includes(weapon),
+    }))
+    const legal = unit
+      ? legalShots(shots, { unit, character: leftPanel.selectedCharacter }, latest ? weapons.indexOf(latest) : undefined)
+      : shots
+    setSelectedWeapons(legal.map(s => s.weapon))
+    setWeaponQuantities({ ...quantities, ...Object.fromEntries(legal.map(s => [quantityKey(s.weapon), s.count])) })
+  }
+
   function handleQuantityChange(key: string, qty: number) {
-    setWeaponQuantities(prev => ({ ...prev, [key]: qty }))
+    selectShots(selectedWeapons, { ...weaponQuantities, [key]: qty }, selectedWeapons.find(w => quantityKey(w) === key))
+  }
+
+  function handleWeaponsChange(weapons: Weapon[], added?: { key: string; qty: number }) {
+    const quantities = added ? { ...weaponQuantities, [added.key]: added.qty } : weaponQuantities
+    selectShots(weapons, quantities, weapons.find(w => !selectedWeapons.includes(w)))
   }
 
   function toggleKey(list: string[], key: string): string[] {
@@ -306,7 +330,6 @@ export function MathhammerPage() {
       if (raw) {
         const saved = JSON.parse(raw)
         const restoredWeapons = restoreUnitWeapons(unit.weapons, saved)
-        setSelectedWeapons(restoredWeapons)
         setAttackerTurnedOff(savedOff(saved))
         setAttackerIdsArr(withNewDefaults(saved, autoIds(leftRules, leftPanel.selection)))
         setMeltaActiveKeys(saved.meltaActiveKeys ?? [])
@@ -314,7 +337,13 @@ export function MathhammerPage() {
         setOverwatchActive(saved.overwatchActive ?? false)
         const quantities = cleanSavedQuantities(saved, unit.weapons,
           w => defaultWeaponQuantity(unit, w, unit.modelCountMin))
-        setWeaponQuantities(fillMissingQtys(quantities, restoredWeapons))
+        // Selections saved before the close-quarters rule may mix pistols and other weapons.
+        const filled = fillMissingQtys(quantities, restoredWeapons)
+        const legal = legalShots(restoredWeapons.map(weapon => ({
+          weapon, count: filled[`unit:${weapon.line}:${weapon.name}`] ?? 1, fromCharacter: false,
+        })), { unit })
+        setSelectedWeapons(legal.map(s => s.weapon))
+        setWeaponQuantities({ ...filled, ...Object.fromEntries(legal.map(s => [`unit:${s.weapon.line}:${s.weapon.name}`, s.count])) })
       } else {
         setSelectedWeapons([])
         setAttackerIdsArr(autoIds(leftRules, leftPanel.selection))
@@ -698,7 +727,7 @@ export function MathhammerPage() {
             panel={leftPanel}
             side="left"
               extraRules={debuffRules}
-            onWeaponsChange={setSelectedWeapons}
+            onWeaponsChange={handleWeaponsChange}
             selectedWeapons={selectedWeapons}
             weaponQuantities={weaponQuantities}
             onQuantityChange={handleQuantityChange}
@@ -764,7 +793,7 @@ export function MathhammerPage() {
             panel={leftPanel}
             side="left"
               extraRules={debuffRules}
-            onWeaponsChange={setSelectedWeapons}
+            onWeaponsChange={handleWeaponsChange}
             selectedWeapons={selectedWeapons}
             weaponQuantities={weaponQuantities}
             onQuantityChange={handleQuantityChange}

@@ -9,6 +9,7 @@ import { defenderGroups, modelLines } from './defenderGroups'
 import { unitKeywords, reachesModels } from './unitKeywords'
 import { isCharacterDatasheet } from '@/core/utils/roster'
 import { ownAbilityIds, hasAbilityNamed } from './defaults'
+import { legalShots } from './closeQuarters'
 import { stratagemsFor, enhancementsFor, charactersFor } from './panelScope'
 
 // El cálculo de la página de Mathhammer sin interfaz, para el chat del backend. Mismas reglas por
@@ -259,10 +260,15 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
   // Un arma con varios perfiles solo dispara con uno: se usa el que más daño hace a este objetivo.
   const byGroup = new Map<string, typeof scored>()
   for (const s of scored) byGroup.set(s.group, [...(byGroup.get(s.group) ?? []), s])
-  const chosen = [...byGroup.values()].map(profiles => {
+  const best = [...byGroup.values()].map(profiles => {
     const [best, ...rest] = [...profiles].sort((a, b) => b.calc.expectedTotalDamage - a.calc.expectedTotalDamage)
     return { ...best, otherProfiles: rest.map(r => r.weapon.name) }
   })
+
+  // Cada miniatura dispara sus pistolas o sus otras armas: lo que no cabe se queda fuera.
+  const chosen = legalShots(best, { unit: attacker.unit, character, models: attackerModels })
+  const dropped = best.filter(b => !chosen.some(c => c.group === b.group)).map(b => b.weapon.name)
+  if (dropped.length) warnings.push(`Sin disparar (una miniatura usa pistolas u otras armas, no ambas): ${dropped.join(', ')}.`)
 
   // La distribución exacta, con el reparto de daño si el objetivo tiene más de un tipo de miniatura.
   const volley: WeaponGroup[] = chosen.map(c => ({

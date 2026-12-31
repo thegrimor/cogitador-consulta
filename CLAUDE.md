@@ -1337,6 +1337,9 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 - "Re-roll one Damage roll" is one per weapon copy (pooled over the group when there are mortal wounds), so a per-unit ability is still overstated.
 - Saved toggles store `knownDefaults` so a new own ability turns on; default weapon counts come from `defaultWeaponQuantity` (`roster.ts`); the defender's model profile and model count live in `MathhammerPage`.
 - **Known approximations**: the automatic [LETHAL HITS] choice with Devastating judges one critical on its own (up to ~2% off); re-rolls only re-roll failures (never fishing for criticals); "re-roll one Hit/Wound" is granted per weapon copy, overstating per-unit abilities.
+- **[CLOSE-QUARTERS] / [PISTOL]** (`utils/closeQuarters.ts`, `legalShots`, used by the page and the chat): outside
+  MONSTER/VEHICLE each model fires its pistols or its other ranged weapons, so the two kinds share the unit's
+  models; what the player picked last wins and the other kind keeps the models left over.
 - **Not modelled**: returning fire, Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, a second attached defender unit (leader and support at once).
 - Tests: `npm run mh-test` (`scripts/mathhammer/`).
 
