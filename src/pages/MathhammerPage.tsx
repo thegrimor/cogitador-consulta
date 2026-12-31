@@ -486,6 +486,18 @@ export function MathhammerPage() {
     const prevRightSelection = rightPanel.selection
     const prevLeftRosterIds = leftPanel.rosterIds
     const prevRightRosterIds = rightPanel.rosterIds
+    // The same datasheet on both sides: nothing gets restored, so the rules travel with the unit.
+    if (prevLeftSelection.datasheetId === prevRightSelection.datasheetId) {
+      const off = (rules: ModifierRule[], selection: typeof prevLeftSelection, on: string[]): TurnedOff => ({
+        ids: new Set(autoIds(rules, selection).filter(id => !on.includes(id))),
+        characterId: selection.characterId,
+        enhancementId: selection.enhancementId,
+      })
+      setAttackerTurnedOff(off(rightRules, prevRightSelection, defenderIdsArr))
+      setDefenderTurnedOff(off(leftRules, prevLeftSelection, attackerIdsArr))
+      setAttackerIdsArr(defenderIdsArr)
+      setDefenderIdsArr(attackerIdsArr)
+    }
     leftPanel.replaceSelection(prevRightSelection)
     rightPanel.replaceSelection(prevLeftSelection)
     leftPanel.setRosterIds(prevRightRosterIds)
