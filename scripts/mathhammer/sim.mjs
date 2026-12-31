@@ -115,7 +115,8 @@ function profile(g, def, targetModels, keywords) {
   const cleave = Math.max(w.cleaveValue, m.cleaveBonus)
   return {
     A: parseDice(w.A), extra: g.extraAttacks ? parseDice(g.extraAttacks) : null,
-    flat: (w.isBlast ? five * (w.blastValue || 1) : 0) + cleave * five + m.attacksMod,
+    flat: (w.isBlast ? five * (w.blastValue || 1) : 0) + cleave * five,
+    mod: m.attacksMod,
     least: m.attacksMod < 0 ? 1 : 0,
     auto, bs, overwatch: m.overwatchHit ? m.overwatchThreshold : 0,
     critHit: m.overwatchHit ? Math.max(m.critThreshold, m.overwatchThreshold) : m.critThreshold,
@@ -155,7 +156,7 @@ export function simulate(groups, def, models, { keywords = [], targetModels = mo
 
       for (let c = 0; c < qty; c++) {
         let oneHit = m.rerollOneHit, oneWound = m.rerollOneWound
-        const n = Math.max(p.least, roll(p.A) + (p.extra ? roll(p.extra) : 0) + p.flat)
+        const n = Math.max(0, Math.max(p.least, roll(p.A) + (p.extra ? roll(p.extra) : 0) + p.mod) + p.flat)
         const save = () => { const r = d(6); if (r === 1 || r < p.save) normal++ }
         const ok = r => r !== 1 && (r >= p.crit || r >= p.need)
         const wound = () => {

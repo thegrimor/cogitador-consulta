@@ -1007,32 +1007,18 @@
       "detachmentId": "brood-brother-auxilia",
       "detachmentName": "Brood Brothers Auxilia",
       "description": "GENESTEALER CULTS INFANTRy model only. Once per turn, when a friendly ASTRA MILITARUm INFANTRy or ASTRA MILITARUm MOUNTED unit within 9\" of the bearer is selected to shoot, the bearer can use this Enhancement. If it does, until the end of the phase, improve the Armour Penetration characteristic of ranged weapons equipped by models in that unit by 1.",
-      "options": [
-        {
-          "name": "+1 PA a distancia (Infantry Astra Militarum)",
-          "effect": {
-            "combatType": "ranged",
-            "appliesToNearby": true,
-            "optIn": true,
-            "requiresAttackerKeyword": "infantry",
-            "effects": {
-              "apMod": 1
-            }
-          }
-        },
-        {
-          "name": "+1 PA a distancia (Mounted Astra Militarum)",
-          "effect": {
-            "combatType": "ranged",
-            "appliesToNearby": true,
-            "optIn": true,
-            "requiresAttackerKeyword": "mounted",
-            "effects": {
-              "apMod": 1
-            }
-          }
+      "effect": {
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "astra militarum",
+        "excludesAttackerKeywords": [
+          "vehicle"
+        ],
+        "effects": {
+          "apMod": 1
         }
-      ]
+      }
     },
     {
       "id": "serpentine-tactics",
@@ -1324,17 +1310,6 @@
       "options": [
         {
           "name": "+1 Resistencia y Salvación 4+",
-          "effect": {
-            "target": "defender",
-            "effects": {
-              "saveMod": 1,
-              "toughnessMod": 1
-            }
-          },
-          "always": true
-        },
-        {
-          "name": "Sv 4+ y +1 R",
           "effect": {
             "target": "defender",
             "effects": {

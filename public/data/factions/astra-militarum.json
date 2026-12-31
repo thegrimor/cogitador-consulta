@@ -1416,13 +1416,30 @@
       "detachmentId": "recon-element",
       "detachmentName": "Recon Element",
       "description": "Astra Militarum Infantry model only. Each time an enemy <span class=\"kwb\">INFANTRY</span> or <span class=\"kwb\">MOUNTED</span> unit ends a Normal, Advance, Charge or Fall Back move within 8\" of the bearer’s unit, roll one D6: on a 4+, until the start of your next turn, that enemy unit is stunned. While a unit is stunned, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-      "effect": {
-        "onMarkedEnemy": true,
-        "optIn": true,
-        "effects": {
-          "hitMod": -1
+      "options": [
+        {
+          "name": "-1 a impactar (Infantry)",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "infantry",
+            "effects": {
+              "hitMod": -1
+            }
+          }
+        },
+        {
+          "name": "-1 a impactar (Mounted)",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "mounted",
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
-      }
+      ]
     },
     {
       "id": "reactive-command",

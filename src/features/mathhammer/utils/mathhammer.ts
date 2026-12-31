@@ -472,12 +472,13 @@ export function weaponAttack(
   // The same ability from two sources does not add up (confirmed by the user, not in core-rules): the best one applies.
   const cleaveTotal = Math.max(weapon.cleaveValue, mods.cleaveBonus)
   const cleaveBonus = cleaveTotal > 0 ? cleaveTotal * getBlastBonusAttacks(targetModels) : 0
-  const flat = blastBonus + cleaveBonus + mods.attacksMod
+  const flat = blastBonus + cleaveBonus
   const attacks = new Map<number, number>()
   for (const [a, pa] of dicePmf(weapon.A)) {
     for (const [x, px] of extraAttacks ? dicePmf(extraAttacks) : [[0, 1]]) {
-      // A penalty never takes the Attacks below 1.
-      const n = Math.max(mods.attacksMod < 0 ? 1 : 0, Math.round(a + x + flat))
+      // A penalty never takes the Attacks characteristic below 1; Blast and Cleave come on top.
+      const own = Math.max(mods.attacksMod < 0 ? 1 : 0, Math.round(a + x + mods.attacksMod))
+      const n = Math.max(0, own + flat)
       attacks.set(n, (attacks.get(n) ?? 0) + pa * px)
     }
   }

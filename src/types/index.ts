@@ -212,6 +212,8 @@ export interface CombatEffect {
   /** Rule does not apply when the unit on its own side has ANY of these keywords. */
   excludesAttackerKeywords?: string[]
   /** Protects only a Character: offered when the defender is a Character unit on its own. */
+  /** An enhancement aura for "one other model": never offered to the bearer. */
+  othersOnly?: boolean
   characterAlone?: boolean
   /** A penalty this unit puts on an enemy: offered to the attacker when this side is the defender.
    * `effects` are attacker-side modifiers; never set `target`. */

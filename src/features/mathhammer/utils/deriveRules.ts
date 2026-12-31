@@ -37,6 +37,7 @@ function effectToRule(
     requiresAttackerKeyword: effect.requiresAttackerKeyword,
     excludesAttackerKeywords: effect.excludesAttackerKeywords,
     characterAlone: effect.characterAlone,
+    othersOnly: effect.othersOnly,
     onMarkedEnemy: effect.onMarkedEnemy,
     bearerOnly: effect.bearerOnly,
     perModel: effect.perModel,
@@ -106,7 +107,7 @@ export function deriveModifierRules(gameData: GameData, panel: ModifierRuleScope
   // auto-toggle effect in MathhammerPage needs to find both the previous and next
   // enhancement's rules regardless of which is currently selected.
   for (const e of gameData.enhancements) {
-    if (belongsToFaction(e.factionId, factionId)) rules.push(...abilityRules(e, { enhancementId: e.id }))
+    if (belongsToFaction(e.factionId, factionId)) rules.push(...abilityRules(e, { enhancementId: e.id }).filter(r => !r.othersOnly))
   }
 
   if (panel.selectedUnit) {

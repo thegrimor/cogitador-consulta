@@ -78,6 +78,8 @@ test('mortal wounds have no save: only an allocation rule zeroes them', () => {
 
 test('a -1 Attacks penalty never leaves a weapon without attacks', () => {
   near(mean(gun(), mods({ attacksMod: -1 })), P)
+  const blast = gun({ isBlast: true, blastValue: 1 })
+  near(E.calculateDamage(blast, target(), mods({ attacksMod: -1 }), 10).avgAttacks, 3)
 })
 
 test('a penalty on the attacker is its own source', () => {

@@ -898,7 +898,8 @@
         "optIn": true,
         "effects": {
           "stealth": true
-        }
+        },
+        "othersOnly": true
       }
     },
     {
@@ -982,7 +983,8 @@
         "optIn": true,
         "effects": {
           "ignoresCover": true
-        }
+        },
+        "othersOnly": true
       }
     },
     {
