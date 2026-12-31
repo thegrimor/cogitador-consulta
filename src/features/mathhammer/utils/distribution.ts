@@ -34,7 +34,7 @@ export interface DamageDistribution {
 }
 
 const NEGLIGIBLE = 1e-13
-type Packets = Map<number, number> // normal * 4096 + mortal
+export type Packets = Map<number, number> // normal * 4096 + mortal
 
 function convolve(x: Packets, y: Packets): Packets {
   const out: Packets = new Map()
@@ -46,7 +46,7 @@ function convolve(x: Packets, y: Packets): Packets {
 }
 
 /** Sum of `times` independent copies, by repeated squaring. */
-function repeat(one: Packets, times: number): Packets {
+export function repeat(one: Packets, times: number): Packets {
   let out: Packets = new Map([[0, 1]])
   let power = one
   for (let t = times; t > 0; t = Math.floor(t / 2)) {
