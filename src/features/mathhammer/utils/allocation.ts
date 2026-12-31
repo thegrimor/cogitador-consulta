@@ -271,6 +271,7 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
     // Group the pools by how many mortal wounds wait for the end.
     const byMortal = new Map<number, Array<[number, number]>>()
     for (const [k, p] of packets) {
+      if (p < 1e-9) continue
       const m = k % 4096
       if (!byMortal.has(m)) byMortal.set(m, [])
       byMortal.get(m)!.push([Math.floor(k / 4096), p])

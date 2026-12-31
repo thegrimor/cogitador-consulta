@@ -14,9 +14,9 @@ export interface AllocationProps {
   /** One stepper per kind of model, when the unit has more than one. */
   lines: LineStepper[]
   onLineChange: (key: string, patch: Partial<Pick<ModelLine, 'count' | 'character'>>) => void
-  /** How many models carry their own wargear, or null when no such rule is on. */
-  bearers: number | null
-  onBearersChange: (n: number) => void
+  /** The wargear rules that are on, with how many models carry each. */
+  bearers: Array<{ id: string; label: string; count: number }>
+  onBearersChange: (id: string, n: number) => void
   order: string[] | null
   onOrderChange: (order: string[] | null) => void
   precision: boolean
@@ -43,7 +43,7 @@ export function AllocationPanel({ allocation, result, hasPrecision }: {
 }) {
   const { groups, lines, bearers, order } = allocation
   const several = groups.length > 1
-  if (!several && lines.length === 0 && bearers === null) return null
+  if (!several && lines.length === 0 && bearers.length === 0) return null
   const name = (id: string) => groups.find(g => g.id === id)?.label ?? id
   const orders = several ? legalOrders(groups).map(o => o.map(i => groups[i].id)) : []
   const varies = !!result && new Set(result.orders.filter(o => o.length).map(o => o.join())).size > 1
@@ -62,12 +62,12 @@ export function AllocationPanel({ allocation, result, hasPrecision }: {
           <Stepper label={line.label} value={line.count} onChange={count => allocation.onLineChange(line.key, { count })} />
         </div>
       ))}
-      {bearers !== null && (
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-mono text-parchment">Modelos con el equipo especial</span>
-          <Stepper label="con equipo" value={bearers} onChange={allocation.onBearersChange} />
+      {bearers.map(b => (
+        <div key={b.id} className="flex items-center justify-between gap-2">
+          <span className="text-[10px] font-mono text-parchment">Modelos con {b.label}</span>
+          <Stepper label={b.label} value={b.count} onChange={n => allocation.onBearersChange(b.id, n)} />
         </div>
-      )}
+      ))}
       {hasPrecision && groups.some(g => g.character) && (
         <label className="flex items-center gap-2 text-[10px] font-mono text-parchment">
           <input type="checkbox" checked={allocation.precision} onChange={e => allocation.onPrecisionChange(e.target.checked)} />

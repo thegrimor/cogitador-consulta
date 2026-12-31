@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
-import { defenderGroups, modelLines } from '../features/mathhammer/utils/defenderGroups'
+import { defenderGroups, lineKey, modelLines } from '../features/mathhammer/utils/defenderGroups'
 import type { ModelLine } from '../features/mathhammer/utils/defenderGroups'
 import { unitKeywords, reachesModels } from '../features/mathhammer/utils/unitKeywords'
 import { useSearchParams } from 'react-router-dom'
@@ -70,11 +70,21 @@ function withNewDefaults(saved: { activeModIds?: string[]; knownDefaults?: strin
 interface AllocationChoice {
   key: string
   lines: Record<string, Partial<Pick<ModelLine, 'count' | 'character'>>>
-  bearers: number
+  bearers: Record<string, number>
   order: string[] | null
   precision: boolean
 }
-const NO_CHOICE: AllocationChoice = { key: '', lines: {}, bearers: 1, order: null, precision: false }
+const NO_CHOICE: AllocationChoice = { key: '', lines: {}, bearers: {}, order: null, precision: false }
+
+/** The choices saved for a unit and its attached character, so they survive reloads and swaps. */
+function savedChoice(key: string): AllocationChoice {
+  try {
+    const raw = localStorage.getItem(`mathhammer-allocation-${key}`)
+    return { ...NO_CHOICE, ...(raw ? JSON.parse(raw) : {}), key }
+  } catch {
+    return { ...NO_CHOICE, key }
+  }
+}
 
 function hasAbilityNamed(unit: Datasheet | null, name: string): boolean {
   return unit?.abilities.some(a => a.name.trim().toLowerCase() === name.toLowerCase()) ?? false
@@ -588,8 +598,16 @@ export function MathhammerPage() {
   // The defender as the kinds of model that damage is allocated to. The player's choices about
   // them are kept per unit and attached character.
   const defenderKey = `${defenderId}|${rightPanel.selection.characterId}`
-  const choice = allocationChoice.key === defenderKey ? allocationChoice : { ...NO_CHOICE, key: defenderKey }
-  const choose = (patch: Partial<AllocationChoice>) => setAllocationChoice({ ...choice, ...patch })
+  const choice = allocationChoice.key === defenderKey ? allocationChoice : savedChoice(defenderKey)
+  const choose = (patch: Partial<AllocationChoice>) => {
+    const next = { ...choice, ...patch }
+    try {
+      localStorage.setItem(`mathhammer-allocation-${defenderKey}`, JSON.stringify(next))
+    } catch {
+      // ignore storage errors (quota exceeded, private browsing)
+    }
+    setAllocationChoice(next)
+  }
   const withChoices = (sheet: Datasheet | null, total?: number) => {
     if (!sheet) return []
     return modelLines(sheet, total).map(line => ({ ...line, ...choice.lines[`${sheet.id}:${line.model.line}:${line.name}`] }))
@@ -610,7 +628,6 @@ export function MathhammerPage() {
     key: `${sheet!.id}:${line.model.line}:${line.name}`,
     label: line.name || sheet!.name, count: line.count, character: line.character,
   })))
-  const hasBearerRule = applicableRightRules.some(r => r.bearerModel && defenderActiveIds.has(r.id))
   const groups = rightPanel.selectedUnit ? defenderGroups({
     unit: rightPanel.selectedUnit,
     unitLines,
@@ -626,8 +643,12 @@ export function MathhammerPage() {
     stealth: hasAbilityNamed(rightPanel.selectedUnit, 'Stealth'),
   }) : []
   const defenderModels = groups.reduce((t, g) => t + g.count, 0) || chosenModels
-  // The per-weapon table is computed against the first group of bodyguards.
-  const front = groups.find(g => g.bodyguard) ?? groups[0]
+  // The per-weapon table is computed against the profile picked in the defender's panel, or else
+  // the first group of bodyguards.
+  const pickedLine = chosenModel && chosenModel.id === defenderId && unitLines[chosenModel.idx]
+    ? lineKey(rightPanel.selectedUnit!, unitLines[chosenModel.idx]) : null
+  const front = groups.find(g => pickedLine !== null && g.lines.includes(pickedLine))
+    ?? groups.find(g => g.bodyguard) ?? groups[0]
   const frontModel = front && { ...effectiveDefenderModel!, T: front.T, W: front.W, Sv: front.Sv, invSv: front.invSv }
   const mods = { ...(front?.unit ?? mergeMods(DEFAULT_MODS, attackerEffectiveUnitMods, DEFAULT_MODS, debuffMods)), overwatchHit: overwatchActive }
   const leaderMods = { ...(front?.leader ?? mergeMods(DEFAULT_MODS, attackerLeaderMods, DEFAULT_MODS, debuffMods)), overwatchHit: overwatchActive }
@@ -636,8 +657,9 @@ export function MathhammerPage() {
     groups,
     lines: steppers,
     onLineChange: (key: string, patch: Partial<ModelLine>) => choose({ lines: { ...choice.lines, [key]: { ...choice.lines[key], ...patch } }, order: null }),
-    bearers: hasBearerRule ? choice.bearers : null,
-    onBearersChange: (bearers: number) => choose({ bearers, order: null }),
+    bearers: applicableRightRules.filter(r => r.bearerModel && defenderActiveIds.has(r.id))
+      .map(r => ({ id: r.id, label: r.label.split(' (')[0], count: choice.bearers[r.id] ?? 1 })),
+    onBearersChange: (id: string, n: number) => choose({ bearers: { ...choice.bearers, [id]: n }, order: null }),
     order: choice.order,
     onOrderChange: (order: string[] | null) => choose({ order }),
     precision: choice.precision,

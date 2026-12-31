@@ -66,10 +66,14 @@ export function modelLines(sheet: Datasheet, total: number = sheet.modelCountMin
 }
 
 export interface GroupWithMods extends DefenderGroup {
+  /** The model lines (`lineKey`) standing in this group. */
+  lines: string[]
   /** Everything that applies to the attacker's unit weapons, and to the attached character's. */
   unit: CombatModifiers
   leader: CombatModifiers
 }
+
+export const lineKey = (sheet: Datasheet, line: ModelLine) => `${sheet.id}:${line.model.line}:${line.name}`
 
 export interface DefenderGroupsInput {
   unit: Datasheet
@@ -79,8 +83,8 @@ export interface DefenderGroupsInput {
   /** Rules applicable to the defender, and which are on. */
   rules: ModifierRule[]
   activeIds: string[]
-  /** How many models carry the wargear of the `bearerModel` rules that are on. */
-  bearers: number
+  /** How many models carry the wargear of each `bearerModel` rule that is on (1 unless said). */
+  bearers: Record<string, number>
   attackerUnit: CombatModifiers
   attackerLeader: CombatModifiers
   debuffs: CombatModifiers
@@ -89,14 +93,14 @@ export interface DefenderGroupsInput {
 
 export function defenderGroups(input: DefenderGroupsInput): GroupWithMods[] {
   const { unit, character, rules, activeIds, attackerUnit, attackerLeader, debuffs, stealth } = input
-  const hasBearerRule = rules.some(r => r.bearerModel && activeIds.includes(r.id))
+  const wargear = rules.filter(r => r.bearerModel && activeIds.includes(r.id))
 
   /** The rules that reach one kind of model. */
-  const modsFor = (sheet: Datasheet, isCharacter: boolean, bearer: boolean) => {
+  const modsFor = (sheet: Datasheet, isCharacter: boolean, bearer: string | null) => {
     const own = sheet === character
     const reaching = rules.filter(r => {
       if (!reachesModels(r, sheet)) return false
-      if (r.bearerModel) return bearer && sheet === unit
+      if (r.bearerModel) return r.id === bearer && sheet === unit
       if (r.characterAlone) return isCharacter
       if (!r.bearerOnly) return true
       // "This model": the attached character's own rules and enhancement are its alone.
@@ -114,7 +118,7 @@ export function defenderGroups(input: DefenderGroupsInput): GroupWithMods[] {
   }
 
   const out: GroupWithMods[] = []
-  const push = (sheet: Datasheet, line: ModelLine, count: number, bearer: boolean, bodyguard: boolean) => {
+  const push = (sheet: Datasheet, line: ModelLine, count: number, bearer: string | null, bodyguard: boolean) => {
     if (count <= 0) return
     const defence = modsFor(sheet, line.character, bearer)
     const merge = (attacker: CombatModifiers) => {
@@ -123,34 +127,42 @@ export function defenderGroups(input: DefenderGroupsInput): GroupWithMods[] {
       return m
     }
     const W = (defence.setWounds ?? (Number(line.model.W) || 1)) + defence.woundsMod
-    const label = `${line.name || sheet.name}${bearer ? ' (con equipo)' : ''}`
+    const gear = wargear.find(r => r.id === bearer)?.label.split(' (')[0]
+    const label = `${line.name || sheet.name}${gear ? ` (${gear})` : ''}`
     const group: GroupWithMods = {
-      id: `${sheet.id}:${line.model.line}:${line.name}:${bearer ? 'b' : ''}`,
+      id: `${lineKey(sheet, line)}:${bearer ?? ''}`,
+      lines: [lineKey(sheet, line)],
       label, count, W,
       T: line.model.T, Sv: line.model.Sv, invSv: line.model.invSv,
       character: line.character, bodyguard,
       unit: merge(attackerUnit), leader: merge(attackerLeader),
     }
-    // Models that defend alike are one group.
-    const same = !line.character && out.find(g => !g.character && g.bodyguard === bodyguard && g.T === group.T
-      && g.W === group.W && g.Sv === group.Sv && g.invSv === group.invSv
+    // Models that defend alike are one group (05.03), whichever datasheet they come from.
+    const same = !line.character && out.find(g => !g.character && g.W === group.W && g.Sv === group.Sv && g.invSv === group.invSv
       && JSON.stringify([g.unit, g.leader]) === JSON.stringify([group.unit, group.leader]))
     if (same) {
       same.count += count
+      same.lines.push(...group.lines)
+      // The bodyguards' Toughness is the one that counts while any of them stands.
+      if (bodyguard && !same.bodyguard) { same.bodyguard = true; same.T = group.T }
       same.label = `${same.label} + ${label}`
     } else out.push(group)
   }
 
-  let carriers = hasBearerRule ? Math.max(0, input.bearers) : 0
-  // The wargear sits on the most numerous kind of model.
-  const biggest = input.unitLines.reduce((b, l, i) => (l.count > input.unitLines[b].count ? i : b), 0)
-  input.unitLines.forEach((line, i) => {
-    const with_ = i === biggest ? Math.min(carriers, line.count) : 0
-    carriers -= with_
-    push(unit, line, line.count - with_, false, true)
-    push(unit, line, with_, true, true)
-  })
-  if (character) for (const line of input.characterLines) push(character, line, line.count, false, false)
+  // Each piece of wargear sits on its own models, taken from the most numerous kind first.
+  const free = input.unitLines.map(l => l.count)
+  const byNumber = free.map((_, i) => i).sort((a, b) => free[b] - free[a])
+  for (const rule of wargear) {
+    let wanted = Math.max(0, input.bearers[rule.id] ?? 1)
+    for (const i of byNumber) {
+      const n = Math.min(wanted, free[i])
+      free[i] -= n
+      wanted -= n
+      push(unit, input.unitLines[i], n, rule.id, true)
+    }
+  }
+  input.unitLines.forEach((line, i) => push(unit, line, free[i], null, true))
+  if (character) for (const line of input.characterLines) push(character, line, line.count, null, false)
   return out
 }
 

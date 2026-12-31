@@ -7,8 +7,7 @@ import type { WeaponGroup } from '../../utils/distribution'
 import { DistributionChart } from './DistributionChart'
 import { AllocationPanel } from './AllocationPanel'
 import type { AllocationProps } from './AllocationPanel'
-import { allocationDistribution } from '../../utils/allocation'
-import type { AllocationResult } from '../../utils/allocation'
+import { useAllocation } from '../../hooks/useAllocation'
 
 interface Props {
   weapons: Weapon[]
@@ -44,9 +43,6 @@ interface Props {
   /** The defender as the kinds of model damage is allocated to. */
   allocation?: AllocationProps
 }
-
-/** The calculator is mounted twice (mobile and desktop) and the search is not cheap: keep the last one. */
-const lastAllocation = new Map<string, AllocationResult>()
 
 function Row({ label, value, detail, highlight }: { label: string; value: string; detail?: string; highlight?: boolean }) {
   return (
@@ -301,36 +297,32 @@ export function DamageCalculator({
   const mixed = allocation && allocation.groups.length > 1 ? allocation : null
   const inputKey = defenderModel ? JSON.stringify([groups, defenderModel, defenderModels, defenderKeywords,
     mixed && [mixed.groups, mixed.order, mixed.precision, overwatchActive, weapons.map(w => !!leaderWeapons?.includes(w))]]) : ''
-  const result = useMemo(
-    () => {
-      if (!defenderModel || groups.length === 0) return null
-      if (!mixed) return damageDistribution(groups, defenderModel, defenderModels, { defenderKeywords })
-      const seen = lastAllocation.get(inputKey)
-      if (seen) return seen
-      const result = allocationDistribution({
-        weapons: groups.map(g => ({ ...g, precision: mixed.precision })),
-        groups: mixed.groups,
-        modsFor: (w, g) => {
-          const base = leaderWeapons?.includes(weapons[w]) ? mixed.groups[g].leader : mixed.groups[g].unit
-          return {
-            ...base,
-            damageMod: base.damageMod + meltaBonusDamage(weapons[w], meltaActiveKeys, leaderWeapons),
-            overwatchHit: overwatchActive,
-          }
-        },
-        defenderKeywords,
-        order: mixed.order,
-      })
-      lastAllocation.clear()
-      lastAllocation.set(inputKey, result)
-      return result
-    },
+  const single = useMemo(
+    () => !mixed && defenderModel && groups.length > 0
+      ? damageDistribution(groups, defenderModel, defenderModels, { defenderKeywords })
+      : null,
     [inputKey], // eslint-disable-line react-hooks/exhaustive-deps
   )
+  const allocated = useAllocation(mixed && defenderModel && groups.length > 0 ? inputKey : null, () => ({
+    weapons: groups.map(g => ({ ...g, precision: mixed!.precision })),
+    groups: mixed!.groups,
+    mods: weapons.map(w => mixed!.groups.map(group => {
+      const base = leaderWeapons?.includes(w) ? group.leader : group.unit
+      return {
+        ...base,
+        damageMod: base.damageMod + meltaBonusDamage(w, meltaActiveKeys, leaderWeapons),
+        overwatchHit: overwatchActive,
+      }
+    })),
+    defenderKeywords,
+    order: mixed!.order,
+  }))
+  const result = mixed ? allocated : single
+  const computing = !!mixed && !allocated && weapons.length > 0 && !!defenderModel
   const allocationPanel = allocation && (
     <AllocationPanel
       allocation={allocation}
-      result={mixed && result ? result as AllocationResult : null}
+      result={allocated}
       hasPrecision={weapons.some(w => w.isPrecision)}
     />
   )
@@ -359,7 +351,8 @@ export function DamageCalculator({
         />
         {allocationPanel}
         <p className="text-crimson-dim font-display text-xs uppercase tracking-[4px] text-center leading-loose">
-          {weapons.length === 0 ? '// selecciona arma\ndel atacante' : '// selecciona\ndefensor'}
+          {computing ? '// calculando\nreparto…'
+            : weapons.length === 0 ? '// selecciona arma\ndel atacante' : '// selecciona\ndefensor'}
         </p>
         <div className="w-px h-12 bg-gradient-to-b from-crimson-dim via-transparent to-transparent" />
       </div>
@@ -471,7 +464,7 @@ export function DamageCalculator({
       {!isSingle && (
         <p className="text-[9px] font-mono text-parchment-dim">
           Las armas se resuelven en el orden de esta lista; el daño que sobra de cada ataque se pierde.
-          {mixed ? ` El desglose por arma se calcula contra ${mixed.groups[0].label}.` : ' Se usa un único perfil de defensor.'}
+          {mixed ? ' El desglose por arma se calcula contra un solo grupo (el elegido en el panel del defensor).' : ' Se usa un único perfil de defensor.'}
         </p>
       )}
 
