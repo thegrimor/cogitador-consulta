@@ -62,8 +62,8 @@ function LifeBar({ damage, wounds }: { damage: number[]; wounds: number }) {
           const p = atLeast[wounds - i]
           return (
             <div key={i} className="flex-1 min-w-0">
-              <div className="h-10 flex flex-col bg-crimson-bright">
-                {p >= 0.005 && <div className="bg-gold" style={{ height: `${Math.max(8, p * 100)}%` }} />}
+              <div className="h-10 flex flex-col bg-emerald-700">
+                {p >= 0.005 && <div className="bg-red-600" style={{ height: `${Math.max(8, p * 100)}%` }} />}
               </div>
               {numbered && <span className="block text-center text-[9px] font-mono text-gold mt-1">{p < 0.005 ? '' : pct(p)}</span>}
             </div>
@@ -76,7 +76,7 @@ function LifeBar({ damage, wounds }: { damage: number[]; wounds: number }) {
         </p>
       )}
       <p className="text-[9px] font-mono text-parchment-dim text-center mt-2">
-        Cada casilla es una herida. En dorado, la probabilidad de perderla
+        Cada casilla es una herida. En rojo, la probabilidad de perderla
       </p>
     </div>
   )
@@ -100,7 +100,7 @@ function GroupRow({ group }: { group: GroupResult }) {
           {Array.from({ length: group.count }, (_, i) => (
             <span
               key={i}
-              className={`w-2.5 h-2.5 rounded-full ${i < group.count - dead ? 'bg-crimson-bright' : 'border border-dashed border-gold'}`}
+              className={`w-2.5 h-2.5 rounded-full ${i < group.count - dead ? 'bg-emerald-700' : 'bg-red-600'}`}
             />
           ))}
         </div>
