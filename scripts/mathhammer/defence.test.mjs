@@ -109,3 +109,13 @@ test('a rule id does not change with the selected stratagems, and is never share
   assert.deepEqual(ids([]), ['same', 'same@boss'])
   assert.deepEqual(ids([ability('same', { hitMod: 1 })]), ['strat:same', 'same', 'same@boss'])
 })
+
+test('[SUSTAINED HITS D3] rolls the dice per critical, not a flat 2', () => {
+  const def = model({ Sv: '4+', W: 1 })
+  const d3 = attack({ sustainedHitsValue: 2, sustainedHitsDice: 'D3' })
+  const flat = attack({ sustainedHitsValue: 2 })
+  assert.ok(Math.abs(mean(d3, def, mods()) - mean(flat, def, mods())) < 1e-9)
+  const outcome = w => E.copyOutcome(E.weaponAttack(w, def, mods(), {})).packets
+  const spread = w => outcome(w).reduce((s, [n, , p]) => s + n * n * p, 0)
+  assert.ok(spread(d3) > spread(flat))
+})

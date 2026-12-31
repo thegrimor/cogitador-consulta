@@ -83,6 +83,8 @@ export interface Weapon {
   meltaValue: number
   cleaveValue: number
   sustainedHitsValue: number
+  /** [SUSTAINED HITS D3]: the dice rolled per critical hit, read from the weapon description. */
+  sustainedHitsDice?: string
   antiEntries: AntiEntry[]
   isIgnoresCover: boolean
   isHazardous: boolean

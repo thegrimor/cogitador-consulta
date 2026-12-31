@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
+import { unitKeywords } from '../features/mathhammer/utils/unitKeywords'
 import { useSearchParams } from 'react-router-dom'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
@@ -23,6 +24,21 @@ type MobileTab = 'attacker' | 'result' | 'defender'
 function ownAbilityIds(rules: ModifierRule[], key: 'datasheetId' | 'leaderDatasheetId', id: string | null): string[] {
   if (!id) return []
   return rules.filter(r => r[key] === id && !r.isOption && !r.optIn).map(r => r.id)
+}
+
+/** Every rule that turns on by itself for a side: the unit's, its character's and the enhancement's. */
+function autoIds(rules: ModifierRule[], selection: { datasheetId: string | null; characterId: string | null; enhancementId: string | null }): string[] {
+  return [
+    ...ownAbilityIds(rules, 'datasheetId', selection.datasheetId),
+    ...ownAbilityIds(rules, 'leaderDatasheetId', selection.characterId),
+    ...rules.filter(r => selection.enhancementId && r.enhancementId === selection.enhancementId && !r.optIn && !r.isOption).map(r => r.id),
+  ]
+}
+
+/** The ones the player had turned off when the state was saved: a reload must not turn them back on. */
+function turnedOff(saved: { activeModIds?: string[]; knownDefaults?: string[]; rulesVersion?: number }): Set<string> {
+  if (saved.rulesVersion !== RULES_VERSION) return new Set()
+  return new Set((saved.knownDefaults ?? []).filter(id => !saved.activeModIds?.includes(id)))
 }
 
 /** Bump when rule ids or their defaults change: saved toggles are then dropped (weapons are kept). */
@@ -136,10 +152,10 @@ export function MathhammerPage() {
   // The datasheet's own name counts as a keyword: rules address units by title ("VIGILATOR SQUAD
   // unit") without that title being in the keyword list.
   const defenderKeywords: string[] = rightPanel.selectedUnit
-    ? [...rightPanel.selectedUnit.keywords, ...rightPanel.selectedUnit.factionKeywords, rightPanel.selectedUnit.name]
+    ? unitKeywords(rightPanel.selectedUnit, rightPanel.selectedCharacter)
     : []
   const attackerKeywords: string[] = leftPanel.selectedUnit
-    ? [...leftPanel.selectedUnit.keywords, ...leftPanel.selectedUnit.factionKeywords, leftPanel.selectedUnit.name]
+    ? unitKeywords(leftPanel.selectedUnit, leftPanel.selectedCharacter)
     : []
   const selectedWeaponAntiKeywords: string[] = selectedWeapons.flatMap(w =>
     w.antiEntries.map(e => e.keyword)
@@ -203,7 +219,7 @@ export function MathhammerPage() {
           .filter(w => !leftPanel.selectedCharacter?.weapons.includes(w))
           .map(weaponKey),
         activeModIds: attackerIdsArr,
-        knownDefaults: ownAbilityIds(leftRules, 'datasheetId', id),
+        knownDefaults: autoIds(leftRules, leftPanel.selection),
         qtyVersion: 2,
         rulesVersion: RULES_VERSION,
         meltaActiveKeys,
@@ -215,6 +231,9 @@ export function MathhammerPage() {
       // ignore storage errors (quota exceeded, private browsing)
     }
   }, [selectedWeapons, attackerIdsArr, meltaActiveKeys, rapidFireActiveKeys, overwatchActive, weaponQuantities]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const [attackerTurnedOff, setAttackerTurnedOff] = useState<Set<string>>(new Set())
+  const [defenderTurnedOff, setDefenderTurnedOff] = useState<Set<string>>(new Set())
 
   // Restore attacker state when the selected unit resolves (page load or unit change)
   const [restoredAttackerId, setRestoredAttackerId] = useState<string | null>(null)
@@ -242,6 +261,7 @@ export function MathhammerPage() {
         const saved = JSON.parse(raw)
         const restoredWeapons = restoreUnitWeapons(unit.weapons, saved)
         setSelectedWeapons(restoredWeapons)
+        setAttackerTurnedOff(turnedOff(saved))
         setAttackerIdsArr(withNewDefaults(saved, ownAbilityIds(leftRules, 'datasheetId', unit.id)))
         setMeltaActiveKeys(saved.meltaActiveKeys ?? [])
         setRapidFireActiveKeys(saved.rapidFireActiveKeys ?? [])
@@ -295,7 +315,7 @@ export function MathhammerPage() {
       localStorage.setItem(`mathhammer-defender-${id}`, JSON.stringify({
         activeModIds: defenderIdsArr,
         rulesVersion: RULES_VERSION,
-        knownDefaults: ownAbilityIds(rightRules, 'datasheetId', id),
+        knownDefaults: autoIds(rightRules, rightPanel.selection),
       }))
     } catch {
       // ignore storage errors (quota exceeded, private browsing)
@@ -319,6 +339,7 @@ export function MathhammerPage() {
       const raw = localStorage.getItem(`mathhammer-defender-${rightPanel.selection.datasheetId}`)
       if (raw) {
         const saved = JSON.parse(raw)
+        setDefenderTurnedOff(turnedOff(saved))
         setDefenderIdsArr(withNewDefaults(saved, defaultDefenderIds()))
       } else {
         setDefenderIdsArr(defaultDefenderIds())
@@ -335,26 +356,34 @@ export function MathhammerPage() {
     const enhancementId = leftPanel.selection.enhancementId
     if (enhancementId === prevAttackerEnhancementId.current) return
     const prevRuleIds = leftRules.filter(r => r.enhancementId === prevAttackerEnhancementId.current).map(r => r.id)
-    const nextRuleIds = leftRules.filter(r => r.enhancementId === enhancementId && !r.optIn && !r.isOption).map(r => r.id)
+    // Nothing equipped before means the page is loading: keep what the player had turned off.
+    const off = prevAttackerEnhancementId.current ? new Set<string>() : attackerTurnedOff
+    // A change made by the player: what was turned off before the page loaded no longer applies.
+    if (prevAttackerEnhancementId.current) setAttackerTurnedOff(new Set())
+    const nextRuleIds = leftRules.filter(r => r.enhancementId === enhancementId && !r.optIn && !r.isOption && !off.has(r.id)).map(r => r.id)
     prevAttackerEnhancementId.current = enhancementId
     setAttackerIdsArr(prev => {
       const withoutOld = prev.filter(id => !prevRuleIds.includes(id))
       return Array.from(new Set([...withoutOld, ...nextRuleIds]))
     })
-  }, [leftPanel.selection.enhancementId, leftRules])
+  }, [leftPanel.selection.enhancementId, leftRules, attackerTurnedOff])
 
   const prevDefenderEnhancementId = useRef<string | null>(null)
   useEffect(() => {
     const enhancementId = rightPanel.selection.enhancementId
     if (enhancementId === prevDefenderEnhancementId.current) return
     const prevRuleIds = rightRules.filter(r => r.enhancementId === prevDefenderEnhancementId.current).map(r => r.id)
-    const nextRuleIds = rightRules.filter(r => r.enhancementId === enhancementId && !r.optIn && !r.isOption).map(r => r.id)
+    // Nothing equipped before means the page is loading: keep what the player had turned off.
+    const off = prevDefenderEnhancementId.current ? new Set<string>() : defenderTurnedOff
+    // A change made by the player: what was turned off before the page loaded no longer applies.
+    if (prevDefenderEnhancementId.current) setDefenderTurnedOff(new Set())
+    const nextRuleIds = rightRules.filter(r => r.enhancementId === enhancementId && !r.optIn && !r.isOption && !off.has(r.id)).map(r => r.id)
     prevDefenderEnhancementId.current = enhancementId
     setDefenderIdsArr(prev => {
       const withoutOld = prev.filter(id => !prevRuleIds.includes(id))
       return Array.from(new Set([...withoutOld, ...nextRuleIds]))
     })
-  }, [rightPanel.selection.enhancementId, rightRules])
+  }, [rightPanel.selection.enhancementId, rightRules, defenderTurnedOff])
 
   // Same auto-activation, but for an attached character's own abilities: the moment a
   // character is attached (or swapped/detached), its own (non-option) ability rules turn on
@@ -367,14 +396,18 @@ export function MathhammerPage() {
     if (characterId === prevAttackerCharacterId.current) return
     const unitIds = ownAbilityIds(leftRules, 'datasheetId', leftPanel.selection.datasheetId)
     const prevRuleIds = attackerCharacterRuleIds.current.filter(id => !unitIds.includes(id))
-    const nextRuleIds = ownAbilityIds(leftRules, 'leaderDatasheetId', characterId)
-    attackerCharacterRuleIds.current = nextRuleIds
+    const characterIds = ownAbilityIds(leftRules, 'leaderDatasheetId', characterId)
+    const off = prevAttackerCharacterId.current ? new Set<string>() : attackerTurnedOff
+    // A change made by the player: what was turned off before the page loaded no longer applies.
+    if (prevAttackerCharacterId.current) setAttackerTurnedOff(new Set())
+    const nextRuleIds = characterIds.filter(id => !off.has(id))
+    attackerCharacterRuleIds.current = characterIds
     prevAttackerCharacterId.current = characterId
     setAttackerIdsArr(prev => {
       const withoutOld = prev.filter(id => !prevRuleIds.includes(id))
       return Array.from(new Set([...withoutOld, ...nextRuleIds]))
     })
-  }, [leftPanel.selection.characterId, leftPanel.selection.datasheetId, leftRules])
+  }, [leftPanel.selection.characterId, leftPanel.selection.datasheetId, leftRules, attackerTurnedOff])
 
   const prevDefenderCharacterId = useRef<string | null>(null)
   // What attaching turned on: the rules of a detached character are no longer in `rightRules`.
@@ -384,14 +417,18 @@ export function MathhammerPage() {
     if (characterId === prevDefenderCharacterId.current) return
     const unitIds = ownAbilityIds(rightRules, 'datasheetId', rightPanel.selection.datasheetId)
     const prevRuleIds = defenderCharacterRuleIds.current.filter(id => !unitIds.includes(id))
-    const nextRuleIds = ownAbilityIds(rightRules, 'leaderDatasheetId', characterId)
-    defenderCharacterRuleIds.current = nextRuleIds
+    const characterIds = ownAbilityIds(rightRules, 'leaderDatasheetId', characterId)
+    const off = prevDefenderCharacterId.current ? new Set<string>() : defenderTurnedOff
+    // A change made by the player: what was turned off before the page loaded no longer applies.
+    if (prevDefenderCharacterId.current) setDefenderTurnedOff(new Set())
+    const nextRuleIds = characterIds.filter(id => !off.has(id))
+    defenderCharacterRuleIds.current = characterIds
     prevDefenderCharacterId.current = characterId
     setDefenderIdsArr(prev => {
       const withoutOld = prev.filter(id => !prevRuleIds.includes(id))
       return Array.from(new Set([...withoutOld, ...nextRuleIds]))
     })
-  }, [rightPanel.selection.characterId, rightPanel.selection.datasheetId, rightRules])
+  }, [rightPanel.selection.characterId, rightPanel.selection.datasheetId, rightRules, defenderTurnedOff])
 
   function toggleAttackerModifier(id: string) {
     setAttackerIdsArr(prev => {

@@ -463,7 +463,14 @@ export function weaponAttack(
     !c || ((!c.anyOf?.length || c.anyOf.some(k => defKw.includes(k))) && !(c.noneOf ?? []).some(k => defKw.includes(k)))
   const cond = weapon.keywordConditions
   const isLethal = (weapon.isLethalHits && conditionMet(cond?.lethalHits)) || mods.lethalHitsBonus
-  const sustained = Math.max(conditionMet(cond?.sustainedHits) ? weapon.sustainedHitsValue : 0, mods.sustainedHitsBonus)
+  const ownSustained = conditionMet(cond?.sustainedHits)
+  // A rule granting a fixed value of at least the dice's average is taken instead of the dice.
+  const dice = ownSustained && weapon.sustainedHitsDice ? dicePmf(weapon.sustainedHitsDice).map(([value, p]) => ({ value, p })) : null
+  const diceMean = dice ? dice.reduce((s, r) => s + r.value * r.p, 0) : 0
+  const sustainedPmf = dice && mods.sustainedHitsBonus < diceMean
+    ? dice
+    : [{ value: Math.max(ownSustained && !dice ? weapon.sustainedHitsValue : 0, mods.sustainedHitsBonus), p: 1 }]
+  const sustained = sustainedPmf.reduce((s, r) => s + r.value * r.p, 0)
   const devastating = (weapon.isDevastatingWounds && conditionMet(cond?.devastatingWounds)) || mods.devastatingWoundsBonus
 
   let critOn = mods.woundCritThreshold
@@ -500,7 +507,7 @@ export function weaponAttack(
     && pFailSave * worth(fnp) > 0)
 
   return {
-    attacks, avgAttacks, blastBonus, cleaveBonus, hitDie, woundDie, autoWound, sustained, devastating,
+    attacks, avgAttacks, blastBonus, cleaveBonus, hitDie, woundDie, autoWound, sustained, sustainedPmf, devastating,
     critOn, effectiveAP, pFailSave, damage, dealt, meanDealt, fnp, mortalFnp,
     rerollOneHit: mods.rerollOneHit && canRerollHits,
     rerollOneWound: mods.rerollOneWound,
@@ -564,8 +571,12 @@ export function copyOutcome(a: WeaponAttack): CopyOutcome {
       if (hit > 0) merge(out, woundRoll(s), hit)
       if (crit > 0) {
         let c = a.autoWound ? autoWound(s) : woundRoll(s)
-        for (let i = 0; i < a.sustained; i++) c = woundRoll(c)
-        merge(out, c, crit)
+        // The extra hits: as many wound rolls as the Sustained Hits value (or its dice) says.
+        let rolled = 0
+        for (const r of a.sustainedPmf) {
+          for (; rolled < r.value; rolled++) c = woundRoll(c)
+          merge(out, c, crit * r.p)
+        }
       }
     }
     hitBranch(from, h.crit, h.hit)

@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { unitKeywords } from '../../utils/unitKeywords'
 import { UnitSelector } from '../UnitSelector'
 import { StatsBar } from '../StatsBar'
 import { WeaponCard } from '../WeaponCard'
@@ -162,9 +163,9 @@ export function UnitPanel({
 
   const attackerKeywords = useMemo(
     () => selectedUnit
-      ? [...selectedUnit.keywords, ...selectedUnit.factionKeywords, selectedUnit.name].map(k => k.toLowerCase())
+      ? unitKeywords(selectedUnit, selectedCharacter).map(k => k.toLowerCase())
       : [],
-    [selectedUnit],
+    [selectedUnit, selectedCharacter],
   )
 
   const baseRules = useMemo(

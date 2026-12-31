@@ -78,7 +78,7 @@ export function WeaponCard({ weapon, isSelected, onSelect, heavyModActive, onHea
           {weapon.isHeavy             && <Badge label="Heavy" />}
           {weapon.isTwinLinked        && <Badge label="Twin-Linked" />}
           {weapon.isMelta             && <Badge label={`Melta ${weapon.meltaValue}`} />}
-          {weapon.sustainedHitsValue > 0 && <Badge label={`Sustained ${weapon.sustainedHitsValue}`} />}
+          {weapon.sustainedHitsValue > 0 && <Badge label={`Sustained ${weapon.sustainedHitsDice ?? weapon.sustainedHitsValue}`} />}
           {weapon.antiEntries.map((entry, i) => (
             <Badge key={i} label={`Anti-${entry.keyword} ${entry.threshold}+`} />
           ))}

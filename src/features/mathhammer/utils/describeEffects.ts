@@ -13,6 +13,9 @@ function signed(n: number): string {
 export function describeEffects(effects: Partial<CombatModifiers>, combatType?: CombatType): string {
   const parts: string[] = []
 
+  if (effects.overwatchHit)        parts.push('[Overwatch]')
+  if (effects.overwatchThreshold !== undefined && effects.overwatchThreshold < 6)
+    parts.push(`[Overwatch ${effects.overwatchThreshold}+]`)
   if (effects.ignoresCover)        parts.push('[Ignores Cover]')
   if (effects.benefitOfCover)      parts.push('[Cobertura]')
   if (effects.stealth)             parts.push('[Stealth]')

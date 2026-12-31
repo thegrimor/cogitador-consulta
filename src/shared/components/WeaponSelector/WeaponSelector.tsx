@@ -37,7 +37,7 @@ function weaponBadges(weapon: Weapon): string[] {
   if (weapon.isHeavy)             badges.push('Heavy')
   if (weapon.isTwinLinked)        badges.push('Twin-Linked')
   if (weapon.isMelta)             badges.push(`Melta ${weapon.meltaValue}`)
-  if (weapon.sustainedHitsValue > 0) badges.push(`Sustained ${weapon.sustainedHitsValue}`)
+  if (weapon.sustainedHitsValue > 0) badges.push(`Sustained ${weapon.sustainedHitsDice ?? weapon.sustainedHitsValue}`)
   weapon.antiEntries.forEach(e => badges.push(`Anti-${e.keyword} ${e.threshold}+`))
   if (weapon.isAssault)           badges.push('Assault')
   if (weapon.rapidFireValue)      badges.push(`Rapid Fire ${weapon.rapidFireValue}`)

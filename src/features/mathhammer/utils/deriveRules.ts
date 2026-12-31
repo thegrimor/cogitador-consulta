@@ -137,7 +137,7 @@ export function deriveModifierRules(gameData: GameData, panel: ModifierRuleScope
     }
   }
 
-  return withDistinctIds(rules)
+  return withoutCopies(withDistinctIds(rules))
 }
 
 /**
@@ -157,6 +157,20 @@ function withDistinctIds(rules: ModifierRule[]): ModifierRule[] {
     const source = rule.leaderDatasheetId ?? rule.datasheetId ?? rule.enhancementId ?? 'alt'
     return { ...rule, id: `${rule.id}@${source}` }
   })
+}
+
+/**
+ * The same rule can come from the army rules, the unit and its character: show it once. The unit's
+ * copy wins, then the character's, because those are the ones that turn on by themselves.
+ */
+function withoutCopies(rules: ModifierRule[]): ModifierRule[] {
+  const rank = (r: ModifierRule) => r.datasheetId ? 0 : r.leaderDatasheetId ? 1 : 2
+  const best = new Map<string, ModifierRule>()
+  for (const rule of rules) {
+    const kept = best.get(rule.id)
+    if (!kept || rank(rule) < rank(kept)) best.set(rule.id, rule)
+  }
+  return rules.filter(rule => best.get(rule.id) === rule)
 }
 
 /** Everything ModifierPanel needs to know to decide whether a given rule is currently "in
