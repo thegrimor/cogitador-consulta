@@ -150,7 +150,14 @@
         {
           "id": "dauntless-champions",
           "name": "Dauntless Champions",
-          "description": "When a friendly <span class=\"kwb\">PALADIN SQUAD</span> unit is selected to fight, if the Strength of those attacks is lower than the Toughness of the target, those attacks have +1 to wound rolls."
+          "description": "When a friendly <span class=\"kwb\">PALADIN SQUAD</span> unit is selected to fight, if the Strength of those attacks is lower than the Toughness of the target, those attacks have +1 to wound rolls.",
+          "effect": {
+            "effects": {
+              "woundModIfWeaker": 1
+            },
+            "combatType": "melee",
+            "requiresAttackerKeyword": "paladin squad"
+          }
         }
       ]
     },
@@ -289,13 +296,12 @@
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights Psyker unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have the Feel No Pain 5+ ability against attacks with an unmodified Damage characteristic of 1.",
       "effect": {
-        "effects": {
-          "feelNoPainThreshold": 5
-        },
         "target": "defender",
         "isStratagem": true,
         "cpCost": 1,
-        "requiresAttackerKeyword": "psyker"
+        "effects": {
+          "feelNoPainDamage1Threshold": 5
+        }
       }
     },
     {
@@ -374,7 +380,16 @@
       "type": "Brotherhood Strike – Battle Tactic Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights unit that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, your unit has the Stealth ability."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights unit that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, your unit has the Stealth ability.",
+      "effect": {
+        "effects": {
+          "stealth": true
+        },
+        "combatType": "ranged",
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "combat-manifestation",
@@ -475,7 +490,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights Infantry unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, each time an attack targets your unit, if the Strength characteristic of that attack is greater than the Toughness characteristic of your unit, subtract 1 from the Wound roll.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "combatType": "ranged",
         "target": "defender",
@@ -669,7 +684,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights Infantry unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit that are wholly within your Hallowed Ground have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -876,7 +891,8 @@
           "strengthMod": 4
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -925,7 +941,14 @@
       "cost": 20,
       "detachmentId": "augurium-task-force",
       "detachmentName": "Augurium Task Force",
-      "description": "<span class=\"kwb\">GREY</span> <span class=\"kwb\">KNIGHTS</span> model only. Once per battle, at the start of the battle round, the bearer can use this Enhancement. If it does, until the end of the battle round, add 2 to the Toughness characteristic of models in the bearer’s unit."
+      "description": "<span class=\"kwb\">GREY</span> <span class=\"kwb\">KNIGHTS</span> model only. Once per battle, at the start of the battle round, the bearer can use this Enhancement. If it does, until the end of the battle round, add 2 to the Toughness characteristic of models in the bearer’s unit.",
+      "effect": {
+        "effects": {
+          "toughnessMod": 2
+        },
+        "target": "defender",
+        "optIn": true
+      }
     },
     {
       "id": "purity-of-purpose",
@@ -989,9 +1012,10 @@
       "description": "Grey Knights Infantry model only. Models in the bearer’s unit have the Stealth ability.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1013,7 +1037,8 @@
         "effects": {
           "rerollAllWounds": true
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1119,9 +1144,10 @@
       "description": "<span class=\"kwb\">INTERCEPTOR SQUAD</span> unit only. This unit has Stealth.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     }
   ],
@@ -1223,10 +1249,24 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": -1
+              "stealth": true
             },
-            "target": "defender"
-          }
+            "target": "defender",
+            "combatType": "ranged"
+          },
+          "options": [
+            {
+              "name": "-1 a impactar en CaC recibido",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
+            }
+          ]
         },
         {
           "id": "hammer-aflame-psychic",
@@ -1459,7 +1499,9 @@
               "attacksMod": 3,
               "strengthMod": 3
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -1712,7 +1754,13 @@
           "id": "eye-of-judgement-psychic",
           "name": "Eye of Judgement (Psychic)",
           "description": "Each time this model makes an attack, you can re-roll the Wound roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "rerollAllWounds": true
+            },
+            "bearerOnly": true
+          }
         }
       ],
       "keywords": [
@@ -1910,7 +1958,9 @@
             "effects": {
               "attacksMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -2115,7 +2165,8 @@
             "effects": {
               "attacksMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -2127,7 +2178,8 @@
             "effects": {
               "rerollAllHits": true
             },
-            "requiresTargetKeyword": "character"
+            "requiresTargetKeyword": "character",
+            "bearerOnly": true
           }
         },
         {
@@ -2571,7 +2623,11 @@
             "effects": {
               "apMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
           }
         },
         {
@@ -2870,7 +2926,8 @@
                 "effects": {
                   "rerollWoundsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Wound completo (cerca de objetivo)",
@@ -3105,7 +3162,8 @@
             "effects": {
               "damageMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -4730,7 +4788,9 @@
             "effects": {
               "apMod": 1
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "infantry",
+            "optIn": true
           }
         },
         {
@@ -4904,7 +4964,14 @@
           "id": "truesilver-aegis-aura",
           "name": "Truesilver Aegis (Aura)",
           "description": "While a friendly Grey Knights unit is wholly within 6\" of this unit, models in that unit have the Feel No Pain 6+ ability against mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "feelNoPainMortalThreshold": 6
+            },
+            "target": "defender",
+            "appliesToNearby": true
+          }
         },
         {
           "id": "one-shot",
@@ -5202,7 +5269,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -5690,7 +5758,8 @@
               "hitMod": 1
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -6263,7 +6332,8 @@
                 },
                 "combatType": "melee",
                 "requiresTargetKeyword": "monster"
-              }
+              },
+              "always": true
             },
             {
               "name": "Vehicle",
@@ -6275,7 +6345,8 @@
                 },
                 "combatType": "melee",
                 "requiresTargetKeyword": "vehicle"
-              }
+              },
+              "always": true
             }
           ]
         },
@@ -6517,10 +6588,10 @@
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
             "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
+              "feelNoPainPsychicThreshold": 4
+            }
           }
         },
         {
@@ -7215,7 +7286,10 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "fly"
+            ]
           }
         }
       ],

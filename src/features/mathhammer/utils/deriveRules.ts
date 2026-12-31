@@ -1,6 +1,7 @@
 import type { GameData, CombatEffect, CombatType, Datasheet, DetachmentAbility, Stratagem } from '@/types'
 import type { ModifierRule } from '../types'
 import type { PanelSelection } from '../types'
+import { describeEffects } from './describeEffects'
 import { belongsToFaction, forFactionFromMap, datasheetsForFaction } from '@/core/constants/factionFamily'
 
 /** The slice of PanelState this derivation actually needs — kept narrow (rather than importing
@@ -34,7 +35,14 @@ function effectToRule(
     requiresTargetKeyword: effect.requiresTargetKeyword,
     excludesTargetKeywords: effect.excludesTargetKeywords,
     requiresAttackerKeyword: effect.requiresAttackerKeyword,
+    excludesAttackerKeywords: effect.excludesAttackerKeywords,
+    characterAlone: effect.characterAlone,
+    bearerModel: effect.bearerModel,
+    othersOnly: effect.othersOnly,
+    onMarkedEnemy: effect.onMarkedEnemy,
     bearerOnly: effect.bearerOnly,
+    perModel: effect.perModel,
+    optIn: effect.optIn,
     effects: effect.effects,
     ...extra,
   }
@@ -45,7 +53,7 @@ interface EffectBearer {
   name: string
   description: string
   effect?: CombatEffect
-  options?: { name: string; effect?: CombatEffect }[]
+  options?: { name: string; effect?: CombatEffect; always?: boolean }[]
 }
 
 /** An ability's (or detachment ability's) own effect, plus one rule per mutually-exclusive
@@ -56,7 +64,7 @@ function abilityRules(ability: EffectBearer, extra: Partial<ModifierRule>): Modi
   if (ability.effect) rules.push(effectToRule(ability.id, ability.name, ability.description, ability.effect, extra))
   ability.options?.forEach((opt, i) => {
     if (opt.effect) {
-      rules.push(effectToRule(`${ability.id}::${i}`, `${ability.name} — ${opt.name}`, ability.description, opt.effect, { ...extra, isOption: true }))
+      rules.push(effectToRule(`${ability.id}::${i}`, `${ability.name} — ${opt.name}`, ability.description, opt.effect, { ...extra, isOption: !opt.always }))
     }
   })
   return rules
@@ -92,14 +100,15 @@ export function deriveModifierRules(gameData: GameData, panel: ModifierRuleScope
   }
 
   for (const s of panel.applicableStratagems) {
-    rules.push(...abilityRules(s, {}))
+    // Prefixed so that an ability with the same id keeps it whatever detachment is selected.
+    rules.push(...abilityRules(s, {}).map(r => ({ ...r, id: `strat:${r.id}` })))
   }
 
   // Every enhancement for this faction (not just the selected one) — the enhancement
   // auto-toggle effect in MathhammerPage needs to find both the previous and next
   // enhancement's rules regardless of which is currently selected.
   for (const e of gameData.enhancements) {
-    if (belongsToFaction(e.factionId, factionId)) rules.push(...abilityRules(e, { enhancementId: e.id }))
+    if (belongsToFaction(e.factionId, factionId)) rules.push(...abilityRules(e, { enhancementId: e.id }).filter(r => !r.othersOnly))
   }
 
   if (panel.selectedUnit) {
@@ -121,14 +130,133 @@ export function deriveModifierRules(gameData: GameData, panel: ModifierRuleScope
     ? gameData.datasheets.filter(d => panel.rosterIds!.includes(d.id))
     : datasheetsForFaction(gameData.datasheets, factionId)
   for (const ds of auraSourceDatasheets) {
+    // The bearer already has these as its own rules; a second copy would count them twice.
+    if (ds.id === panel.selectedUnit?.id || ds.id === panel.selectedCharacter?.id) continue
+    const source = { sourceDatasheetId: ds.id, sourceUnitName: ds.name }
     for (const ab of ds.abilities) {
       if (ab.effect?.appliesToNearby) {
-        rules.push(effectToRule(`${ds.id}::${ab.id}`, ab.name, ab.description, ab.effect, { sourceDatasheetId: ds.id, sourceUnitName: ds.name }))
+        rules.push(effectToRule(`${ds.id}::${ab.id}`, ab.name, ab.description, ab.effect, source))
       }
+      ab.options?.forEach((opt, i) => {
+        if (!opt.effect?.appliesToNearby) return
+        rules.push(effectToRule(`${ds.id}::${ab.id}::${i}`, `${ab.name} — ${opt.name}`, ab.description, opt.effect, { ...source, isOption: !opt.always }))
+      })
     }
   }
 
-  return rules
+  // Enhancement auras that reach OTHER units. Whoever carries it has the enhancement rule itself.
+  for (const e of gameData.enhancements) {
+    if (!belongsToFaction(e.factionId, factionId) || !panel.selection.detachmentIds.includes(e.detachmentId)) continue
+    for (const r of abilityRules(e, {})) {
+      const effect = r.id === e.id ? e.effect : e.options?.[Number(r.id.split('::')[1])]?.effect
+      if (!effect?.appliesToNearby) continue
+      rules.push({ ...r, id: `aura-enh:${r.id}`, auraEnhancementId: e.id, optIn: true, sourceDatasheetId: e.id, sourceUnitName: 'mejora' })
+    }
+  }
+
+  // Penalties this side puts on its enemy are not rules for itself (see deriveDebuffRules).
+  return withoutCopies(withDistinctIds(rules.filter(r => !r.onMarkedEnemy)))
+}
+
+/**
+ * What the unit on the other side can do to the attacker ("suppressed": -1 to Hit): every
+ * `onMarkedEnemy` effect of its army, detachments and units. Never on by itself.
+ */
+export function deriveDebuffRules(gameData: GameData, enemy: ModifierRuleScope): ModifierRule[] {
+  const { factionId, detachmentIds } = enemy.selection
+  if (!factionId) return []
+  const rules: ModifierRule[] = []
+  const add = (entity: EffectBearer, source: string, from: string) => {
+    const sources = [{ effect: entity.effect, key: entity.id },
+      ...(entity.options ?? []).map((o, i) => ({ effect: o.effect, key: `${entity.id}::${i}` }))]
+    for (const { effect, key } of sources) {
+      if (!effect?.onMarkedEnemy) continue
+      const what = describeEffects(effect.effects, effect.combatType)
+      rules.push({
+        ...effectToRule(`debuff:${source}:${key}`, `${what} — ${entity.name} (${from})`, entity.description, effect),
+        target: undefined, optIn: true,
+      })
+    }
+  }
+
+  for (const ar of forFactionFromMap(gameData.armyRulesByFaction, factionId)) add(ar, 'army', 'ejército')
+  for (const da of enemy.detachmentAbilities) add(da, 'detachment', 'destacamento')
+  const chosen = (x: { factionId: string; detachmentId: string }) =>
+    belongsToFaction(x.factionId, factionId) && detachmentIds.includes(x.detachmentId)
+  for (const s of gameData.stratagems.filter(chosen)) add(s, 'strat', 'estratagema')
+  for (const e of gameData.enhancements.filter(chosen)) add(e, 'enh', 'mejora')
+
+  const roster = enemy.rosterIds
+  const sheets = roster !== null
+    ? gameData.datasheets.filter(d => roster.includes(d.id))
+    : datasheetsForFaction(gameData.datasheets, factionId)
+  for (const ds of [...sheets, ...[enemy.selectedUnit, enemy.selectedCharacter].filter(d => d !== null)]) {
+    for (const ab of ds.abilities) add(ab, ds.id, ds.name)
+  }
+
+  // The same printed rule on several datasheets is one button.
+  const seen = new Set<string>()
+  return rules.filter(r => {
+    const key = JSON.stringify([r.label.replace(/ \([^()]*\)$/, ''), r.effects, r.combatType,
+      r.excludesAttackerKeywords, r.requiresAttackerKeyword])
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
+/**
+ * Different rules can share an id (a unit's and its character's version of an ability, a stratagem
+ * named like an ability). Identical ones keep it; the others are suffixed with where they come from,
+ * so turning one on never applies the other.
+ */
+function withDistinctIds(rules: ModifierRule[]): ModifierRule[] {
+  const seen = new Map<string, string>()
+  return rules.map(rule => {
+    const what = JSON.stringify([rule.effects, rule.target, rule.combatType, rule.isStratagem, rule.optIn,
+      rule.requiresAttackerKeyword, rule.requiresTargetKeyword, rule.excludesTargetKeywords,
+      rule.requiresAntiKeyword, rule.bearerOnly, rule.perModel, rule.excludesAttackerKeywords,
+      rule.characterAlone, rule.bearerModel])
+    const first = seen.get(rule.id)
+    if (first === undefined) seen.set(rule.id, what)
+    if (first === undefined || first === what) return rule
+    const source = rule.leaderDatasheetId ?? rule.datasheetId ?? rule.enhancementId ?? 'alt'
+    return { ...rule, id: `${rule.id}@${source}` }
+  })
+}
+
+/**
+ * The same rule can come from the army rules, the unit and its character: show it once. The unit's
+ * copy wins, then the character's, because those are the ones that turn on by themselves.
+ */
+function withoutCopies(rules: ModifierRule[]): ModifierRule[] {
+  const rank = (r: ModifierRule) => r.datasheetId ? 0 : r.leaderDatasheetId ? 1 : 2
+  // The same stratagem printed in two detachments can still only be used once.
+  const seen = new Set<string>()
+  rules = rules.filter(r => {
+    if (!r.isStratagem) return true
+    const key = JSON.stringify([r.label, r.effects, r.target, r.combatType,
+      r.requiresAttackerKeyword, r.requiresTargetKeyword, r.excludesTargetKeywords])
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+  // Two datasheets printing the same aura are one button: it does not add up.
+  const auras = new Set<string>()
+  rules = rules.filter(r => {
+    if (!r.sourceDatasheetId) return true
+    const key = JSON.stringify([r.label, r.effects, r.target, r.combatType, r.requiresAttackerKeyword,
+      r.excludesAttackerKeywords, r.requiresTargetKeyword, r.excludesTargetKeywords, r.characterAlone, r.perModel, r.bearerModel])
+    if (auras.has(key)) return false
+    auras.add(key)
+    return true
+  })
+  const best = new Map<string, ModifierRule>()
+  for (const rule of rules) {
+    const kept = best.get(rule.id)
+    if (!kept || rank(rule) < rank(kept)) best.set(rule.id, rule)
+  }
+  return rules.filter(rule => best.get(rule.id) === rule)
 }
 
 /** Everything ModifierPanel needs to know to decide whether a given rule is currently "in
@@ -136,6 +264,10 @@ export function deriveModifierRules(gameData: GameData, panel: ModifierRuleScope
  * out here so MathhammerPage can apply the identical check before resolving effects (see
  * `isRuleApplicable`). */
 export interface RuleVisibilityContext {
+  /** A character is attached to the unit on this side. */
+  hasCharacter?: boolean
+  /** The unit on this side is itself a Character. */
+  isCharacterUnit?: boolean
   isAttacker: boolean
   enhancementId: string | null
   combatType?: CombatType
@@ -164,6 +296,13 @@ export function isRuleApplicable(rule: ModifierRule, ctx: RuleVisibilityContext)
   if (ctx.isAttacker && ruleTarget === 'defender') return false
   if (!ctx.isAttacker && ruleTarget === 'attacker') return false
   if (rule.enhancementId && rule.enhancementId !== ctx.enhancementId) return false
+  if (rule.auraEnhancementId && rule.auraEnhancementId === ctx.enhancementId) return false
+  // "This CHARACTER has...": reaches the Character model only, so one has to be there.
+  if (rule.characterAlone && (ctx.isAttacker || !(ctx.hasCharacter || ctx.isCharacterUnit))) return false
+  if (rule.excludesAttackerKeywords?.length) {
+    const own = ctx.attackerKeywords.map(k => k.toLowerCase())
+    if (rule.excludesAttackerKeywords.some(k => own.includes(k.toLowerCase()))) return false
+  }
   if (rule.combatType && rule.combatType !== ctx.combatType) return false
   if (rule.id === 'weapon-heavy'       && !ctx.anySelectedHeavy)      return false
   if (rule.id === 'weapon-lance'       && !ctx.anySelectedLance)      return false

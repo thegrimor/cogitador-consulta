@@ -20,10 +20,13 @@ export interface ModifierRule {
   /** true = el efecto solo aplica a las armas propias del portador, no al resto de la unidad
    * a la que esté adjunto (p.ej. "this model's melee attacks have +1 A"). */
   bearerOnly?: boolean
+  perModel?: boolean
   /** True when this rule is one of several mutually-exclusive options on the same ability
    * (e.g. the Ka'tah stances under Martial Ka'tah) — they all share the parent's
    * `description` text, so the panel needs another way to show what each one actually does. */
   isOption?: boolean
+  /** Never turned on automatically (see `CombatEffect.optIn`). */
+  optIn?: boolean
   combatType?: CombatType
   target?: 'attacker' | 'defender'
   isStratagem?: boolean
@@ -33,6 +36,12 @@ export interface ModifierRule {
   requiresTargetKeyword?: string    // regla solo aparece si el defensor tiene esta keyword
   excludesTargetKeywords?: string[] // regla NO aparece si el defensor tiene alguna de estas keywords
   requiresAttackerKeyword?: string  // regla solo aparece si la unidad atacante tiene esta keyword
+  excludesAttackerKeywords?: string[] // regla NO aparece si la unidad propia tiene alguna de estas
+  characterAlone?: boolean          // defensor: solo alcanza al modelo Personaje
+  bearerModel?: boolean             // defensor: solo los modelos que llevan ese equipo
+  othersOnly?: boolean              // aura de Mejora para "otro modelo": nunca para quien la lleva
+  onMarkedEnemy?: boolean           // penalizador que el defensor pone al atacante
+  auraEnhancementId?: string        // aura de una Mejora de otra unidad: oculta a quien la lleva
 }
 
 export interface PanelSelection {
@@ -70,10 +79,5 @@ export interface DamageBreakdown {
   feelNoPainThreshold: number | null
   fnpProbability: number
   expectedTotalDamage: number
-  expectedKills: number
   effectiveAP: number
-  standardDeviation: number
-  percentile10: number
-  percentile90: number
-  killProbability: number
 }

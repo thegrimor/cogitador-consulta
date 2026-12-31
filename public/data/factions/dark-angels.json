@@ -15,7 +15,13 @@
         {
           "id": "vowed-target",
           "name": "Vowed Target",
-          "description": "In your Command phase, select one objective marker to be your Vowed Objective Marker. Each time a friendly DEATHWING INFANTRY unit's attacks target an enemy unit within range of your Vowed Objective Marker, add 1 to the Wound roll."
+          "description": "In your Command phase, select one objective marker to be your Vowed Objective Marker. Each time a friendly DEATHWING INFANTRY unit's attacks target an enemy unit within range of your Vowed Objective Marker, add 1 to the Wound roll.",
+          "effect": {
+            "requiresAttackerKeyword": "deathwing",
+            "effects": {
+              "woundMod": 1
+            }
+          }
         }
       ]
     },
@@ -31,7 +37,29 @@
         {
           "id": "dutiful-tenacity",
           "name": "Dutiful Tenacity",
-          "description": "Each time an attack targets a friendly ADEPTUS ASTARTES INFANTRY or MOUNTED unit, if that attack's Strength characteristic is greater than that unit's Toughness characteristic, subtract 1 from the Wound roll."
+          "description": "Each time an attack targets a friendly ADEPTUS ASTARTES INFANTRY or MOUNTED unit, if that attack's Strength characteristic is greater than that unit's Toughness characteristic, subtract 1 from the Wound roll.",
+          "options": [
+            {
+              "name": "Infantry",
+              "effect": {
+                "effects": {
+                  "woundModIfStronger": -1
+                },
+                "target": "defender",
+                "requiresAttackerKeyword": "infantry"
+              }
+            },
+            {
+              "name": "Mounted",
+              "effect": {
+                "effects": {
+                  "woundModIfStronger": -1
+                },
+                "target": "defender",
+                "requiresAttackerKeyword": "mounted"
+              }
+            }
+          ]
         }
       ],
       "exclusivityTag": "UNIQUE TERMINATOR"
@@ -48,7 +76,59 @@
         {
           "id": "black-winged-vigilance",
           "name": "Black-winged Vengeance",
-          "description": "Friendly RAVENWING FLY units' ranged attacks have the [IGNORES COVER] ability. Friendly OUTRIDER SQUAD units have the BATTLELINE keyword."
+          "description": "Friendly RAVENWING FLY units' ranged attacks have the [IGNORES COVER] ability. Friendly OUTRIDER SQUAD units have the BATTLELINE keyword.",
+          "options": [
+            {
+              "name": "Ignorar cobertura: Ravenwing Darkshroud",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "ravenwing darkshroud",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "Ignorar cobertura: Nephilim Jetfighter",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "nephilim jetfighter",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "Ignorar cobertura: Ravenwing Dark Talon",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "ravenwing dark talon",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "Ignorar cobertura: Land Speeder Vengeance",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "land speeder vengeance",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "Ignorar cobertura: Sammael",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "sammael",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            }
+          ]
         }
       ],
       "exclusivityTag": "UNIQUE IRONSTORM"
@@ -103,7 +183,15 @@
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY or MOUNTED unit is selected to shoot. EFFECT: Add 2 to the Strength characteristic of that unit's ranged attacks until the end of the phase.",
-      "detachmentId": "wrath-of-the-rock"
+      "detachmentId": "wrath-of-the-rock",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "strengthMod": 2
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "tactical-mastery-wrath-of-the-rock",
@@ -173,7 +261,17 @@
       "turn": "Opponent's turn",
       "phase": "Opponent's Shooting phase",
       "description": "WHEN: Your opponent's Shooting phase, when a friendly RAVENWING FLY or RAVENWING MOUNTED unit is targeted. EFFECT: That unit has the Stealth ability until the end of the phase.",
-      "detachmentId": "darkflight-pursuit"
+      "detachmentId": "darkflight-pursuit",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "requiresAttackerKeyword": "ravenwing",
+        "effects": {
+          "stealth": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     }
   ],
   "enhancements": [
@@ -182,7 +280,15 @@
       "name": "Ancient Weapons",
       "cost": 20,
       "description": "Add 2 to the Strength characteristic and 1 to the AP characteristic of the bearer's melee weapons.",
-      "detachmentId": "wrath-of-the-rock"
+      "detachmentId": "wrath-of-the-rock",
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "strengthMod": 2,
+          "apMod": 1
+        }
+      }
     },
     {
       "id": "deathwing-assault-wrath-of-the-rock",
@@ -210,7 +316,13 @@
       "name": "Champion of the Deathwing",
       "cost": 20,
       "description": "DEATHWING model only. Each time the bearer's unit's attacks target an enemy unit within range of your Vowed Objective Marker, those attacks have the [SUSTAINED HITS 1] ability.",
-      "detachmentId": "inner-circle-task-force"
+      "detachmentId": "inner-circle-task-force",
+      "effect": {
+        "optIn": true,
+        "effects": {
+          "sustainedHitsBonus": 1
+        }
+      }
     },
     {
       "id": "singular-will-inner-circle-task-force",
@@ -310,7 +422,24 @@
           "id": "the-lion-helm",
           "name": "The Lion Helm",
           "description": "Models in the bearer’s unit have a 4+ invulnerable save. In addition, once per battle, in any phase, the bearer can summon a Watcher in the Dark. When it does, until the end of the phase, models in the bearer’s unit have the Feel No Pain 4+ ability against mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 4
+            }
+          },
+          "options": [
+            {
+              "name": "Watcher in the Dark (FNP 4+ mortales)",
+              "effect": {
+                "target": "defender",
+                "effects": {
+                  "feelNoPainMortalThreshold": 4
+                }
+              }
+            }
+          ]
         },
         {
           "id": "supreme-grand-master",
@@ -454,7 +583,6 @@
         "armour-of-contempt-space-marines-9",
         "immolation-protocols-space-marines",
         "rigid-discipline",
-        "mercy-is-weakness",
         "aggressive-onslaught",
         "relic-teleportarium",
         "limb-from-limb",
@@ -557,7 +685,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -670,7 +808,13 @@
           "id": "grand-master-of-the-deathwing",
           "name": "Grand Master of the Deathwing",
           "description": "While this model is leading a unit, each time a model in that unit makes an attack that targets a CHARACTER unit, add 1 to the Wound roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresTargetKeyword": "character",
+            "effects": {
+              "woundMod": 1
+            }
+          }
         },
         {
           "id": "strikes-of-retribution",
@@ -819,7 +963,6 @@
         "condemnatory-info-screed",
         "guerrilla-tactics",
         "onward-for-the-emperor",
-        "mercy-is-weakness",
         "relentless-assault",
         "purgation-doctrine",
         "crusading-conquerors",
@@ -916,7 +1059,14 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "tactical-dreadnought-fortitude",
+        "merciless-veterans",
+        "gunship-extraction",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1155,7 +1305,6 @@
         "crucible-of-battle-space-marines",
         "mobile-lethality",
         "hail-of-vengeance",
-        "mercy-is-weakness",
         "armour-of-contempt-space-marines-16",
         "overpowering-exaction",
         "armour-of-contempt-space-marines-29",
@@ -1278,7 +1427,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1432,11 +1591,10 @@
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks.",
           "type": "Datasheet",
           "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
             "target": "defender",
-            "requiresAttackerKeyword": "psyker"
+            "effects": {
+              "feelNoPainPsychicThreshold": 4
+            }
           }
         },
         {
@@ -1449,12 +1607,25 @@
           "id": "book-of-salvation",
           "name": "Book of Salvation",
           "description": "While this model is leading a unit, add 1 to the Attacks characteristic of melee weapons equipped by models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "attacksMod": 1
+            }
+          }
         },
         {
           "id": "whispers-of-the-shadow-forest",
           "name": "Whispers of the Shadow Forest (Psychic)",
-          "description": "WHEN: Your opponent's Shooting phase, or the Fight phase (up to twice per battle round), when an enemy unit targets this model's unit. EFFECT: Until the end of the phase, attacks that target this model's unit have -1 to their Hit roll."
+          "description": "WHEN: Your opponent's Shooting phase, or the Fight phase (up to twice per battle round), when an enemy unit targets this model's unit. EFFECT: Until the end of the phase, attacks that target this model's unit have -1 to their Hit roll.",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
       ],
       "keywords": [
@@ -1628,7 +1799,6 @@
         "only-in-death-does-duty-end",
         "iron-arm",
         "courage-and-honour",
-        "mercy-is-weakness",
         "red-wrath",
         "a-ceaseless-cause",
         "calculated-feint",
@@ -1691,7 +1861,11 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1929,7 +2103,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreBsWsPenalties": true,
+              "ignoreHitPenalties": true
             }
           }
         },
@@ -1943,7 +2118,14 @@
           "id": "watcher-in-the-dark",
           "name": "Watcher in the Dark",
           "description": "Once per battle, in any phase, just after a mortal wound is allocated to an <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> model in this unit, this unit can summon a Watcher in the Dark. When it does, until the end of the phase, models in this unit have the Feel No Pain 4+ ability against mortal wounds.<br><br><b>Designer’s Note:</b> <i>Place a Watcher in the Dark token next to the unit, removing it when this ability has been used.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "feelNoPainMortalThreshold": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -2186,7 +2368,6 @@
         "armour-of-contempt-space-marines-18",
         "honour-the-chapter",
         "fire-discipline",
-        "mercy-is-weakness",
         "in-sacrifice-victory",
         "inescapable-justice-wrath-of-the-rock",
         "lions-will-wrath-of-the-rock",
@@ -2214,7 +2395,14 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "tactical-dreadnought-fortitude",
+        "merciless-veterans",
+        "gunship-extraction",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments",
@@ -2410,7 +2598,14 @@
           "id": "watcher-in-the-dark",
           "name": "Watcher in the Dark",
           "description": "Once per battle, in any phase, just after a mortal wound is allocated to an <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> model in this unit, this unit can summon a Watcher in the Dark. When it does, until the end of the phase, models in this unit have the Feel No Pain 4+ ability against mortal wounds.<br><br><b>Designer’s Note:</b> <i>Place a Watcher in the Dark token next to the unit, removing it when this ability has been used.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "feelNoPainMortalThreshold": 4
+            }
+          }
         },
         {
           "id": "attached-unit",
@@ -2636,7 +2831,6 @@
         "runes-of-claiming",
         "armour-of-contempt-space-marines-13",
         "armour-of-contempt-space-marines-16",
-        "mercy-is-weakness",
         "armour-of-contempt-space-marines-23",
         "legendary-fortitude",
         "in-sacrifice-victory",
@@ -2666,7 +2860,14 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "tactical-dreadnought-fortitude",
+        "merciless-veterans",
+        "gunship-extraction",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments",
@@ -2816,7 +3017,16 @@
           "id": "icon-of-old-caliban-aura",
           "name": "Icon of Old Caliban (Aura)",
           "description": "Friendly <span class=\"kwb\">DARK ANGELS</span> units within 6\" of this unit have Stealth.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "requiresAttackerKeyword": "dark angels",
+            "appliesToNearby": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         },
         {
           "id": "lone-operative",
@@ -2966,7 +3176,6 @@
         "crusading-conquerors",
         "heresy-undone",
         "armour-of-contempt-space-marines",
-        "mercy-is-weakness",
         "armour-of-contempt-space-marines-9",
         "battle-drill-recall",
         "the-foe-foreseen",
@@ -3018,7 +3227,8 @@
         "forged-in-fire",
         "burning-vengeance",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "layered-ceramite"
       ],
       "enhancementIds": [
         "calibanite-armaments",
@@ -3245,7 +3455,6 @@
         "unforgiven-fury",
         "reclaim-our-honour",
         "gauntlet-of-the-god-emperor",
-        "mercy-is-weakness",
         "overwhelming-onslaught",
         "leonine-aggression",
         "armour-of-contempt-space-marines-21",
@@ -3380,7 +3589,8 @@
         "forged-in-fire",
         "burning-vengeance",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "layered-ceramite"
       ],
       "enhancementIds": [
         "calibanite-armaments",
@@ -3636,7 +3846,6 @@
         "unbridled-ardour",
         "armour-of-contempt-space-marines-18",
         "full-throttle-space-marines",
-        "mercy-is-weakness",
         "blind-screen",
         "armour-of-contempt-space-marines-9",
         "ultramarian-destiny",
@@ -3693,7 +3902,8 @@
         "forged-in-fire",
         "burning-vengeance",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "layered-ceramite"
       ],
       "enhancementIds": [
         "calibanite-armaments",
@@ -3853,7 +4063,28 @@
           "id": "knights-of-caliban",
           "name": "Knights of Caliban",
           "description": "Each time this unit is selected to fight, if it made a Charge move this turn, until the end of the phase, melee weapons equipped by models in this unit have the [ANTI-MONSTER 4+] and [ANTI-VEHICLE 4+] abilities.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "requiresTargetKeyword": "monster",
+            "optIn": true,
+            "effects": {
+              "woundCritThreshold": 4
+            }
+          },
+          "options": [
+            {
+              "name": "vs VEHICLE",
+              "effect": {
+                "combatType": "melee",
+                "requiresTargetKeyword": "vehicle",
+                "optIn": true,
+                "effects": {
+                  "woundCritThreshold": 4
+                }
+              }
+            }
+          ]
         },
         {
           "id": "attached-unit",
@@ -3953,7 +4184,6 @@
         "fight-to-the-end",
         "death-on-the-wind",
         "armour-of-contempt-space-marines-15",
-        "mercy-is-weakness",
         "unforgiven-fury",
         "storm-of-fire",
         "marked-for-destruction",
@@ -4079,7 +4309,11 @@
         "crucible-of-battle",
         "establish-supremacy",
         "flawless-riders",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "sudden-onslaught",
+        "hurtling-targets"
       ],
       "enhancementIds": [
         "lord-of-the-hunt",
@@ -4367,7 +4601,6 @@
         "armour-of-contempt-space-marines-15",
         "overpowering-exaction",
         "high-speed-focus",
-        "mercy-is-weakness",
         "blind-screen",
         "intractable",
         "spear-thrust-and-sabre-swing",
@@ -4444,7 +4677,8 @@
         "forged-in-fire",
         "burning-vengeance",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "layered-ceramite"
       ],
       "enhancementIds": [
         "lord-of-the-hunt",
@@ -4761,7 +4995,6 @@
         "auto-sense-coordination",
         "squad-tactics",
         "aggressive-onslaught",
-        "mercy-is-weakness",
         "honour-the-chapter",
         "relics-of-the-dark-age",
         "intractable",
@@ -4806,7 +5039,11 @@
         "crucible-of-battle",
         "establish-supremacy",
         "flawless-riders",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "sudden-onslaught",
+        "hurtling-targets"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4922,7 +5159,14 @@
           "id": "the-spiritshield-helm",
           "name": "The Spiritshield Helm",
           "description": "Models in this model's unit have the Feel No Pain 3+ ability against Psychic Attacks and mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainMortalThreshold": 3,
+              "feelNoPainPsychicThreshold": 3
+            }
+          }
         }
       ],
       "keywords": [
@@ -5012,7 +5256,6 @@
         "not-one-backwards-step",
         "iron-arm",
         "armour-of-contempt-space-marines-22",
-        "mercy-is-weakness",
         "onslaught-of-fire",
         "savage-echoes",
         "stand-to-the-end",
@@ -5148,7 +5391,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5310,7 +5563,14 @@
           "id": "the-emperors-shield",
           "name": "The Emperor’s Shield",
           "description": "Each time an attack targets this model, if the Strength characteristic of that attack is greater than the Toughness characteristic of this model, subtract 1 from the Wound roll.<br><br>(Once per battle, per army) When attacks are allocated to this model, you can use this ability. If you do, this model has a 3+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender",
+            "bearerOnly": true
+          }
         },
         {
           "id": "dark-angels-bodyguard",
@@ -5348,7 +5608,16 @@
           "id": "no-hiding-from-the-watchers-aura",
           "name": "No Hiding From the Watchers (Aura)",
           "description": "While a friendly <span class=\"kwb\">ADEPTUS ASTARTES</span> unit is within 6\" of this model, models in that unit have the Feel No Pain 5+ ability against mortal wounds and Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus astartes",
+            "appliesToNearby": true,
+            "effects": {
+              "feelNoPainMortalThreshold": 5,
+              "feelNoPainPsychicThreshold": 5
+            }
+          }
         },
         {
           "id": "master-strategist",
@@ -5473,7 +5742,6 @@
         "armour-of-contempt-space-marines-2",
         "armour-of-contempt-space-marines-7",
         "blitzing-fusillade",
-        "mercy-is-weakness",
         "heresy-undone",
         "grim-retribution",
         "spoor-of-the-unholy",
@@ -5875,7 +6143,6 @@
         "armour-of-contempt-space-marines-18",
         "reclaim-our-honour",
         "priority-strike",
-        "mercy-is-weakness",
         "alpha-strike",
         "hunters-trail",
         "onslaught-of-fire",
@@ -5939,7 +6206,11 @@
         "crucible-of-battle",
         "establish-supremacy",
         "flawless-riders",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "sudden-onslaught",
+        "hurtling-targets"
       ],
       "enhancementIds": [
         "herald-of-sacred-slaughter",
@@ -6183,10 +6454,24 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": -1
+              "stealth": true
             },
-            "target": "defender"
-          }
+            "target": "defender",
+            "combatType": "ranged"
+          },
+          "options": [
+            {
+              "name": "-1 a impactar en CaC recibido",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
+            }
+          ]
         },
         {
           "id": "enmity-for-the-unworthy",
@@ -6376,7 +6661,6 @@
         "armour-of-contempt-space-marines-18",
         "mobile-lethality",
         "adaptive-tactics-space-marines",
-        "mercy-is-weakness",
         "devout-push",
         "crusading-conquerors",
         "armour-of-contempt-space-marines-29",
@@ -6433,7 +6717,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments",

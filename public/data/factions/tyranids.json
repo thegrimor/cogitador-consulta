@@ -88,10 +88,10 @@
           "description": "Each time a Tyranids Monster model from your army makes an attack, add 1 to the Hit roll if that model’s unit is below its Starting Strength, and add 1 to the Wound roll as well if that model’s unit is Below Half-strength. In addition, while a <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> unit from your army (excluding Battle-shocked units) is at its Starting Strength, add 2 to the Objective Control characteristic of models in that unit.",
           "effect": {
             "effects": {
-              "hitMod": 1,
-              "woundMod": 1
+              "hitMod": 1
             },
-            "requiresAttackerKeyword": "monster"
+            "requiresAttackerKeyword": "monster",
+            "perModel": true
           }
         }
       ]
@@ -154,7 +154,7 @@
               "name": "Synaptic Augmentation",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -182,7 +182,53 @@
         {
           "id": "leader-beasts",
           "name": "Leader-beasts",
-          "description": "<ul><li>Friendly <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">RANGED</span> <span class=\"kwb\">BIO-WEAPONS</span>/<span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">MELEE</span> <span class=\"kwb\">BIO-WEAPONS</span> units gain the <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> and <span class=\"kwb\">BATTLELINE</span> keywords.</li><li><span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span>/<span class=\"kwb\">TYRANID</span> <span class=\"kwb\">PRIME</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">LASH</span> <span class=\"kwb\">WHIP</span>/<span class=\"kwb\">WINGED</span> <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">PRIME</span> models from your army have a 5+ invulnerable save.</li></ul>"
+          "description": "<ul><li>Friendly <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">RANGED</span> <span class=\"kwb\">BIO-WEAPONS</span>/<span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">MELEE</span> <span class=\"kwb\">BIO-WEAPONS</span> units gain the <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> and <span class=\"kwb\">BATTLELINE</span> keywords.</li><li><span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span>/<span class=\"kwb\">TYRANID</span> <span class=\"kwb\">PRIME</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">LASH</span> <span class=\"kwb\">WHIP</span>/<span class=\"kwb\">WINGED</span> <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">PRIME</span> models from your army have a 5+ invulnerable save.</li></ul>",
+          "options": [
+            {
+              "name": "5++ Warriors (CaC)",
+              "effect": {
+                "effects": {
+                  "invulnerableSave": 5
+                },
+                "requiresAttackerKeyword": "tyranid warriors with melee bio-weapons",
+                "target": "defender",
+                "perModel": true
+              }
+            },
+            {
+              "name": "5++ Warriors (disparo)",
+              "effect": {
+                "effects": {
+                  "invulnerableSave": 5
+                },
+                "requiresAttackerKeyword": "tyranid warriors with ranged bio-weapons",
+                "target": "defender",
+                "perModel": true
+              }
+            },
+            {
+              "name": "5++ Prime with Lash Whip",
+              "effect": {
+                "effects": {
+                  "invulnerableSave": 5
+                },
+                "requiresAttackerKeyword": "tyranid prime with lash whip",
+                "target": "defender",
+                "perModel": true
+              }
+            },
+            {
+              "name": "5++ Winged Prime",
+              "effect": {
+                "effects": {
+                  "invulnerableSave": 5
+                },
+                "requiresAttackerKeyword": "winged tyranid prime",
+                "target": "defender",
+                "perModel": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -413,8 +459,7 @@
       "description": "<b>WHEN:</b> Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Tyranids Monster unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> That enemy unit must take a Battle-shock test and, until the end of the phase, each time a model in that enemy unit makes an attack that targets your unit, subtract 1 from the Hit roll. If that Battle-shock test was failed, subtract 1 from the Wound roll as well.",
       "effect": {
         "effects": {
-          "hitMod": -1,
-          "woundMod": -1
+          "hitMod": -1
         },
         "combatType": "melee",
         "isStratagem": true,
@@ -438,8 +483,9 @@
         "isStratagem": true,
         "cpCost": 1,
         "effects": {
-          "hitMod": 1,
-          "bsMod": -1
+          "ignoresCover": true,
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
         }
       }
     },
@@ -616,7 +662,7 @@
       "effect": {
         "effects": {
           "sustainedHitsBonus": 1,
-          "bsMod": -1
+          "ignoresCover": true
         },
         "isStratagem": true,
         "cpCost": 1
@@ -759,8 +805,7 @@
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One Endless Multitude unit from your army that has not been selected to shoot or fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, weapons equipped by models in your unit have the [SUSTAINED HITS 1] ability, and If your unit contains 15 or more models, each time a model in your unit makes an attack, an unmodified Hit roll of 5+ scores a Critical Hit.",
       "effect": {
         "effects": {
-          "sustainedHitsBonus": 1,
-          "critThreshold": 5
+          "sustainedHitsBonus": 1
         },
         "isStratagem": true,
         "cpCost": 1,
@@ -818,8 +863,7 @@
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, just after a Vanguard Invader unit from your army has selected its targets.<br><br><b>TARGET:</b> That <span class=\"kwb\">VANGUARD</span> <span class=\"kwb\">INVADER</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit that was selected as the target of one or more of your unit’s attacks. That enemy unit must take a Battle-shock test. Until the end of the phase, each time a model in your unit makes an attack that targets that enemy unit, add 1 to the Hit roll. If the Battle-shock test was failed, add 1 to the Wound roll as well.",
       "effect": {
         "effects": {
-          "hitMod": 1,
-          "woundMod": 1
+          "hitMod": 1
         },
         "isStratagem": true,
         "cpCost": 1,
@@ -875,32 +919,14 @@
       "turn": "Opponent's turn",
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit with a Strength characteristic greater than your unit's Toughness characteristic have -1 to their Wound rolls.",
-      "options": [
-        {
-          "name": "vs Melee Bio-weapons",
-          "effect": {
-            "effects": {
-              "woundMod": -1
-            },
-            "target": "defender",
-            "isStratagem": true,
-            "cpCost": 1,
-            "requiresTargetKeyword": "tyranid warriors with melee bio-weapons"
-          }
+      "effect": {
+        "effects": {
+          "woundModIfStronger": -1
         },
-        {
-          "name": "vs Ranged Bio-weapons",
-          "effect": {
-            "effects": {
-              "woundMod": -1
-            },
-            "target": "defender",
-            "isStratagem": true,
-            "cpCost": 1,
-            "requiresTargetKeyword": "tyranid warriors with ranged bio-weapons"
-          }
-        }
-      ]
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "parasitic-payload",
@@ -910,7 +936,15 @@
       "type": "Warrior Bioform Onslaught – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [IGNORES COVER]."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [IGNORES COVER].",
+      "effect": {
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1,
+        "combatType": "ranged"
+      }
     },
     {
       "id": "synaptic-micronodes",
@@ -981,7 +1015,7 @@
             "isStratagem": true,
             "cpCost": 1,
             "combatType": "melee",
-            "requiresAttackerKeyword": "von ryan's leapers"
+            "requiresAttackerKeyword": "von ryan’s leapers"
           }
         }
       ]
@@ -1150,10 +1184,13 @@
       "description": "<span class=\"kwb\">TYRANIDS</span> model only. At the start of the first battle round, select up to three friendly Endless Multitude units within 9\" of the bearer. Until the end of the battle round, each time a ranged attack targets one of those units, models in that unit have the Benefit of Cover against that attack.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "benefitOfCover": true
         },
         "target": "defender",
-        "requiresTargetKeyword": "endless multitude"
+        "requiresTargetKeyword": "endless multitude",
+        "combatType": "ranged",
+        "optIn": true,
+        "appliesToNearby": true
       }
     },
     {
@@ -1221,7 +1258,13 @@
           }
         },
         {
-          "name": "Damage roll"
+          "name": "Damage roll",
+          "effect": {
+            "effects": {
+              "rerollOneDamage": true
+            },
+            "bearerOnly": true
+          }
         },
         {
           "name": "Advance roll"
@@ -1243,9 +1286,10 @@
       "description": "Vanguard Invader model only. This unit has Stealth.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1284,7 +1328,8 @@
           "hitMod": 1,
           "woundMod": 1
         },
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1299,7 +1344,8 @@
           "damageReduction": 1
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1368,7 +1414,7 @@
       "effect": {
         "effects": {
           "strengthMod": 1,
-          "wsMod": 1
+          "wsMod": -1
         },
         "combatType": "melee",
         "bearerOnly": true
@@ -1391,11 +1437,22 @@
       "description": "<span class=\"kwb\">TYRANIDS</span> model only. Add 1 to the Strength characteristic of melee weapons equipped by models in the bearer’s unit. The first time the bearer’s unit destroys an enemy unit in the Fight phase while the bearer is within 6\" of one or more friendly Harvester units, until the end of the battle, add 1 to the Attacks characteristic of melee weapons equipped by models in the bearer’s unit.",
       "effect": {
         "effects": {
-          "strengthMod": 1,
-          "attacksMod": 1
+          "strengthMod": 1
         },
         "combatType": "melee"
-      }
+      },
+      "options": [
+        {
+          "name": "+1 A (tras destruir una unidad cerca de Harvester)",
+          "effect": {
+            "effects": {
+              "attacksMod": 1
+            },
+            "combatType": "melee",
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "elevated-might",
@@ -1428,7 +1485,8 @@
             "bearerOnly": true,
             "effects": {
               "feelNoPainThreshold": 5
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -1438,7 +1496,8 @@
             "bearerOnly": true,
             "effects": {
               "feelNoPainThreshold": 4
-            }
+            },
+            "optIn": true
           }
         }
       ]
@@ -1503,7 +1562,7 @@
       "description": "<span class=\"kwb\">NORN</span> <span class=\"kwb\">ASSIMILATOR</span> unit only. This unit has a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 4
+          "invulnerableSave": 4
         },
         "target": "defender"
       }
@@ -1723,7 +1782,8 @@
         "tunnel-network",
         "imperative-dominance",
         "secure-biomass",
-        "subdermal-cysts"
+        "subdermal-cysts",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "vanguard-intellect",
@@ -1928,7 +1988,8 @@
         "adrenal-surge",
         "enfilading-emergence",
         "swarming-assault",
-        "rapacious-hunger"
+        "rapacious-hunger",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1996,13 +2057,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -2084,7 +2139,9 @@
         "seeded-broods",
         "override-instincts",
         "rampaging-monstrosities",
-        "secure-biomass"
+        "secure-biomass",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2166,7 +2223,12 @@
           "id": "vicious-insight",
           "name": "Vicious Insight",
           "description": "While this model is leading a unit, weapons equipped by models in that unit have the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "devastatingWoundsBonus": true
+            }
+          }
         },
         {
           "id": "hypnotic-gaze-psychic",
@@ -2174,10 +2236,12 @@
           "description": "At the start of the Fight phase, select one enemy unit within Engagement Range of this model. Until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "melee",
             "effects": {
               "hitMod": -1
-            },
-            "combatType": "melee"
+            }
           }
         }
       ],
@@ -2235,7 +2299,8 @@
         "predatory-imperative",
         "seeded-broods",
         "synaptic-channelling",
-        "invisible-hunter"
+        "invisible-hunter",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "tremor-senses",
@@ -2458,7 +2523,8 @@
         "rapacious-hunger",
         "untrammelled-ferocity",
         "replenishing-swarms",
-        "corrosive-viscera"
+        "corrosive-viscera",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "piercing-talons",
@@ -2554,8 +2620,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "rerollHitsOf1": true,
-              "rerollWoundsOf1": true
+              "rerollHitsOf1": true
             }
           }
         }
@@ -2619,7 +2684,9 @@
         "override-instincts",
         "assassin-beasts",
         "imperative-dominance",
-        "adrenal-surge"
+        "adrenal-surge",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2858,7 +2925,9 @@
         "adrenal-surge",
         "hypersensory-scillia",
         "retreat-below",
-        "synaptic-goading"
+        "synaptic-goading",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2980,7 +3049,9 @@
         "unending-waves",
         "rapid-regeneration",
         "preservation-imperative",
-        "predatory-imperative"
+        "predatory-imperative",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3128,7 +3199,8 @@
         "rapid-regeneration",
         "ablative-carapace",
         "tyrannoformed",
-        "broodguard-impulse"
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3219,11 +3291,13 @@
           "description": "While a Character model is leading this unit, that <span class=\"kwb\">CHARACTER</span> has the Feel No Pain 5+ ability.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
             "effects": {
               "feelNoPainThreshold": 5
-            },
-            "target": "defender",
-            "requiresTargetKeyword": "character"
+            }
           }
         }
       ],
@@ -3279,7 +3353,9 @@
         "rapid-regeneration",
         "predatory-imperative",
         "rapacious-hunger",
-        "retreat-below"
+        "retreat-below",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3466,7 +3542,9 @@
         "invisible-hunter",
         "predatory-imperative",
         "hypersensory-scillia",
-        "overrun"
+        "overrun",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3611,7 +3689,9 @@
         "rapacious-hunger",
         "counterpredation",
         "hypersensory-adaptations",
-        "scanner-gheist"
+        "scanner-gheist",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3714,9 +3794,10 @@
           "description": "While an enemy unit is within 6\" of this model, each time a model in that unit makes an attack, subtract 1 from the Hit roll, and, if that enemy unit is Below Half-strength, subtract 1 from the Wound roll as well.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
             "effects": {
-              "hitMod": -1,
-              "woundMod": -1
+              "hitMod": -1
             }
           }
         }
@@ -3783,7 +3864,8 @@
         "synaptic-channelling",
         "adrenal-surge",
         "enfilading-emergence",
-        "tunnel-network"
+        "tunnel-network",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3891,7 +3973,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 6
+              "invulnerableSave": 6
             },
             "target": "defender",
             "appliesToNearby": true
@@ -3957,7 +4039,8 @@
         "override-instincts",
         "invisible-hunter",
         "retreat-below",
-        "predatory-imperative"
+        "predatory-imperative",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4032,7 +4115,16 @@
           "id": "foul-spores",
           "name": "Foul Spores",
           "description": "While a friendly <span class=\"kwb\">TYRANIDS</span> unit is within 6\" of this unit, that unit is shrouded:<ul><li>While a unit is shrouded, when an enemy unit is selected to shoot, friendly shrouded units more than 12\" from that enemy unit have Stealth until that unit has shot.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "stealth": true
+            },
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true,
+            "target": "defender"
+          }
         }
       ],
       "keywords": [
@@ -4083,7 +4175,9 @@
         "override-instincts",
         "predatory-imperative",
         "rapacious-hunger",
-        "overrun"
+        "overrun",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4166,7 +4260,15 @@
           "id": "burning-spray",
           "name": "Burning Spray",
           "description": "In your Shooting phase, after this unit has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true
+          }
         }
       ],
       "keywords": [
@@ -4241,7 +4343,8 @@
         "secure-biomass",
         "invisible-hunter",
         "enfilading-emergence",
-        "imperative-dominance"
+        "imperative-dominance",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4406,7 +4509,8 @@
         "rapid-regeneration",
         "subdermal-cysts",
         "enfilading-emergence",
-        "rampaging-monstrosities"
+        "rampaging-monstrosities",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4561,7 +4665,9 @@
         "unseen-lurkers",
         "counterpredation",
         "hypersensory-adaptations",
-        "scanner-gheist"
+        "scanner-gheist",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4684,7 +4790,9 @@
         "death-frenzy",
         "rapacious-hunger",
         "retreat-below",
-        "seeded-broods"
+        "seeded-broods",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4835,7 +4943,9 @@
         "predatory-imperative",
         "unending-waves",
         "overrun",
-        "assassin-beasts"
+        "assassin-beasts",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5020,7 +5130,9 @@
         "replenishing-swarms",
         "surprise-assault",
         "retreat-below",
-        "seeded-broods"
+        "seeded-broods",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5238,7 +5350,9 @@
         "enfilading-emergence",
         "rapacious-hunger",
         "hypersensory-scillia",
-        "swarm-guided-salvoes"
+        "swarm-guided-salvoes",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5346,7 +5460,9 @@
         "secure-biomass",
         "rapid-regeneration",
         "death-frenzy",
-        "overrun"
+        "overrun",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5453,7 +5569,9 @@
         "death-frenzy",
         "secure-biomass",
         "replenishing-swarms",
-        "rapid-regeneration"
+        "rapid-regeneration",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5611,7 +5729,9 @@
         "savage-roar",
         "enfilading-emergence",
         "rapid-regeneration",
-        "overrun"
+        "overrun",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5891,7 +6011,9 @@
         "retreat-below",
         "death-frenzy",
         "swarm-guided-salvoes",
-        "secure-biomass"
+        "secure-biomass",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [
         "enhanced-senses"
@@ -6038,7 +6160,9 @@
         "replenishing-swarms",
         "predatory-imperative",
         "retreat-below",
-        "seeded-broods"
+        "seeded-broods",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6181,7 +6305,9 @@
         "rampaging-monstrosities",
         "surprise-assault",
         "subdermal-cysts",
-        "swarm-guided-salvoes"
+        "swarm-guided-salvoes",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [
         "trygon-prime"
@@ -6334,7 +6460,9 @@
         "death-frenzy",
         "unseen-lurkers",
         "predatory-imperative",
-        "invisible-hunter"
+        "invisible-hunter",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6423,7 +6551,8 @@
               "rerollHitsOf1": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -6483,7 +6612,9 @@
         "predatory-imperative",
         "untrammelled-ferocity",
         "swarming-assault",
-        "swarm-guided-salvoes"
+        "swarm-guided-salvoes",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6610,7 +6741,14 @@
           "id": "resilient-organism",
           "name": "Resilient Organism",
           "description": "Once per battle, when an attack is allocated to this model, you can change the Damage characteristic of that attack to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestAny"
+            }
+          }
         }
       ],
       "keywords": [
@@ -6687,7 +6825,9 @@
         "rapid-regeneration",
         "tunnel-network",
         "rapacious-hunger",
-        "swarm-guided-salvoes"
+        "swarm-guided-salvoes",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6838,7 +6978,9 @@
         "adrenal-surge",
         "rampaging-monstrosities",
         "untrammelled-ferocity",
-        "enfilading-emergence"
+        "enfilading-emergence",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6979,7 +7121,9 @@
         "enfilading-emergence",
         "override-instincts",
         "predatory-imperative",
-        "death-frenzy"
+        "death-frenzy",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7072,7 +7216,8 @@
             "effects": {
               "woundMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -7142,7 +7287,9 @@
         "override-instincts",
         "rapid-regeneration",
         "imperative-dominance",
-        "savage-roar"
+        "savage-roar",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7259,7 +7406,8 @@
           "effect": {
             "effects": {
               "hitMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -7342,7 +7490,9 @@
         "tunnel-network",
         "untrammelled-ferocity",
         "override-instincts",
-        "death-frenzy"
+        "death-frenzy",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7487,7 +7637,15 @@
           "id": "paroxysm-psychic",
           "name": "Paroxysm (Psychic)",
           "description": "At the start of the Fight phase, you can select one enemy unit within 12\" of and visible to this model and roll one D6: on a 1, this <span class=\"kwb\">PSYKER</span> suffers D3 mortal wounds; on a 2+, until the end of the phase, subtract 1 from the Attacks characteristic of weapons equipped by models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "melee",
+            "effects": {
+              "attacksMod": -1
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -7567,7 +7725,8 @@
         "the-smothering-shadow",
         "enfilading-emergence",
         "overrun",
-        "rapacious-hunger"
+        "rapacious-hunger",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "regenerating-monstrosity",
@@ -7768,7 +7927,8 @@
         "enfilading-emergence",
         "irresistible-will",
         "predatory-imperative",
-        "hypersensory-scillia"
+        "hypersensory-scillia",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "psychostatic-disruption",
@@ -7922,7 +8082,9 @@
         "rapid-regeneration",
         "retreat-below",
         "imperative-dominance",
-        "replenishing-swarms"
+        "replenishing-swarms",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8041,7 +8203,9 @@
         "adrenal-surge",
         "imperative-dominance",
         "secure-biomass",
-        "rapacious-hunger"
+        "rapacious-hunger",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8136,8 +8300,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1,
-              "woundMod": 1
+              "hitMod": 1
             }
           }
         },
@@ -8214,7 +8377,8 @@
         "seeded-broods",
         "overrun",
         "rampaging-monstrosities",
-        "swarm-guided-salvoes"
+        "swarm-guided-salvoes",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "tremor-senses",
@@ -8330,7 +8494,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         },
         {
@@ -8349,7 +8514,8 @@
               "apMod": 1
             },
             "combatType": "melee",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -8359,10 +8525,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1,
-              "woundMod": 1
+              "hitMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -8424,7 +8590,8 @@
         "rampaging-monstrosities",
         "tyrannoformed",
         "corrosive-viscera",
-        "death-frenzy"
+        "death-frenzy",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8567,7 +8734,9 @@
         "adrenal-surge",
         "enfilading-emergence",
         "rapid-regeneration",
-        "subdermal-cysts"
+        "subdermal-cysts",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8646,6 +8815,16 @@
                 },
                 "combatType": "melee"
               }
+            },
+            {
+              "name": "+1 Resistencia",
+              "effect": {
+                "effects": {
+                  "toughnessMod": 1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
             }
           ]
         }
@@ -8705,7 +8884,8 @@
         "secure-biomass",
         "tunnel-network",
         "replenishing-swarms",
-        "rapid-regeneration"
+        "rapid-regeneration",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8924,7 +9104,8 @@
         "alien-physiology",
         "the-smothering-shadow",
         "secure-biomass",
-        "reinforced-hive-node"
+        "reinforced-hive-node",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9062,7 +9243,9 @@
         "tunnel-network",
         "hypersensory-scillia",
         "counterpredation",
-        "hypersensory-adaptations"
+        "hypersensory-adaptations",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9208,7 +9391,8 @@
         "retreat-below",
         "predatory-imperative",
         "tunnel-network",
-        "seeded-broods"
+        "seeded-broods",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "the-dirgeheart-of-kharis-aura",
@@ -9398,7 +9582,14 @@
           "id": "unnatural-resilience",
           "name": "Unnatural Resilience",
           "description": "This model has the Feel No Pain 4+ ability against mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "feelNoPainMortalThreshold": 4
+            },
+            "target": "defender",
+            "bearerOnly": true
+          }
         }
       ],
       "keywords": [
@@ -9468,7 +9659,8 @@
         "death-frenzy",
         "seeded-broods",
         "adrenal-surge",
-        "lesser-prey"
+        "lesser-prey",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "destabilising-predation-upgrade"
@@ -9782,23 +9974,23 @@
           "type": "Datasheet",
           "options": [
             {
-              "name": "Maldicion sobre unidad enemiga cercana",
+              "name": "Atacante enemigo acobardado a 12\": -1 a impactar",
               "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
                 "effects": {
                   "hitMod": -1
                 }
               }
-            },
-            {
-              "name": "Bono de herida contra esa unidad",
-              "effect": {
-                "effects": {
-                  "woundMod": 1
-                },
-                "appliesToNearby": true
-              }
             }
-          ]
+          ],
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "appliesToNearby": true,
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -9860,7 +10052,8 @@
         "override-instincts",
         "counterpredation",
         "hypersensory-adaptations",
-        "scanner-gheist"
+        "scanner-gheist",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10085,7 +10278,8 @@
         "death-frenzy",
         "overrun",
         "replenishing-swarms",
-        "surprise-assault"
+        "surprise-assault",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "elevated-might",
@@ -10318,7 +10512,8 @@
         "rapacious-hunger",
         "enfilading-emergence",
         "the-smothering-shadow",
-        "predatory-imperative"
+        "predatory-imperative",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "parasitic-biomorphology",
@@ -10425,39 +10620,7 @@
           "id": "swallow-whole",
           "name": "Swallow Whole",
           "description": "Each time an attack with this model’s gaping maw targets an <span class=\"kwb\">INFANTRY</span>, <span class=\"kwb\">MOUNTED</span> or <span class=\"kwb\">BEASTS</span> unit, each successful unmodified Wound roll is a Critical Wound. Each time an <span class=\"kwb\">INFANTRY</span>, <span class=\"kwb\">MOUNTED</span> or <span class=\"kwb\">BEASTS</span> model is destroyed as a result of an attack made by this model’s gaping maw, this model regains up to D3+2 lost wounds.",
-          "type": "Datasheet",
-          "options": [
-            {
-              "name": "vs Infantry",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "infantry"
-              }
-            },
-            {
-              "name": "vs Mounted",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "mounted"
-              }
-            },
-            {
-              "name": "vs Beasts",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "beast"
-              }
-            }
-          ]
+          "type": "Datasheet"
         },
         {
           "id": "subterranean-hunter",
@@ -10528,7 +10691,9 @@
         "corrosive-viscera",
         "replenishing-swarms",
         "unseen-lurkers",
-        "retreat-below"
+        "retreat-below",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

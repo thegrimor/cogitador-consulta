@@ -43,7 +43,7 @@ export interface DetachmentAbility {
   name: string
   description: string
   effect?: CombatEffect
-  options?: { name: string; effect?: CombatEffect }[]
+  options?: { name: string; effect?: CombatEffect; always?: boolean }[]
   /** Weapon abilities the detachment gives at all times. Grants that depend on a moment or a choice
    * don't go here: the Tabletop Simulator export prints these on the weapons. */
   weaponGrants?: WeaponGrant[]
@@ -95,6 +95,8 @@ export interface Weapon {
   meltaValue: number
   cleaveValue: number
   sustainedHitsValue: number
+  /** [SUSTAINED HITS D3]: the dice rolled per critical hit, read from the weapon description. */
+  sustainedHitsDice?: string
   antiEntries: AntiEntry[]
   isIgnoresCover: boolean
   isHazardous: boolean
@@ -150,8 +152,18 @@ export interface CombatModifiers {
   overwatchThreshold: number
   strengthMod: number
   woundMod: number
+  /** Wound roll modifiers that depend on the attack's S against the target's T: S > T, S <= T, S < T. */
+  woundModIfStronger: number
+  woundModIfNotStronger: number
+  woundModIfWeaker: number
+  /** Modifier to the target's Toughness. */
+  toughnessMod: number
   /** Same, for penalties to the Wound roll (negative woundMod). */
   ignoreWoundPenalties: boolean
+  /** Same, for penalties to Strength, AP and Damage (incl. damage reduction); never `saveMod`. */
+  ignoreStrengthPenalties: boolean
+  ignoreApPenalties: boolean
+  ignoreDamagePenalties: boolean
   rerollWoundsOf1: boolean
   rerollAllWounds: boolean
   /** Same idea as rerollOneHit, for the Wound roll. */
@@ -169,12 +181,43 @@ export interface CombatModifiers {
   rerollOneDamage: boolean
   rerollDamageOf1: boolean
   rerollAllDamage: boolean
+  /** Invulnerable save granted by a rule: AP and save modifiers never touch it. */
+  invulnerableSave: number | null
   feelNoPainThreshold: number | null
   /** Feel No Pain that only applies to mortal wounds — in the calculator, the wounds Devastating
    * Wounds turns into mortal wounds. Combined with `feelNoPainThreshold` (best one wins) there. */
   feelNoPainMortalThreshold: number | null
+  /** Feel No Pain only against Psychic attacks. */
+  feelNoPainPsychicThreshold: number | null
+  /** Feel No Pain only against weapons whose printed Damage is 1. */
+  feelNoPainDamage1Threshold: number | null
+  /** "Halve the Damage characteristic" (rounding up), before other modifiers. */
+  halveDamage: boolean
+  /** "Change the Damage characteristic of that attack to 1", before other modifiers. */
+  setDamage: number | null
+  /** "Has a Save characteristic of X+": used when better than the model's; AP and save modifiers apply. */
+  setSave: number | null
+  /** Added to the armour save against weapons whose printed Damage is 1. */
+  saveModDamage1: number
+  /** Wound roll modifier that only reaches [PSYCHIC] weapons. */
+  psychicWoundMod: number
+  /** "Change the Damage of one attack to 0", once. `firstSave`: the first failed save, no choice.
+   * `highestSave`: the player picks, on a failed save. `highestAny`: picked on allocation, so it may
+   * also be a mortal wound from Devastating Wounds. */
+  /** The bearer's Wounds characteristic ("a Wounds characteristic of 4"). */
+  setWounds: number | null
+  /** Added to the Wounds characteristic. */
+  woundsMod: number
+  zeroOneDamage: 'firstSave' | 'highestSave' | 'highestAny' | null
   woundCritThreshold: number
   devastatingWoundsBonus: boolean
+  /** [IGNORES COVER] granted by a rule: cancels the defender's cover (never a BS bonus). */
+  ignoresCover: boolean
+  /** Defender has the Benefit of Cover against ranged attacks: +1 to the attacker's BS
+   * characteristic, never cumulative, cancelled by [IGNORES COVER]. */
+  benefitOfCover: boolean
+  /** Defender has Stealth: same as cover (not cumulative with it), but [IGNORES COVER] cannot remove it. */
+  stealth: boolean
 }
 
 /** A combat-math effect embedded directly on the ability/stratagem/enhancement it belongs to. */
@@ -186,7 +229,22 @@ export interface CombatEffect {
   /** Rule does not apply when the target has ANY of these keywords ("excluding MONSTER/VEHICLE units"). */
   excludesTargetKeywords?: string[]
   requiresAttackerKeyword?: string
+  /** Rule does not apply when the unit on its own side has ANY of these keywords. */
+  excludesAttackerKeywords?: string[]
+  /** An enhancement aura for "one other model": never offered to the bearer. */
+  othersOnly?: boolean
+  /** Protects only a Character: offered when the defender is a Character unit on its own. */
+  characterAlone?: boolean
+  /** Wargear carried by only some models of the unit ("the bearer has..."): the defender says how
+   * many, and they are allocated as models of their own. */
+  bearerModel?: boolean
+  /** A penalty this unit puts on an enemy: offered to the attacker when this side is the defender.
+   * `effects` are attacker-side modifiers; never set `target`. */
+  onMarkedEnemy?: boolean
   bearerOnly?: boolean
+  /** The card speaks of models with `requiresAttackerKeyword`, not units: an attached character's
+   * keyword does not give the rule to the unit it joins, nor the unit's to the character. */
+  perModel?: boolean
   isStratagem?: boolean
   cpCost?: number
   /** This ability's effect is an aura for OTHER nearby units, not for its own bearer's unit
@@ -194,6 +252,8 @@ export interface CombatEffect {
    * unit's calculator when the bearer datasheet is present in the roster (or always, if no
    * roster is loaded), not just when the bearer itself is the selected unit. */
   appliesToNearby?: boolean
+  /** Conditional or optional-wargear rule: offered as a toggle but never turned on by itself. */
+  optIn?: boolean
   effects: Partial<CombatModifiers>
 }
 
@@ -204,7 +264,7 @@ export interface Ability {
   type: 'Core' | 'Faction' | 'Datasheet'
   model?: string
   effect?: CombatEffect
-  options?: { name: string; effect?: CombatEffect }[]
+  options?: { name: string; effect?: CombatEffect; always?: boolean }[]
   /** Groups related army rules under one section heading on FactionArmyRulesPage (e.g. every
    * Ka'tah stance under "Ka'tah") instead of each rendering as its own standalone card mixed in
    * alphabetically with unrelated rules. Rules without a `group` render exactly as before. */
@@ -225,7 +285,7 @@ export interface Stratagem {
   /** Mutually-exclusive variants (e.g. "select Lethal Hits or Sustained Hits 1") — same shape
    * as Ability's `options`, for stratagems whose single `effect` can't represent every branch
    * of the text at once. */
-  options?: { name: string; effect?: CombatEffect }[]
+  options?: { name: string; effect?: CombatEffect; always?: boolean }[]
 }
 
 export interface DefaultWeaponQuantity {
@@ -387,7 +447,7 @@ export interface Enhancement {
   /** Mutually-exclusive variants (e.g. a different invulnerable save against ranged vs. melee
    * attacks) — same shape as Ability's `options`, for enhancements whose single `effect` can't
    * represent every condition in the text at once. */
-  options?: { name: string; effect?: CombatEffect }[]
+  options?: { name: string; effect?: CombatEffect; always?: boolean }[]
 }
 
 export interface UnitOption {

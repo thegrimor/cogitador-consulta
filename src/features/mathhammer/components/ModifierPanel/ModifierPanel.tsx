@@ -50,6 +50,11 @@ function RuleButton({
         <div className="text-xs font-mono leading-snug">
           <span className="mr-1.5">{active ? '▶' : '○'}</span>
           {rule.label}{cpLabel}
+          {rule.characterAlone && rule.sourceDatasheetId && (
+            <span className="ml-1.5 text-[9px] uppercase tracking-wide text-parchment-dim opacity-80">
+              (simplificado: solo el personaje)
+            </span>
+          )}
           {sourceLabel && (
             <span className="ml-1.5 text-[9px] uppercase tracking-wide text-parchment-dim opacity-80">
               ({sourceLabel})
@@ -90,9 +95,10 @@ function RuleButton({
 }
 
 export function ModifierPanel({ rules, activeIds, onToggle }: Props) {
-  const unitRules  = rules.filter(r => !r.isStratagem && (r.datasheetId || r.leaderDatasheetId || r.sourceDatasheetId))
-  const armyRules  = rules.filter(r => !r.isStratagem && !r.datasheetId && !r.leaderDatasheetId && !r.sourceDatasheetId)
-  const stratagems = rules.filter(r => r.isStratagem)
+  const unitRules  = rules.filter(r => !r.isStratagem && !r.onMarkedEnemy && (r.datasheetId || r.leaderDatasheetId || r.sourceDatasheetId))
+  const armyRules  = rules.filter(r => !r.isStratagem && !r.onMarkedEnemy && !r.datasheetId && !r.leaderDatasheetId && !r.sourceDatasheetId)
+  const stratagems = rules.filter(r => r.isStratagem && !r.onMarkedEnemy)
+  const debuffs    = rules.filter(r => r.onMarkedEnemy)
 
   if (rules.length === 0) return null
 
@@ -117,6 +123,18 @@ export function ModifierPanel({ rules, activeIds, onToggle }: Props) {
           </div>
           <div className="px-3 py-2 flex flex-col gap-1.5">
             {armyRules.map(rule => (
+              <RuleButton key={rule.id} rule={rule} active={activeIds.has(rule.id)} onToggle={onToggle} />
+            ))}
+          </div>
+        </>
+      )}
+      {debuffs.length > 0 && (
+        <>
+          <div className="px-3 py-2 text-xs font-display uppercase tracking-wide text-crimson border-b border-t border-rim-bright bg-surface-2">
+            Penalizadores que sufres
+          </div>
+          <div className="px-3 py-2 flex flex-col gap-1.5">
+            {debuffs.map(rule => (
               <RuleButton key={rule.id} rule={rule} active={activeIds.has(rule.id)} onToggle={onToggle} />
             ))}
           </div>

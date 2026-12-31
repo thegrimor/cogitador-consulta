@@ -8,18 +8,19 @@
       "description": "<div class=\"BreakInsideAvoid\">If your Army Faction is <span class=\"kwb\">DEATH</span> <span class=\"kwb\">GUARD</span>, while an enemy unit is within Contagion Range of one or more Death Guard models from your army, it is Afflicted (see below).<br><br><span class=\"hi_custom\">CONTAGION RANGE</span><br>Contagion Range changes over the course of the battle:<br><br><div class=\" img-opa\"><img border=\"0\" src=\"/wh40k10ed/img/ContagionRange1.png\" style=\"margin:0px\"></div><br><div class=\" img-opa\"><img border=\"0\" src=\"/wh40k10ed/img/ContagionRange2.png\" style=\"margin:0px\"></div><br><div class=\" img-opa\"><img border=\"0\" src=\"/wh40k10ed/img/ContagionRange3.png\" style=\"margin:0px\"></div><br>Contagion Range cannot be greater than 12\" after modifiers.<br><br></div><span class=\"hi_custom\">AFFLICTED</span><br>During the Declare Battle Formations step, select one of the Plagues below. Until the end of the battle, while an enemy unit is Afflicted, subtract 1 from the Toughness characteristic of models in that unit, and that unit has the effect of your chosen Plague.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Skullsquirm Blight</p><p><ul><li>Each time a model in this unit makes a ranged attack, enemy units have the benefit of cover against that attack.</li><li>Each time a model in this unit makes a melee attack, subtract 1 from the <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span>.</li></ul></p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Rattlejoint Ague</p><p>Worsen the Save characteristic of models in this unit by 1.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Scabrous Soulrot</p><p>Worsen the Move, Leadership, and Objective Control characteristics of models in this unit by 1 (this rule can only worsen a model’s Objective Control characteristic to a minimum of 1).</p></td></tr></tbody></tbody></table></div>",
       "options": [
         {
-          "name": "−1 Resistencia enemiga (aprox. +1 Fuerza atacante)",
+          "name": "−1 Resistencia enemiga",
           "effect": {
             "effects": {
-              "strengthMod": 1
+              "toughnessMod": -1
             }
           }
         },
         {
           "name": "Skullsquirm Blight — −1 impactar CaC recibido",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
             "combatType": "melee",
-            "target": "defender",
             "effects": {
               "hitMod": -1
             }
@@ -29,7 +30,7 @@
           "name": "Rattlejoint Ague — −1 salvación enemiga",
           "effect": {
             "effects": {
-              "apMod": 1
+              "saveMod": -1
             }
           }
         },
@@ -38,8 +39,9 @@
           "effect": {
             "target": "defender",
             "effects": {
-              "hitMod": -1
-            }
+              "benefitOfCover": true
+            },
+            "combatType": "ranged"
           }
         }
       ]
@@ -190,7 +192,15 @@
       "type": "Champions of Contagion – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Death Guard Attached unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, add 2 to the Toughness characteristic of models in your unit."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Death Guard Attached unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, add 2 to the Toughness characteristic of models in your unit.",
+      "effect": {
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "toughnessMod": 2
+        }
+      }
     },
     {
       "id": "blessings-of-filth",
@@ -275,7 +285,11 @@
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 1,
-        "requiresAttackerKeyword": "terminator"
+        "requiresAttackerKeyword": "terminator",
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ]
       }
     },
     {
@@ -373,7 +387,10 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1,
-        "requiresAttackerKeyword": "death guard"
+        "requiresAttackerKeyword": "death guard",
+        "excludesTargetKeywords": [
+          "aircraft"
+        ]
       }
     },
     {
@@ -668,8 +685,7 @@
           "rerollWoundsOf1": true
         },
         "isStratagem": true,
-        "cpCost": 1,
-        "requiresAttackerKeyword": "contagion engine"
+        "cpCost": 1
       }
     },
     {
@@ -748,9 +764,10 @@
       "description": "<span class=\"kwb\">DEATH</span> <span class=\"kwb\">GUARD</span> model only. Ranged weapons equipped by models in the bearer’s unit have the [ignores cover] ability while targeting an Afflicted enemy unit.",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -805,7 +822,8 @@
         "effects": {
           "rerollWoundsOf1": true
         },
-        "requiresAttackerKeyword": "plague marines"
+        "requiresAttackerKeyword": "plague marines",
+        "optIn": true
       }
     },
     {
@@ -874,7 +892,8 @@
       "effect": {
         "effects": {
           "rerollAllWounds": true
-        }
+        },
+        "optIn": true
       }
     },
     {
@@ -921,7 +940,8 @@
           "damageMod": 1
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -961,7 +981,14 @@
       "cost": 25,
       "detachmentId": "shamblerot-vectorium",
       "detachmentName": "Shamblerot Vectorium",
-      "description": "<span class=\"kwb\">DEATH</span> <span class=\"kwb\">GUARD</span> model only. While the bearer is leading a unit, add 1 to the Toughness characteristic of Poxwalkers models in that unit."
+      "description": "<span class=\"kwb\">DEATH</span> <span class=\"kwb\">GUARD</span> model only. While the bearer is leading a unit, add 1 to the Toughness characteristic of Poxwalkers models in that unit.",
+      "effect": {
+        "target": "defender",
+        "requiresTargetKeyword": "poxwalkers",
+        "effects": {
+          "toughnessMod": 1
+        }
+      }
     },
     {
       "id": "tome-of-bounteous-blessings",
@@ -983,7 +1010,9 @@
           "rerollWoundsOf1": true
         },
         "combatType": "ranged",
-        "requiresAttackerKeyword": "vehicle"
+        "requiresAttackerKeyword": "vehicle",
+        "appliesToNearby": true,
+        "optIn": true
       }
     },
     {
@@ -1022,7 +1051,7 @@
       "description": "<span class=\"kwb\">DEATH GUARD INFANTRY</span> model only (excluding <span class=\"kwb\">TERMINATOR</span> models). Attacks that target this unit with a S greater than this unit’s T have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "target": "defender"
       }
@@ -1668,7 +1697,8 @@
           "effect": {
             "effects": {
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -1680,7 +1710,8 @@
             "effects": {
               "attacksMod": 2
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -1896,7 +1927,8 @@
               "rerollAllWounds": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -2681,7 +2713,16 @@
           "id": "miasma-of-pestilence-aura",
           "name": "Miasma of Pestilence (Aura)",
           "description": "While a friendly Death Guard unit is within 6\" of this model, each time a ranged attack targets that unit, models in that unit have the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "requiresAttackerKeyword": "death guard",
+            "appliesToNearby": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -3019,11 +3060,21 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "sustainedHitsBonus": 1,
-              "woundMod": 1
+              "sustainedHitsBonus": 1
             },
             "combatType": "melee"
-          }
+          },
+          "options": [
+            {
+              "name": "[Lance] (cargó este turno)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "combatType": "melee"
+              }
+            }
+          ]
         },
         {
           "id": "unholy-resilience",
@@ -3235,7 +3286,8 @@
           "effect": {
             "effects": {
               "sustainedHitsBonus": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -4471,7 +4523,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreBsWsPenalties": true,
+              "ignoreHitPenalties": true
             }
           }
         },
@@ -4657,10 +4710,13 @@
           "description": "While a Character model is leading this unit, that <span class=\"kwb\">CHARACTER</span> model has the Feel No Pain 4+ ability.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
             "effects": {
               "feelNoPainThreshold": 4
-            },
-            "target": "defender"
+            }
           }
         },
         {
@@ -4953,7 +5009,8 @@
               "strengthMod": 1,
               "apMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -5203,7 +5260,8 @@
                 },
                 "combatType": "ranged",
                 "requiresTargetKeyword": "monster"
-              }
+              },
+              "always": true
             },
             {
               "name": "vs Vehicle",
@@ -5214,7 +5272,8 @@
                 },
                 "combatType": "ranged",
                 "requiresTargetKeyword": "vehicle"
-              }
+              },
+              "always": true
             }
           ]
         }
@@ -5649,7 +5708,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -5873,7 +5933,16 @@
           "id": "blight-bombardment",
           "name": "Blight Bombardment",
           "description": "At the start of your Shooting phase, select one enemy unit within 30\" of and visible to this model. Until the end of the phase, each time a friendly Death Guard model makes a ranged attack that targets that unit, re-roll a Hit roll of 1 (if that attack is made with a Blast weapon, you can re-roll the Hit roll instead).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "death guard",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "rerollHitsOf1": true
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -6132,7 +6201,12 @@
             },
             "combatType": "ranged",
             "requiresAttackerKeyword": "death guard",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true,
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
           }
         }
       ],
@@ -7124,7 +7198,8 @@
             "effects": {
               "feelNoPainThreshold": 6
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -7144,7 +7219,8 @@
             },
             "combatType": "melee",
             "requiresAttackerKeyword": "plague legions",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -7342,7 +7418,8 @@
             "effects": {
               "feelNoPainThreshold": 6
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -7355,13 +7432,28 @@
           "id": "daemon-lord-of-nurgle-aura",
           "name": "Daemon Lord of Nurgle (Aura)",
           "description": "While a friendly Plague Legions unit is within 6\" of this model, add 1 to the Toughness characteristic of models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "plague legions",
+            "appliesToNearby": true,
+            "effects": {
+              "toughnessMod": 1
+            }
+          }
         },
         {
           "id": "nurgles-rot-psychic",
           "name": "Nurgle’s Rot (Psychic)",
           "description": "At the end of your Movement phase, you can select one enemy unit within 12\" of this model. Until the start of your next Movement phase, that unit is rotted. While a unit is rotted, subtract 1 from the Toughness characteristic of models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "toughnessMod": -1
+            }
+          }
         },
         {
           "id": "reverberating-summons",
@@ -7660,7 +7752,8 @@
               "rerollAllWounds": true
             },
             "requiresAttackerKeyword": "plague legions",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -7926,12 +8019,15 @@
           "description": "Each time an enemy unit (excluding <span class=\"kwb\">TITAN</span> units) within Engagement Range of one or more units with this ability is selected to fight, until the end of the phase, each time a model in that enemy unit makes a melee attack, subtract 1 from the Hit roll.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "melee",
+            "excludesAttackerKeywords": [
+              "titanic"
+            ],
             "effects": {
               "hitMod": -1
-            },
-            "combatType": "melee",
-            "target": "defender",
-            "appliesToNearby": true
+            }
           }
         }
       ],
@@ -8220,7 +8316,15 @@
           "id": "barrage-of-filth",
           "name": "Barrage of Filth",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [

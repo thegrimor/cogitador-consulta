@@ -1,12 +1,14 @@
 import type { GameData, Datasheet, Weapon, CombatType, RosterEntry } from '@/types'
 import type { ModifierRule, PanelSelection } from '../types'
 import { resolveWeaponQuantities, weaponKeyResolver, weaponBaseName } from '@/core/utils/roster'
-import {
-  calculateDamage, resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS,
-  getInnateFeelNoPain, parseDiceAverage, killProbabilityForDamage,
-} from './mathhammer'
-import { deriveModifierRules, isRuleApplicable, type RuleVisibilityContext } from './deriveRules'
-import { ownAbilityIds, hasAbilityNamed } from './defaults'
+import { calculateDamage, getInnateFeelNoPain } from './mathhammer'
+import { deriveModifierRules, deriveDebuffRules } from './deriveRules'
+import { damageDistribution } from './distribution'
+import { allocationDistribution } from './allocation'
+import { defenderGroups, modelLines } from './defenderGroups'
+import { scopeRules, attackerModifiers, frontTarget, volleyGroups, allocationRequest } from './matchup'
+import { autoIds, hasAbilityNamed } from './defaults'
+import { legalShots } from './closeQuarters'
 import { stratagemsFor, enhancementsFor, charactersFor } from './panelScope'
 
 // El cálculo de la página de Mathhammer sin interfaz, para el chat del backend. Mismas reglas por
@@ -112,20 +114,20 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
     warnings.push(`${character.name} no puede unirse a ${attacker.unit.name} según los datos.`)
   }
 
-  function rulesFor(side: { unit: Datasheet; detachmentIds?: string[] }, char: Datasheet | null, enhancementId: string | null) {
+  function scopeFor(side: { unit: Datasheet; detachmentIds?: string[] }, char: Datasheet | null, enhancementId: string | null) {
     const detachmentIds = side.detachmentIds ?? []
     const selection: PanelSelection = {
       factionId: side.unit.factionId, detachmentIds, datasheetId: side.unit.id,
       characterId: char?.id ?? null, enhancementId,
     }
-    return deriveModifierRules(gameData, {
+    return {
       selection,
       detachmentAbilities: gameData.detachmentAbilities.filter(a => detachmentIds.includes(a.detachmentId)),
       applicableStratagems: stratagemsFor(gameData, side.unit, detachmentIds),
       selectedUnit: side.unit,
       selectedCharacter: char,
       rosterIds: null,
-    })
+    }
   }
 
   let enhancementId = attacker.enhancementId ?? null
@@ -139,8 +141,13 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
     }
   }
 
-  const attackerRules = rulesFor(attacker, character, enhancementId)
-  const defenderRules = rulesFor(defender, null, null)
+  const defenderScopeInput = scopeFor(defender, null, null)
+  // Las penalizaciones que el defensor puede poner al atacante se ofrecen en su lado.
+  const attackerRules = [
+    ...deriveModifierRules(gameData, scopeFor(attacker, character, enhancementId)),
+    ...deriveDebuffRules(gameData, defenderScopeInput),
+  ]
+  const defenderRules = deriveModifierRules(gameData, defenderScopeInput)
 
   // Armas
   const matched = new Set<string>()
@@ -154,46 +161,18 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
     }
   }
 
-  const keywordsOf = (u: Datasheet) => [...u.keywords, ...u.factionKeywords, u.name]
-  const defenderKeywords = keywordsOf(defender.unit)
-  const attackerCtx: RuleVisibilityContext = {
-    isAttacker: true,
-    enhancementId,
+  const attackerSide = { unit: attacker.unit, character, enhancementId }
+  const { attackerScope, defenderScope, defenderKeywords } = scopeRules({
+    attacker: attackerSide,
+    defender: { unit: defender.unit, character: null, enhancementId: null },
+    attackerRules,
+    defenderRules,
+    weapons: candidates.map(c => c.weapon),
     combatType,
-    anySelectedHeavy: candidates.some(c => c.weapon.isHeavy),
-    anySelectedLance: candidates.some(c => c.weapon.isLance),
-    anySelectedTorrent: candidates.some(c => c.weapon.isTorrent),
-    anySelectedIndirect: candidates.some(c => c.weapon.isIndirectFire),
-    anySelectedPsychic: candidates.some(c => c.weapon.isPsychic),
-    weaponAntiKeywords: candidates.flatMap(c => c.weapon.antiEntries.map(e => e.keyword)),
-    defenderKeywords,
-    attackerKeywords: keywordsOf(attacker.unit),
-  }
-  const defenderCtx: RuleVisibilityContext = {
-    isAttacker: false,
-    enhancementId: null,
-    combatType,
-    anySelectedHeavy: false,
-    anySelectedLance: false,
-    anySelectedTorrent: false,
-    anySelectedIndirect: false,
-    anySelectedPsychic: false,
-    weaponAntiKeywords: [],
-    defenderKeywords: [],
-    attackerKeywords: defenderKeywords,
-  }
-  const attackerScope = attackerRules.filter(r => isRuleApplicable(r, attackerCtx))
-  const defenderScope = defenderRules.filter(r => isRuleApplicable(r, defenderCtx))
+  })
 
-  const attackerIds = new Set([
-    ...ownAbilityIds(attackerScope, 'datasheetId', attacker.unit.id),
-    ...ownAbilityIds(attackerScope, 'leaderDatasheetId', character?.id ?? null),
-    ...attackerScope.filter(r => enhancementId && r.enhancementId === enhancementId).map(r => r.id),
-  ])
-  const defenderIds = new Set([
-    ...ownAbilityIds(defenderScope, 'datasheetId', defender.unit.id),
-    ...(hasAbilityNamed(defender.unit, 'Stealth') ? defenderScope.filter(r => r.id === 'cover').map(r => r.id) : []),
-  ])
+  const attackerIds = new Set(autoIds(attackerScope, { datasheetId: attacker.unit.id, characterId: character?.id ?? null, enhancementId }))
+  const defenderIds = new Set(autoIds(defenderScope, { datasheetId: defender.unit.id, characterId: null, enhancementId: null }))
 
   // Reglas pedidas por nombre
   for (const wanted of request.rules ?? []) {
@@ -209,43 +188,62 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
     else warnings.push(`«${wanted}» no se puede aplicar: no está en juego aquí o no tiene efecto calculable.`)
   }
 
-  const attackerList = [...attackerIds]
-  const unitMods = resolveModifiers(attackerList, attackerScope.filter(r => !r.bearerOnly))
-  const bearerMods = resolveModifiers(attackerList, attackerScope.filter(r => r.bearerOnly))
-  const defenderMods = resolveModifiers([...defenderIds], defenderScope)
-  const innateFnp = getInnateFeelNoPain(defender.unit)
+  const mods = attackerModifiers([...attackerIds], attackerScope, attackerSide)
 
-  function finalMods(fromCharacter: boolean) {
-    const own = !character || fromCharacter ? combineAttackerMods(unitMods, bearerMods) : unitMods
-    const merged = mergeMods(DEFAULT_MODS, own, defenderMods)
-    const fnp = [merged.feelNoPainThreshold, innateFnp].filter((v): v is number => v !== null)
-    return {
-      ...merged,
-      feelNoPainThreshold: fnp.length ? Math.min(...fnp) : null,
-      overwatchHit: request.overwatch === true && combatType === 'ranged',
-    }
-  }
+  const groups = defenderGroups({
+    unit: defender.unit,
+    unitLines: modelLines(defender.unit, defenderModels),
+    character: null,
+    characterLines: [],
+    rules: defenderScope,
+    activeIds: [...defenderIds],
+    bearers: {},
+    attackerUnit: mods.unit,
+    attackerLeader: mods.leader,
+    debuffs: mods.debuffs,
+    protectBoss: true,
+    stealth: hasAbilityNamed(defender.unit, 'Stealth'),
+  })
+  const overwatch = request.overwatch === true && combatType === 'ranged'
+  const front = frontTarget(groups, defender.unit.models[0], mods, overwatch)
+  const model = front.model
+  const targets = groups.reduce((t, g) => t + g.count, 0) || defenderModels
+  const shot = (c: Candidate) => ({ ...c, melta: request.halfRange, rapidFire: request.halfRange })
 
-  const model = defender.unit.models[0]
   const scored = candidates.map(c => {
-    const mods = finalMods(c.fromCharacter)
-    if (request.halfRange) {
-      if (c.weapon.isMelta) mods.damageMod += c.weapon.meltaValue
-      if (c.weapon.rapidFireValue !== '') mods.attacksMod += parseDiceAverage(c.weapon.rapidFireValue)
-    }
-    return { ...c, calc: calculateDamage(c.weapon, model, mods, defenderKeywords, defenderModels) }
+    const [volley] = volleyGroups([shot(c)], front.mods, front.leaderMods, overwatch)
+    return { ...c, calc: calculateDamage(c.weapon, model, volley.mods, defenderKeywords, targets, volley.extraAttacks) }
   })
 
   // Un arma con varios perfiles solo dispara con uno: se usa el que más daño hace a este objetivo.
   const byGroup = new Map<string, typeof scored>()
   for (const s of scored) byGroup.set(s.group, [...(byGroup.get(s.group) ?? []), s])
-  const chosen = [...byGroup.values()].map(profiles => {
+  const best = [...byGroup.values()].map(profiles => {
     const [best, ...rest] = [...profiles].sort((a, b) => b.calc.expectedTotalDamage - a.calc.expectedTotalDamage)
     return { ...best, otherProfiles: rest.map(r => r.weapon.name) }
   })
 
-  const totalDamage = chosen.reduce((s, c) => s + c.calc.expectedTotalDamage * c.count, 0)
-  const sigma = Math.sqrt(chosen.reduce((s, c) => s + c.calc.standardDeviation ** 2 * c.count, 0))
+  // Cada miniatura dispara sus pistolas o sus otras armas: lo que no cabe se queda fuera.
+  const chosen = legalShots(best, { unit: attacker.unit, character, models: attackerModels })
+  const dropped = best.filter(b => !chosen.some(c => c.group === b.group)).map(b => b.weapon.name)
+  if (dropped.length) warnings.push(`Sin disparar (una miniatura usa pistolas u otras armas, no ambas): ${dropped.join(', ')}.`)
+
+  // La distribución exacta, con el reparto de daño si el objetivo tiene más de un tipo de miniatura.
+  const shots = chosen.map(shot)
+  const volley = volleyGroups(shots, front.mods, front.leaderMods, overwatch)
+  let distribution
+  if (groups.length > 1) {
+    const { mods: table, ...rest } = allocationRequest(shots, volley, { groups, defenderKeywords, overwatch, precision: false, order: null })
+    distribution = allocationDistribution({ ...rest, modsFor: (w, g) => table[w][g] })
+  } else {
+    distribution = damageDistribution(volley, model, targets, { defenderKeywords })
+  }
+  /** El menor daño que se alcanza con probabilidad `q`. */
+  const percentile = (q: number) => {
+    let sum = 0
+    const at = distribution.damage.findIndex(p => (sum += p) >= q - 1e-9)
+    return at < 0 ? distribution.damage.length - 1 : at
+  }
 
   const active = (rules: ModifierRule[], ids: Set<string>) => rules.filter(r => ids.has(r.id))
   const describe = (r: ModifierRule, side: string) =>
@@ -254,7 +252,9 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
     ...active(attackerScope, attackerIds).map(r => describe(r, 'atacante')),
     ...active(defenderScope, defenderIds).map(r => describe(r, 'defensor')),
   ]
+  const innateFnp = getInnateFeelNoPain(defender.unit)
   if (innateFnp !== null) activeRules.push(`Feel No Pain ${innateFnp}+ propio [defensor]`)
+  if (hasAbilityNamed(defender.unit, 'Stealth')) activeRules.push('Stealth propio [defensor]')
 
   return {
     attackerModels,
@@ -263,11 +263,11 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
       name: c.weapon.name, count: c.count, fromCharacter: c.fromCharacter,
       damage: c.calc.expectedTotalDamage * c.count, otherProfiles: c.otherProfiles,
     })),
-    totalDamage,
-    totalKills: totalDamage / (model.W || 1),
-    percentile10: Math.max(0, totalDamage - 1.2816 * sigma),
-    percentile90: totalDamage + 1.2816 * sigma,
-    killProbability: defenderModels === 1 ? killProbabilityForDamage(totalDamage, sigma, model.W) : null,
+    totalDamage: distribution.expectedDamage,
+    totalKills: distribution.expectedKills,
+    percentile10: percentile(0.1),
+    percentile90: percentile(0.9),
+    killProbability: defenderModels === 1 ? distribution.pWipe : null,
     activeRules: [...new Set(activeRules)],
     availableRules: [...new Set([
       // Las auras de otras unidades van al final: son muchas y casi nunca las que se buscan.

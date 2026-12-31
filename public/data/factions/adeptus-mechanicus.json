@@ -72,7 +72,47 @@
         {
           "id": "stealth-optimisation",
           "name": "Stealth Optimisation",
-          "description": "In your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly Skitarii Infantry/Skitarii Mounted/Ironstrider Ballistarii units more than 12\" from that enemy unit have Stealth until that unit has shot."
+          "description": "In your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly Skitarii Infantry/Skitarii Mounted/Ironstrider Ballistarii units more than 12\" from that enemy unit have Stealth until that unit has shot.",
+          "options": [
+            {
+              "name": "Skitarii Infantry",
+              "effect": {
+                "combatType": "ranged",
+                "target": "defender",
+                "effects": {
+                  "stealth": true
+                },
+                "optIn": true,
+                "requiresAttackerKeyword": "skitarii",
+                "requiresTargetKeyword": "infantry"
+              }
+            },
+            {
+              "name": "Skitarii Mounted",
+              "effect": {
+                "combatType": "ranged",
+                "target": "defender",
+                "effects": {
+                  "stealth": true
+                },
+                "optIn": true,
+                "requiresAttackerKeyword": "skitarii",
+                "requiresTargetKeyword": "mounted"
+              }
+            },
+            {
+              "name": "Ironstrider Ballistarii",
+              "effect": {
+                "combatType": "ranged",
+                "target": "defender",
+                "effects": {
+                  "stealth": true
+                },
+                "optIn": true,
+                "requiresAttackerKeyword": "ironstrider ballistarii"
+              }
+            }
+          ]
         }
       ]
     },
@@ -95,7 +135,8 @@
                   "apMod": 1
                 },
                 "combatType": "ranged",
-                "requiresAttackerKeyword": "cult mechanicus"
+                "requiresAttackerKeyword": "cult mechanicus",
+                "perModel": true
               }
             },
             {
@@ -106,7 +147,8 @@
                   "attacksMod": 1
                 },
                 "combatType": "melee",
-                "requiresAttackerKeyword": "cult mechanicus"
+                "requiresAttackerKeyword": "cult mechanicus",
+                "perModel": true
               }
             }
           ]
@@ -161,7 +203,30 @@
         {
           "id": "noospheric-transference",
           "name": "Noospheric Transference",
-          "description": "In your Command phase, select one or more <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> units from your army (including units that are embarked within Transports). The maximum number of units you can select depends on the battle size, as follows:<br><br><div class=\"BreakInsideAvoid\"  style=\"\"\"><table border=\"0\" bordercolor=\"#888\" cellpadding=\"4\" cellspacing=\"0\" style=\"border-collapse:collapse;border-width:0px\"><tbody><tr><td><table class=\" customTable tablefont\" border=\"1\" bordercolor=\"#888\" cellpadding=\"4\" style=\"border-collapse:collapse;border-color:#888888;border-width:0px\"><tbody><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:147px;height:0px;\"><b>INCURSION:</b></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:87px;height:0px;\"><b>1 UNIT</b></td></tr><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:147px;height:0px;\"><b>STRIKE FORCE</b></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:87px;height:0px;\"><b>2 UNITS</b></td></tr><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:147px;height:0px;\"><b>ONSLAUGHT</b></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:87px;height:0px;\"><b>3 UNITS</b></td></tr></tbody></table></td></tr></tbody></table></div><br>Until the start of your next Command phase, those units gain the <span class=\"kwb\">HALO</span> <span class=\"kwb\">OVERRIDE</span> keyword. Then, select one of the Override abilities below. Until the start of your next Command phase, units from your army with the <span class=\"kwb\">HALO</span> <span class=\"kwb\">OVERRIDE</span> keyword have the selected Override ability:<br><br><span class=\"h_custom\">Electromotive Energisation</span><br>Add 2\" to the Move characteristic of models in this unit.<br><br><span class=\"h_custom\">Microactuator Bracing</span><br>Add 1 to the Toughness characteristic of models in this unit.<br><br><span class=\"h_custom\">Predation Protocols</span><br>This unit is eligible to declare a charge in a turn in which it Advanced.<br><br><span class=\"h_custom\">Muted Servomotors</span><br>Models in this unit have the Stealth ability."
+          "description": "In your Command phase, select one or more <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> units from your army (including units that are embarked within Transports). The maximum number of units you can select depends on the battle size, as follows:<br><br><div class=\"BreakInsideAvoid\"  style=\"\"\"><table border=\"0\" bordercolor=\"#888\" cellpadding=\"4\" cellspacing=\"0\" style=\"border-collapse:collapse;border-width:0px\"><tbody><tr><td><table class=\" customTable tablefont\" border=\"1\" bordercolor=\"#888\" cellpadding=\"4\" style=\"border-collapse:collapse;border-color:#888888;border-width:0px\"><tbody><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:147px;height:0px;\"><b>INCURSION:</b></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:87px;height:0px;\"><b>1 UNIT</b></td></tr><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:147px;height:0px;\"><b>STRIKE FORCE</b></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:87px;height:0px;\"><b>2 UNITS</b></td></tr><tr><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:147px;height:0px;\"><b>ONSLAUGHT</b></td><td style=\"border-width:0 0 0 0;border-style:none none none none;vertical-align:bottom;font-size:24px;width:87px;height:0px;\"><b>3 UNITS</b></td></tr></tbody></table></td></tr></tbody></table></div><br>Until the start of your next Command phase, those units gain the <span class=\"kwb\">HALO</span> <span class=\"kwb\">OVERRIDE</span> keyword. Then, select one of the Override abilities below. Until the start of your next Command phase, units from your army with the <span class=\"kwb\">HALO</span> <span class=\"kwb\">OVERRIDE</span> keyword have the selected Override ability:<br><br><span class=\"h_custom\">Electromotive Energisation</span><br>Add 2\" to the Move characteristic of models in this unit.<br><br><span class=\"h_custom\">Microactuator Bracing</span><br>Add 1 to the Toughness characteristic of models in this unit.<br><br><span class=\"h_custom\">Predation Protocols</span><br>This unit is eligible to declare a charge in a turn in which it Advanced.<br><br><span class=\"h_custom\">Muted Servomotors</span><br>Models in this unit have the Stealth ability.",
+          "options": [
+            {
+              "name": "Microactuator Bracing: +1 Resistencia",
+              "effect": {
+                "target": "defender",
+                "effects": {
+                  "toughnessMod": 1
+                },
+                "optIn": true
+              }
+            },
+            {
+              "name": "Muted Servomotors: Stealth",
+              "effect": {
+                "combatType": "ranged",
+                "target": "defender",
+                "effects": {
+                  "stealth": true
+                },
+                "optIn": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -226,7 +291,8 @@
           "description": "Friendly <span class=\"kwb\">TECH-PRIEST</span> models have:<br><ul><li>4+ InSv.</li><li>Feel No Pain 5+.</li></ul><br>Friendly <span class=\"kwb\">TECH-PRIEST</span> models have the following ability:<br><br><span class=\"hi_custom\">Baffling Data Screed:</span> In your Shooting phase, when this unit is selected to shoot, if this unit is not battle-shocked, you can use this ability. If you do, roll one D6: On a 2+, select one enemy <span class=\"kwb\">VEHICLE</span> unit within 12\" of this unit. That enemy unit makes a battle-shock roll, with -1 to that battle-shock roll. A unit cannot be selected for this ability more than once per turn. Or: On 2+, those ranged attacks do not prevent this unit from being hidden.",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4,
+              "feelNoPainThreshold": 5
             },
             "target": "defender",
             "requiresTargetKeyword": "tech-priest"
@@ -279,11 +345,11 @@
       "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One LEGIO CYBERNETICA or ADEPTUS MECHANICUS VEHICLE unit from your army, and one objective marker.<br><br><b>EFFECT:</b> Until the start of your next Command phase, ranged weapons equipped by models in your unit have a Ballistic Skill characteristic of 3+ and the [IGNORES COVER] ability, but they can only target units within range of the selected objective marker.",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged",
         "isStratagem": true,
-        "cpCost": 0
+        "cpCost": 1
       }
     },
     {
@@ -318,7 +384,9 @@
         "isStratagem": true,
         "cpCost": 1,
         "effects": {
-          "hitMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
         }
       }
     },
@@ -336,7 +404,7 @@
           "rerollAllHits": true
         },
         "isStratagem": true,
-        "cpCost": 0
+        "cpCost": 1
       },
       "options": [
         {
@@ -347,7 +415,7 @@
               "rerollAllWounds": true
             },
             "isStratagem": true,
-            "cpCost": 0
+            "cpCost": 1
           }
         }
       ]
@@ -409,7 +477,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One CULT MECHANICUS unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, <span class=\"kwb\">CULT</span> <span class=\"kwb\">MECHANICUS</span> models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -436,12 +504,13 @@
       "phase": "Movement phase",
       "description": "<b>WHEN:</b> Start of your Movement phase.<br><br><b>TARGET:</b> One CULT MECHANICUS unit from your army and one enemy unit within 18\" of it.<br><br><b>EFFECT:</b> That enemy unit must take a Battle-shock test. If that test is failed, until the start of your next Command phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll.",
       "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
         "effects": {
           "hitMod": -1
         },
         "isStratagem": true,
-        "cpCost": 1,
-        "target": "defender"
+        "cpCost": 1
       }
     },
     {
@@ -652,7 +721,17 @@
       "type": "Explorator Maniple – Wargear Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One ADEPTUS MECHANICUS INFANTRY unit<br>from your army that was selected as the target of one or more of the attacking unit’s attacks, and one friendly ADEPTUS MECHANICUS SMOKE unit within 6\" of it.<br><br><b>EFFECT:</b> Until the end of the phase, both of those units have the Stealth ability and the Benefit of Cover."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One ADEPTUS MECHANICUS INFANTRY unit<br>from your army that was selected as the target of one or more of the attacking unit’s attacks, and one friendly ADEPTUS MECHANICUS SMOKE unit within 6\" of it.<br><br><b>EFFECT:</b> Until the end of the phase, both of those units have the Stealth ability and the Benefit of Cover.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "effects": {
+          "stealth": true,
+          "benefitOfCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "targeting-override",
@@ -685,7 +764,7 @@
           "rerollWoundsOf1": true
         },
         "isStratagem": true,
-        "cpCost": 0
+        "cpCost": 1
       },
       "options": [
         {
@@ -695,9 +774,8 @@
               "rerollWoundsOf1": true,
               "rerollHitsOf1": true
             },
-            "requiresAttackerKeyword": "halo override",
             "isStratagem": true,
-            "cpCost": 0
+            "cpCost": 1
           }
         }
       ]
@@ -781,7 +859,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One SKITARII unit from your army that was selected as the target of one or more of the attacking unit’s attacks. If that unit is BATTLELINE, you can also target one friendly <span class=\"kwb\">SKITARII</span> unit (excluding <span class=\"kwb\">BATTLELINE</span> units) within 6\" of it.<br><br><b>EFFECT:</b> Until the end of the phase, models in those units from your army have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -925,7 +1003,15 @@
       "type": "Cohort Acquisitus – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit.<br><br><b>EFFECT:</b> Select one visible enemy unit within 12\" of a friendly <span class=\"kwb\">RECON AUGURY</span> unit. Your unit's ranged attacks that target that enemy unit have [IGNORES COVER]."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit.<br><br><b>EFFECT:</b> Select one visible enemy unit within 12\" of a friendly <span class=\"kwb\">RECON AUGURY</span> unit. Your unit's ranged attacks that target that enemy unit have [IGNORES COVER].",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "repolarised-augurs",
@@ -955,7 +1041,15 @@
       "type": "Lords of the Forge – Battle Tactic Stratagem",
       "turn": "Opponent's turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> In your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">TECH-PRIEST</span> unit that is within range of an objective.<br><br><b>TARGET:</b> That <span class=\"kwb\">TECH-PRIEST</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked."
+      "description": "<b>WHEN:</b> In your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">TECH-PRIEST</span> unit that is within range of an objective.<br><br><b>TARGET:</b> That <span class=\"kwb\">TECH-PRIEST</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "apMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "overloaded-safeguards",
@@ -1041,11 +1135,13 @@
       "detachmentName": "Cohort Cybernetica",
       "description": "TECH-PRIEST model only. Once per battle round, when a saving throw made for a friendly LEGIO CYBERNETICA or ADEPTUS MECHANICUS VEHICLE model within 12\" of the bearer is failed, the bearer can use this Enhancement. If they do, change the Damage characteristic of that attack to 0.",
       "effect": {
-        "effects": {
-          "damageReduction": 1
-        },
         "target": "defender",
-        "requiresTargetKeyword": "vehicle"
+        "appliesToNearby": true,
+        "requiresAttackerKeyword": "vehicle",
+        "optIn": true,
+        "effects": {
+          "zeroOneDamage": "highestSave"
+        }
       }
     },
     {
@@ -1071,7 +1167,10 @@
               "bsMod": -1,
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "skitarii"
           }
         },
         {
@@ -1082,7 +1181,10 @@
             },
             "combatType": "melee",
             "target": "defender",
-            "requiresTargetKeyword": "battleline"
+            "requiresTargetKeyword": "battleline",
+            "optIn": true,
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "skitarii"
           }
         },
         {
@@ -1091,7 +1193,10 @@
             "effects": {
               "wsMod": -1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "skitarii"
           }
         },
         {
@@ -1100,7 +1205,9 @@
             "effects": {
               "apMod": 1
             },
-            "requiresAttackerKeyword": "battleline"
+            "requiresAttackerKeyword": "battleline",
+            "optIn": true,
+            "appliesToNearby": true
           }
         }
       ]
@@ -1114,13 +1221,23 @@
       "description": "Skitarii Marshal model only. The Conqueror Imperative and Protector Imperative are both active for the bearer’s unit.",
       "options": [
         {
-          "name": "Protector — +1 BS, [HEAVY] (disparo)",
+          "name": "Protector — +1 BS (disparo)",
           "effect": {
             "effects": {
-              "bsMod": -1,
-              "hitMod": 1
+              "bsMod": -1
             },
             "combatType": "ranged"
+          },
+          "always": true
+        },
+        {
+          "name": "Protector — [HEAVY] sin moverse (+1 impactar)",
+          "effect": {
+            "effects": {
+              "hitMod": 1
+            },
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -1141,7 +1258,8 @@
               "wsMod": -1
             },
             "combatType": "melee"
-          }
+          },
+          "always": true
         },
         {
           "name": "Conqueror — +1 PA",
@@ -1179,9 +1297,10 @@
       "description": "TECH-PRIEST model only. While the bearer is leading a unit that is within range of your Acquisition objective marker, models in that unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 4
+          "invulnerableSave": 4
         },
-        "target": "defender"
+        "target": "defender",
+        "optIn": true
       }
     },
     {
@@ -1192,11 +1311,11 @@
       "detachmentName": "Data-Psalm Conclave",
       "description": "TECH-PRIEST model only. Each time an attack is allocated to the bearer, change the Damage characteristic of that attack to 1.",
       "effect": {
-        "effects": {
-          "damageReduction": 1
-        },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "effects": {
+          "setDamage": 1
+        }
       }
     },
     {
@@ -1216,13 +1335,23 @@
       "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> model only (excluding Cybernetica Datasmith models). The Conqueror Imperative and Protector Imperative are both active for the bearer’s unit.",
       "options": [
         {
-          "name": "Protector — +1 BS, [HEAVY] (disparo)",
+          "name": "Protector — +1 BS (disparo)",
           "effect": {
             "effects": {
-              "bsMod": -1,
-              "hitMod": 1
+              "bsMod": -1
             },
             "combatType": "ranged"
+          },
+          "always": true
+        },
+        {
+          "name": "Protector — [HEAVY] sin moverse (+1 impactar)",
+          "effect": {
+            "effects": {
+              "hitMod": 1
+            },
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -1243,7 +1372,8 @@
               "wsMod": -1
             },
             "combatType": "melee"
-          }
+          },
+          "always": true
         },
         {
           "name": "Conqueror — +1 PA",
@@ -1265,9 +1395,10 @@
       "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> model only. While the bearer is leading a unit, models in that unit have the Stealth ability.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1278,12 +1409,13 @@
       "detachmentName": "Cohort Cybernetica",
       "description": "TECH-PRIEST model only. Once per turn, at the start of your opponent’s Shooting phase, select one enemy VEHICLE unit within 12\" of and visible to the bearer. That unit must take a Leadership test: if that test is passed, until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll; if that test is failed, that unit is not eligible to shoot this phase.",
       "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "vehicle",
         "effects": {
           "hitMod": -1
-        },
-        "target": "defender",
-        "requiresAttackerKeyword": "vehicle",
-        "combatType": "ranged"
+        }
       }
     },
     {
@@ -1326,7 +1458,8 @@
       "effect": {
         "effects": {
           "hitMod": 1
-        }
+        },
+        "optIn": true
       }
     },
     {
@@ -1511,9 +1644,10 @@
       "description": "<span class=\"kwb\">TECH-PRIEST</span> model only. This unit has Stealth.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     }
   ],
@@ -1650,7 +1784,8 @@
               "rerollAllHits": true
             },
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "adeptus mechanicus"
+            "requiresAttackerKeyword": "adeptus mechanicus",
+            "optIn": true
           }
         },
         {
@@ -1663,7 +1798,16 @@
           "id": "shroudpsalm-aura",
           "name": "Shroudpsalm (Aura)",
           "description": "While a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">MECHANICUS</span> unit is within 6\" of this model, that unit has the Stealth ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "effects": {
+              "stealth": true
+            },
+            "requiresAttackerKeyword": "adeptus mechanicus",
+            "appliesToNearby": true
+          }
         },
         {
           "id": "strategic-commander",
@@ -1903,7 +2047,16 @@
           "id": "data-spike",
           "name": "Data-spike",
           "description": "At the start of the Fight phase, you can select one enemy <span class=\"kwb\">VEHICLE</span> unit within Engagement Range of this model’s unit and roll one D6: on a 4+, that enemy unit suffers D6 mortal wounds and, until the end of the phase, the Weapon Skill characteristic of melee weapons equipped by that enemy unit is worsened by 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "melee",
+            "requiresAttackerKeyword": "vehicle",
+            "effects": {
+              "wsMod": 1
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -1985,7 +2138,8 @@
         "defect-scrutiny",
         "scriptural-prognosis",
         "overloaded-safeguards",
-        "holy-avarice"
+        "holy-avarice",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [
         "sanctified-ordnance",
@@ -2191,7 +2345,8 @@
         "defect-scrutiny",
         "scriptural-prognosis",
         "overloaded-safeguards",
-        "holy-avarice"
+        "holy-avarice",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [
         "temporcopia",
@@ -2342,7 +2497,8 @@
                 "effects": {
                   "rerollHitsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Hit completo (cerca de Battleline AdMech)",
@@ -2729,7 +2885,8 @@
             "effects": {
               "woundMod": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -2790,7 +2947,8 @@
         "defect-scrutiny",
         "echoes-of-the-conduit-wars",
         "chant-of-electrotraction",
-        "momentum-feedback"
+        "momentum-feedback",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2945,7 +3103,8 @@
         "defect-scrutiny",
         "echoes-of-the-conduit-wars",
         "chant-of-electrotraction",
-        "momentum-feedback"
+        "momentum-feedback",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3108,10 +3267,14 @@
           "description": "While a Cybernetica Datasmith model is leading this unit, that model has the Feel No Pain 4+ ability.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "cybernetica datasmith",
             "effects": {
               "feelNoPainThreshold": 4
-            },
-            "target": "defender"
+            }
           }
         },
         {
@@ -3277,20 +3440,25 @@
           "name": "Battle Protocols",
           "description": "At the start of the battle, if this model is leading a KASTELAN ROBOTS unit, that unit enters Aegis Protocols (see below). In your Command phase, if this model is leading a <span class=\"kwb\">KASTELAN</span> <span class=\"kwb\">ROBOTS</span> unit, you can select one protocol from those listed below for that unit to enter. Once a unit enters a protocol, it remains in that protocol until it enters a different one.<br><ul><li><b>Protector Protocol:</b> Add 2 to the Attacks characteristic of ranged weapons equipped by <span class=\"kwb\">KASTELAN</span> <span class=\"kwb\">ROBOT</span> models in that unit.</li><li><b>Conqueror Protocol:</b> Add 2 to the Attacks characteristic of melee weapons equipped by <span class=\"kwb\">KASTELAN</span> <span class=\"kwb\">ROBOT</span> models in that unit.</li><li><b>Aegis Protocol:</b> Add 1 to the Toughness characteristic of <span class=\"kwb\">KASTELAN</span> <span class=\"kwb\">ROBOT</span> models in that unit.</li></ul>",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "attacksMod": 2
-            },
-            "combatType": "ranged"
-          },
           "options": [
+            {
+              "name": "Protector Protocol (disparo)",
+              "effect": {
+                "effects": {
+                  "attacksMod": 2
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "kastelan robots"
+              }
+            },
             {
               "name": "Conqueror Protocol (melee)",
               "effect": {
                 "effects": {
                   "attacksMod": 2
                 },
-                "combatType": "melee"
+                "combatType": "melee",
+                "requiresAttackerKeyword": "kastelan robots"
               }
             }
           ]
@@ -3562,7 +3730,14 @@
           "id": "omnispex",
           "name": "Omnispex",
           "description": "Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "optIn": true
+          }
         },
         {
           "id": "objective-scouted",
@@ -3657,7 +3832,9 @@
         "bulwark-imperative",
         "cached-acquisition",
         "defect-scrutiny",
-        "repolarised-augurs"
+        "repolarised-augurs",
+        "auto-oracular-retrieval",
+        "pre-calibrated-purge-solution"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3849,7 +4026,14 @@
           "id": "omnispex",
           "name": "Omnispex",
           "description": "Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "optIn": true
+          }
         },
         {
           "id": "rad-saturation-aura",
@@ -3943,7 +4127,9 @@
         "neural-overload",
         "expedited-purge-protocol",
         "binharic-offence",
-        "defect-scrutiny"
+        "defect-scrutiny",
+        "auto-oracular-retrieval",
+        "pre-calibrated-purge-solution"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4159,7 +4345,8 @@
         "priority-reclamation",
         "defect-scrutiny",
         "repolarised-augurs",
-        "clandestine-reposition"
+        "clandestine-reposition",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4352,7 +4539,8 @@
         "baleful-halo",
         "aggressor-imperative",
         "bulwark-imperative",
-        "defect-scrutiny"
+        "defect-scrutiny",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4920,7 +5108,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "combatType": "ranged",
             "target": "defender",
@@ -5114,7 +5302,14 @@
           "id": "defend-the-divine-work",
           "name": "Defend the Divine Work",
           "description": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, all models in this model’s unit have a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "optIn": true
+          }
         },
         {
           "id": "strategic-commander",
@@ -5188,7 +5383,8 @@
         "defect-scrutiny",
         "scriptural-prognosis",
         "overloaded-safeguards",
-        "holy-avarice"
+        "holy-avarice",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [
         "radial-suffusion",
@@ -5311,7 +5507,8 @@
               "rerollAllWounds": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -5521,12 +5718,38 @@
           "name": "Blistering Salvoes",
           "description": "Each time this model makes an attack with a belleros energy cannon that targets an <span class=\"kwb\">INFANTRY</span> unit, add 1 to the Hit roll. Each time this model makes an attack with a ferrumite cannon that targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, add 1 to the Hit roll.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Belleros vs Infantry",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "infantry"
+              }
             },
-            "combatType": "ranged"
-          }
+            {
+              "name": "Ferrumite vs Monster",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster"
+              }
+            },
+            {
+              "name": "Ferrumite vs Vehicle",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -6865,7 +7088,10 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "fly"
+            ]
           }
         }
       ],
@@ -7266,7 +7492,8 @@
         "defect-scrutiny",
         "scriptural-prognosis",
         "overloaded-safeguards",
-        "holy-avarice"
+        "holy-avarice",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [
         "belicosa-class-capacitor-vanes",
@@ -7439,7 +7666,8 @@
         "unshackled-wrath",
         "analytic-reprisals",
         "targeting-override",
-        "defect-scrutiny"
+        "defect-scrutiny",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [
         "cognitive-reinforcement",
@@ -7568,7 +7796,8 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -7794,12 +8023,38 @@
           "name": "Achillan Eye",
           "description": "Each time this model makes an attack with a radium jezzail that targets an <span class=\"kwb\">INFANTRY</span> unit, you can re-roll the Wound roll. Each time this model makes an attack with a Skatros transuranic arquebus that targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, you can re-roll the Wound roll.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "rerollAllWounds": true
+          "options": [
+            {
+              "name": "Jezzail vs Infantry",
+              "effect": {
+                "effects": {
+                  "rerollAllWounds": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "infantry"
+              }
             },
-            "combatType": "ranged"
-          }
+            {
+              "name": "Arquebus vs Monster",
+              "effect": {
+                "effects": {
+                  "rerollAllWounds": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster"
+              }
+            },
+            {
+              "name": "Arquebus vs Vehicle",
+              "effect": {
+                "effects": {
+                  "rerollAllWounds": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         },
         {
           "id": "sydonian-sentinel",
@@ -8172,7 +8427,8 @@
         "defect-scrutiny",
         "scriptural-prognosis",
         "overloaded-safeguards",
-        "holy-avarice"
+        "holy-avarice",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [
         "martial-signatum-amplificator"
@@ -8579,7 +8835,12 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "optIn": true
           }
         },
         {
@@ -8658,7 +8919,8 @@
         "incense-exhausts",
         "programmed-withdrawal",
         "analytical-divination",
-        "defect-scrutiny"
+        "defect-scrutiny",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8801,7 +9063,27 @@
           "id": "monocular-targeting-helms",
           "name": "Monocular Targeting Helms",
           "description": "Each time a model in this unit makes an attack with a neutron fusil against a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, that attack has the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "requiresTargetKeyword": "monster"
+          },
+          "options": [
+            {
+              "name": "Neutron fusil vs VEHICLE",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "ignoresCover": true
+                },
+                "requiresTargetKeyword": "vehicle"
+              },
+              "always": true
+            }
+          ]
         },
         {
           "id": "attached-unit",
@@ -8879,7 +9161,8 @@
         "baleful-halo",
         "eradication-protocols",
         "binharic-offence",
-        "defect-scrutiny"
+        "defect-scrutiny",
+        "auto-oracular-retrieval"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

@@ -24,7 +24,27 @@
         {
           "id": "mission-tactics",
           "name": "Mission Tactics",
-          "description": "Friendly KILL TEAM units gain a bonus based on the active Combat Doctrine: Devastator Doctrine grants the [SUSTAINED HITS 1] ability (Furor Tactics); Tactical Doctrine grants the [LETHAL HITS] ability (Malleus Tactics); Assault Doctrine grants the [PRECISION] ability against units within 9\" (Purgatus Tactics)."
+          "description": "Friendly KILL TEAM units gain a bonus based on the active Combat Doctrine: Devastator Doctrine grants the [SUSTAINED HITS 1] ability (Furor Tactics); Tactical Doctrine grants the [LETHAL HITS] ability (Malleus Tactics); Assault Doctrine grants the [PRECISION] ability against units within 9\" (Purgatus Tactics).",
+          "options": [
+            {
+              "name": "Furor Tactics (Doctrina Devastadora)",
+              "effect": {
+                "requiresAttackerKeyword": "kill team",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            },
+            {
+              "name": "Malleus Tactics (Doctrina Táctica)",
+              "effect": {
+                "requiresAttackerKeyword": "kill team",
+                "effects": {
+                  "lethalHitsBonus": true
+                }
+              }
+            }
+          ]
         }
       ]
     }
@@ -48,7 +68,15 @@
       "turn": "Either player's turn",
       "phase": "Opponent's Shooting phase or the Fight phase",
       "description": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly unit. TARGET: That unit. EFFECT: Attacks that target your unit have -1 AP until that enemy unit has attacked.",
-      "detachmentId": "black-spear-task-force"
+      "detachmentId": "black-spear-task-force",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "apMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "dragonfire-rounds-black-spear-task-force",
@@ -58,7 +86,16 @@
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "TARGET: One friendly KILL TEAM unit. EFFECT: That unit's ranged attacks can re-roll Wound rolls of 1 and have the [IGNORES COVER] ability until the end of the phase.",
-      "detachmentId": "black-spear-task-force"
+      "detachmentId": "black-spear-task-force",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "rerollWoundsOf1": true,
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "hellfire-rounds-black-spear-task-force",
@@ -78,7 +115,15 @@
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "TARGET: One friendly KILL TEAM unit. EFFECT: That unit's ranged attacks have +6\" Range and +1 Strength until the end of the phase.",
-      "detachmentId": "black-spear-task-force"
+      "detachmentId": "black-spear-task-force",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "strengthMod": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "site-to-site-teleportation-black-spear-task-force",
@@ -104,7 +149,15 @@
       "name": "Osseus Key (Aura)",
       "cost": 20,
       "description": "TECHMARINE or WATCH MASTER model only. While an enemy VEHICLE unit is within 6\" of the bearer, subtract 1 from the Attacks characteristic of that unit's weapons.",
-      "detachmentId": "black-spear-task-force"
+      "detachmentId": "black-spear-task-force",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "vehicle",
+        "effects": {
+          "attacksMod": -1
+        }
+      }
     },
     {
       "id": "the-thief-of-secrets",
@@ -270,7 +323,14 @@
           "id": "auspex-array",
           "name": "Auspex Array",
           "description": "Ranged weapons equipped by the bearer have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         },
         {
           "id": "infernum-halo-launcher",
@@ -442,7 +502,6 @@
         "armour-of-contempt-space-marines-28",
         "armour-of-contempt-space-marines-6",
         "armour-of-contempt-space-marines-13",
-        "mercy-is-weakness",
         "fight-to-the-end",
         "strike-now-for-glory",
         "suppression-strafing",
@@ -483,7 +542,9 @@
         "murderous-fusilade",
         "forged-in-fire",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "storm-and-secure",
+        "layered-ceramite"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -761,7 +822,8 @@
             "effects": {
               "feelNoPainThreshold": 6
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         },
         {
@@ -988,7 +1050,6 @@
         "crusading-conquerors",
         "fight-to-the-end",
         "relentless-assault",
-        "mercy-is-weakness",
         "surgical-strikes",
         "stand-to-the-end",
         "practical-tactics",
@@ -1047,7 +1108,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "strike-from-the-shadows-phobos-shadow-force",
+        "mortis-snares",
+        "tactical-withdrawal-space-marines",
+        "strike-from-the-shadows-phobos-shock-force",
+        "transhuman-reactions",
+        "umbral-evasion",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -1497,11 +1568,25 @@
           "name": "Fortis Doctrines",
           "description": "Each time a model in this unit makes an attack that targets a unit that is below its Starting Strength, add 1 to the Hit roll. If that attack targets a unit that is Below Half-strength, add 1 to the Hit roll and add 1 to the Wound roll instead.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Objetivo bajo su Fuerza Inicial (+1 Hit)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "Objetivo bajo la mitad (+1 Hit, +1 Wound)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                }
+              }
             }
-          }
+          ]
         },
         {
           "id": "attached-unit",
@@ -1750,7 +1835,6 @@
         "armour-of-contempt-space-marines-17",
         "site-to-site-teleportation",
         "fiery-shield",
-        "mercy-is-weakness",
         "surgical-strikes",
         "armour-of-contempt-space-marines-10",
         "tactical-decapitation",
@@ -1787,7 +1871,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -2140,8 +2234,9 @@
           "description": "Each time a model in this unit makes a ranged attack that targets the closest eligible target, or makes a melee attack in a turn in which it made a Charge move, improve the Strength characteristic of that attack by 1.",
           "type": "Datasheet",
           "effect": {
+            "optIn": true,
             "effects": {
-              "strengthMod": 2
+              "strengthMod": 1
             }
           }
         },
@@ -2289,7 +2384,6 @@
         "armour-of-contempt-space-marines-4",
         "rapid-gunnery",
         "armour-of-contempt-space-marines-17",
-        "mercy-is-weakness",
         "armour-of-contempt-space-marines-26",
         "dread-crusaders",
         "thunderous-pursuit",
@@ -2402,7 +2496,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "annihilating-force-gravis-linebreaker-force",
+        "purgation-push",
+        "armoured-impact",
+        "annihilating-force-gravis-siege-force",
+        "stand-unyielding",
+        "suppression-volleys",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -2736,7 +2840,11 @@
               "effect": {
                 "effects": {
                   "rerollAllHits": true
-                }
+                },
+                "excludesTargetKeywords": [
+                  "imperium",
+                  "chaos"
+                ]
               }
             }
           ]
@@ -2745,7 +2853,15 @@
           "id": "astartes-shield",
           "name": "Astartes Shield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         },
         {
           "id": "attached-unit",
@@ -2846,7 +2962,6 @@
         "angelic-grace",
         "focused-hatred",
         "honour-the-chapter",
-        "mercy-is-weakness",
         "pinning-fire",
         "evasive-repositioning",
         "rapid-embarkation",
@@ -3011,7 +3126,11 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -3141,12 +3260,26 @@
         {
           "id": "zealous-vindicator",
           "name": "Zealous Vindicator",
-          "description": "Each time this model makes an attack that targets a CHARACTER unit, you can re-roll a Hit roll of 1 and you can re-roll a Wound roll of 1."
+          "description": "Each time this model makes an attack that targets a CHARACTER unit, you can re-roll a Hit roll of 1 and you can re-roll a Wound roll of 1.",
+          "effect": {
+            "requiresTargetKeyword": "character",
+            "bearerOnly": true,
+            "effects": {
+              "rerollHitsOf1": true,
+              "rerollWoundsOf1": true
+            }
+          }
         },
         {
           "id": "purgatus-quarry",
           "name": "Purgatus Quarry",
-          "description": "At the start of Battle Round 1, select one enemy unit to be this model's Purgatus Quarry. Each time this model's unit makes an attack that targets that unit, you can re-roll a Wound roll of 1. Each time that unit is destroyed, you can select a new Purgatus Quarry."
+          "description": "At the start of Battle Round 1, select one enemy unit to be this model's Purgatus Quarry. Each time this model's unit makes an attack that targets that unit, you can re-roll a Wound roll of 1. Each time that unit is destroyed, you can select a new Purgatus Quarry.",
+          "effect": {
+            "optIn": true,
+            "effects": {
+              "rerollWoundsOf1": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -3230,7 +3363,6 @@
         "not-one-backwards-step",
         "spoor-of-the-unholy",
         "ultramarian-adaptivity",
-        "mercy-is-weakness",
         "alpha-strike",
         "armour-of-contempt-space-marines-13",
         "unbreakable-lines",
@@ -3352,7 +3484,11 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "helm-of-the-beastslayer",
@@ -3556,13 +3692,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -3583,7 +3713,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "lethalHitsBonus": true
+              "sustainedHitsBonus": 1
             }
           }
         },
@@ -3774,7 +3904,6 @@
         "crucible-of-battle",
         "rapid-gunnery",
         "hunters-instincts",
-        "mercy-is-weakness",
         "armour-of-contempt-space-marines-18",
         "augmented-targeting",
         "light-of-vengeance",
@@ -3802,7 +3931,11 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4077,7 +4210,15 @@
           "id": "storm-shield",
           "name": "Storm Shield",
           "description": "The bearer has a Wounds characteristic of 4.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "setWounds": 4
+            }
+          }
         },
         {
           "id": "attached-unit",
@@ -4292,7 +4433,6 @@
         "duty-and-honour",
         "calculated-feint",
         "disciplined-extermination",
-        "mercy-is-weakness",
         "castigate-the-demagogues",
         "dropship-extraction",
         "fuelled-by-faith",
@@ -4353,7 +4493,14 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "tactical-dreadnought-fortitude",
+        "merciless-veterans",
+        "gunship-extraction",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -4625,8 +4772,20 @@
           "effect": {
             "effects": {
               "apMod": 1
+            },
+            "optIn": true
+          },
+          "options": [
+            {
+              "name": "Lance (ha cargado)",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "woundMod": 1
+                }
+              }
             }
-          }
+          ]
         },
         {
           "id": "attached-unit",
@@ -4787,7 +4946,6 @@
         "armour-of-contempt-space-marines-29",
         "fuelled-by-faith",
         "hail-of-vengeance",
-        "mercy-is-weakness",
         "light-of-vengeance",
         "adaptive-tactics-space-marines",
         "armour-of-contempt-space-marines-16",
@@ -4887,7 +5045,11 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -5333,7 +5495,11 @@
               "effect": {
                 "effects": {
                   "rerollAllHits": true
-                }
+                },
+                "excludesTargetKeywords": [
+                  "imperium",
+                  "chaos"
+                ]
               }
             }
           ]
@@ -5342,7 +5508,15 @@
           "id": "astartes-shield",
           "name": "Astartes Shield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         },
         {
           "id": "attached-unit",
@@ -5510,7 +5684,6 @@
         "iron-arm",
         "marked-for-destruction",
         "storm-of-fire",
-        "mercy-is-weakness",
         "instant-of-grace",
         "armour-of-contempt-space-marines-7",
         "hellfire-rounds-space-marines",
@@ -5627,7 +5800,23 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "annihilating-force-gravis-linebreaker-force",
+        "purgation-push",
+        "armoured-impact",
+        "annihilating-force-gravis-siege-force",
+        "stand-unyielding",
+        "suppression-volleys",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"

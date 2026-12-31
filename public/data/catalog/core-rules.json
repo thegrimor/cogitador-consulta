@@ -109,8 +109,8 @@
       "id": "WA016",
       "name": "Ignores Cover",
       "category": "weapon_ability",
-      "summary": "The target cannot have the benefit of cover against this attack, including from rules like Stealth.",
-      "description": "Each time an attack is made with an [IGNORES COVER] weapon, the target cannot have the benefit of cover against that attack (13.08), including from rules that give a model or unit the benefit of cover (e.g. Stealth)."
+      "summary": "The target cannot have the benefit of cover, unless it has Stealth.",
+      "description": "Each time an [IGNORES COVER] attack targets a unit: if that unit has Stealth, [IGNORES COVER] has no effect. Otherwise, that unit cannot have the benefit of cover against that attack (13.08), including from other rules that give a model or unit the benefit of cover."
     },
     {
       "id": "WA017",
@@ -1004,7 +1004,7 @@
       "description": "El defensor tiene el Beneficio de Cobertura (13.08): empeora la característica BS del atacante en 1. Independiente del cap ±1 de los modificadores al dado.",
       "effect": {
         "effects": {
-          "bsMod": 1
+          "benefitOfCover": true
         },
         "combatType": "ranged",
         "target": "defender"

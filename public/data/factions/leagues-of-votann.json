@@ -19,9 +19,12 @@
           "name": "Fortify Takeover — −1 herir recibido (S>T, no VEHICLE)",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "excludesTargetKeywords": [
+              "vehicle"
+            ]
           }
         }
       ]
@@ -95,7 +98,13 @@
         {
           "id": "assailed-from-every-angle",
           "name": "Assailed From Every Angle",
-          "description": "Friendly <span class=\"kwb\">HERNKYN</span> units have the following ability:<br><br><b>Guerrilla Adepts:</b> In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed:<ul><li>Friendly <span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> units’ ranged attacks that target an assailed enemy unit have [IGNORES COVER].</li></ul>"
+          "description": "Friendly <span class=\"kwb\">HERNKYN</span> units have the following ability:<br><br><b>Guerrilla Adepts:</b> In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed:<ul><li>Friendly <span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> units’ ranged attacks that target an assailed enemy unit have [IGNORES COVER].</li></ul>",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ]
     },
@@ -152,7 +161,6 @@
                 "effects": {
                   "rerollHitsOf1": true
                 },
-                "combatType": "ranged",
                 "requiresAttackerKeyword": "brôkhyr"
               }
             },
@@ -162,7 +170,6 @@
                 "effects": {
                   "rerollHitsOf1": true
                 },
-                "combatType": "ranged",
                 "requiresAttackerKeyword": "ironkin steeljacks"
               }
             },
@@ -172,8 +179,16 @@
                 "effects": {
                   "rerollHitsOf1": true
                 },
-                "combatType": "ranged",
                 "requiresAttackerKeyword": "arkanyst evaluator"
+              }
+            },
+            {
+              "name": "Gastar 1 YP",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "combatType": "ranged"
               }
             }
           ]
@@ -338,13 +353,13 @@
       "phase": "Shooting phase",
       "description": "<b>WHEN:</b> Your Shooting phase, just after a Leagues of Votann Vehicle unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the phase, each time a Leagues of Votann Infantry model from your army makes an attack that targets that enemy unit, re-roll a Hit roll of 1.",
       "effect": {
-        "effects": {
-          "rerollHitsOf1": true
-        },
         "combatType": "ranged",
+        "requiresAttackerKeyword": "infantry",
         "isStratagem": true,
         "cpCost": 1,
-        "requiresAttackerKeyword": "infantry"
+        "effects": {
+          "rerollHitsOf1": true
+        }
       }
     },
     {
@@ -451,7 +466,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Kâhl, Ûthar the Destined or Einhyr Hearthguard unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -474,7 +489,20 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 1 YP: Sustained Hits 1",
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "superior-craftsmanship",
@@ -554,13 +582,25 @@
       "effect": {
         "combatType": "ranged",
         "isStratagem": true,
-        "cpCost": 2,
+        "cpCost": 1,
         "effects": {
-          "hitMod": 1,
-          "woundMod": 1,
-          "apMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
         }
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 1 YP: ignora también penalizadores a herir",
+          "effect": {
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "ignoreWoundPenalties": true
+            }
+          }
+        }
+      ]
     },
     {
       "id": "wall-of-steel",
@@ -974,7 +1014,7 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">SAGITAUR</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">SAGITAUR</span> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit with a S greater than your unit's T have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "combatType": "ranged",
         "target": "defender",
@@ -994,7 +1034,7 @@
       "description": "<b>WHEN:</b> Start of your Shooting phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">HERNKYN</span> unit.<br><br><b>EFFECT:</b> Select one visible enemy unit within 12\" of your unit. Friendly <span class=\"kwb\">LEAGUES OF VOTANN</span> units' attacks that target that enemy unit have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged",
         "isStratagem": true,
@@ -1055,7 +1095,20 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 1 YP: Sustained Hits 1",
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "materialisation-matrices-leagues-of-votann",
@@ -1080,7 +1133,18 @@
         "effects": {
           "rerollWoundsOf1": true
         }
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 3 YP: +1 herir",
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "eye-for-weakness",
@@ -1092,7 +1156,8 @@
       "effect": {
         "effects": {
           "woundMod": 1
-        }
+        },
+        "optIn": true
       }
     },
     {
@@ -1139,7 +1204,8 @@
           "apMod": -1
         },
         "combatType": "ranged",
-        "target": "defender"
+        "target": "defender",
+        "optIn": true
       }
     },
     {
@@ -1185,7 +1251,8 @@
         "effects": {
           "sustainedHitsBonus": 2
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1194,7 +1261,17 @@
       "cost": 15,
       "detachmentId": "hearthband",
       "detachmentName": "Hearthband",
-      "description": "Kâhl model only. In your Shooting phase, after the bearer has shot, select one enemy unit (excluding <span class=\"kwb\">TITANIC</span> units) hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll."
+      "description": "Kâhl model only. In your Shooting phase, after the bearer has shot, select one enemy unit (excluding <span class=\"kwb\">TITANIC</span> units) hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "excludesAttackerKeywords": [
+          "titanic"
+        ],
+        "effects": {
+          "hitMod": -1
+        }
+      }
     },
     {
       "id": "dead-reckoning",
@@ -1210,7 +1287,13 @@
       "cost": 15,
       "detachmentId": "hearthfyre-arsenal",
       "detachmentName": "Hearthfyre Arsenal",
-      "description": "<span class=\"kwb\">IRON-MASTER</span>/<span class=\"kwb\">MEMNYR</span> <span class=\"kwb\">STRATEGIST</span> model only. This unit’s ranged attacks have [IGNORES COVER]."
+      "description": "<span class=\"kwb\">IRON-MASTER</span>/<span class=\"kwb\">MEMNYR</span> <span class=\"kwb\">STRATEGIST</span> model only. This unit’s ranged attacks have [IGNORES COVER].",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "etacarn-sb9-targeting-implant",
@@ -1223,7 +1306,18 @@
         "effects": {
           "rerollHitsOf1": true
         }
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 3 YP: Sustained Hits 1",
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "quake-supervisor",
@@ -1233,11 +1327,13 @@
       "detachmentName": "Dêlve Assault Shift",
       "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. While the bearer is within 3\" of one or more friendly Leagues of Votann Artillery units, the bearer has the Lone Operative ability, and each time one of those <span class=\"kwb\">ARTILLERY</span> units makes a ranged attack that targets an enemy unit visible to the bearer, add 1 to the Hit roll.",
       "effect": {
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "artillery",
         "effects": {
           "hitMod": 1
-        },
-        "combatType": "ranged",
-        "requiresAttackerKeyword": "artillery"
+        }
       }
     },
     {
@@ -1260,7 +1356,8 @@
           "damageMod": 3
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1274,7 +1371,8 @@
         "effects": {
           "overwatchThreshold": 5
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1305,7 +1403,8 @@
           "damageMod": 2
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1322,7 +1421,14 @@
       "cost": 10,
       "detachmentId": "hearthfyre-arsenal",
       "detachmentName": "Hearthfyre Arsenal",
-      "description": "<span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> model only. In any phase, when this unit has attacked, you can select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase:<ul><li>While a unit is suppressed, that unit has -1 to hit rolls.</li></ul>"
+      "description": "<span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> model only. In any phase, when this unit has attacked, you can select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase:<ul><li>While a unit is suppressed, that unit has -1 to hit rolls.</li></ul>",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "effects": {
+          "hitMod": -1
+        }
+      }
     },
     {
       "id": "ancestral-crest",
@@ -1358,7 +1464,7 @@
       "description": "<span class=\"kwb\">SAGITAUR</span> unit only. This unit's ranged attacks have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged"
       }
@@ -1492,7 +1598,13 @@
           "id": "rampart-crest",
           "name": "Rampart Crest",
           "description": "While the bearer is leading a unit, models in that unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -1562,7 +1674,9 @@
         "honour-of-the-hold",
         "sure-of-purpose",
         "privateer-arsenal",
-        "brekkeknots"
+        "brekkeknots",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "quake-multigenerator",
@@ -1691,7 +1805,14 @@
           "id": "rampart-crest",
           "name": "Rampart Crest",
           "description": "While this model is leading a unit, models in that unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         },
         {
           "id": "teleport-crest",
@@ -1778,7 +1899,9 @@
         "unyielding-aggression",
         "inexorable-efficiency",
         "reactive-reprisal",
-        "dispersed-formation"
+        "dispersed-formation",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "ironskein",
@@ -1912,7 +2035,15 @@
           "id": "weavefield-crest",
           "name": "Weavefield Crest",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "bearerOnly": true
+          }
         }
       ],
       "keywords": [
@@ -1983,7 +2114,9 @@
         "grand-artifice",
         "vengeance-flare",
         "ordered-retreat",
-        "dispersed-formation"
+        "dispersed-formation",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "ironskein",
@@ -2218,7 +2351,9 @@
         "reactive-reprisal",
         "ancestral-sentence",
         "sure-of-purpose",
-        "auxiliary-contract"
+        "auxiliary-contract",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "ironskein",
@@ -2555,7 +2690,10 @@
         "inexorable-efficiency",
         "delayed-fire-rounds",
         "claimstaker-reflex",
-        "adaptable-avarice"
+        "adaptable-avarice",
+        "unwavering-accuracy",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "piledriver",
@@ -2901,7 +3039,13 @@
           "id": "weavefield-crest",
           "name": "Weavefield Crest",
           "description": "Models in the bearer’s unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         }
       ],
       "keywords": [
@@ -2989,7 +3133,9 @@
         "inexorable-efficiency",
         "vengeance-flare",
         "unstoppable-force",
-        "sure-of-purpose"
+        "sure-of-purpose",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3182,7 +3328,8 @@
             "effects": {
               "rerollHitsOf1": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3195,7 +3342,14 @@
           "id": "weavefield-crest",
           "name": "Weavefield Crest",
           "description": "Models in the bearer’s unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         }
       ],
       "keywords": [
@@ -3294,7 +3448,9 @@
         "auxiliary-contract",
         "brekkeknots-leagues-of-votann",
         "fury-of-the-hearth-leagues-of-votann",
-        "materialisation-matrices-leagues-of-votann"
+        "materialisation-matrices-leagues-of-votann",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3408,13 +3564,7 @@
           "id": "feel-no-pain-4",
           "name": "Feel No Pain 4+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "prioritised-efficiency",
@@ -3508,7 +3658,9 @@
         "superior-craftsmanship",
         "grand-artifice",
         "ancestral-sentence",
-        "unyielding-aggression"
+        "unyielding-aggression",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3668,7 +3820,8 @@
             "effects": {
               "rerollHitsOf1": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3679,8 +3832,9 @@
           "effect": {
             "combatType": "ranged",
             "effects": {
-              "hitMod": 1
-            }
+              "ignoreHitPenalties": true
+            },
+            "optIn": true
           }
         }
       ],
@@ -4006,7 +4160,8 @@
         "void-hardened",
         "coordinated-crossfire",
         "outflanking-armour",
-        "built-to-last"
+        "built-to-last",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "saturation-rounds-upgrade"
@@ -4127,10 +4282,11 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -4142,7 +4298,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -4225,7 +4382,9 @@
         "auxiliary-contract",
         "preventative-purge",
         "honour-of-the-hold",
-        "void-hardened"
+        "void-hardened",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4411,7 +4570,8 @@
             "combatType": "ranged",
             "bearerOnly": true,
             "effects": {
-              "hitMod": 1
+              "ignoreBsWsPenalties": true,
+              "ignoreHitPenalties": true
             }
           }
         },
@@ -4424,7 +4584,8 @@
             "effects": {
               "rerollHitsOf1": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -4436,7 +4597,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -4529,7 +4691,8 @@
         "reactive-reprisal",
         "ancestral-sentence",
         "unstoppable-force",
-        "ranger-tactics"
+        "ranger-tactics",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4756,7 +4919,8 @@
         "dispersed-formation",
         "hidden-accessways",
         "scornful-analysis",
-        "no-shot-wasted"
+        "no-shot-wasted",
+        "illuminated-priority"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4929,7 +5093,9 @@
         "grand-artifice",
         "privateer-arsenal",
         "new-horizons",
-        "ordered-retreat"
+        "ordered-retreat",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5074,7 +5240,9 @@
         "ranger-tactics",
         "huntrs-mark",
         "ordered-retreat",
-        "vengeance-flare"
+        "vengeance-flare",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "ironskein",
@@ -5223,7 +5391,8 @@
               "sustainedHitsBonus": 1
             },
             "combatType": "ranged",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -5289,7 +5458,9 @@
         "auxiliary-contract",
         "reactive-reprisal",
         "ranger-tactics",
-        "ancestral-sentence"
+        "ancestral-sentence",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "quake-supervisor",
@@ -5523,7 +5694,10 @@
         "wall-of-steel",
         "vengeance-flare",
         "delayed-fire-rounds",
-        "materialisation-matrices"
+        "materialisation-matrices",
+        "unwavering-accuracy",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5740,7 +5914,10 @@
         "grand-artifice",
         "optimal-expenditure",
         "cogitated-need",
-        "ranger-tactics"
+        "ranger-tactics",
+        "unwavering-accuracy",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5896,7 +6073,8 @@
             "effects": {
               "rerollAllWounds": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -5959,7 +6137,9 @@
         "honour-of-the-hold",
         "huntrs-mark",
         "vengeance-flare",
-        "ordered-retreat"
+        "ordered-retreat",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6271,7 +6451,18 @@
           "id": "scanner-uplinks",
           "name": "Scanner Uplinks",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "smoke-launcher",
@@ -6450,13 +6641,7 @@
           "id": "feel-no-pain-4",
           "name": "Feel No Pain 4+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -6551,7 +6736,9 @@
         "dispersed-formation",
         "new-horizons",
         "vengeance-flare",
-        "ordered-retreat"
+        "ordered-retreat",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

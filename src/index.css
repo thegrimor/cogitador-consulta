@@ -231,6 +231,8 @@
     letter-spacing: 0.05em;
   }
   .wh-html .whiteDiamondWrap::before { content: ' '; }
+  /* A wide table inside an ability scrolls in place instead of widening the page. */
+  .wh-html table { display: block; max-width: 100%; overflow-x: auto; }
   .wh-html .hi_custom {
     font-weight: 700;
     color: var(--color-crimson-bright);

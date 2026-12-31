@@ -16,12 +16,13 @@
           }
         },
         {
-          "name": "Darkness — Stealth (-1 impactar a distancia recibido, Def)",
+          "name": "Darkness — Stealth (-1 BS del atacante a distancia)",
           "effect": {
             "target": "defender",
             "effects": {
-              "hitMod": -1
-            }
+              "stealth": true
+            },
+            "combatType": "ranged"
           }
         }
       ]
@@ -105,7 +106,7 @@
               "name": "Unnatural Fortitude — 5+ Invulnerable Save",
               "effect": {
                 "effects": {
-                  "saveMod": 1
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -139,12 +140,26 @@
           "id": "marked-prey",
           "name": "Marked Prey",
           "description": "In your Command phase, select up to one enemy unit. That enemy unit is marked prey until the end of the turn:<br><ul><li>When a friendly <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOGS</span> unit is selected to attack, that unit’s attacks that target a marked prey unit have:<ul><li>[LETHAL HITS].</li><li>Or: [SUSTAINED HITS 1].</li></ul></li></ul><br><br><span class=\"h_custom\">KEYWORDS</span><br>While using the Houndpack Lance Detachment, the following rules apply:<br><ul><li>Your army must include three or more <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> units.</li><li><span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> units from your army have the <span class=\"kwb\">BATTLELINE</span> keyword.</li><li>When mustering your army, select three <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> units from your army. Until the end of the battle, those units have the <span class=\"kwb\">CHARACTER</span> keyword and the Strategic Commander army rule.</li></ul><br>*<b>Designer’s Note:</b> <i>This means that the selected units can be given Enhancements and one of them can be selected as your <span class=\"kwb\">WARLORD</span>.</i>",
-          "effect": {
-            "effects": {
-              "sustainedHitsBonus": 1
+          "options": [
+            {
+              "name": "[Lethal Hits]",
+              "effect": {
+                "effects": {
+                  "lethalHitsBonus": true
+                },
+                "requiresAttackerKeyword": "war dog"
+              }
             },
-            "requiresAttackerKeyword": "war dog"
-          }
+            {
+              "name": "[Sustained Hits 1]",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "war dog"
+              }
+            }
+          ]
         }
       ]
     },
@@ -158,7 +173,88 @@
         {
           "id": "masters-of-the-pack",
           "name": "Masters of the Pack",
-          "description": "If a Titanic Chaos Knights unit from your army has an Aura ability that affects friendly War Dog units, while one or more friendly <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> models are within range of that <span class=\"kwb\">TITANIC</span> <span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> unit’s Aura ability, that <span class=\"kwb\">TITANIC</span> <span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> unit is affected by that Aura ability as well.<br><br><div class=\"redExample\"><b>Example:</b> <i>One or more friendly <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> models are within 9\" of a Knight Desecrator when it is selected to shoot. As a result, the <span class=\"kwb\">KNIGHT</span> <span class=\"kwb\">DESECRATOR</span>’s Taskmaster ability also affects itself, even though it does not have the <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> keyword, so each time that <span class=\"kwb\">KNIGHT</span> <span class=\"kwb\">DESECRATOR</span> makes a ranged attack, Hit rolls of 1 are re-rolled.</i></div>"
+          "description": "If a Titanic Chaos Knights unit from your army has an Aura ability that affects friendly War Dog units, while one or more friendly <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> models are within range of that <span class=\"kwb\">TITANIC</span> <span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> unit’s Aura ability, that <span class=\"kwb\">TITANIC</span> <span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> unit is affected by that Aura ability as well.<br><br><div class=\"redExample\"><b>Example:</b> <i>One or more friendly <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> models are within 9\" of a Knight Desecrator when it is selected to shoot. As a result, the <span class=\"kwb\">KNIGHT</span> <span class=\"kwb\">DESECRATOR</span>’s Taskmaster ability also affects itself, even though it does not have the <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> keyword, so each time that <span class=\"kwb\">KNIGHT</span> <span class=\"kwb\">DESECRATOR</span> makes a ranged attack, Hit rolls of 1 are re-rolled.</i></div>",
+          "options": [
+            {
+              "name": "Taskmaster (Desecrator)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "knight desecrator",
+                "effects": {
+                  "rerollHitsOf1": true
+                }
+              }
+            },
+            {
+              "name": "Frenzied Rampage (Rampager)",
+              "effect": {
+                "combatType": "melee",
+                "requiresAttackerKeyword": "knight rampager",
+                "effects": {
+                  "rerollHitsOf1": true
+                }
+              }
+            },
+            {
+              "name": "Close-range Killers (Ruinator)",
+              "effect": {
+                "requiresAttackerKeyword": "knight ruinator",
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            },
+            {
+              "name": "Offerings for the Dark Gods (Castigator)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "chaos cerastus knight castigator",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            },
+            {
+              "name": "Consumed with Hunger vs Titanic (Atrapos)",
+              "effect": {
+                "requiresAttackerKeyword": "chaos cerastus knight atrapos",
+                "requiresTargetKeyword": "titanic",
+                "effects": {
+                  "rerollAllHits": true
+                }
+              }
+            },
+            {
+              "name": "Consumed with Hunger vs Towering (Atrapos)",
+              "effect": {
+                "requiresAttackerKeyword": "chaos cerastus knight atrapos",
+                "requiresTargetKeyword": "towering",
+                "effects": {
+                  "rerollAllHits": true
+                }
+              }
+            },
+            {
+              "name": "Preysight (Styrix)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "chaos questoris knight styrix",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "Infernal Aegis (Tyrant)",
+              "effect": {
+                "target": "defender",
+                "requiresAttackerKeyword": "knight tyrant",
+                "effects": {
+                  "feelNoPainThreshold": 6
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -438,7 +534,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Chaos Knights unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "combatType": "ranged",
         "target": "defender",
@@ -454,7 +550,15 @@
       "type": "Infernal Lance – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Chaos Knights unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability."
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Chaos Knights unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "unleash-balefire",
@@ -627,7 +731,31 @@
       "type": "Traitoris Lance – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting or Fight phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Chaos Knights unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> <ul><li>Your unit has Stealth.</li><li>Melee attacks that target your unit have -1 to hit rolls.</li></ul>"
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Chaos Knights unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> <ul><li>Your unit has Stealth.</li><li>Melee attacks that target your unit have -1 to hit rolls.</li></ul>",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "stealth": true
+        }
+      },
+      "options": [
+        {
+          "name": "-1 a impactar en CaC recibido",
+          "effect": {
+            "combatType": "melee",
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "hitMod": -1
+            }
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "a-long-leash",
@@ -686,7 +814,16 @@
       "type": "Bastions of Tyranny – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">KNIGHT TYRANT</span> unit has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">KNIGHT TYRANT</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase: While a unit is suppressed, that unit's attacks have -1 to hit rolls."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">KNIGHT TYRANT</span> unit has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">KNIGHT TYRANT</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase: While a unit is suppressed, that unit's attacks have -1 to hit rolls.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "effects": {
+          "hitMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "insensate-bloodthirst",
@@ -765,7 +902,7 @@
       "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. Improve the Weapon Skill characteristic of the bearer’s melee weapons by 1. While the bearer is using the Diabolic Power ability, its melee weapons have the [LANCE] ability.",
       "effect": {
         "effects": {
-          "wsMod": 1
+          "wsMod": -1
         },
         "combatType": "melee",
         "bearerOnly": true
@@ -787,9 +924,11 @@
       "detachmentName": "Helhunt Lance",
       "description": "<span class=\"kwb\">CHAOS KNIGHTS</span> model only. The bearer has the following ability:<br><br><b>Aspect of the Beast (Aura):</b> While a friendly <span class=\"kwb\">WAR DOG</span> unit is within 9\" of this unit, that unit's attacks can re-roll wound rolls of 1.",
       "effect": {
+        "optIn": true,
         "effects": {
           "rerollWoundsOf1": true
         },
+        "appliesToNearby": true,
         "requiresAttackerKeyword": "war dog"
       }
     },
@@ -820,7 +959,8 @@
         "effects": {
           "rerollWoundsOf1": true
         },
-        "requiresAttackerKeyword": "war dog"
+        "requiresAttackerKeyword": "war dog",
+        "appliesToNearby": true
       }
     },
     {
@@ -869,7 +1009,27 @@
       "cost": 35,
       "detachmentId": "infernal-lance",
       "detachmentName": "Infernal Lance",
-      "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. Add 1 to the bearer’s Toughness characteristic. While the bearer is using the Unnatural Fortitude ability, each time an attack with a Damage characteristic of 1 is allocated to the bearer, add 1 to any armour saving throw made against that attack."
+      "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. Add 1 to the bearer’s Toughness characteristic. While the bearer is using the Unnatural Fortitude ability, each time an attack with a Damage characteristic of 1 is allocated to the bearer, add 1 to any armour saving throw made against that attack.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "toughnessMod": 1
+        }
+      },
+      "options": [
+        {
+          "name": "Unnatural Fortitude: +1 salvación contra daño 1",
+          "effect": {
+            "target": "defender",
+            "bearerOnly": true,
+            "optIn": true,
+            "effects": {
+              "saveModDamage1": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "malevolent-heraldry",
@@ -915,23 +1075,25 @@
           "name": "4+ Invulnerable Save (Ranged)",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "combatType": "ranged",
             "target": "defender",
             "bearerOnly": true
-          }
+          },
+          "always": true
         },
         {
           "name": "5+ Invulnerable Save (Melee)",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 5
+              "invulnerableSave": 5
             },
             "combatType": "melee",
             "target": "defender",
             "bearerOnly": true
-          }
+          },
+          "always": true
         }
       ]
     },
@@ -964,7 +1126,14 @@
       "cost": 30,
       "detachmentId": "lords-of-dread",
       "detachmentName": "Lords of Dread",
-      "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. The bearer has a Save characteristic of 2+. In addition, once per battle, at the start of either player’s Command phase, the bearer can use this Enhancement. If it does, the bearer regains up to D6 lost wounds."
+      "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. The bearer has a Save characteristic of 2+. In addition, once per battle, at the start of either player’s Command phase, the bearer can use this Enhancement. If it does, the bearer regains up to D6 lost wounds.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "setSave": 2
+        }
+      }
     },
     {
       "id": "mirror-of-fates",
@@ -983,11 +1152,25 @@
       "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. The bearer has the Stealth ability. In addition, once per battle, after you make a saving throw for the bearer, you can change the Damage characteristic of that attack to 0.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
         "target": "defender",
-        "bearerOnly": true
-      }
+        "bearerOnly": true,
+        "combatType": "ranged"
+      },
+      "options": [
+        {
+          "name": "Daño a 0 (una vez por batalla)",
+          "effect": {
+            "target": "defender",
+            "bearerOnly": true,
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestSave"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "pterrorshade-rookery",
@@ -1024,7 +1207,7 @@
       "description": "<span class=\"kwb\">EXECUTIONER</span> unit only. This unit's ranged attacks have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged"
       }
@@ -1137,7 +1320,15 @@
           "id": "searing-flames",
           "name": "Searing Flames",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks made with an Acheron flame cannon. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         },
         {
           "id": "unrestrained-terror-aura",
@@ -1544,7 +1735,18 @@
           "id": "storm-of-bolts",
           "name": "Storm of Bolts",
           "description": "In your Shooting phase, after this model has shot, select one unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) hit by one or more of those attacks. Until the start of your next turn, while this model is on the battlefield, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "offerings-for-the-dark-gods-aura",
@@ -1805,7 +2007,49 @@
           "id": "macro-extinction-protocols",
           "name": "Macro-extinction Protocols",
           "description": "Each time this model makes an attack that targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, add 1 to the Hit roll. If that target is <span class=\"kwb\">TITANIC</span> or <span class=\"kwb\">TOWERING</span>, add 1 to the Wound roll as well.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "vs Monster",
+              "effect": {
+                "requiresTargetKeyword": "monster",
+                "effects": {
+                  "hitMod": 1
+                }
+              },
+              "always": true
+            },
+            {
+              "name": "vs Vehicle",
+              "effect": {
+                "requiresTargetKeyword": "vehicle",
+                "effects": {
+                  "hitMod": 1
+                }
+              },
+              "always": true
+            },
+            {
+              "name": "vs Titanic",
+              "effect": {
+                "requiresTargetKeyword": "titanic",
+                "effects": {
+                  "woundMod": 1
+                }
+              },
+              "always": true
+            },
+            {
+              "name": "vs Towering",
+              "effect": {
+                "requiresTargetKeyword": "towering",
+                "effects": {
+                  "woundMod": 1
+                }
+              },
+              "always": true
+            }
+          ]
         },
         {
           "id": "consumed-with-hunger-aura",
@@ -2364,7 +2608,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -2622,7 +2867,15 @@
           "id": "preysight-aura",
           "name": "Preysight (Aura)",
           "description": "While a friendly War Dog model is within 6\" of this model, ranged weapons equipped by that <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> model have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "war dog",
+            "appliesToNearby": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         },
         {
           "id": "grav-pinned",
@@ -3013,7 +3266,7 @@
               "name": "Seething Hatred — Reroll Hit",
               "effect": {
                 "effects": {
-                  "rerollAllHits": true
+                  "rerollOneHit": true
                 }
               }
             },
@@ -3021,7 +3274,7 @@
               "name": "Seething Hatred — Reroll Wound",
               "effect": {
                 "effects": {
-                  "rerollAllWounds": true
+                  "rerollOneWound": true
                 }
               }
             }
@@ -3360,7 +3613,15 @@
           "id": "infernal-aegis-aura",
           "name": "Infernal Aegis (Aura)",
           "description": "Friendly <span class=\"kwb\">WAR</span> <span class=\"kwb\">DOG</span> units within 6\" of this unit have Feel No Pain 6+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "war dog",
+            "appliesToNearby": true,
+            "effects": {
+              "feelNoPainThreshold": 6
+            }
+          }
         },
         {
           "id": "bastion-of-corruption",
@@ -3638,7 +3899,35 @@
           "id": "obsessive-ruthlessness",
           "name": "Obsessive Ruthlessness",
           "description": "This unit’s ranged attacks that target a <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit can ignore modifiers to this unit’s:<br><ul><li>BS and WS.</li><li>Hit rolls and wound rolls.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "vs Monster",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "effects": {
+                  "ignoreBsWsPenalties": true,
+                  "ignoreHitPenalties": true,
+                  "ignoreWoundPenalties": true
+                }
+              },
+              "always": true
+            },
+            {
+              "name": "vs Vehicle",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "effects": {
+                  "ignoreBsWsPenalties": true,
+                  "ignoreHitPenalties": true,
+                  "ignoreWoundPenalties": true
+                }
+              },
+              "always": true
+            }
+          ]
         },
         {
           "id": "taskmaster-aura",
@@ -3892,7 +4181,14 @@
           "id": "bloodlust",
           "name": "Bloodlust",
           "description": "Each time this model makes a Charge move, until the end of the turn, its melee weapons have the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "devastatingWoundsBonus": true
+            }
+          }
         },
         {
           "id": "frenzied-rampage-aura",
@@ -4167,7 +4463,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -4425,7 +4722,8 @@
             "effects": {
               "critThreshold": 4
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -4627,7 +4925,8 @@
           "effect": {
             "effects": {
               "hitMod": 1
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -4870,7 +5169,8 @@
           "effect": {
             "effects": {
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -5277,7 +5577,14 @@
           "id": "brigand",
           "name": "Brigand",
           "description": "Each time this model makes a ranged attack that targets a unit that is within range of one or more objective markers, that attack has the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -5495,7 +5802,8 @@
                   "rerollAllWounds": true
                 },
                 "requiresTargetKeyword": "monster"
-              }
+              },
+              "always": true
             },
             {
               "name": "vs Vehicle",
@@ -5504,7 +5812,8 @@
                   "rerollAllWounds": true
                 },
                 "requiresTargetKeyword": "vehicle"
-              }
+              },
+              "always": true
             }
           ]
         }
@@ -5940,7 +6249,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "dark-sacrifice",
-        "coursing-thralls"
+        "coursing-thralls",
+        "avenge-the-masters"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -6082,7 +6392,13 @@
           "id": "faithful-flock",
           "name": "Faithful Flock",
           "description": "While this unit is leading a unit and contains a <span class=\"kwb\">CULT</span> <span class=\"kwb\">DEMAGOGUE</span> model, models in that unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         },
         {
           "id": "dark-ritual",
@@ -6093,7 +6409,8 @@
             "effects": {
               "hitMod": 1,
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -6165,7 +6482,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "dark-sacrifice",
-        "coursing-thralls"
+        "coursing-thralls",
+        "avenge-the-masters"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -6322,10 +6640,12 @@
           "description": "While this unit contains a Traitor Ogryn model, <span class=\"kwb\">CHARACTER</span> models in this unit have the Feel No Pain 4+ ability.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
             "effects": {
               "feelNoPainThreshold": 4
-            },
-            "target": "defender"
+            }
           }
         }
       ],
@@ -6371,7 +6691,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "dark-sacrifice",
-        "coursing-thralls"
+        "coursing-thralls",
+        "avenge-the-masters"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -6524,7 +6845,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "dark-sacrifice",
-        "coursing-thralls"
+        "coursing-thralls",
+        "avenge-the-masters"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -6670,7 +6992,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "dark-sacrifice",
-        "coursing-thralls"
+        "coursing-thralls",
+        "avenge-the-masters"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -6922,7 +7245,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "dark-sacrifice",
-        "coursing-thralls"
+        "coursing-thralls",
+        "avenge-the-masters"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -7177,7 +7501,15 @@
           "id": "twisted-defence-force",
           "name": "Twisted Defence Force",
           "description": "While this unit is within range of an objective, this unit has +1 Sv against ranged attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "saveMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -7234,7 +7566,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "dark-sacrifice",
-        "coursing-thralls"
+        "coursing-thralls",
+        "avenge-the-masters"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -7386,7 +7719,13 @@
           "id": "methodical-destruction",
           "name": "Methodical Destruction",
           "description": "At the start of the first battle round, select one unit from your opponent’s army to be this model’s victim. Each time this model makes an attack that targets its victim, you can re-roll the Wound roll. Each time this model’s victim is destroyed, select one new enemy unit to be this model’s victim.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "optIn": true,
+            "effects": {
+              "rerollAllWounds": true
+            }
+          }
         },
         {
           "id": "close-range-killers-aura",

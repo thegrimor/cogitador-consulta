@@ -131,10 +131,28 @@
               "name": "Gloam Rot (Nurgle)",
               "effect": {
                 "effects": {
-                  "woundMod": -1
+                  "woundModIfStronger": -1
                 },
                 "target": "defender",
                 "requiresAttackerKeyword": "nurgle"
+              }
+            },
+            {
+              "name": "Dark Pacts: Lethal Hits (Undivided)",
+              "effect": {
+                "requiresAttackerKeyword": "undivided",
+                "effects": {
+                  "lethalHitsBonus": true
+                }
+              }
+            },
+            {
+              "name": "Dark Pacts: Sustained Hits 1 (Undivided)",
+              "effect": {
+                "requiresAttackerKeyword": "undivided",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
               }
             }
           ]
@@ -195,13 +213,13 @@
       "phase": "Shooting phase",
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Legiones Daemonica Khorne unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a Save characteristic of 3+.",
       "effect": {
-        "effects": {
-          "saveMod": 1
-        },
         "target": "defender",
+        "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1,
-        "combatType": "ranged"
+        "effects": {
+          "setSave": 3
+        }
       }
     },
     {
@@ -265,8 +283,7 @@
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">LEGIONES</span> <span class=\"kwb\">DAEMONICA</span> unit from your army that has not been selected to shoot or fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, improve the Armour Penetration characteristic of weapons equipped by models in that unit by 1. In addition, until the end of the phase, each time such a weapon targets a unit that is Battle-shocked, you can re-roll the Wound roll.",
       "effect": {
         "effects": {
-          "apMod": 1,
-          "rerollAllWounds": true
+          "apMod": 1
         },
         "isStratagem": true,
         "cpCost": 1
@@ -376,7 +393,20 @@
       "type": "Legion of Excess – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting or Fight phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">LEGIONES DAEMONICA SLAANESH</span> unit (excluding Monster/Vehicle units).<br><br><b>TARGET:</b> That <span class=\"kwb\">LEGIONES DAEMONICA SLAANESH</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit with a Strength greater than your unit's Toughness have -1 to wound rolls."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">LEGIONES DAEMONICA SLAANESH</span> unit (excluding Monster/Vehicle units).<br><br><b>TARGET:</b> That <span class=\"kwb\">LEGIONES DAEMONICA SLAANESH</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit with a Strength greater than your unit's Toughness have -1 to wound rolls.",
+      "effect": {
+        "effects": {
+          "woundModIfStronger": -1
+        },
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "requiresAttackerKeyword": "slaanesh",
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ]
+      }
     },
     {
       "id": "sensory-excruciation",
@@ -564,7 +594,15 @@
       "type": "Shadow Legion – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> Up to one Shadow Legion Heretic Astartes unit from your army and up to one Shadow Legion Legiones Daemonica unit from your army. You can only select units that arrived from Reserves this turn.<br><br><b>EFFECT:</b> Until the end of the phase, weapons equipped by models in your selected units have the [IGNORES COVER] ability."
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> Up to one Shadow Legion Heretic Astartes unit from your army and up to one Shadow Legion Legiones Daemonica unit from your army. You can only select units that arrived from Reserves this turn.<br><br><b>EFFECT:</b> Until the end of the phase, weapons equipped by models in your selected units have the [IGNORES COVER] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "shade-path",
@@ -602,7 +640,21 @@
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Khorne: AP +1",
+          "effect": {
+            "effects": {
+              "apMod": 1
+            },
+            "combatType": "melee",
+            "requiresAttackerKeyword": "khorne",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "spiteful-demise",
@@ -741,7 +793,7 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">LEGIONES DAEMONICA BATTLELINE</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">LEGIONES DAEMONICA BATTLELINE</span> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit with a Strength greater than your unit's Toughness have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "combatType": "ranged",
         "target": "defender",
@@ -780,7 +832,11 @@
           "woundMod": 1
         },
         "combatType": "melee",
-        "requiresAttackerKeyword": "slaanesh"
+        "requiresAttackerKeyword": "slaanesh",
+        "appliesToNearby": true,
+        "excludesAttackerKeywords": [
+          "monster"
+        ]
       }
     },
     {
@@ -803,7 +859,12 @@
           "woundMod": 1
         },
         "combatType": "melee",
-        "requiresAttackerKeyword": "khorne"
+        "requiresAttackerKeyword": "khorne",
+        "optIn": true,
+        "appliesToNearby": true,
+        "excludesAttackerKeywords": [
+          "monster"
+        ]
       }
     },
     {
@@ -815,28 +876,26 @@
       "description": "Khorne Legiones Daemonica model only. Add 1 to the Attacks and Strength characteristics of the bearer’s melee weapons. While the bearer is within your army’s Shadow of Chaos, add 2 to the Attacks and Strength characteristics of the bearer’s melee weapons instead.",
       "options": [
         {
-          "name": "Base (+1/+1)",
+          "name": "En Shadow of Chaos (+2/+2 en total)",
           "effect": {
             "combatType": "melee",
             "bearerOnly": true,
+            "optIn": true,
             "effects": {
               "attacksMod": 1,
               "strengthMod": 1
             }
           }
-        },
-        {
-          "name": "En Shadow of Chaos (+2/+2)",
-          "effect": {
-            "combatType": "melee",
-            "bearerOnly": true,
-            "effects": {
-              "attacksMod": 2,
-              "strengthMod": 2
-            }
-          }
         }
-      ]
+      ],
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "attacksMod": 1,
+          "strengthMod": 1
+        }
+      }
     },
     {
       "id": "soulstealer",
@@ -883,7 +942,8 @@
           "rerollAllWounds": true
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -898,7 +958,11 @@
           "hitMod": 1
         },
         "combatType": "melee",
-        "requiresAttackerKeyword": "slaanesh"
+        "requiresAttackerKeyword": "slaanesh",
+        "appliesToNearby": true,
+        "excludesAttackerKeywords": [
+          "monster"
+        ]
       }
     },
     {
@@ -975,26 +1039,24 @@
       "description": "Tzeentch Legiones Daemonica model only. Add 1 to the Strength characteristic of the bearer’s ranged weapons and increase the Range characteristic of such weapons by 3\". While the bearer is within your army’s Shadow of Chaos, add 2 to the Strength characteristic of the bearer’s ranged weapons and increase the Range characteristic of such weapons by 6\" instead.",
       "options": [
         {
-          "name": "Fuerza +1",
+          "name": "En Shadow of Chaos (S +2 en total)",
           "effect": {
             "combatType": "ranged",
             "bearerOnly": true,
+            "optIn": true,
             "effects": {
               "strengthMod": 1
             }
           }
-        },
-        {
-          "name": "Fuerza +2 (en Shadow of Chaos)",
-          "effect": {
-            "combatType": "ranged",
-            "bearerOnly": true,
-            "effects": {
-              "strengthMod": 2
-            }
-          }
         }
-      ]
+      ],
+      "effect": {
+        "combatType": "ranged",
+        "bearerOnly": true,
+        "effects": {
+          "strengthMod": 1
+        }
+      }
     },
     {
       "id": "soul-glutton",
@@ -1015,7 +1077,8 @@
         "effects": {
           "apMod": 1
         },
-        "requiresAttackerKeyword": "nurgle"
+        "requiresAttackerKeyword": "nurgle",
+        "appliesToNearby": true
       }
     },
     {
@@ -1035,10 +1098,12 @@
       "description": "Legiones Daemonica Tzeentch model only. While a friendly Legiones Daemonica Tzeentch unit is within 6\" of the bearer, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks and mortal wounds.",
       "effect": {
         "effects": {
-          "feelNoPainMortalThreshold": 4
+          "feelNoPainMortalThreshold": 4,
+          "feelNoPainPsychicThreshold": 4
         },
         "target": "defender",
-        "requiresAttackerKeyword": "tzeentch"
+        "requiresAttackerKeyword": "tzeentch",
+        "appliesToNearby": true
       }
     },
     {
@@ -1197,14 +1262,23 @@
             "effects": {
               "rerollAllWounds": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
           "id": "brass-collar-of-bloody-vengeance",
           "name": "Brass Collar of Bloody Vengeance",
           "description": "The bearer has the Feel No Pain 3+ ability against Psychic Attacks and mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "effects": {
+              "feelNoPainPsychicThreshold": 3,
+              "feelNoPainMortalThreshold": 3
+            }
+          }
         }
       ],
       "keywords": [
@@ -1427,8 +1501,7 @@
         "fools-flight",
         "the-realm-of-chaos",
         "wrath-undeniable",
-        "denizens-of-the-warp",
-        "call-to-murder"
+        "denizens-of-the-warp"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1502,7 +1575,13 @@
           "id": "lord-of-decapitations",
           "name": "Lord of Decapitations",
           "description": "While this model is leading a unit, melee weapons equipped by models in that unit have the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "devastatingWoundsBonus": true
+            }
+          }
         },
         {
           "id": "skulls-for-khorne",
@@ -1514,7 +1593,8 @@
               "rerollAllHits": true,
               "rerollAllWounds": true
             },
-            "requiresTargetKeyword": "character"
+            "requiresTargetKeyword": "character",
+            "bearerOnly": true
           }
         }
       ],
@@ -1651,7 +1731,8 @@
             },
             "combatType": "melee",
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "khorne"
+            "requiresAttackerKeyword": "khorne",
+            "optIn": true
           }
         },
         {
@@ -1837,10 +1918,12 @@
           "description": "The bearer has the Feel No Pain 3+ ability against Psychic Attacks.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
             "effects": {
-              "feelNoPainThreshold": 3
-            },
-            "target": "defender"
+              "feelNoPainPsychicThreshold": 3
+            }
           }
         },
         {
@@ -2601,8 +2684,7 @@
         "the-realm-of-chaos",
         "impossible-eclipse",
         "warp-surge",
-        "pyrogenesis",
-        "skirling-magicks"
+        "pyrogenesis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2722,11 +2804,12 @@
           "description": "At the start of your opponent’s Shooting phase, select one enemy unit within 12\" of and visible to this model and roll one D6: on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, that enemy unit is not eligible to shoot this phase.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "ranged",
             "effects": {
               "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
+            }
           }
         }
       ],
@@ -2856,10 +2939,11 @@
           "description": "While an enemy unit is within 12\" of this model, each time a model in that unit makes a Psychic Attack, subtract 1 from the Wound roll.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
             "effects": {
-              "woundMod": -1
-            },
-            "target": "defender"
+              "psychicWoundMod": -1
+            }
           }
         },
         {
@@ -3135,8 +3219,7 @@
         "flickering-reality",
         "impossible-eclipse",
         "pyrogenesis",
-        "the-realm-of-chaos",
-        "skirling-magicks"
+        "the-realm-of-chaos"
       ],
       "enhancementIds": [
         "inescapable-eye",
@@ -3727,7 +3810,15 @@
           "id": "eldritch-flames-psychic",
           "name": "Eldritch Flames (Psychic)",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit that was hit by one or more of those attacks. Until the end of the phase, that unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -3865,7 +3956,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "target": "defender"
           }
@@ -4067,7 +4158,8 @@
             "effects": {
               "feelNoPainThreshold": 6
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -4086,13 +4178,28 @@
           "id": "daemon-lord-of-nurgle-aura",
           "name": "Daemon Lord of Nurgle (Aura)",
           "description": "While a friendly Nurgle Legiones Daemonica unit is within 6\" of this model, add 1 to the Toughness characteristic of models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "nurgle",
+            "appliesToNearby": true,
+            "effects": {
+              "toughnessMod": 1
+            }
+          }
         },
         {
           "id": "nurgles-rot-psychic",
           "name": "Nurgle’s Rot (Psychic)",
           "description": "At the end of your Movement phase, you can select one enemy unit within 12\" of this model. Until the start of your next Movement phase, subtract 1 from the Toughness characteristic of models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "toughnessMod": -1
+            }
+          }
         },
         {
           "id": "reverberating-summons",
@@ -4407,11 +4514,15 @@
           "description": "Each time an enemy unit (excluding <span class=\"kwb\">TITANIC</span> units) within Engagement Range of one or more units with this ability is selected to fight, until the end of the phase, each time a model in that enemy unit makes a melee attack, subtract 1 from the Hit roll.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "melee",
+            "excludesAttackerKeywords": [
+              "titanic"
+            ],
             "effects": {
               "hitMod": -1
-            },
-            "combatType": "melee",
-            "target": "defender"
+            }
           }
         }
       ],
@@ -4724,7 +4835,8 @@
               "rerollAllWounds": true
             },
             "requiresAttackerKeyword": "nurgle",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -4882,26 +4994,25 @@
           "name": "The Eternal Dance",
           "description": "At the start of the Fight phase, select one enemy unit within 6\" of this model. Until the end of the phase: <br><ul><li>Each time a friendly Slaanesh Legiones Daemonica model makes a melee attack that targets that enemy unit, add 1 to the Wound roll. </li><li>Each time a model in that enemy unit makes a melee attack, subtract 1 from the Wound roll.</li></ul>",
           "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "combatType": "melee",
+            "requiresAttackerKeyword": "slaanesh",
+            "appliesToNearby": true,
+            "optIn": true
+          },
           "options": [
             {
-              "name": "Bono a atacantes Slaanesh",
+              "name": "Sobre la unidad enemiga marcada",
               "effect": {
-                "effects": {
-                  "woundMod": 1
-                },
+                "onMarkedEnemy": true,
+                "optIn": true,
                 "combatType": "melee",
-                "requiresAttackerKeyword": "slaanesh",
-                "appliesToNearby": true
-              }
-            },
-            {
-              "name": "Penalizacion al enemigo marcado",
-              "effect": {
                 "effects": {
                   "woundMod": -1
-                },
-                "combatType": "melee",
-                "target": "defender"
+                }
               }
             }
           ]
@@ -5108,7 +5219,14 @@
           "id": "shining-aegis",
           "name": "Shining Aegis",
           "description": "The bearer has a Save characteristic of 3+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "setSave": 3
+            }
+          }
         },
         {
           "id": "daemon-lord-of-slaanesh-aura",
@@ -5128,7 +5246,14 @@
           "id": "mesmerising-form",
           "name": "Mesmerising Form",
           "description": "Each time an attack targets this model, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "hitMod": -1
+            },
+            "bearerOnly": true
+          }
         },
         {
           "id": "greater-daemon-of-slaanesh-aura",
@@ -5301,7 +5426,8 @@
                 "effects": {
                   "rerollHitsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Hit completo (cerca de objetivo)",
@@ -5317,7 +5443,16 @@
           "id": "symphony-of-pain-psychic",
           "name": "Symphony of Pain (Psychic)",
           "description": "At the end of your Movement phase, you can select one enemy unit that is Battle-shocked and within 12\" of this model. Until the end of the turn, each time a Slaanesh Legiones Daemonica model from your army makes an attack that targets that enemy unit, you can re-roll the Hit roll and you can re-roll the Wound roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresAttackerKeyword": "slaanesh",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "rerollAllHits": true,
+              "rerollAllWounds": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -5797,7 +5932,15 @@
           "id": "cutting-down-the-foe",
           "name": "Cutting Down the Foe",
           "description": "Each time a model in this unit makes a melee attack, if this unit made a Charge move this turn, improve the Strength and Damage characteristics of that attack by 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 1,
+              "damageMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -6363,13 +6506,30 @@
           "id": "prince-of-darkness-aura",
           "name": "Prince of Darkness (Aura)",
           "description": "While a friendly Legiones Daemonica unit is within 6\" of this model, models in that unit have the Stealth ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "requiresAttackerKeyword": "legiones daemonica",
+            "appliesToNearby": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         },
         {
           "id": "unholy-vigour",
           "name": "Unholy Vigour",
           "description": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, this model has a 3+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerOnly": true,
+            "effects": {
+              "invulnerableSave": 3
+            }
+          }
         },
         {
           "id": "daemonic-allegiance",
@@ -6381,19 +6541,41 @@
           "id": "daemon-prince-of-khorne",
           "name": "Daemon Prince of Khorne",
           "description": "If this model has the <span class=\"kwb\">KHORNE</span> keyword, add 2 to the Strength characteristic of this model’s hellforged weapons.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 2
+            }
+          }
         },
         {
           "id": "daemon-prince-of-tzeentch",
           "name": "Daemon Prince of Tzeentch",
           "description": "If this model has the <span class=\"kwb\">TZEENTCH</span> keyword, add 3 to the Attacks characteristic of this model’s infernal cannon.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "attacksMod": 3
+            }
+          }
         },
         {
           "id": "daemon-prince-of-nurgle",
           "name": "Daemon Prince of Nurgle",
           "description": "If this model has the <span class=\"kwb\">NURGLE</span> keyword, add 1 to this model’s Toughness characteristic.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "toughnessMod": 1
+            },
+            "bearerOnly": true
+          }
         },
         {
           "id": "daemon-prince-of-slaanesh",
@@ -6934,7 +7116,8 @@
             "effects": {
               "devastatingWoundsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -7513,7 +7696,27 @@
           "id": "fluxmaster",
           "name": "Fluxmaster",
           "description": "This unit has Stealth. Melee attacks that target this unit have -1 to Hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "stealth": true
+            },
+            "target": "defender",
+            "combatType": "ranged"
+          },
+          "options": [
+            {
+              "name": "-1 a impactar en CaC recibido",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
+            }
+          ]
         },
         {
           "id": "altered-reality-psychic",
@@ -7694,7 +7897,8 @@
             "effects": {
               "feelNoPainThreshold": 6
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -7720,7 +7924,8 @@
             },
             "combatType": "melee",
             "requiresAttackerKeyword": "nurgle",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -7984,13 +8189,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -8445,7 +8644,16 @@
           "id": "shroud-of-flies-aura",
           "name": "Shroud of Flies (Aura)",
           "description": "While a friendly Nurgle Legiones Daemonica unit is within 6\" of this <span class=\"kwb\">FORTIFICATION</span>, models in that unit have the Stealth ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "requiresAttackerKeyword": "nurgle",
+            "appliesToNearby": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         },
         {
           "id": "diseased-cover",
@@ -8457,14 +8665,7 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is only within Engagement Range of one or more Fortifications from your army: <br><ul><li>That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll. </li><li>Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.</li></ul>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -8578,14 +8779,7 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is only within Engagement Range of one or more Fortifications from your army: <br><ul><li>That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll. </li><li>Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.</li></ul>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -8913,7 +9107,14 @@
           "id": "swallow-energy-psychic",
           "name": "Swallow Energy (Psychic)",
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against mortal wounds and Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainMortalThreshold": 4,
+              "feelNoPainPsychicThreshold": 4
+            }
+          }
         },
         {
           "id": "horrible-fascination-psychic",
@@ -8921,11 +9122,12 @@
           "description": "At the start of your opponent’s Shooting phase, one Psyker model from your army with this ability can use it. If it does, select one enemy unit within 12\" of and visible to that <span class=\"kwb\">PSYKER</span> model and roll one D6: on a 1, that <span class=\"kwb\">PSYKER</span> model suffers D3 mortal wounds; on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, that enemy unit is not eligible to shoot this phase.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "ranged",
             "effects": {
               "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
+            }
           }
         }
       ],
@@ -9153,7 +9355,8 @@
               "rerollAllHits": true,
               "rerollAllWounds": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -9351,7 +9554,13 @@
           "id": "prince-of-slaanesh",
           "name": "Prince of Slaanesh",
           "description": "While this model is leading a unit, each time a model in that unit makes a melee attack, a successful unmodified Wound roll of 5+ scores a Critical Wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "woundCritThreshold": 5
+            }
+          }
         },
         {
           "id": "delightful-agonies",
@@ -9651,8 +9860,7 @@
         "wrath-undeniable",
         "death-denied",
         "channelled-wrath",
-        "binding-shadow",
-        "call-to-murder"
+        "binding-shadow"
       ],
       "enhancementIds": [
         "malice-made-manifest",
@@ -10222,7 +10430,8 @@
             "effects": {
               "attacksMod": 3
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -10261,19 +10470,41 @@
           "id": "daemon-prince-of-khorne",
           "name": "Daemon Prince of Khorne",
           "description": "If this model has the <span class=\"kwb\">KHORNE</span> keyword, add 2 to the Strength characteristic of this model’s hellforged weapons.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 2
+            }
+          }
         },
         {
           "id": "daemon-prince-of-tzeentch",
           "name": "Daemon Prince of Tzeentch",
           "description": "If this model has the <span class=\"kwb\">TZEENTCH</span> keyword, add 3 to the Attacks characteristic of this model’s infernal cannon.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "attacksMod": 3
+            }
+          }
         },
         {
           "id": "daemon-prince-of-nurgle",
           "name": "Daemon Prince of Nurgle",
           "description": "If this model has the <span class=\"kwb\">NURGLE</span> keyword, add 1 to this model’s Toughness characteristic.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "toughnessMod": 1
+            },
+            "bearerOnly": true
+          }
         },
         {
           "id": "daemon-prince-of-slaanesh",
@@ -10477,7 +10708,9 @@
               "apMod": 1,
               "damageMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -10720,7 +10953,14 @@
           "id": "formidably-resilient",
           "name": "Formidably Resilient",
           "description": "Each time an attack is allocated to this model, halve the Damage characteristic of that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "effects": {
+              "halveDamage": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -11266,7 +11506,8 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -11954,7 +12195,13 @@
           "id": "faithful-flock",
           "name": "Faithful Flock",
           "description": "While this unit is leading a unit and contains a <span class=\"kwb\">CULT</span> <span class=\"kwb\">DEMAGOGUE</span> model, models in that unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         },
         {
           "id": "dark-ritual",
@@ -11965,7 +12212,8 @@
             "effects": {
               "hitMod": 1,
               "woundMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -12278,10 +12526,12 @@
           "description": "While this unit contains a Traitor Ogryn model, <span class=\"kwb\">CHARACTER</span> models in this unit have the Feel No Pain 4+ ability.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
             "effects": {
               "feelNoPainThreshold": 4
-            },
-            "target": "defender"
+            }
           }
         }
       ],
@@ -13302,7 +13552,15 @@
           "id": "twisted-defence-force",
           "name": "Twisted Defence Force",
           "description": "While this unit is within range of an objective, this unit has +1 Sv against ranged attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "saveMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -13929,7 +14187,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreBsWsPenalties": true,
+              "ignoreHitPenalties": true
             },
             "combatType": "ranged"
           }
@@ -14383,7 +14642,8 @@
                 "effects": {
                   "rerollWoundsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Wound completo (cerca de objetivo)",
@@ -14659,7 +14919,9 @@
             "effects": {
               "hitMod": 1,
               "woundMod": 1
-            }
+            },
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -14798,7 +15060,8 @@
           "effect": {
             "effects": {
               "devastatingWoundsBonus": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -15587,7 +15850,15 @@
           "id": "chaos-familiar",
           "name": "Chaos Familiar",
           "description": "Once per battle, when an attack is allocated to the bearer, you can change the Damage characteristic to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestAny"
+            }
+          }
         },
         {
           "id": "warptime-psychic",
@@ -15604,7 +15875,8 @@
             "effects": {
               "apMod": 1
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],

@@ -1,5 +1,5 @@
 import type { Datasheet, Weapon } from '@/types'
-import { weaponKeyResolver } from '@/core/utils/roster'
+import { defaultWeaponQuantity as loadoutQuantity } from '@/core/utils/roster'
 import type { ModifierRule } from '../types'
 
 // Qué reglas salen activadas sin que nadie las pida (página de Mathhammer y chat).
@@ -10,7 +10,16 @@ import type { ModifierRule } from '../types'
  * stance) that still needs the player to pick one. */
 export function ownAbilityIds(rules: ModifierRule[], key: 'datasheetId' | 'leaderDatasheetId', id: string | null): string[] {
   if (!id) return []
-  return rules.filter(r => r[key] === id && !r.isOption).map(r => r.id)
+  return rules.filter(r => r[key] === id && !r.isOption && !r.optIn).map(r => r.id)
+}
+
+/** Every rule that turns on by itself for a side: the unit's, its character's and the enhancement's. */
+export function autoIds(rules: ModifierRule[], selection: { datasheetId: string | null; characterId: string | null; enhancementId: string | null }): string[] {
+  return [
+    ...ownAbilityIds(rules, 'datasheetId', selection.datasheetId),
+    ...ownAbilityIds(rules, 'leaderDatasheetId', selection.characterId),
+    ...rules.filter(r => selection.enhancementId && r.enhancementId === selection.enhancementId && !r.optIn && !r.isOption).map(r => r.id),
+  ]
 }
 
 /** Whether `unit` carries an ability literally named `name` (case-insensitive) — used to check
@@ -24,11 +33,8 @@ export function hasAbilityNamed(unit: Datasheet | null, name: string): boolean {
   return unit?.abilities.some(a => a.name.trim().toLowerCase() === name.toLowerCase()) ?? false
 }
 
-/** Cuántas copias de `weapon` salen por defecto con `models` miniaturas. El equipo inicial nombra
- * el arma sin el perfil («bolt rifle» para «Bolt Rifle - Focused Fire»), así que se compara por el
- * nombre base. Un arma que no está en el equipo inicial sale con 1. */
+/** Cuántas copias de `weapon` salen por defecto con `models` miniaturas: las del equipo inicial de
+ * la ficha, contando quién lleva cada arma. Un arma que no está en él sale con 1. */
 export function defaultWeaponQuantity(datasheet: Datasheet, weapon: Weapon, models: number): number {
-  const keyOf = weaponKeyResolver(datasheet)
-  const perModel = datasheet.defaultWeaponNames.find(d => keyOf(d.name) === keyOf(weapon.name))?.count
-  return perModel !== undefined ? perModel * models : 1
+  return loadoutQuantity(datasheet, weapon.name, models) || 1
 }

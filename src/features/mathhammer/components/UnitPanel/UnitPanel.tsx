@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { unitKeywords } from '../../utils/unitKeywords'
 import { UnitSelector } from '../UnitSelector'
 import { StatsBar } from '../StatsBar'
 import { WeaponCard } from '../WeaponCard'
@@ -8,7 +9,9 @@ import { ModifierPanel } from '../ModifierPanel'
 import { deriveModifierRules, isRuleApplicable } from '../../utils/deriveRules'
 import { defaultWeaponQuantity } from '../../utils/defaults'
 import { parseBcpList } from '../../utils/parseBcpList'
-import type { GameData, Weapon, ModelProfile, CombatType, Datasheet } from '@/types'
+import { isCharacterDatasheet } from '@/core/utils/roster'
+import type { ModifierRule } from '../../types'
+import type { GameData, Weapon, CombatType, Datasheet } from '@/types'
 import type { PanelState } from '../../hooks/usePanelState'
 import { datasheetBelongsToFaction, belongsToFaction } from '@/core/constants/factionFamily'
 
@@ -27,12 +30,17 @@ interface Props {
   gameData: GameData
   panel: PanelState
   side: 'left' | 'right'
-  onWeaponsChange?: (ws: Weapon[]) => void
-  onModelChange?: (m: ModelProfile | null) => void
+  /** `added` carries the default quantity of a weapon picked for the first time. */
+  onWeaponsChange?: (ws: Weapon[], added?: { key: string; qty: number }) => void
+  /** Defender only: the chosen model profile is owned by the page, so it survives remounts. */
+  modelIdx?: number
+  onModelIdxChange?: (i: number) => void
   selectedWeapons?: Weapon[]
   weaponQuantities?: Record<string, number>
   onQuantityChange?: (key: string, qty: number) => void
   onClearWeapons?: () => void
+  /** Rules that come from the other side (penalties the defender can put on the attacker). */
+  extraRules?: ModifierRule[]
   combatType?: CombatType
   activeModifierIds?: Set<string>
   onModifierToggle?: (id: string) => void
@@ -47,14 +55,14 @@ interface Props {
 }
 
 export function UnitPanel({
-  gameData, panel, side, onWeaponsChange, onModelChange, selectedWeapons = [],
+  gameData, panel, side, onWeaponsChange, modelIdx: controlledModelIdx, onModelIdxChange, selectedWeapons = [],
   weaponQuantities = {}, onQuantityChange, onClearWeapons,
   combatType = 'ranged', activeModifierIds, onModifierToggle,
   weaponAntiKeywords = [], defenderKeywords = [],
   meltaActiveKeys = [], onMeltaToggle,
-  rapidFireActiveKeys = [], onRapidFireToggle,
+  rapidFireActiveKeys = [], onRapidFireToggle, extraRules,
 }: Props) {
-  const [modelIdx, setModelIdx] = useState(0)
+  const [ownModel, setOwnModel] = useState<{ id: string | null; idx: number }>({ id: null, idx: 0 })
   const [showImport, setShowImport] = useState(false)
   const [importText, setImportText] = useState('')
   const [importError, setImportError] = useState<string | null>(null)
@@ -91,9 +99,11 @@ export function UnitPanel({
     setImportText('')
   }
 
+  const modelIdx = controlledModelIdx ?? (ownModel.id === selectedUnit?.id ? ownModel.idx : 0)
+
   function handleModelSelect(i: number) {
-    setModelIdx(i)
-    onModelChange?.(selectedUnit?.models[i] ?? null)
+    setOwnModel({ id: selectedUnit?.id ?? null, idx: i })
+    onModelIdxChange?.(i)
   }
 
   function handleWeaponSelect(w: Weapon, owner: WeaponOwner) {
@@ -106,11 +116,9 @@ export function UnitPanel({
     } else {
       const isMelee = w.range === 'Melee'
       const sameType = selectedWeapons.filter(x => (x.range === 'Melee') === isMelee)
-      onWeaponsChange([...sameType, w])
-      // Persist the computed default so DamageCalculator sees it immediately
-      if (onQuantityChange && !(wKey(w, owner) in weaponQuantities)) {
-        onQuantityChange(wKey(w, owner), defaultQtyFor(w, owner))
-      }
+      // The default goes along so the calculator sees it immediately.
+      const key = wKey(w, owner)
+      onWeaponsChange([...sameType, w], key in weaponQuantities ? undefined : { key, qty: defaultQtyFor(w, owner) })
     }
   }
 
@@ -128,13 +136,22 @@ export function UnitPanel({
 
   const characterDatasheet = panel.selectedCharacter
 
-  const unitMax = selectedUnit?.modelCountMax
-  const unitMin = selectedUnit?.modelCountMin
+
+  function ownerSheet(owner: WeaponOwner) {
+    return owner === 'char' ? characterDatasheet : selectedUnit
+  }
 
   function defaultQtyFor(w: Weapon, owner: WeaponOwner): number {
     // Un personaje es una sola miniatura y lleva su propio equipo, no el de la unidad.
-    const [datasheet, models] = owner === 'char' ? [characterDatasheet, 1] : [selectedUnit, unitMin ?? 1]
-    return datasheet ? defaultWeaponQuantity(datasheet, w, models) : 1
+    const sheet = ownerSheet(owner)
+    return sheet ? defaultWeaponQuantity(sheet, w, owner === 'char' ? 1 : sheet.modelCountMin || 1) : 1
+  }
+
+  /** The stepper must never clamp below what the sheet carries (e.g. a single model with two). */
+  function maxQtyFor(w: Weapon, owner: WeaponOwner): number {
+    const sheet = ownerSheet(owner)
+    if (!sheet) return 99
+    return Math.max(sheet.modelCountMax, defaultQtyFor(w, owner), defaultWeaponQuantity(sheet, w, sheet.modelCountMax))
   }
 
   function getQty(w: Weapon, owner: WeaponOwner): number {
@@ -150,9 +167,9 @@ export function UnitPanel({
 
   const attackerKeywords = useMemo(
     () => selectedUnit
-      ? [...selectedUnit.keywords, ...selectedUnit.factionKeywords, selectedUnit.name].map(k => k.toLowerCase())
+      ? unitKeywords(selectedUnit, selectedCharacter).map(k => k.toLowerCase())
       : [],
-    [selectedUnit],
+    [selectedUnit, selectedCharacter],
   )
 
   const baseRules = useMemo(
@@ -164,10 +181,11 @@ export function UnitPanel({
     const ctx = {
       isAttacker, enhancementId: selection.enhancementId, combatType,
       anySelectedHeavy, anySelectedLance, anySelectedTorrent, anySelectedIndirect, anySelectedPsychic,
-      weaponAntiKeywords, defenderKeywords, attackerKeywords,
+      weaponAntiKeywords, defenderKeywords, attackerKeywords, hasCharacter: !!selectedCharacter,
     }
-    return baseRules.filter(rule => isRuleApplicable(rule, ctx))
-  }, [baseRules, isAttacker, selection, combatType, anySelectedHeavy, anySelectedLance, anySelectedTorrent, anySelectedIndirect, anySelectedPsychic, weaponAntiKeywords, defenderKeywords, attackerKeywords])
+    const own = { ...ctx, isCharacterUnit: !!selectedUnit && isCharacterDatasheet(selectedUnit) }
+    return [...baseRules, ...(extraRules ?? [])].filter(rule => isRuleApplicable(rule, own))
+  }, [baseRules, extraRules, selectedUnit, isAttacker, selection, combatType, anySelectedHeavy, anySelectedLance, anySelectedTorrent, anySelectedIndirect, anySelectedPsychic, weaponAntiKeywords, defenderKeywords, attackerKeywords, selectedCharacter])
 
   const halfRangeWeapons = useMemo(
     () => selectedWeapons.filter(w => w.isMelta || w.rapidFireValue !== ''),
@@ -266,7 +284,7 @@ export function UnitPanel({
               ) : (
                 selectedUnit.weapons.map((w, i) => {
                   const isSelected = selectedWeapons.includes(w)
-                  const maxQty = unitMax ?? 99
+                  const maxQty = maxQtyFor(w, 'unit')
                   const qty = getQty(w, 'unit')
                   return (
                     <div key={`${w.name}-${i}`}>
@@ -325,12 +343,12 @@ export function UnitPanel({
                             <span className="text-[9px] font-display uppercase tracking-wide text-crimson">Atacantes</span>
                             <div className="flex items-center gap-1.5">
                               <button
-                                onClick={() => adjustQty(w, 'char', -1, 99)}
+                                onClick={() => adjustQty(w, 'char', -1, maxQtyFor(w, 'char'))}
                                 className="w-5 h-5 border border-rim-bright text-parchment hover:border-crimson hover:text-crimson font-mono text-xs flex items-center justify-center transition-colors"
                               >−</button>
                               <span className="text-xs font-mono font-bold text-parchment w-6 text-center">×{qty}</span>
                               <button
-                                onClick={() => adjustQty(w, 'char', +1, 99)}
+                                onClick={() => adjustQty(w, 'char', +1, maxQtyFor(w, 'char'))}
                                 className="w-5 h-5 border border-rim-bright text-parchment hover:border-crimson hover:text-crimson font-mono text-xs flex items-center justify-center transition-colors"
                               >+</button>
                             </div>

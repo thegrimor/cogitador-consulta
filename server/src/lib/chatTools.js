@@ -501,7 +501,7 @@ async function calculateDamageTool(input) {
     lines.push('', 'Armas:')
     for (const w of result.weapons) {
       const other = w.otherProfiles.length ? ` (mejor perfil; no usados: ${w.otherProfiles.join(', ')})` : ''
-      lines.push(`- ${w.count}× ${w.name}${w.fromCharacter ? ' [personaje]' : ''}: ${n(w.damage)} de daño${other}`)
+      lines.push(`- ${w.count}× ${w.name}${w.fromCharacter ? ' [personaje]' : ''}: ${n(w.damage)} de daño bruto${other}`)
     }
   }
   lines.push('', `Reglas aplicadas: ${result.activeRules.join('; ') || 'ninguna'}`)

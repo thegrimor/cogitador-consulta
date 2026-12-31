@@ -34,7 +34,27 @@
         {
           "id": "rain-of-cruelty",
           "name": "Rain Of Cruelty",
-          "description": "Each time a Drukhari unit from your army disembarks from a Transport, until the end of the turn:<br><ul><li>Ranged weapons equipped by models in that disembarking unit have the [ignores cover] ability.</li><li>Melee weapons equipped by models in that disembarking unit have the [lance] ability.</li></ul>"
+          "description": "Each time a Drukhari unit from your army disembarks from a Transport, until the end of the turn:<br><ul><li>Ranged weapons equipped by models in that disembarking unit have the [ignores cover] ability.</li><li>Melee weapons equipped by models in that disembarking unit have the [lance] ability.</li></ul>",
+          "options": [
+            {
+              "name": "Desembarcó: ignora cobertura",
+              "effect": {
+                "effects": {
+                  "ignoresCover": true
+                },
+                "combatType": "ranged"
+              }
+            },
+            {
+              "name": "Desembarcó y cargó: Lance (+1 herir)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "combatType": "melee"
+              }
+            }
+          ]
         }
       ]
     },
@@ -49,11 +69,25 @@
           "id": "callous-competition",
           "name": "Callous Competition",
           "description": "At the start of the battle, Drukhari units from your army are winning the wager.<br><br>Each time a <span class=\"kwb\">DRUKHARI</span> unit from your army destroys an enemy unit, <span class=\"kwb\">DRUKHARI</span> units from your army are winning the wager.<br><br>Each time a Harlequins unit from your army destroys an enemy unit, <span class=\"kwb\">HARLEQUIN</span> units from your army are winning the wager.<br><br>While <span class=\"kwb\">DRUKHARI</span> units from your army are winning the wager, <span class=\"kwb\">HARLEQUIN</span> units from your army are losing the wager, and vice versa.<br><br>Each time a <span class=\"kwb\">DRUKHARI</span> or <span class=\"kwb\">HARLEQUINS</span> model from your army makes an attack, if that model’s unit is winning the wager, re-roll a Hit roll of 1. If that model’s unit is losing the wager, re-roll a Hit roll of 1 and re-roll a Wound roll of 1 instead.<br><br><span class=\"hi_custom\">HARLEQUINS</span><br>You can include Harlequins units in your army (see Codex: Aeldari). The combined points cost of such units depends on your battle size:<br><ul><li><b>Incursion:</b> Up to 500 pts</li><li><b>Strike Force:</b> Up to 1000 pts</li><li><b>Onslaught:</b> Up to 1500 pts</li></ul><br>No <span class=\"kwb\">HARLEQUINS</span> models from your army can be your <span class=\"kwb\">WARLORD</span>. If you select this Detachment, you cannot use the Corsairs and Travelling Players army rule.",
-          "effect": {
-            "effects": {
-              "rerollHitsOf1": true
+          "options": [
+            {
+              "name": "Ganando la apuesta: repetir 1s al impactar",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                }
+              }
+            },
+            {
+              "name": "Perdiendo la apuesta: repetir 1s al impactar y herir",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true,
+                  "rerollWoundsOf1": true
+                }
+              }
             }
-          }
+          ]
         }
       ]
     },
@@ -122,6 +156,16 @@
                 "combatType": "ranged",
                 "requiresAttackerKeyword": "wych cult"
               }
+            },
+            {
+              "name": "Combat Drugs — 4. Painbringer (+1 R)",
+              "effect": {
+                "effects": {
+                  "toughnessMod": 1
+                },
+                "requiresAttackerKeyword": "wych cult",
+                "target": "defender"
+              }
             }
           ]
         }
@@ -140,10 +184,10 @@
           "description": "Each time an attack targets a Haemonculus Covens unit from your army, if the Strength characteristic of that attack is greater than the Toughness characteristic of your unit, subtract 1 from the Wound roll.",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "target": "defender",
-            "requiresTargetKeyword": "haemonculus covens"
+            "requiresAttackerKeyword": "haemonculus covens"
           }
         }
       ]
@@ -158,7 +202,89 @@
         {
           "id": "murderous-agenda",
           "name": "Murderous Agenda",
-          "description": "At the start of the first battle round, select one of the Contracts below, then select one unit from your opponent’s army that matches the ‘Contract’ description in that Contract. Until that Contract is completed, that unit is your Contract unit and Kabal and Blades for Hire units from your army have the ability stated in that Contract. At the start of your Command phase, if your Contract unit is destroyed, that Contract is completed and you gain 3 Pain tokens.<br><br><span class=\"hi_custom\">Trophy Hunters</span><br><b>Contract:</b> One <span class=\"kwb\">CHARACTER</span> unit.<br><b>Ability:</b> Each time a <span class=\"kwb\">KABAL</span> or <span class=\"kwb\">BLADES</span> <span class=\"kwb2\">FOR</span> <span class=\"kwb\">HIRE</span> model in this unit makes an attack that targets the Contract unit, that attack has the [precision] ability.<br><br><span class=\"hi_custom\">Sow Fear and Terror</span><br><b>Contract:</b> One <span class=\"kwb\">INFANTRY</span> or <span class=\"kwb\">MOUNTED</span> unit (excluding units containing only <span class=\"kwb\">CHARACTER</span> models). At the start of your Command phase, this Contract is completed if all non-<span class=\"kwb\">CHARACTER</span> models in that unit are destroyed.<br><b>Ability:</b> Each time a <span class=\"kwb\">KABAL</span> or <span class=\"kwb\">BLADES</span> <span class=\"kwb2\">FOR</span> <span class=\"kwb\">HIRE</span> model in this unit makes an attack that targets an <span class=\"kwb\">INFANTRY</span> or <span class=\"kwb\">MOUNTED</span> unit, that attack has the [sustained hits 1] ability.<br><br><span class=\"hi_custom\">Show of Strength</span><br><b>Contract:</b> One <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit.<br><b>Ability:</b> Each time a <span class=\"kwb\">KABAL</span> or <span class=\"kwb\">BLADES</span> <span class=\"kwb2\">FOR</span> <span class=\"kwb\">HIRE</span> model in this unit makes an attack that targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, that attack has the [lethal hits] ability."
+          "description": "At the start of the first battle round, select one of the Contracts below, then select one unit from your opponent’s army that matches the ‘Contract’ description in that Contract. Until that Contract is completed, that unit is your Contract unit and Kabal and Blades for Hire units from your army have the ability stated in that Contract. At the start of your Command phase, if your Contract unit is destroyed, that Contract is completed and you gain 3 Pain tokens.<br><br><span class=\"hi_custom\">Trophy Hunters</span><br><b>Contract:</b> One <span class=\"kwb\">CHARACTER</span> unit.<br><b>Ability:</b> Each time a <span class=\"kwb\">KABAL</span> or <span class=\"kwb\">BLADES</span> <span class=\"kwb2\">FOR</span> <span class=\"kwb\">HIRE</span> model in this unit makes an attack that targets the Contract unit, that attack has the [precision] ability.<br><br><span class=\"hi_custom\">Sow Fear and Terror</span><br><b>Contract:</b> One <span class=\"kwb\">INFANTRY</span> or <span class=\"kwb\">MOUNTED</span> unit (excluding units containing only <span class=\"kwb\">CHARACTER</span> models). At the start of your Command phase, this Contract is completed if all non-<span class=\"kwb\">CHARACTER</span> models in that unit are destroyed.<br><b>Ability:</b> Each time a <span class=\"kwb\">KABAL</span> or <span class=\"kwb\">BLADES</span> <span class=\"kwb2\">FOR</span> <span class=\"kwb\">HIRE</span> model in this unit makes an attack that targets an <span class=\"kwb\">INFANTRY</span> or <span class=\"kwb\">MOUNTED</span> unit, that attack has the [sustained hits 1] ability.<br><br><span class=\"hi_custom\">Show of Strength</span><br><b>Contract:</b> One <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit.<br><b>Ability:</b> Each time a <span class=\"kwb\">KABAL</span> or <span class=\"kwb\">BLADES</span> <span class=\"kwb2\">FOR</span> <span class=\"kwb\">HIRE</span> model in this unit makes an attack that targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, that attack has the [lethal hits] ability.",
+          "options": [
+            {
+              "name": "Sow Fear (Kabal vs Infantry)",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "kabal",
+                "requiresTargetKeyword": "infantry"
+              }
+            },
+            {
+              "name": "Sow Fear (Kabal vs Mounted)",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "kabal",
+                "requiresTargetKeyword": "mounted"
+              }
+            },
+            {
+              "name": "Show of Strength (Kabal vs Monster)",
+              "effect": {
+                "effects": {
+                  "lethalHitsBonus": true
+                },
+                "requiresAttackerKeyword": "kabal",
+                "requiresTargetKeyword": "monster"
+              }
+            },
+            {
+              "name": "Show of Strength (Kabal vs Vehicle)",
+              "effect": {
+                "effects": {
+                  "lethalHitsBonus": true
+                },
+                "requiresAttackerKeyword": "kabal",
+                "requiresTargetKeyword": "vehicle"
+              }
+            },
+            {
+              "name": "Sow Fear (Blades for Hire vs Infantry)",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "blades for hire",
+                "requiresTargetKeyword": "infantry"
+              }
+            },
+            {
+              "name": "Sow Fear (Blades for Hire vs Mounted)",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "blades for hire",
+                "requiresTargetKeyword": "mounted"
+              }
+            },
+            {
+              "name": "Show of Strength (Blades for Hire vs Monster)",
+              "effect": {
+                "effects": {
+                  "lethalHitsBonus": true
+                },
+                "requiresAttackerKeyword": "blades for hire",
+                "requiresTargetKeyword": "monster"
+              }
+            },
+            {
+              "name": "Show of Strength (Blades for Hire vs Vehicle)",
+              "effect": {
+                "effects": {
+                  "lethalHitsBonus": true
+                },
+                "requiresAttackerKeyword": "blades for hire",
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ]
     },
@@ -286,6 +412,26 @@
                 },
                 "combatType": "melee",
                 "requiresAttackerKeyword": "haemonculus covens"
+              }
+            },
+            {
+              "name": "Talos +2 R",
+              "effect": {
+                "effects": {
+                  "toughnessMod": 2
+                },
+                "requiresAttackerKeyword": "talos",
+                "target": "defender"
+              }
+            },
+            {
+              "name": "Cronos +2 R",
+              "effect": {
+                "effects": {
+                  "toughnessMod": 2
+                },
+                "requiresAttackerKeyword": "cronos",
+                "target": "defender"
               }
             }
           ]
@@ -731,11 +877,12 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Drukhari Vehicle unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
-        "cpCost": 1
+        "cpCost": 1,
+        "combatType": "ranged"
       }
     },
     {
@@ -749,11 +896,12 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Wych Cult unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 5+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 5
         },
         "target": "defender",
         "isStratagem": true,
-        "cpCost": 1
+        "cpCost": 1,
+        "combatType": "ranged"
       }
     },
     {
@@ -782,7 +930,21 @@
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Wyches: +1 AP",
+          "effect": {
+            "effects": {
+              "apMod": 1
+            },
+            "combatType": "melee",
+            "requiresAttackerKeyword": "wyches",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "preternatural-agility",
@@ -889,7 +1051,15 @@
       "type": "Kabalite Agonysts – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">KABALITE WARRIORS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">KABALITE WARRIORS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [IGNORES COVER]."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">KABALITE WARRIORS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">KABALITE WARRIORS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [IGNORES COVER].",
+      "effect": {
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1,
+        "combatType": "ranged"
+      }
     },
     {
       "id": "sacrificial-sloughskin",
@@ -953,7 +1123,14 @@
       "cost": 5,
       "detachmentId": "kabalite-cartel",
       "detachmentName": "Kabalite Cartel",
-      "description": "Archon model only. The bearer has a Save characteristic of 3+. At the start of either player’s Command phase, you can spend 1 Pain token: if you do, the bearer regains all of its lost wounds."
+      "description": "Archon model only. The bearer has a Save characteristic of 3+. At the start of either player’s Command phase, you can spend 1 Pain token: if you do, the bearer regains all of its lost wounds.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "setSave": 3
+        }
+      }
     },
     {
       "id": "master-regenesist",
@@ -972,9 +1149,11 @@
       "description": "<span class=\"kwb\">DRUKHARI</span> model only. While the bearer’s unit is wholly within 6\" of a friendly Drukhari Transport:<br><ul><li>Models in the bearer’s unit have the Stealth ability.</li><li>Each time a ranged attack targets the bearer’s unit, models in that unit have the Benefit of Cover against that attack.</li></ul>",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1008,7 +1187,19 @@
             },
             "requiresTargetKeyword": "beast",
             "bearerOnly": true
-          }
+          },
+          "always": true
+        },
+        {
+          "name": "vs Beasts (anti-beast 2+)",
+          "effect": {
+            "effects": {
+              "woundCritThreshold": 2
+            },
+            "requiresTargetKeyword": "beasts",
+            "bearerOnly": true
+          },
+          "always": true
         }
       ]
     },
@@ -1050,7 +1241,16 @@
       "cost": 15,
       "detachmentId": "skysplinter-assault",
       "detachmentName": "Skysplinter Assault",
-      "description": "<span class=\"kwb\">DRUKHARI</span> model only. Each time you spend 1 Pain token to Empower the bearer’s unit in the Shooting phase, select one friendly Drukhari Transport within 6\" of the bearer’s unit; until the end of the phase, each time that <span class=\"kwb\">TRANSPORT</span> makes an attack, you can re-roll the Hit roll."
+      "description": "<span class=\"kwb\">DRUKHARI</span> model only. Each time you spend 1 Pain token to Empower the bearer’s unit in the Shooting phase, select one friendly Drukhari Transport within 6\" of the bearer’s unit; until the end of the phase, each time that <span class=\"kwb\">TRANSPORT</span> makes an attack, you can re-roll the Hit roll.",
+      "effect": {
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "transport",
+        "effects": {
+          "rerollAllHits": true
+        },
+        "combatType": "ranged"
+      }
     },
     {
       "id": "informant-network",
@@ -1069,9 +1269,10 @@
       "description": "Harlequins model only. Models in the bearer’s unit have the Stealth and Infiltrators abilities.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1102,14 +1303,15 @@
           }
         },
         {
-          "name": "Gastar Pain token (+2A/+2AP)",
+          "name": "Gastar Pain token (+1A/+1AP adicional: total +2)",
           "effect": {
             "combatType": "melee",
             "bearerOnly": true,
             "effects": {
-              "attacksMod": 2,
-              "apMod": 2
-            }
+              "attacksMod": 1,
+              "apMod": 1
+            },
+            "optIn": true
           }
         }
       ]
@@ -1120,7 +1322,13 @@
       "cost": 20,
       "detachmentId": "covenite-coterie",
       "detachmentName": "Covenite Coterie",
-      "description": "Haemonculus model only. Add 1 to the bearers Wounds characteristic and add 1 to the Toughness characteristic of models in the bearer’s unit."
+      "description": "Haemonculus model only. Add 1 to the bearers Wounds characteristic and add 1 to the Toughness characteristic of models in the bearer’s unit.",
+      "effect": {
+        "effects": {
+          "toughnessMod": 1
+        },
+        "target": "defender"
+      }
     },
     {
       "id": "spiteful-raider",
@@ -1200,7 +1408,13 @@
       "cost": 20,
       "detachmentId": "exhibition-of-slaughter",
       "detachmentName": "Exhibition of Slaughter",
-      "description": "<span class=\"kwb\">SUCCUBUS</span> model only. This unit has +1 T."
+      "description": "<span class=\"kwb\">SUCCUBUS</span> model only. This unit has +1 T.",
+      "effect": {
+        "effects": {
+          "toughnessMod": 1
+        },
+        "target": "defender"
+      }
     },
     {
       "id": "towering-arrogance-drukhari",
@@ -1227,7 +1441,7 @@
       "description": "<span class=\"kwb\">HAEMONCULUS</span> model only. Attacks that target this unit with a Strength greater than your unit's Toughness have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "target": "defender"
       }
@@ -1242,7 +1456,7 @@
       "description": "<span class=\"kwb\">CRONOS</span>/<span class=\"kwb\">TALOS</span> unit only. This unit has 5+ InSv.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 5
+          "invulnerableSave": 5
         },
         "target": "defender"
       }
@@ -1380,7 +1594,8 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -1405,7 +1620,16 @@
           "id": "soul-trap",
           "name": "Soul Trap",
           "description": "Add 1 to the Attacks and Strength characteristics of the bearer’s melee weapons. The first time the bearer makes a melee attack that destroys an enemy model, after all the bearer’s attacks have been resolved, until the end of the battle, add an additional 1 to the Attacks and Strength characteristics of the bearer’s melee weapons.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "attacksMod": 1,
+              "strengthMod": 1
+            },
+            "combatType": "melee",
+            "bearerOnly": true,
+            "optIn": true
+          }
         },
         {
           "id": "strategic-commander",
@@ -1591,7 +1815,16 @@
           "id": "bloody-spectacle",
           "name": "Bloody Spectacle",
           "description": "Each time this model makes a melee attack that targets a <span class=\"kwb\">CHARACTER</span> unit, you can re-roll the Hit roll and you can re-roll the Wound roll. Each time this model’s unit destroys a <span class=\"kwb\">CHARACTER</span> model, you gain 1CP.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true,
+              "rerollAllWounds": true
+            },
+            "combatType": "melee",
+            "requiresTargetKeyword": "character",
+            "bearerOnly": true
+          }
         }
       ],
       "keywords": [
@@ -1748,7 +1981,15 @@
           "id": "brides-of-death-pain",
           "name": "Brides of Death (Pain)",
           "description": "In the Fight phase, when you select this model’s unit to fight, you can spend 1 Pain token to Empower that unit. While that unit is Empowered, each time a model in that unit makes a melee attack, improve the Strength and Armour Penetration characteristics of that attack by 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "strengthMod": 1,
+              "apMod": 1
+            },
+            "combatType": "melee",
+            "optIn": true
+          }
         },
         {
           "id": "blur-of-blades",
@@ -1906,13 +2147,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -2004,7 +2239,8 @@
         "feigned-weakness",
         "sacrificial-sloughskin",
         "dividends-of-agony",
-        "urgent-metamorphosis"
+        "urgent-metamorphosis",
+        "postmortality"
       ],
       "enhancementIds": [
         "master-artisan",
@@ -2106,7 +2342,8 @@
             "effects": {
               "woundMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -2123,7 +2360,9 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -2835,7 +3074,15 @@
           "id": "decapitating-strikes-pain",
           "name": "Decapitating Strikes (Pain)",
           "description": "In the Fight phase, when you select this unit to fight, you can spend 1 Pain token to Empower this unit. While Empowered, each time a model in this unit makes a melee attack that targets an <span class=\"kwb\">INFANTRY</span> unit, that attack has the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "devastatingWoundsBonus": true
+            },
+            "combatType": "melee",
+            "requiresTargetKeyword": "infantry",
+            "optIn": true
+          }
         },
         {
           "id": "tormentors",
@@ -2846,7 +3093,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -3493,7 +3741,8 @@
             "effects": {
               "rerollAllHits": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -3958,7 +4207,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -4201,7 +4451,8 @@
               "attacksMod": 1,
               "strengthMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -4502,7 +4753,10 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "fly"
+            ]
           }
         }
       ],
@@ -4696,7 +4950,15 @@
           "id": "nowhere-to-hide-pain",
           "name": "Nowhere to Hide (Pain)",
           "description": "In your Shooting phase, when you select this unit to shoot, you can spend 1 Pain token to Empower this unit. While Empowered, after this unit has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true
+          }
         },
         {
           "id": "void-mine",
@@ -5016,7 +5278,8 @@
             "effects": {
               "rerollAllHits": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -5341,7 +5604,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         },
         {
@@ -5558,7 +5822,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         },
         {
@@ -5742,7 +6007,14 @@
           "id": "agonising-suppression-pain",
           "name": "Agonising Suppression (Pain)",
           "description": "In your Shooting phase, when you select this model to shoot, you can spend 1 Pain token to Empower this model. While Empowered, after this model has shot, select one enemy unit hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "eradicate-the-foe",
@@ -5752,7 +6024,8 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -5891,13 +6164,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -6306,7 +6573,8 @@
           "effect": {
             "effects": {
               "lethalHitsBonus": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -6316,9 +6584,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 5
+              "invulnerableSave": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         },
         {
@@ -6337,7 +6606,14 @@
           "id": "stimm-needler",
           "name": "Stimm-needler",
           "description": "Once per turn, the first time a saving throw is failed for a model in the bearer’s unit, change the Damage characteristic of that attack to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "firstSave"
+            }
+          }
         },
         {
           "id": "archons-retinue",
@@ -6635,7 +6911,8 @@
               "apMod": 1
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -6816,7 +7093,7 @@
               "name": "Ignores Cover",
               "effect": {
                 "effects": {
-                  "bsMod": -1
+                  "ignoresCover": true
                 },
                 "combatType": "ranged"
               }
@@ -7161,7 +7438,8 @@
             "effects": {
               "attacksMod": 3
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -7373,7 +7651,8 @@
               "rerollHitsOf1": true,
               "woundMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "bearerOnly": true
           }
         },
         {
@@ -7718,10 +7997,24 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": -1
+              "stealth": true
             },
-            "target": "defender"
-          }
+            "target": "defender",
+            "combatType": "ranged"
+          },
+          "options": [
+            {
+              "name": "-1 a impactar en CaC recibido",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -8444,7 +8737,15 @@
           "id": "mistshield",
           "name": "Mistshield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -8820,26 +9121,49 @@
           "effect": {
             "effects": {
               "lethalHitsBonus": true
-            }
+            },
+            "optIn": true
           }
         },
         {
           "id": "channeller-stones",
           "name": "Channeller Stones",
           "description": "Once per turn, the first time a saving throw is failed for the bearer’s unit, change the Damage characteristic of that attack to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "firstSave"
+            }
+          }
         },
         {
           "id": "faolchu",
           "name": "Faolchú",
           "description": "Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true
+          }
         },
         {
           "id": "mistshield",
           "name": "Mistshield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -9158,7 +9482,8 @@
             "effects": {
               "strengthMod": 1
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],

@@ -130,7 +130,47 @@
         {
           "id": "pledges-to-the-dark-prince",
           "name": "Pledges to the Dark Prince",
-          "description": "At the start of the battle round, if your <span class=\"kwb\">WARLORD</span> is on the battlefield, you must pledge a number to Slaanesh representing how many enemy units will be destroyed this battle round. At the end of the battle round, if the number of enemy units destroyed this battle round is greater than or equal to your pledge, you gain a number of Pact points equal to your pledge. Otherwise, you do not gain any Pact points this battle round and your <span class=\"kwb\">WARLORD</span> model suffers D3 mortal wounds.<br><br>Emperor’s Children units from your army gain a bonus depending on how many Pact points you have gained during the battle, as shown below (these are all cumulative).<br><br><div class=\"BreakInsideAvoid\"  style=\"\"\"><table width=\"0\" border=\"0\" bordercolor=\"#888\" cellpadding=\"4\" cellspacing=\"0\" style=\"border-collapse:collapse;border-width:0px\"><tbody><tr><td><table class=\" customTable tablefont\" border=\"1\" bordercolor=\"#888\" cellpadding=\"4\" style=\"border-collapse:collapse;border-color:#888888;border-width:0px\"><tbody><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none none none;background-color:rgb(129,77,87);color:rgb(255,255,255);text-align:center;vertical-align:middle;font-size:22px;width:80px;height:0px;\"><b>PACT POINTS</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none none none;background-color:rgb(129,77,87);color:rgb(255,255,255);text-align:center;vertical-align:middle;font-size:22px;width:400px;height:0px;\"><b>BONUS</b></td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none none none;text-align:center;vertical-align:middle;font-size:22px;width:80px;height:0px;\"><b>1+</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none none none;text-align:left;vertical-align:middle;font-size:18px;width:400px;height:0px;\">Each time a model in this unit makes an attack, re-roll a <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span> of 1.</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:dotted none dotted none;text-align:center;vertical-align:middle;font-size:22px;width:80px;height:0px;\"><b>3+</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:dotted none dotted none;text-align:left;vertical-align:middle;font-size:18px;width:400px;height:0px;\">Each time a model in this unit makes an attack, re-roll a <span class=\"tooltip00008\" data-tooltip-content=\"#tooltip_content00008\"><span class=\"tt kwbu\">Wound</span> <span class=\"tt kwbu\">roll</span></span> of 1.</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:22px;width:80px;height:0px;\"><b>5+</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:left;vertical-align:middle;font-size:18px;width:400px;height:0px;\">Melee weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00035\" data-tooltip-content=\"#tooltip_content00035\"><span class=\"tt kwbu\">[LETHAL</span> <span class=\"tt kwbu\">HITS]</span></span></span> and <span class=\"kwb2 bluefont\"><span class=\"tooltip00034\" data-tooltip-content=\"#tooltip_content00034\"><span class=\"tt kwbu\">[SUSTAINED</span> <span class=\"tt kwbu\">HITS</span> <span class=\"tt kwbu\">1]</span></span></span> abilities.</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:22px;width:80px;height:0px;\"><b>7+</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:left;vertical-align:middle;font-size:18px;width:400px;height:0px;\">Each time a model in this unit makes an attack, a <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Critical</span> <span class=\"tt kwbu\">Hit</span></span> is scored on an unmodified <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span> of 5+.</td></tr></tbody></table></td></tr></tbody></table></div>"
+          "description": "At the start of the battle round, if your <span class=\"kwb\">WARLORD</span> is on the battlefield, you must pledge a number to Slaanesh representing how many enemy units will be destroyed this battle round. At the end of the battle round, if the number of enemy units destroyed this battle round is greater than or equal to your pledge, you gain a number of Pact points equal to your pledge. Otherwise, you do not gain any Pact points this battle round and your <span class=\"kwb\">WARLORD</span> model suffers D3 mortal wounds.<br><br>Emperor’s Children units from your army gain a bonus depending on how many Pact points you have gained during the battle, as shown below (these are all cumulative).<br><br><div class=\"BreakInsideAvoid\"  style=\"\"\"><table width=\"0\" border=\"0\" bordercolor=\"#888\" cellpadding=\"4\" cellspacing=\"0\" style=\"border-collapse:collapse;border-width:0px\"><tbody><tr><td><table class=\" customTable tablefont\" border=\"1\" bordercolor=\"#888\" cellpadding=\"4\" style=\"border-collapse:collapse;border-color:#888888;border-width:0px\"><tbody><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none none none;background-color:rgb(129,77,87);color:rgb(255,255,255);text-align:center;vertical-align:middle;font-size:22px;width:80px;height:0px;\"><b>PACT POINTS</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none none none;background-color:rgb(129,77,87);color:rgb(255,255,255);text-align:center;vertical-align:middle;font-size:22px;width:400px;height:0px;\"><b>BONUS</b></td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none none none;text-align:center;vertical-align:middle;font-size:22px;width:80px;height:0px;\"><b>1+</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none none none;text-align:left;vertical-align:middle;font-size:18px;width:400px;height:0px;\">Each time a model in this unit makes an attack, re-roll a <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span> of 1.</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:dotted none dotted none;text-align:center;vertical-align:middle;font-size:22px;width:80px;height:0px;\"><b>3+</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:dotted none dotted none;text-align:left;vertical-align:middle;font-size:18px;width:400px;height:0px;\">Each time a model in this unit makes an attack, re-roll a <span class=\"tooltip00008\" data-tooltip-content=\"#tooltip_content00008\"><span class=\"tt kwbu\">Wound</span> <span class=\"tt kwbu\">roll</span></span> of 1.</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:22px;width:80px;height:0px;\"><b>5+</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:left;vertical-align:middle;font-size:18px;width:400px;height:0px;\">Melee weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00035\" data-tooltip-content=\"#tooltip_content00035\"><span class=\"tt kwbu\">[LETHAL</span> <span class=\"tt kwbu\">HITS]</span></span></span> and <span class=\"kwb2 bluefont\"><span class=\"tooltip00034\" data-tooltip-content=\"#tooltip_content00034\"><span class=\"tt kwbu\">[SUSTAINED</span> <span class=\"tt kwbu\">HITS</span> <span class=\"tt kwbu\">1]</span></span></span> abilities.</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:22px;width:80px;height:0px;\"><b>7+</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:left;vertical-align:middle;font-size:18px;width:400px;height:0px;\">Each time a model in this unit makes an attack, a <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Critical</span> <span class=\"tt kwbu\">Hit</span></span> is scored on an unmodified <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span> of 5+.</td></tr></tbody></table></td></tr></tbody></table></div>",
+          "options": [
+            {
+              "name": "1+ Pact points: repetir impactar 1",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "requiresAttackerKeyword": "emperor’s children"
+              }
+            },
+            {
+              "name": "3+ Pact points: repetir herir 1",
+              "effect": {
+                "effects": {
+                  "rerollWoundsOf1": true
+                },
+                "requiresAttackerKeyword": "emperor’s children"
+              }
+            },
+            {
+              "name": "5+ Pact points: Lethal y Sustained 1 (CaC)",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "lethalHitsBonus": true,
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "emperor’s children"
+              }
+            },
+            {
+              "name": "7+ Pact points: críticos a 5+",
+              "effect": {
+                "effects": {
+                  "critThreshold": 5
+                },
+                "requiresAttackerKeyword": "emperor’s children"
+              }
+            }
+          ]
         }
       ],
       "combatEffects": [
@@ -383,8 +423,9 @@
         "isStratagem": true,
         "cpCost": 1,
         "effects": {
-          "hitMod": 1,
-          "woundMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
         }
       }
     },
@@ -476,7 +517,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One Emperor’s Children unit from your army.<br><br><b>EFFECT:</b> Until the end of the phase, each time an attack targets your unit, if the Strength characteristic of that attack is greater than the Toughness characteristic of your unit, subtract 1 from the Wound roll.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "target": "defender",
         "isStratagem": true,
@@ -834,7 +875,7 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">EMPEROR'S CHILDREN TERMINATOR</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">EMPEROR'S CHILDREN TERMINATOR</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit with a S greater than your unit's T have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "target": "defender",
         "requiresAttackerKeyword": "terminator",
@@ -850,7 +891,14 @@
       "type": "Elegant Brutes Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">EMPEROR'S CHILDREN TERMINATOR</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">EMPEROR'S CHILDREN TERMINATOR</span> unit.<br><br><b>EFFECT:</b> Your unit's attacks have +2 S."
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">EMPEROR'S CHILDREN TERMINATOR</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">EMPEROR'S CHILDREN TERMINATOR</span> unit.<br><br><b>EFFECT:</b> Your unit's attacks have +2 S.",
+      "effect": {
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "strengthMod": 2
+        }
+      }
     },
     {
       "id": "warp-plunge",
@@ -870,7 +918,15 @@
       "type": "Frenzied Host – Battle Tactic Stratagem",
       "turn": "Opponent's turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">EMPEROR'S CHILDREN BATTLELINE</span> unit within range of an objective.<br><br><b>TARGET:</b> That <span class=\"kwb\">EMPEROR'S CHILDREN BATTLELINE</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">EMPEROR'S CHILDREN BATTLELINE</span> unit within range of an objective.<br><br><b>TARGET:</b> That <span class=\"kwb\">EMPEROR'S CHILDREN BATTLELINE</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "effect": {
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "apMod": -1
+        }
+      }
     },
     {
       "id": "agonised-cacophony",
@@ -973,9 +1029,9 @@
       "description": "Emperor’s Children model only. Each time a model in the bearer’s unit makes an attack that targets an enemy unit below its Starting Strength, add 1 to the Hit roll. If that target is also Below Half-strength, add 1 to the Wound roll as well.",
       "effect": {
         "effects": {
-          "hitMod": 1,
-          "woundMod": 1
-        }
+          "hitMod": 1
+        },
+        "optIn": true
       }
     },
     {
@@ -987,8 +1043,9 @@
       "description": "<span class=\"kwb\">EMPEROR’S</span> <span class=\"kwb\">CHILDREN</span> model only. Each time a model in the bearer’s unit makes a melee attack, you can ignore any or all modifiers to that attack’s Weapon Skill characteristic and any or all modifiers to the Hit roll and Wound roll.",
       "effect": {
         "effects": {
-          "hitMod": 1,
-          "woundMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
         },
         "combatType": "melee"
       }
@@ -1002,7 +1059,7 @@
       "description": "Emperor’s Children model only. Each time a melee attack targets the bearer’s unit, if the Strength characteristic of that attack is greater than the Toughness characteristic of that unit, subtract 1 from the Wound roll.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "combatType": "melee",
         "target": "defender"
@@ -1025,10 +1082,11 @@
       "description": "Emperor’s Children Infantry model only. Once per battle, just after an enemy unit has selected its targets, the bearer can use this Enhancement. If it does, until the end of the phase, the bearer has a 3+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 3
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1134,7 +1192,8 @@
               "devastatingWoundsBonus": true
             },
             "combatType": "melee",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         }
       ]
@@ -1218,7 +1277,16 @@
       "cost": 35,
       "detachmentId": "rapid-evisceration",
       "detachmentName": "Rapid Evisceration",
-      "description": "Emperor’s Children Infantry model only. Once per battle round, when a saving throw is failed for a friendly Emperor’s Children Vehicle model within 6\" of the bearer, you can change the Damage characteristic of that attack to 0."
+      "description": "Emperor’s Children Infantry model only. Once per battle round, when a saving throw is failed for a friendly Emperor’s Children Vehicle model within 6\" of the bearer, you can change the Damage characteristic of that attack to 0.",
+      "effect": {
+        "target": "defender",
+        "appliesToNearby": true,
+        "requiresAttackerKeyword": "vehicle",
+        "optIn": true,
+        "effects": {
+          "zeroOneDamage": "highestSave"
+        }
+      }
     },
     {
       "id": "cacophonic-accompaniment",
@@ -1229,7 +1297,7 @@
       "description": "<span class=\"kwb\">LORD KAKOPHONIST</span> model only. This model has Deep Strike. This unit's ranged attacks have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged"
       }
@@ -1428,7 +1496,8 @@
             "effects": {
               "hitMod": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -1728,7 +1797,16 @@
           "id": "euphoric-strikes",
           "name": "Euphoric Strikes",
           "description": "Once per battle, at the start of the Fight phase, this model can use this ability. If it does, until the end of the phase, add 3 to the Attacks characteristic of melee weapons equipped by this model and improve the Armour Penetration characteristic of those weapons by 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true,
+            "effects": {
+              "attacksMod": 3,
+              "apMod": 1
+            }
+          }
         },
         {
           "id": "lord-of-the-host",
@@ -2369,7 +2447,8 @@
                 "effects": {
                   "rerollWoundsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Wound completo (cerca de objetivo)",
@@ -3098,13 +3177,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -3137,8 +3210,10 @@
                   "rerollAllHits": true,
                   "rerollAllWounds": true
                 },
-                "requiresTargetKeyword": "character"
-              }
+                "requiresTargetKeyword": "character",
+                "bearerOnly": true
+              },
+              "always": true
             },
             {
               "name": "vs Monster",
@@ -3147,8 +3222,10 @@
                   "rerollAllHits": true,
                   "rerollAllWounds": true
                 },
-                "requiresTargetKeyword": "monster"
-              }
+                "requiresTargetKeyword": "monster",
+                "bearerOnly": true
+              },
+              "always": true
             },
             {
               "name": "vs Walker",
@@ -3157,8 +3234,10 @@
                   "rerollAllHits": true,
                   "rerollAllWounds": true
                 },
-                "requiresTargetKeyword": "walker"
-              }
+                "requiresTargetKeyword": "walker",
+                "bearerOnly": true
+              },
+              "always": true
             }
           ]
         },
@@ -3578,7 +3657,14 @@
           "id": "warped-interference-psychic",
           "name": "Warped Interference (Psychic)",
           "description": "While this model is leading a unit, each time a ranged attack targets that unit, models in it have the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "wracking-agonies-psychic",
@@ -3797,7 +3883,8 @@
             },
             "combatType": "melee",
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "slaanesh"
+            "requiresAttackerKeyword": "slaanesh",
+            "optIn": true
           }
         },
         {
@@ -4015,7 +4102,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -4416,7 +4504,8 @@
             "effects": {
               "woundCritThreshold": 3
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -4548,13 +4637,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "thrill-seekers",
@@ -4721,9 +4804,9 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1,
-              "woundMod": 1
-            }
+              "hitMod": 1
+            },
+            "optIn": true
           }
         }
       ],
@@ -5333,7 +5416,8 @@
               "rerollAllHits": true,
               "rerollAllWounds": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -5783,13 +5867,27 @@
           "id": "mesmerising-form",
           "name": "Mesmerising Form",
           "description": "Each time an attack targets this model, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "hitMod": -1
+            },
+            "bearerOnly": true
+          }
         },
         {
           "id": "shining-aegis",
           "name": "Shining Aegis",
           "description": "The bearer has a Save characteristic of 3+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "setSave": 3
+            }
+          }
         }
       ],
       "keywords": [
@@ -6234,7 +6332,8 @@
           "effect": {
             "effects": {
               "hitMod": 1
-            }
+            },
+            "optIn": true
           }
         }
       ],

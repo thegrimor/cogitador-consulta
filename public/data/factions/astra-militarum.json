@@ -66,7 +66,11 @@
                   "lethalHitsBonus": true
                 },
                 "combatType": "ranged",
-                "requiresAttackerKeyword": "regiment"
+                "requiresAttackerKeyword": "regiment",
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
               }
             },
             {
@@ -78,6 +82,17 @@
                 "combatType": "ranged",
                 "requiresAttackerKeyword": "squadron",
                 "requiresTargetKeyword": "vehicle"
+              }
+            },
+            {
+              "name": "Squadron (vs Monster)",
+              "effect": {
+                "effects": {
+                  "lethalHitsBonus": true
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "squadron",
+                "requiresTargetKeyword": "monster"
               }
             }
           ]
@@ -110,7 +125,7 @@
               "name": "Enemy Position Identified (ignora Cobertura)",
               "effect": {
                 "effects": {
-                  "bsMod": -1
+                  "ignoresCover": true
                 },
                 "combatType": "ranged",
                 "requiresAttackerKeyword": "astra militarum"
@@ -130,7 +145,30 @@
         {
           "id": "artillery-support",
           "name": "Artillery Support",
-          "description": "At the start of the battle round, select one of the following types of artillery support.<br><ul><li><b>Creeping Barrage:</b> Roll one D6 for each enemy unit that is more than 12\" from every model from your army that is on the battlefield: On a 5+, until the end of the battle round, that unit is shaken. While a unit is shaken, subtract 2\" from its Move characteristic and subtract 2 from Charge rolls made for it. The maximum number of units that can be shaken by this rule in each battle round depends on the battle size, as shown below.</li><li><b>Incendiary Bombardment:</b> Select a number of enemy units more than 12\" from every model from your army that is on the battlefield. Until the end of the battle round, those enemy units are scattered. While a unit is scattered, it cannot have the Benefit of Cover. The maximum number of units you can select in this way depends on the battle size, as shown below.</li><li><b>Smoke Shells:</b> Select a number of units from your army. Until the end of the battle round, those units have the Stealth ability.<br><br><div class=\"BreakInsideAvoid\"  style=\"\"\"><table width=\"0\" border=\"0\" bordercolor=\"#888\" cellpadding=\"4\" cellspacing=\"0\" style=\"border-collapse:collapse;border-width:0px\"><tbody><tr><td><table class=\" customTable tablefont\" border=\"1\" bordercolor=\"#888\" cellpadding=\"4\" style=\"border-collapse:collapse;border-color:#888888;border-width:0px\"><tbody><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none solid none;background-color:rgb(50,73,53);color:rgb(254,254,254);text-align:center;vertical-align:middle;font-size:20px;width:160px;height:0px;\"><b>BATTLE SIZE</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none solid none;background-color:rgb(50,73,53);color:rgb(254,254,254);text-align:center;vertical-align:middle;font-size:20px;width:320px;height:0px;\"><b>MAXIMUM NUMBER OF UNITS</b></td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Incursion</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">2</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;background-color:var(--row-bg);text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Strike Force</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;background-color:var(--row-bg);text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">3</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Onslaught</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">4</td></tr></tbody></table></td></tr></tbody></table></div>"
+          "description": "At the start of the battle round, select one of the following types of artillery support.<br><ul><li><b>Creeping Barrage:</b> Roll one D6 for each enemy unit that is more than 12\" from every model from your army that is on the battlefield: On a 5+, until the end of the battle round, that unit is shaken. While a unit is shaken, subtract 2\" from its Move characteristic and subtract 2 from Charge rolls made for it. The maximum number of units that can be shaken by this rule in each battle round depends on the battle size, as shown below.</li><li><b>Incendiary Bombardment:</b> Select a number of enemy units more than 12\" from every model from your army that is on the battlefield. Until the end of the battle round, those enemy units are scattered. While a unit is scattered, it cannot have the Benefit of Cover. The maximum number of units you can select in this way depends on the battle size, as shown below.</li><li><b>Smoke Shells:</b> Select a number of units from your army. Until the end of the battle round, those units have the Stealth ability.<br><br><div class=\"BreakInsideAvoid\"  style=\"\"\"><table width=\"0\" border=\"0\" bordercolor=\"#888\" cellpadding=\"4\" cellspacing=\"0\" style=\"border-collapse:collapse;border-width:0px\"><tbody><tr><td><table class=\" customTable tablefont\" border=\"1\" bordercolor=\"#888\" cellpadding=\"4\" style=\"border-collapse:collapse;border-color:#888888;border-width:0px\"><tbody><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none solid none;background-color:rgb(50,73,53);color:rgb(254,254,254);text-align:center;vertical-align:middle;font-size:20px;width:160px;height:0px;\"><b>BATTLE SIZE</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none solid none;background-color:rgb(50,73,53);color:rgb(254,254,254);text-align:center;vertical-align:middle;font-size:20px;width:320px;height:0px;\"><b>MAXIMUM NUMBER OF UNITS</b></td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Incursion</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">2</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;background-color:var(--row-bg);text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Strike Force</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;background-color:var(--row-bg);text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">3</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Onslaught</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">4</td></tr></tbody></table></td></tr></tbody></table></div>",
+          "options": [
+            {
+              "name": "Smoke Shells: Stealth",
+              "effect": {
+                "combatType": "ranged",
+                "target": "defender",
+                "effects": {
+                  "stealth": true
+                },
+                "optIn": true
+              }
+            },
+            {
+              "name": "Incendiary Bombardment: el objetivo sin cobertura",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "ignoresCover": true
+                },
+                "optIn": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -178,7 +216,18 @@
         {
           "id": "masters-of-camouflage",
           "name": "Masters of Camouflage",
-          "description": "In your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> units (excluding <span class=\"kwb\">TITANIC</span> units) more than 12\" from that enemy unit have Stealth until that unit has shot."
+          "description": "In your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> units (excluding <span class=\"kwb\">TITANIC</span> units) more than 12\" from that enemy unit have Stealth until that unit has shot.",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "effects": {
+              "stealth": true
+            },
+            "excludesTargetKeywords": [
+              "titanic"
+            ],
+            "optIn": true
+          }
         }
       ],
       "exclusivityTag": "UNIQUE RECON"
@@ -247,7 +296,7 @@
           "description": "<ul><li>Friendly <span class=\"kwb\">BULLGRYN SQUAD</span>/<span class=\"kwb\">OGRYN SQUAD</span>/<span class=\"kwb\">RATLINGS</span> units have <span class=\"kwb\">ABHUMAN</span>.</li><li>Friendly <span class=\"kwb\">COMMISSAR</span> models can:<ul><li>Issue the Take Aim! Order.</li><li>Issue 1 Order to a friendly <span class=\"kwb\">ABHUMAN</span> unit.</li></ul></li></ul><br>Friendly <span class=\"kwb\">COMMISSAR</span>/<span class=\"kwb\">RATLINGS</span> units have the following ability:<br><br><b>Enemy Position Identified (Once per phase, per army):</b> In your Shooting phase, you can select one <b>visible</b> enemy unit within 18\" of this unit. Friendly <span class=\"kwb\">ASTRA MILITARUM</span> units’ ranged attacks that target that enemy unit have [IGNORES COVER].<br><br><span class=\"hi_custom\">RESTRICTIONS</span><br>This detachment has the ABHUMAN tag and cannot be taken with another ABHUMAN detachment.",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "requiresAttackerKeyword": "astra militarum"
@@ -269,7 +318,7 @@
           "description": "Friendly <span class=\"kwb\">SCOUT SENTINEL</span>/<span class=\"kwb\">ASTRA MILITARUM INFANTRY SMOKE</span> units have the following abilities:<br><br><b>Signal Flares:</b> In your Shooting phase, this unit can select one <b>visible</b> enemy unit within 24\". That enemy unit is designated:<ul><li>While a unit is designated, that unit has +3\" detection range.</li></ul><b>Enemy Position Identified (Once per phase, per army):</b> In your Shooting phase, you can select one <b>visible</b> enemy unit within 18\" of this unit. Friendly <span class=\"kwb\">ASTRA MILITARUM</span> units’ ranged attacks that target that enemy unit have [IGNORES COVER].<br><br><span class=\"hi_custom\">RESTRICTIONS</span><br>This detachment has the RECON tag and cannot be taken with another RECON detachment.",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "requiresAttackerKeyword": "astra militarum"
@@ -317,15 +366,32 @@
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Armoured Skirmisher unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes an attack that targets a visible <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, you can re-roll the Hit roll.",
-      "effect": {
-        "effects": {
-          "rerollAllHits": true
+      "options": [
+        {
+          "name": "vs Monster",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresTargetKeyword": "monster"
+          }
         },
-        "combatType": "ranged",
-        "isStratagem": true,
-        "cpCost": 1,
-        "requiresTargetKeyword": "vehicle"
-      }
+        {
+          "name": "vs Vehicle",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresTargetKeyword": "vehicle"
+          }
+        }
+      ]
     },
     {
       "id": "combined-fire",
@@ -338,12 +404,12 @@
       "description": "<b>WHEN:</b> Your Shooting phase, just after an Armoured Skirmisher unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ARMOURED</span> <span class=\"kwb\">SKIRMISHER</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover, and each time an <span class=\"kwb\">ARMOURED</span> <span class=\"kwb\">SKIRMISHER</span> unit from your army makes an attack that targets that unit, improve the Strength characteristic of that attack by 2.",
       "effect": {
         "effects": {
-          "strengthMod": 2
+          "strengthMod": 2,
+          "ignoresCover": true
         },
         "combatType": "ranged",
         "isStratagem": true,
-        "cpCost": 1,
-        "requiresAttackerKeyword": "armoured skirmisher"
+        "cpCost": 1
       }
     },
     {
@@ -406,7 +472,7 @@
       "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">MILITARUM TEMPESTUS</span> unit has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">MILITARUM TEMPESTUS</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by those ranged attacks. Friendly <span class=\"kwb\">MILITARUM TEMPESTUS</span> units’ ranged attacks that target that enemy unit have [IGNORES COVER].",
       "effect": {
         "effects": {
-          "bsMod": -1
+          "ignoresCover": true
         },
         "combatType": "ranged",
         "requiresAttackerKeyword": "militarum tempestus",
@@ -500,7 +566,15 @@
       "type": "Grizzled Company – Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability."
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "no-retreat",
@@ -619,7 +693,8 @@
         "isStratagem": true,
         "cpCost": 1,
         "effects": {
-          "hitMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
         }
       }
     },
@@ -1010,7 +1085,16 @@
       "type": "Designation Force – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Start of your opponent’s Shooting phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">ASTRA MILITARUM INFANTRY SMOKE</span> unit.<br><br><b>EFFECT:</b> When an attack targets either your unit, or a unit that is not fully visible to the attacking model because of one or more models in your unit, the target has the benefit of cover against that attack."
+      "description": "<b>WHEN:</b> Start of your opponent’s Shooting phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">ASTRA MILITARUM INFANTRY SMOKE</span> unit.<br><br><b>EFFECT:</b> When an attack targets either your unit, or a unit that is not fully visible to the attacking model because of one or more models in your unit, the target has the benefit of cover against that attack.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "effects": {
+          "benefitOfCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     }
   ],
   "enhancements": [
@@ -1120,7 +1204,8 @@
         "effects": {
           "apMod": 1
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1137,14 +1222,7 @@
       "cost": 10,
       "detachmentId": "mechanised-assault",
       "detachmentName": "Mechanised Assault",
-      "description": "Astra Militarum Tech-Priest Enginseer model only. At the start of your Shooting phase, select one Transport from your army (excluding Aircraft and Titanic units) within 3\" of the bearer. Until the end of the phase, each time that <span class=\"kwb\">TRANSPORT</span> makes an attack, you can re-roll the Hit roll.",
-      "effect": {
-        "effects": {
-          "rerollAllHits": true
-        },
-        "combatType": "ranged",
-        "requiresAttackerKeyword": "transport"
-      }
+      "description": "Astra Militarum Tech-Priest Enginseer model only. At the start of your Shooting phase, select one Transport from your army (excluding Aircraft and Titanic units) within 3\" of the bearer. Until the end of the phase, each time that <span class=\"kwb\">TRANSPORT</span> makes an attack, you can re-roll the Hit roll."
     },
     {
       "id": "drill-commander",
@@ -1193,11 +1271,16 @@
       "detachmentName": "Armoured Infantry",
       "description": "Astra Militarum Tech-Priest Enginseer model only. While a friendly Armoured Skirmisher unit is within 3\" of the bearer, that unit has the Feel No Pain 5+ ability.",
       "effect": {
+        "target": "defender",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "squadron",
+        "excludesAttackerKeywords": [
+          "artillery"
+        ],
         "effects": {
           "feelNoPainThreshold": 5
-        },
-        "target": "defender",
-        "requiresAttackerKeyword": "armoured skirmisher"
+        }
       }
     },
     {
@@ -1236,7 +1319,8 @@
           "attacksMod": 2
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1248,9 +1332,11 @@
       "description": "Infantry Officer model only. The bearer’s unit has the Benefit of Cover and the Stealth ability while the bearer’s unit is wholly within 3\" of one or more friendly TRANSPORT models.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1270,9 +1356,11 @@
       "description": "Astra Militarum Infantry officer model only. Each time you select an Order for the bearer to issue, you can select the Order below:<br><br><b>Move to the Shadows (Order):</b> Each time a ranged attack targets this unit, until those attacks are resolved, models in this unit have the Stealth ability.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged",
+        "optIn": true
       }
     },
     {
@@ -1327,7 +1415,31 @@
       "cost": 20,
       "detachmentId": "recon-element",
       "detachmentName": "Recon Element",
-      "description": "Astra Militarum Infantry model only. Each time an enemy <span class=\"kwb\">INFANTRY</span> or <span class=\"kwb\">MOUNTED</span> unit ends a Normal, Advance, Charge or Fall Back move within 8\" of the bearer’s unit, roll one D6: on a 4+, until the start of your next turn, that enemy unit is stunned. While a unit is stunned, each time a model in that unit makes an attack, subtract 1 from the Hit roll."
+      "description": "Astra Militarum Infantry model only. Each time an enemy <span class=\"kwb\">INFANTRY</span> or <span class=\"kwb\">MOUNTED</span> unit ends a Normal, Advance, Charge or Fall Back move within 8\" of the bearer’s unit, roll one D6: on a 4+, until the start of your next turn, that enemy unit is stunned. While a unit is stunned, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
+      "options": [
+        {
+          "name": "-1 a impactar (Infantry)",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "infantry",
+            "effects": {
+              "hitMod": -1
+            }
+          }
+        },
+        {
+          "name": "-1 a impactar (Mounted)",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "mounted",
+            "effects": {
+              "hitMod": -1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "reactive-command",
@@ -1348,7 +1460,8 @@
         "effects": {
           "saveMod": 1
         },
-        "target": "defender"
+        "target": "defender",
+        "optIn": true
       }
     },
     {
@@ -1367,7 +1480,15 @@
       "detachmentId": "abhuman-auxiliaries",
       "detachmentName": "Abhuman Auxiliaries",
       "description": "<span class=\"kwb\">COMMISSAR</span> model only. This model has Feel No Pain 4+.",
-      "upgrade": true
+      "upgrade": true,
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "feelNoPainThreshold": 4
+        },
+        "optIn": true,
+        "bearerOnly": true
+      }
     },
     {
       "id": "long-range-scout",
@@ -2321,7 +2442,8 @@
               "rerollHitsOf1": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -2623,7 +2745,19 @@
               "rerollAllWounds": true
             },
             "requiresTargetKeyword": "vehicle"
-          }
+          },
+          "options": [
+            {
+              "name": "vs Monster",
+              "effect": {
+                "effects": {
+                  "rerollAllWounds": true
+                },
+                "requiresTargetKeyword": "monster"
+              },
+              "always": true
+            }
+          ]
         },
         {
           "id": "one-shot",
@@ -3331,7 +3465,15 @@
           "id": "flush-them-out",
           "name": "Flush Them Out",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit that was hit by one or more of those attacks. Until the start of your next Shooting phase, that unit is scattered. While a unit is scattered, it cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "appliesToNearby": true,
+            "optIn": true
+          }
         },
         {
           "id": "one-shot",
@@ -3953,7 +4095,18 @@
           "id": "suppression-bombardment",
           "name": "Suppression Bombardment",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) that was hit by one or more of those attacks made with this model’s Wyvern quad stormshard mortar. Until the start of your next Shooting phase, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "one-shot",
@@ -4668,7 +4821,8 @@
                 "effects": {
                   "rerollHitsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Armoured Spearhead (objetivo no controlado)",
@@ -4992,9 +5146,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -6149,9 +6304,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "ignoreHitPenalties": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -7752,7 +7908,8 @@
               "rerollAllHits": true
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -7910,13 +8067,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "point-blank-barrage",
@@ -7927,7 +8078,8 @@
             "effects": {
               "apMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -8066,13 +8218,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "wall-of-muscle",
@@ -8093,16 +8239,27 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true,
+            "bearerOnly": true,
+            "bearerModel": true
           }
         },
         {
           "id": "slabshield",
           "name": "Slabshield",
           "description": "The bearer has a Wounds characteristic of 4.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "setWounds": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -8291,7 +8448,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -8442,7 +8600,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -8451,10 +8610,14 @@
           "description": "While one or more Officer models are in the same unit as this model, those <span class=\"kwb\">OFFICER</span> models have the Feel No Pain 4+ ability.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "officer",
             "effects": {
               "feelNoPainThreshold": 4
-            },
-            "target": "defender"
+            }
           }
         },
         {
@@ -9113,17 +9276,25 @@
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
             "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
+              "feelNoPainPsychicThreshold": 4
+            }
           }
         },
         {
           "id": "psychic-barrier-psychic",
           "name": "Psychic Barrier (Psychic)",
           "description": "At the start of your opponent’s Shooting phase, you can roll one D6: on a 1, this <span class=\"kwb\">PSYKER</span>’s unit suffers D3 mortal wounds; on a 2+, until the end of the phase, models in this <span class=\"kwb\">PSYKER</span>’s unit have a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "optIn": true,
+            "combatType": "ranged"
+          }
         }
       ],
       "keywords": [
@@ -9300,7 +9471,14 @@
           "id": "holy-piety",
           "name": "Holy Piety",
           "description": "Each time this model makes a melee attack, unless this model’s unit is Battle-shocked, you can re-roll the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "rerollAllHits": true
+            },
+            "bearerOnly": true
+          }
         }
       ],
       "keywords": [
@@ -9459,7 +9637,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "target": "defender",
             "appliesToNearby": true,
@@ -9656,13 +9834,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "ogryn-bodyguard",
@@ -9670,17 +9842,29 @@
           "description": "While one or more Officer models are in the same unit as this model, those <span class=\"kwb\">OFFICER</span> models have the Feel No Pain 4+ ability.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "officer",
             "effects": {
               "feelNoPainThreshold": 4
-            },
-            "target": "defender"
+            }
           }
         },
         {
           "id": "brute-shield",
           "name": "Brute Shield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "optIn": true,
+            "bearerOnly": true
+          }
         },
         {
           "id": "slabshield",
@@ -10158,7 +10342,14 @@
           "id": "tanith-camo-cloaks",
           "name": "Tanith Camo-cloaks",
           "description": "Models in this unit have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "covert-stealth-team",
@@ -12144,12 +12335,25 @@
           "name": "Grim Demeanour",
           "description": "Each time a model in this unit makes an attack, add 1 to the Hit roll if this unit is below its Starting Strength, and add 1 to the Wound roll as well if this unit is Below Half-strength.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1,
-              "woundMod": 1
+          "options": [
+            {
+              "name": "Bajo Fuerza Inicial (+1 impactar)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "Bajo Mitad de Fuerza (+1 impactar y +1 herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                }
+              }
             }
-          }
+          ]
         },
         {
           "id": "vox-caster",
@@ -12426,7 +12630,8 @@
             "effects": {
               "woundMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -13414,7 +13619,14 @@
           "id": "ablative-plating",
           "name": "Ablative Plating",
           "description": "Once per battle, when an attack is allocated to this model, you change the Damage characteristic of that attack to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestAny"
+            }
+          }
         }
       ],
       "keywords": [
@@ -13554,26 +13766,19 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "target": "defender",
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "infantry"
+            "requiresAttackerKeyword": "infantry",
+            "requiresTargetKeyword": "infantry"
           }
         },
         {
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is only within Engagement Range of one or more FORTIFICATIONS from your army: <br><ul><li>That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll. </li><li>Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.</li></ul>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "target": "defender",
-            "combatType": "ranged",
-            "appliesToNearby": true
-          }
+          "type": "Datasheet"
         },
         {
           "id": "deployment",
@@ -13828,7 +14033,9 @@
               "damageReduction": 1
             },
             "target": "defender",
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -14161,7 +14368,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -14480,7 +14688,8 @@
               "apMod": 1
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -14795,7 +15004,12 @@
             "effects": {
               "devastatingWoundsBonus": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "optIn": true
           }
         },
         {
@@ -15113,8 +15327,23 @@
               "rerollAllWounds": true
             },
             "combatType": "ranged",
-            "requiresTargetKeyword": "vehicle"
-          }
+            "requiresTargetKeyword": "vehicle",
+            "optIn": true
+          },
+          "options": [
+            {
+              "name": "vs Monster",
+              "effect": {
+                "effects": {
+                  "rerollAllWounds": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "optIn": true
+              },
+              "always": true
+            }
+          ]
         },
         {
           "id": "one-shot",
@@ -15503,7 +15732,8 @@
                 "effects": {
                   "rerollWoundsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Storm Troopers (objetivo cerca de objetivo)",
@@ -16728,13 +16958,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "voice-of-command",
@@ -16757,7 +16981,8 @@
             "effects": {
               "devastatingWoundsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -18195,7 +18420,21 @@
             },
             "combatType": "ranged",
             "requiresTargetKeyword": "vehicle"
-          }
+          },
+          "options": [
+            {
+              "name": "vs Monster",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true,
+                  "rerollWoundsOf1": true
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster"
+              },
+              "always": true
+            }
+          ]
         },
         {
           "id": "embarking",
@@ -18857,7 +19096,8 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],

@@ -41,7 +41,16 @@
         {
           "id": "desperate-for-redemption",
           "name": "Desperate for Redemption",
-          "description": "At the start of your Command phase, you can select one of the following Vows of Atonement to be active for your army until the start of your next Command phase. You can only select each Vow of Atonement once per battle.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">The Path of the Penitent</p><p>Add 3\" to the Move characteristic of <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> models from your army.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Absolution in Battle</p><p>Each time a unit from your army is selected to fight, if that unit made a <span class=\"tooltip00041\" data-tooltip-content=\"#tooltip_content00041\"><span class=\"tt kwbu\">Charge</span> <span class=\"tt kwbu\">move</span></span> this turn, until the end of the phase, add 1 to the Attacks and Strength characteristics of melee weapons equipped by <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> models in that unit.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Death Before Disgrace</p><p>Each time a <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> model from your army is <span class=\"tooltip00006\" data-tooltip-content=\"#tooltip_content00006\"><span class=\"tt kwbu\">destroyed</span></span> by a melee attack, if that model has not fought this phase, roll one D6. On a 2+, do not remove it from play; the destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.</p></td></tr></tbody></tbody></table></div>"
+          "description": "At the start of your Command phase, you can select one of the following Vows of Atonement to be active for your army until the start of your next Command phase. You can only select each Vow of Atonement once per battle.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">The Path of the Penitent</p><p>Add 3\" to the Move characteristic of <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> models from your army.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Absolution in Battle</p><p>Each time a unit from your army is selected to fight, if that unit made a <span class=\"tooltip00041\" data-tooltip-content=\"#tooltip_content00041\"><span class=\"tt kwbu\">Charge</span> <span class=\"tt kwbu\">move</span></span> this turn, until the end of the phase, add 1 to the Attacks and Strength characteristics of melee weapons equipped by <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> models in that unit.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Death Before Disgrace</p><p>Each time a <span class=\"tooltip00073\" data-tooltip-content=\"#tooltip_content00073\" data-tooltip-anchor=\"#tooltip_content00073\"><span class=\"kwb kwbu\">PENITENT</span></span> model from your army is <span class=\"tooltip00006\" data-tooltip-content=\"#tooltip_content00006\"><span class=\"tt kwbu\">destroyed</span></span> by a melee attack, if that model has not fought this phase, roll one D6. On a 2+, do not remove it from play; the destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.</p></td></tr></tbody></tbody></table></div>",
+          "effect": {
+            "effects": {
+              "attacksMod": 1,
+              "strengthMod": 1
+            },
+            "combatType": "melee",
+            "requiresAttackerKeyword": "penitent",
+            "optIn": true
+          }
         }
       ]
     },
@@ -90,7 +99,69 @@
         {
           "id": "righteous-purpose",
           "name": "Righteous Purpose",
-          "description": "In your Command phase, you can select up to 3 Adepta Sororitas units from your army (including units that are embarked within Transports), until the start of your next Command phase, those units are Righteous. While a unit is Righteous:<br><ul><li>Add 1\" to the Move characteristic of models in that unit.</li><li>Improve the Leadership characteristic of models in that unit by 1.</li><li>Improve the Weapon Skill and Ballistic Skill characteristics of weapons equipped by Battle Sisters Squad, Celestian Insidiants, Celestian Sacresants and Paragon Warsuits models in that unit by 1.</li></ul><br><span class=\"hi_custom\">Keywords</span><br>While a <span class=\"kwb\">CELESTIAN</span> <span class=\"kwb\">SACRESANTS</span> unit from your army is not Battle-shocked, add 1 to the Objective Control characteristic of Celestian Sacresants models in that unit."
+          "description": "In your Command phase, you can select up to 3 Adepta Sororitas units from your army (including units that are embarked within Transports), until the start of your next Command phase, those units are Righteous. While a unit is Righteous:<br><ul><li>Add 1\" to the Move characteristic of models in that unit.</li><li>Improve the Leadership characteristic of models in that unit by 1.</li><li>Improve the Weapon Skill and Ballistic Skill characteristics of weapons equipped by Battle Sisters Squad, Celestian Insidiants, Celestian Sacresants and Paragon Warsuits models in that unit by 1.</li></ul><br><span class=\"hi_custom\">Keywords</span><br>While a <span class=\"kwb\">CELESTIAN</span> <span class=\"kwb\">SACRESANTS</span> unit from your army is not Battle-shocked, add 1 to the Objective Control characteristic of Celestian Sacresants models in that unit.",
+          "options": [
+            {
+              "name": "+1 BS (Battle Sisters)",
+              "effect": {
+                "effects": {
+                  "bsMod": -1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "battle sisters squad"
+              }
+            },
+            {
+              "name": "+1 WS (Battle Sisters)",
+              "effect": {
+                "effects": {
+                  "wsMod": -1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "battle sisters squad"
+              }
+            },
+            {
+              "name": "+1 BS (Celestians)",
+              "effect": {
+                "effects": {
+                  "bsMod": -1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "celestian"
+              }
+            },
+            {
+              "name": "+1 WS (Celestians)",
+              "effect": {
+                "effects": {
+                  "wsMod": -1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "celestian"
+              }
+            },
+            {
+              "name": "+1 BS (Paragon Warsuits)",
+              "effect": {
+                "effects": {
+                  "bsMod": -1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "paragon warsuits"
+              }
+            },
+            {
+              "name": "+1 WS (Paragon Warsuits)",
+              "effect": {
+                "effects": {
+                  "wsMod": -1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "paragon warsuits"
+              }
+            }
+          ]
         }
       ],
       "exclusivityTag": "UNIQUE REVEREND"
@@ -188,7 +259,15 @@
       "type": "Army of Faith – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> unit from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, melee weapons equipped by models in your unit have the [LANCE] ability. If one or more enemy models are destroyed as the result of your unit's attacks this phase, you gain 1 Miracle dice."
+      "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> unit from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, melee weapons equipped by models in your unit have the [LANCE] ability. If one or more enemy models are destroyed as the result of your unit's attacks this phase, you gain 1 Miracle dice.",
+      "effect": {
+        "effects": {
+          "woundMod": 1
+        },
+        "combatType": "melee",
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "divine-guidance",
@@ -220,7 +299,9 @@
         "isStratagem": true,
         "cpCost": 2,
         "effects": {
-          "hitMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
         }
       }
     },
@@ -659,7 +740,11 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1,
-        "requiresAttackerKeyword": "fly"
+        "requiresAttackerKeyword": "fly",
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ]
       }
     },
     {
@@ -670,7 +755,17 @@
       "type": "Sacred Champions – Battle Tactic Stratagem",
       "turn": "Either player's turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase, when a friendly <span class=\"kwb\">CELESTIAN SACRESANTS</span> unit is selected to fight.<br><br><b>TARGET:</b> That <span class=\"kwb\">CELESTIAN SACRESANTS</span> unit.<br><br><b>EFFECT:</b> Your unit's melee attacks have +1 A and S."
+      "description": "<b>WHEN:</b> Fight phase, when a friendly <span class=\"kwb\">CELESTIAN SACRESANTS</span> unit is selected to fight.<br><br><b>TARGET:</b> That <span class=\"kwb\">CELESTIAN SACRESANTS</span> unit.<br><br><b>EFFECT:</b> Your unit's melee attacks have +1 A and S.",
+      "effect": {
+        "effects": {
+          "attacksMod": 1,
+          "strengthMod": 1
+        },
+        "combatType": "melee",
+        "isStratagem": true,
+        "cpCost": 1,
+        "requiresAttackerKeyword": "celestian sacresants"
+      }
     },
     {
       "id": "faithful-fortitude",
@@ -734,14 +829,44 @@
       "detachmentId": "bringers-of-flame",
       "detachmentName": "Bringers of Flame",
       "description": "<span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model only. Each time the bearer is selected to fight, you can first discard up to 3 Miracle dice. For each Miracle dice just discarded, until the end of the phase, add 1 to the Attacks and Strength characteristics of the bearer’s melee weapons.",
-      "effect": {
-        "effects": {
-          "attacksMod": 1,
-          "strengthMod": 1
+      "options": [
+        {
+          "name": "1 Miracle dice (+1 A, +1 S)",
+          "effect": {
+            "effects": {
+              "attacksMod": 1,
+              "strengthMod": 1
+            },
+            "combatType": "melee",
+            "bearerOnly": true,
+            "optIn": true
+          }
         },
-        "combatType": "melee",
-        "bearerOnly": true
-      }
+        {
+          "name": "2 Miracle dice (+2 A, +2 S)",
+          "effect": {
+            "effects": {
+              "attacksMod": 2,
+              "strengthMod": 2
+            },
+            "combatType": "melee",
+            "bearerOnly": true,
+            "optIn": true
+          }
+        },
+        {
+          "name": "3 Miracle dice (+3 A, +3 S)",
+          "effect": {
+            "effects": {
+              "attacksMod": 3,
+              "strengthMod": 3
+            },
+            "combatType": "melee",
+            "bearerOnly": true,
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "triptych-of-judgement",
@@ -752,7 +877,8 @@
       "description": "<span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model only. Each time a model in the bearer’s unit makes an attack, you can ignore any or all modifiers to that attack’s Ballistic Skill or Weapon Skill characteristics and/or any or all modifiers to the Hit roll.",
       "effect": {
         "effects": {
-          "hitMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
         }
       }
     },
@@ -765,27 +891,25 @@
       "description": "<span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model only. Add 1 to the Attacks characteristic of the bearer’s melee weapons. While the bearer’s unit is Righteous, add 2 to the Attacks characteristic and add 1 to the Damage characteristic of the bearer’s melee weapons instead.",
       "options": [
         {
-          "name": "Ataques +1",
+          "name": "Righteous: +1 A y +1 D adicionales (activar junto a la base)",
           "effect": {
             "combatType": "melee",
             "bearerOnly": true,
             "effects": {
-              "attacksMod": 1
-            }
-          }
-        },
-        {
-          "name": "Ataques +2, Daño +1 (si Righteous)",
-          "effect": {
-            "combatType": "melee",
-            "bearerOnly": true,
-            "effects": {
-              "attacksMod": 2,
+              "attacksMod": 1,
               "damageMod": 1
-            }
+            },
+            "optIn": true
           }
         }
-      ]
+      ],
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "manual-of-saint-griselda",
@@ -804,7 +928,7 @@
       "description": "<span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model only. Add 1 to the Attacks, Strength and Damage characteristics of the bearer’s  melee weapons. If the bearer has lost one or more wounds, add 2 to the Attacks, Strength and Damage characteristics of the bearer’s melee weapons instead.",
       "options": [
         {
-          "name": "Base (+1/+1/+1)",
+          "name": "Herida perdida: +1/+1/+1 adicional (activar junto a la base)",
           "effect": {
             "combatType": "melee",
             "bearerOnly": true,
@@ -812,22 +936,20 @@
               "attacksMod": 1,
               "strengthMod": 1,
               "damageMod": 1
-            }
-          }
-        },
-        {
-          "name": "Herida perdida (+2/+2/+2)",
-          "effect": {
-            "combatType": "melee",
-            "bearerOnly": true,
-            "effects": {
-              "attacksMod": 2,
-              "strengthMod": 2,
-              "damageMod": 2
-            }
+            },
+            "optIn": true
           }
         }
-      ]
+      ],
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "attacksMod": 1,
+          "strengthMod": 1,
+          "damageMod": 1
+        }
+      }
     },
     {
       "id": "verse-of-holy-piety",
@@ -862,7 +984,7 @@
       "description": "PENITENT model only. While the bearer is leading a unit, models in that unit have a 5+ invulnerable save.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 5
+          "invulnerableSave": 5
         },
         "target": "defender"
       }
@@ -919,7 +1041,14 @@
       "cost": 20,
       "detachmentId": "hallowed-martyrs",
       "detachmentName": "Hallowed Martyrs",
-      "description": "Canoness or Palatine model only. Each time an attack is allocated to the bearer, change the Damage characteristic of that attack to 1."
+      "description": "Canoness or Palatine model only. Each time an attack is allocated to the bearer, change the Damage characteristic of that attack to 1.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "setDamage": 1
+        }
+      }
     },
     {
       "id": "catechism-of-divine-penitence",
@@ -938,10 +1067,12 @@
       "description": "CANONESS or PALATINE model only. The bearer has a Save characteristic of 2+ and the Feel No Pain 5+ ability.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 5
+          "feelNoPainThreshold": 5,
+          "setSave": 2
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1000,16 +1131,18 @@
           "effect": {
             "effects": {
               "strengthMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
           "name": "Chorus of Repudiation",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ]
@@ -1344,7 +1477,6 @@
         "devout-fanaticism",
         "suffering-and-sacrifice",
         "passion-of-the-penitent",
-        "blinding-radiance",
         "purity-of-suffering",
         "shield-of-denial",
         "shield-of-aversion",
@@ -1495,11 +1627,12 @@
           "description": "While this unit contains one or more Geminae Superia models, Celestine has the Feel No Pain 4+ ability.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
             "effects": {
               "feelNoPainThreshold": 4
-            },
-            "target": "defender",
-            "bearerOnly": true
+            }
           }
         },
         {
@@ -1799,19 +1932,41 @@
           "id": "the-emperors-grace",
           "name": "The Emperor’s Grace",
           "description": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, this model has a 2+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "invulnerableSave": 2
+            },
+            "target": "defender",
+            "optIn": true,
+            "bearerOnly": true
+          }
         },
         {
           "id": "null-rod",
           "name": "Null Rod",
           "description": "Models in the bearer’s unit have the Feel No Pain 4+ ability against mortal wounds and Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "feelNoPainMortalThreshold": 4,
+              "feelNoPainPsychicThreshold": 4
+            },
+            "target": "defender",
+            "optIn": true
+          }
         },
         {
           "id": "rod-of-office",
           "name": "Rod of Office",
           "description": "Each time a model in the bearer’s unit makes an attack, re-roll a Hit roll of 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "rerollHitsOf1": true
+            },
+            "optIn": true
+          }
         },
         {
           "id": "one-shot",
@@ -2020,7 +2175,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4,
+              "setSave": 2
             },
             "target": "defender"
           }
@@ -4323,7 +4479,6 @@
         "spirit-of-the-martyr",
         "suffer-not-the-unfaithful",
         "righteous-blows",
-        "blinding-radiance",
         "rites-of-fire",
         "indefatigable-dedication",
         "praise-the-fallen",
@@ -4479,7 +4634,15 @@
           "id": "purge-and-cleanse",
           "name": "Purge and Cleanse",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true
+          }
         },
         {
           "id": "one-shot",
@@ -4557,7 +4720,6 @@
         "blazing-ire",
         "spirit-of-the-martyr",
         "praise-the-fallen",
-        "blinding-radiance",
         "shield-of-faith",
         "righteous-blows",
         "cleansing-flames",
@@ -4764,7 +4926,6 @@
         "cleansing-flames",
         "righteous-vengeance",
         "spirit-of-the-martyr",
-        "blinding-radiance",
         "righteous-blows",
         "suffer-not-the-unfaithful",
         "faith-and-fury",
@@ -4902,7 +5063,16 @@
           "id": "zealot",
           "name": "Zealot",
           "description": "Once per battle, in the Fight phase, this model can use this ability. If it does, until the end of the phase, improve the Strength and Attacks characteristics of melee weapons equipped by this model by 3.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "attacksMod": 3,
+              "strengthMod": 3
+            },
+            "combatType": "melee",
+            "bearerOnly": true,
+            "optIn": true
+          }
         },
         {
           "id": "holy-mission",
@@ -5106,7 +5276,8 @@
               "rerollWoundsOf1": true
             },
             "appliesToNearby": true,
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -5119,7 +5290,8 @@
               "feelNoPainThreshold": 6
             },
             "target": "defender",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -5132,7 +5304,8 @@
               "apMod": 1
             },
             "combatType": "melee",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         }
       ],
@@ -5282,10 +5455,24 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": -1
+              "stealth": true
             },
-            "target": "defender"
-          }
+            "target": "defender",
+            "combatType": "ranged"
+          },
+          "options": [
+            {
+              "name": "-1 a impactar en CaC recibido",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
+            }
+          ]
         },
         {
           "id": "tactical-leader",
@@ -5337,7 +5524,6 @@
       "stratagemIds": [
         "path-of-the-righteous",
         "suffer-not-the-unfaithful",
-        "blinding-radiance",
         "faith-and-fury",
         "boundless-zeal",
         "divine-guidance",
@@ -5750,7 +5936,15 @@
           "id": "anchorite-sarcophagus",
           "name": "Anchorite Sarcophagus",
           "description": "The bearer has a Move characteristic of 7\" and a Save characteristic of 3+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "setSave": 3
+            },
+            "bearerModel": true
+          }
         }
       ],
       "keywords": [
@@ -5825,7 +6019,6 @@
         "path-of-the-righteous",
         "to-the-heart-of-heresy",
         "suffer-not-the-unfaithful",
-        "blinding-radiance",
         "indefatigable-dedication",
         "cleansing-flames",
         "shield-of-aversion"
@@ -6176,7 +6369,15 @@
           "id": "righteous-repugnance",
           "name": "Righteous Repugnance",
           "description": "Each time this model’s unit is selected to shoot or fight, you can discard 1 Miracle dice. If you do, until the end of the phase, add 3 to the Attacks characteristic of Fidelis and the Lance of Illumination. Each time an enemy unit is destroyed by this model, you gain 1 Miracle dice.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "attacksMod": 3
+            },
+            "combatType": "melee",
+            "bearerOnly": true,
+            "optIn": true
+          }
         },
         {
           "id": "supreme-commander",
@@ -6249,8 +6450,7 @@
         "divine-intervention",
         "faith-and-fury",
         "shield-of-faith",
-        "shield-of-aversion",
-        "blinding-radiance"
+        "shield-of-aversion"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6633,7 +6833,8 @@
             "effects": {
               "woundMod": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -7062,7 +7263,8 @@
                   "woundMod": 1
                 },
                 "requiresTargetKeyword": "monster"
-              }
+              },
+              "always": true
             },
             {
               "name": "vs VEHICLE",
@@ -7072,7 +7274,8 @@
                   "woundMod": 1
                 },
                 "requiresTargetKeyword": "vehicle"
-              }
+              },
+              "always": true
             }
           ]
         }
@@ -7147,7 +7350,6 @@
         "shield-of-denial",
         "righteous-vengeance",
         "suffering-and-sacrifice",
-        "blinding-radiance",
         "suffer-not-the-unfaithful",
         "spirit-of-the-martyr",
         "shield-of-faith",
@@ -7312,7 +7514,8 @@
               "apMod": 1
             },
             "combatType": "ranged",
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -7381,7 +7584,6 @@
         "indefatigable-dedication",
         "shield-of-faith",
         "faith-and-fury",
-        "blinding-radiance",
         "path-of-the-righteous",
         "cleansing-flames",
         "suffer-not-the-unfaithful",
@@ -7614,7 +7816,8 @@
                 "effects": {
                   "rerollHitsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Hit completo (vs objetivo cerca de marcador)",
@@ -8117,7 +8320,9 @@
               "attacksMod": 3,
               "devastatingWoundsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -8422,7 +8627,8 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -8791,7 +8997,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainMortalThreshold": 4
+              "feelNoPainMortalThreshold": 4,
+              "feelNoPainPsychicThreshold": 4
             },
             "target": "defender"
           }
@@ -8804,7 +9011,8 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -9047,7 +9255,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -9071,7 +9280,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -9126,7 +9336,6 @@
       "wargearCosts": [],
       "stratagemIds": [
         "purity-of-suffering",
-        "blinding-radiance",
         "passion-of-the-penitent",
         "light-of-the-emperor",
         "suffer-not-the-unfaithful",

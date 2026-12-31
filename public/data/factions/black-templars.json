@@ -14,7 +14,7 @@
           "name": "Accept Any Challenge, No Matter the Odds",
           "effect": {
             "effects": {
-              "woundMod": 1
+              "woundModIfNotStronger": 1
             },
             "combatType": "melee"
           }
@@ -41,7 +41,14 @@
         {
           "id": "faith-fuelled-resolve",
           "name": "Faith-Fuelled Resolve",
-          "description": "In your Fight phase, friendly <span class=\"kwb\">SWORD BRETHREN SQUAD</span> units that are within range of an objective marker have +1 A.<br><br><span class=\"hi_custom\">RESTRICTIONS</span><br>Your army can include <span class=\"kwb\">BLACK TEMPLARS</span> units, but it cannot include any <span class=\"kwb\">ADEPTUS ASTARTES</span> units drawn from any other Chapter."
+          "description": "In your Fight phase, friendly <span class=\"kwb\">SWORD BRETHREN SQUAD</span> units that are within range of an objective marker have +1 A.<br><br><span class=\"hi_custom\">RESTRICTIONS</span><br>Your army can include <span class=\"kwb\">BLACK TEMPLARS</span> units, but it cannot include any <span class=\"kwb\">ADEPTUS ASTARTES</span> units drawn from any other Chapter.",
+          "effect": {
+            "combatType": "melee",
+            "requiresAttackerKeyword": "sword brethren squad",
+            "effects": {
+              "attacksMod": 1
+            }
+          }
         }
       ]
     },
@@ -57,7 +64,28 @@
         {
           "id": "templar-vows",
           "name": "Templar Vows",
-          "description": "At the start of the first Battle Round, select one of the following Vows; it applies to your Adeptus Astartes units for the rest of the battle:<ul><li><b>Abhor the Witch, Destroy the Witch:</b> Melee attacks made by your units against PSYKER units have the [PRECISION] and [LANCE] abilities.</li><li><b>Accept Any Challenge, No Matter the Odds:</b> Add 1 to the Wound roll for melee attacks made by your units that target a unit with a Toughness characteristic greater than that attack's Strength characteristic.</li><li><b>Uphold the Honour of the Emperor:</b> Your INFANTRY units that are controlling an objective marker at the end of your Movement phase Secure that objective marker, and can still be given an Advance order or perform an Action that phase.</li></ul>"
+          "description": "At the start of the first Battle Round, select one of the following Vows; it applies to your Adeptus Astartes units for the rest of the battle:<ul><li><b>Abhor the Witch, Destroy the Witch:</b> Melee attacks made by your units against PSYKER units have the [PRECISION] and [LANCE] abilities.</li><li><b>Accept Any Challenge, No Matter the Odds:</b> Add 1 to the Wound roll for melee attacks made by your units that target a unit with a Toughness characteristic greater than that attack's Strength characteristic.</li><li><b>Uphold the Honour of the Emperor:</b> Your INFANTRY units that are controlling an objective marker at the end of your Movement phase Secure that objective marker, and can still be given an Advance order or perform an Action that phase.</li></ul>",
+          "options": [
+            {
+              "name": "Accept Any Challenge",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "woundModIfWeaker": 1
+                }
+              }
+            },
+            {
+              "name": "Abhor the Witch (Lance vs PSYKER)",
+              "effect": {
+                "combatType": "melee",
+                "requiresTargetKeyword": "psyker",
+                "effects": {
+                  "woundMod": 1
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -185,7 +213,38 @@
       "type": "Vow-sworn Crusaders – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> The Fight phase, when a friendly <span class=\"kwb\">CHAPLAIN</span> or <span class=\"kwb\">JUDICIAR</span> unit is selected to fight.<br><br><b>TARGET:</b> That unit.<br><br><b>EFFECT:</b> That unit can re-roll Hit rolls of 1. If the target is a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, that unit can also re-roll Wound rolls of 1."
+      "description": "<b>WHEN:</b> The Fight phase, when a friendly <span class=\"kwb\">CHAPLAIN</span> or <span class=\"kwb\">JUDICIAR</span> unit is selected to fight.<br><br><b>TARGET:</b> That unit.<br><br><b>EFFECT:</b> That unit can re-roll Hit rolls of 1. If the target is a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, that unit can also re-roll Wound rolls of 1.",
+      "effect": {
+        "effects": {
+          "rerollHitsOf1": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      },
+      "options": [
+        {
+          "name": "Wound 1s vs MONSTER",
+          "effect": {
+            "requiresTargetKeyword": "monster",
+            "effects": {
+              "rerollWoundsOf1": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Wound 1s vs VEHICLE",
+          "effect": {
+            "requiresTargetKeyword": "vehicle",
+            "effects": {
+              "rerollWoundsOf1": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "spoor-of-the-unholy-vow-sworn-crusaders",
@@ -195,7 +254,15 @@
       "type": "Vow-sworn Crusaders – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase or Fight phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One friendly unit.<br><br><b>EFFECT:</b> That unit's attacks can ignore any or all modifiers to Ballistic Skill, Weapon Skill and Hit rolls this phase."
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One friendly unit.<br><br><b>EFFECT:</b> That unit's attacks can ignore any or all modifiers to Ballistic Skill, Weapon Skill and Hit rolls this phase.",
+      "effect": {
+        "effects": {
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "angels-defiant",
@@ -205,7 +272,16 @@
       "type": "Fist of the God-Emperor – Battle Tactic Stratagem",
       "turn": "Opponent's turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">CRUSADER SQUAD</span> unit with an attack whose Strength characteristic is greater than that unit's Toughness characteristic.<br><br><b>TARGET:</b> That attack.<br><br><b>EFFECT:</b> Until the end of the phase, subtract 1 from the Wound roll for that attack."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">CRUSADER SQUAD</span> unit with an attack whose Strength characteristic is greater than that unit's Toughness characteristic.<br><br><b>TARGET:</b> That attack.<br><br><b>EFFECT:</b> Until the end of the phase, subtract 1 from the Wound roll for that attack.",
+      "effect": {
+        "effects": {
+          "woundModIfStronger": -1
+        },
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "requiresAttackerKeyword": "crusader squad"
+      }
     },
     {
       "id": "avowed-destruction",
@@ -215,7 +291,31 @@
       "type": "Fist of the God-Emperor – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Your Fight phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">CRUSADER SQUAD</span> unit.<br><br><b>EFFECT:</b> Until the end of the phase, that unit's melee attacks have the [LETHAL HITS] ability or the [SUSTAINED HITS 1] ability (your choice)."
+      "description": "<b>WHEN:</b> Your Fight phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">CRUSADER SQUAD</span> unit.<br><br><b>EFFECT:</b> Until the end of the phase, that unit's melee attacks have the [LETHAL HITS] ability or the [SUSTAINED HITS 1] ability (your choice).",
+      "options": [
+        {
+          "name": "Lethal Hits",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Sustained Hits 1",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "doctrinal-flexibility",
@@ -252,21 +352,40 @@
       "name": "Augury Servo-host",
       "cost": 20,
       "detachmentId": "vow-sworn-crusaders",
-      "description": "In your Shooting phase, select one visible enemy unit within 18\" of the bearer. That unit is not eligible to receive the Benefit of Cover until the end of the phase."
+      "description": "In your Shooting phase, select one visible enemy unit within 18\" of the bearer. That unit is not eligible to receive the Benefit of Cover until the end of the phase.",
+      "effect": {
+        "combatType": "ranged",
+        "optIn": true,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "consecrating-aura-vow-sworn-crusaders",
       "name": "Consecrating Aura",
       "cost": 20,
       "detachmentId": "vow-sworn-crusaders",
-      "description": "The bearer's unit has a 5+ invulnerable save."
+      "description": "The bearer's unit has a 5+ invulnerable save.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "invulnerableSave": 5
+        }
+      }
     },
     {
       "id": "incendiary-animus-vow-sworn-crusaders",
       "name": "Incendiary Animus",
       "cost": 25,
       "detachmentId": "vow-sworn-crusaders",
-      "description": "CHAPLAIN or JUDICIAR model only. Add 1 to the Strength characteristic of the bearer's unit's melee weapons."
+      "description": "CHAPLAIN or JUDICIAR model only. Add 1 to the Strength characteristic of the bearer's unit's melee weapons.",
+      "effect": {
+        "combatType": "melee",
+        "effects": {
+          "strengthMod": 1
+        }
+      }
     },
     {
       "id": "zealous-vanguard-vow-sworn-crusaders",
@@ -498,9 +617,11 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 5
+              "invulnerableSave": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -608,7 +729,6 @@
         "armour-of-contempt-space-marines-2",
         "armour-of-contempt-space-marines-6",
         "onslaught-of-fire",
-        "mercy-is-weakness",
         "armour-of-contempt-space-marines-3",
         "grim-retribution",
         "red-rampage",
@@ -719,7 +839,9 @@
         "murderous-fusilade",
         "forged-in-fire",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "storm-and-secure",
+        "layered-ceramite"
       ],
       "enhancementIds": [
         "astartes-tank-ace-aura",
@@ -1083,7 +1205,6 @@
         "tactical-mastery",
         "territorial-advantage",
         "strength-in-unity",
-        "mercy-is-weakness",
         "relentless-momentum",
         "strike-now-for-glory",
         "hail-of-vengeance",
@@ -1145,7 +1266,10 @@
         "forged-in-fire",
         "burning-vengeance",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "layered-ceramite",
+        "might-of-the-machine-spirit",
+        "headhunter-doctrine"
       ],
       "enhancementIds": [
         "redoubtable-machine-spirit",
@@ -1312,13 +1436,28 @@
           "name": "Priority Target Acquisition",
           "description": "Each time this model makes an attack with its twin las-talon that targets the closest eligible <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, add 1 to the Hit roll.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Las-talon, MONSTER más cercano",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
             },
-            "combatType": "ranged",
-            "requiresTargetKeyword": "vehicle"
-          }
+            {
+              "name": "Las-talon, VEHICLE más cercano",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -1383,7 +1522,6 @@
         "unforgiven-fury",
         "marked-for-destruction",
         "exemplary-vigilance",
-        "mercy-is-weakness",
         "scions-of-guilliman",
         "red-rampage",
         "blind-screen",
@@ -1515,7 +1653,10 @@
         "forged-in-fire",
         "burning-vengeance",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "layered-ceramite",
+        "might-of-the-machine-spirit",
+        "headhunter-doctrine"
       ],
       "enhancementIds": [
         "calibanite-armaments",
@@ -1718,7 +1859,8 @@
               "sustainedHitsBonus": 2
             },
             "requiresTargetKeyword": "infantry",
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -1800,7 +1942,6 @@
         "rapid-gunnery",
         "gauntlet-of-the-god-emperor",
         "lions-will",
-        "mercy-is-weakness",
         "vengeful-animus",
         "unrelenting-hunters",
         "no-threat-too-great",
@@ -1916,7 +2057,10 @@
         "forged-in-fire",
         "burning-vengeance",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "layered-ceramite",
+        "might-of-the-machine-spirit",
+        "headhunter-doctrine"
       ],
       "enhancementIds": [
         "redoubtable-machine-spirit",
@@ -2201,7 +2345,8 @@
             "effects": {
               "rerollAllHits": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -2292,7 +2437,6 @@
         "unrelenting-hunters",
         "auto-sense-coordination",
         "augmented-targeting",
-        "mercy-is-weakness",
         "storm-of-fire",
         "rapid-embarkation-space-marines",
         "only-in-death-does-duty-end",
@@ -2432,7 +2576,11 @@
         "murderous-fusilade",
         "forged-in-fire",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "storm-and-secure",
+        "layered-ceramite",
+        "might-of-the-machine-spirit",
+        "headhunter-doctrine"
       ],
       "enhancementIds": [
         "redoubtable-machine-spirit",
@@ -2785,7 +2933,6 @@
         "litanies-of-purgation",
         "honour-the-chapter",
         "armour-of-contempt-space-marines-13",
-        "mercy-is-weakness",
         "limb-from-limb",
         "vengeful-animus",
         "armour-of-contempt-space-marines-25",
@@ -2880,7 +3027,11 @@
         "murderous-fusilade",
         "forged-in-fire",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "storm-and-secure",
+        "layered-ceramite",
+        "might-of-the-machine-spirit",
+        "headhunter-doctrine"
       ],
       "enhancementIds": [
         "redoubtable-machine-spirit",
@@ -3024,13 +3175,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -3072,13 +3217,27 @@
           "id": "column-from-the-major-altar",
           "name": "Column from the Major Altar",
           "description": "Add 1 to the Toughness characteristic of models in this unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "toughnessMod": 1
+            }
+          }
         },
         {
           "id": "water-from-the-stoup-of-elucidation",
           "name": "Water from the Stoup of Elucidation",
           "description": "Improve the Armour Penetration characteristic of melee weapons equipped by models in this unit by 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "apMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -3153,7 +3312,6 @@
         "runes-of-claiming",
         "battle-drill-recall",
         "strike-now-for-glory",
-        "mercy-is-weakness",
         "rigid-discipline",
         "armour-of-contempt-space-marines-28",
         "into-darkness",
@@ -3298,7 +3456,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3478,7 +3646,8 @@
               "effect": {
                 "effects": {
                   "rerollAllHits": true
-                }
+                },
+                "combatType": "melee"
               }
             },
             {
@@ -3486,7 +3655,8 @@
               "effect": {
                 "effects": {
                   "rerollHitsOf1": true
-                }
+                },
+                "combatType": "melee"
               }
             }
           ]
@@ -3638,7 +3808,6 @@
         "alpha-strike",
         "courage-and-honour",
         "rapid-embarkation-space-marines",
-        "mercy-is-weakness",
         "overpowering-exaction",
         "squad-tactics",
         "armour-of-contempt-space-marines",
@@ -3719,7 +3888,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "veteran-of-the-vanguard",
@@ -4088,7 +4267,6 @@
         "pinning-fire",
         "not-one-backwards-step",
         "armour-of-contempt-space-marines-21",
-        "mercy-is-weakness",
         "a-ceaseless-cause",
         "inescapable-justice",
         "armour-of-contempt-space-marines-6",
@@ -4174,7 +4352,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4312,7 +4500,15 @@
           "id": "armour-of-faith",
           "name": "Armour of Faith",
           "description": "Attacks allocated to this model have -1 to their Damage characteristic (to a minimum of 1).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "bearerOnly": true,
+            "optIn": true,
+            "effects": {
+              "damageReduction": 1
+            }
+          }
         },
         {
           "id": "sigismunds-heir",
@@ -4420,7 +4616,6 @@
         "armour-of-contempt-space-marines",
         "not-one-backwards-step",
         "immolation-protocols",
-        "mercy-is-weakness",
         "relics-of-the-dark-age",
         "red-rampage",
         "brute-fervour",
@@ -4538,7 +4733,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "taramonds-censer",
@@ -4906,7 +5111,6 @@
         "alpha-strike",
         "unyielding-might",
         "armour-of-contempt-space-marines-18",
-        "mercy-is-weakness",
         "reclaim-our-honour",
         "relentless-momentum",
         "armour-of-contempt-space-marines-8",
@@ -5017,7 +5221,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "gift-of-foresight-space-marines",
@@ -5479,7 +5693,6 @@
         "immolation-protocols-space-marines",
         "augmented-targeting",
         "devout-push",
-        "mercy-is-weakness",
         "heresy-undone",
         "only-in-death-does-duty-end",
         "runes-of-claiming",
@@ -5582,7 +5795,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -6044,7 +6267,6 @@
         "armour-of-contempt-space-marines-9",
         "wind-swift-evasion",
         "angelic-grace",
-        "mercy-is-weakness",
         "no-threat-too-great",
         "storm-of-fire",
         "tactical-mastery",
@@ -6095,7 +6317,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -6423,7 +6655,6 @@
         "a-deadly-prize",
         "pinning-fire",
         "tactical-foresight",
-        "mercy-is-weakness",
         "armour-of-contempt-space-marines-16",
         "purgation-doctrine",
         "unyielding-might",
@@ -6541,7 +6772,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "immolator-space-marines",
@@ -6803,7 +7044,6 @@
       "wargearCosts": [],
       "stratagemIds": [
         "blitzing-fusillade",
-        "mercy-is-weakness",
         "tactical-mastery",
         "crucible-of-battle",
         "voice-of-devotion",
@@ -6979,7 +7219,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "forged-in-battle-space-marines",
@@ -7301,7 +7551,8 @@
           "effect": {
             "effects": {
               "rerollWoundsOf1": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -7427,7 +7678,6 @@
         "armour-of-contempt-space-marines-15",
         "not-one-backwards-step",
         "honour-the-chapter",
-        "mercy-is-weakness",
         "storm-of-fire",
         "immolation-protocols",
         "devout-push",
@@ -7556,7 +7806,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -7865,7 +8125,6 @@
       ],
       "stratagemIds": [
         "not-one-backwards-step",
-        "mercy-is-weakness",
         "focused-fury",
         "a-ceaseless-cause",
         "armour-of-contempt-space-marines-26",
@@ -8046,7 +8305,14 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "tactical-dreadnought-fortitude",
+        "merciless-veterans",
+        "gunship-extraction",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -8241,7 +8507,8 @@
               "rerollHitsOf1": true,
               "rerollWoundsOf1": true
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "optIn": true
           }
         },
         {
@@ -8331,7 +8598,6 @@
         "full-throttle-space-marines",
         "pinning-fire",
         "burning-vengeance",
-        "mercy-is-weakness",
         "ultramarian-destiny",
         "spear-thrust-and-sabre-swing",
         "grim-retribution",
@@ -8460,7 +8726,11 @@
         "murderous-fusilade",
         "forged-in-fire",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "storm-and-secure",
+        "layered-ceramite",
+        "might-of-the-machine-spirit",
+        "headhunter-doctrine"
       ],
       "enhancementIds": [
         "firestorm-coordinators",

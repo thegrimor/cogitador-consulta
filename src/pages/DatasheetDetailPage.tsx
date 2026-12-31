@@ -82,7 +82,7 @@ function WeaponSpecialBadges({ weapon }: { weapon: Weapon }) {
   if (weapon.isLethalHits) badges.push(<RuleBadge key="lethal" label="Lethal Hits" />)
   if (weapon.isTwinLinked) badges.push(<RuleBadge key="twin" label="Twin-linked" />)
   if (weapon.isMelta) badges.push(<RuleBadge key="melta" label={`Melta ${weapon.meltaValue}`} ruleKey="melta" />)
-  if (weapon.sustainedHitsValue > 0) badges.push(<RuleBadge key="sus" label={`Sustained Hits ${weapon.sustainedHitsValue}`} ruleKey="sustained hits" />)
+  if (weapon.sustainedHitsValue > 0) badges.push(<RuleBadge key="sus" label={`Sustained Hits ${weapon.sustainedHitsDice ?? weapon.sustainedHitsValue}`} ruleKey="sustained hits" />)
   if (weapon.isHazardous) badges.push(<RuleBadge key="haz" label="Hazardous" />)
   if (weapon.isPsychic) badges.push(<RuleBadge key="psy" label="Psychic" />)
   if (weapon.isPrecision) badges.push(<RuleBadge key="prec" label="Precision" />)

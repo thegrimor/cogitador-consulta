@@ -35,3 +35,30 @@ export function restoreUnitWeapons(weapons: Weapon[], saved: SavedSelection): We
   }
   return weapons.filter(w => chosen.has(w))
 }
+
+/** Saves older than qtyVersion 2 stored ×1 for weapons with several profiles (selected or not), and
+ * counted an attached character's weapons with the unit's size: drop both so they are recomputed. */
+export function cleanSavedQuantities(
+  saved: { qtyVersion?: number; weaponQuantities?: Record<string, number> },
+  unitWeapons: Weapon[],
+  defaultQty: (w: Weapon) => number,
+): Record<string, number> {
+  const quantities = { ...saved.weaponQuantities }
+  if (saved.qtyVersion === 2) return quantities
+  for (const key of Object.keys(quantities)) if (key.startsWith('char:')) delete quantities[key]
+  for (const w of unitWeapons) {
+    const key = `unit:${w.line}:${w.name}`
+    if (quantities[key] === 1 && defaultQty(w) > 1) delete quantities[key]
+  }
+  return quantities
+}
+
+/** The selected weapons that still belong to the attacking unit or its attached character. */
+export function ownedWeapons(selected: Weapon[], unit: { weapons: Weapon[] } | null, character: { weapons: Weapon[] } | null): Weapon[] {
+  return selected.filter(w => unit?.weapons.includes(w) || character?.weapons.includes(w))
+}
+
+/** Drops the saved state of the attached character's weapons (`char:` keys). */
+export function withoutCharacterKeys(keys: string[]): string[] {
+  return keys.filter(k => !k.startsWith('char:'))
+}

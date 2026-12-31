@@ -71,6 +71,7 @@ function reconstructWeapon(w: WeaponJson): Weapon {
     A: w.A, bsWs: w.bsWs, S: w.S, AP: w.AP, D: w.D,
     ...WEAPON_RULE_DEFAULTS,
     ...w.rules,
+    sustainedHitsDice: /\bsustained hits (d[36])\b/i.exec(w.description)?.[1].toUpperCase(),
     blastValue: parseInt(/\bblast\s+(\d+)/i.exec(w.description)?.[1] ?? '0', 10),
   }
 }

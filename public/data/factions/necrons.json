@@ -197,7 +197,51 @@
           "id": "technosorcerous-augmentations",
           "weaponGrants": [{"weapons": "ranged", "abilities": ["Assault"], "anyKeywords": ["cryptek"]}],
           "name": "Technosorcerous Augmentations",
-          "description": "<ul><li>Ranged weapons equipped by Cryptek models from your army have the [ASSAULT] ability.</li><li>In your Shooting phase, each time a Cryptek unit from your army is selected to shoot, select one of the following abilities: [ANTI-INFANTRY 3+], [ANTI-MOUNTED 4+], [ASSAULT], [HEAVY], [IGNORES COVER]. Until the end of the phase, ranged weapons equipped by models in that unit have that ability.</li></ul>"
+          "description": "<ul><li>Ranged weapons equipped by Cryptek models from your army have the [ASSAULT] ability.</li><li>In your Shooting phase, each time a Cryptek unit from your army is selected to shoot, select one of the following abilities: [ANTI-INFANTRY 3+], [ANTI-MOUNTED 4+], [ASSAULT], [HEAVY], [IGNORES COVER]. Until the end of the phase, ranged weapons equipped by models in that unit have that ability.</li></ul>",
+          "options": [
+            {
+              "name": "Anti-Infantry 3+",
+              "effect": {
+                "effects": {
+                  "woundCritThreshold": 3
+                },
+                "requiresTargetKeyword": "infantry",
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "cryptek"
+              }
+            },
+            {
+              "name": "Anti-Mounted 4+",
+              "effect": {
+                "effects": {
+                  "woundCritThreshold": 4
+                },
+                "requiresTargetKeyword": "mounted",
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "cryptek"
+              }
+            },
+            {
+              "name": "Ignora cobertura",
+              "effect": {
+                "effects": {
+                  "ignoresCover": true
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "cryptek"
+              }
+            },
+            {
+              "name": "[HEAVY] (sin mover): +1 a impactar",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "cryptek"
+              }
+            }
+          ]
         }
       ]
     },
@@ -235,8 +279,7 @@
           "effect": {
             "effects": {
               "apMod": 1
-            },
-            "target": "defender"
+            }
           }
         }
       ]
@@ -353,11 +396,10 @@
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One DESTROYER CULT or FLAYED ONES unit from your army that has not been selected to shoot or fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model from your unit makes an attack that targets a unit below Starting Strength, add 1 to the Hit roll. If the target is Below Half-strength, add 1 to the Wound roll as well.",
       "effect": {
         "effects": {
-          "hitMod": 1,
-          "woundMod": 1
+          "hitMod": 1
         },
         "isStratagem": true,
-        "cpCost": 0
+        "cpCost": 1
       }
     },
     {
@@ -381,13 +423,25 @@
       "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">NECRONS</span> unit from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, add 1 to the Strength characteristic of melee weapons equipped by models in your unit. In addition, If a Necrons Character is leading your unit, until the end of the phase, improve the Armour Penetration characteristic of melee weapons equipped by models in your unit by 1. (this is not cumulative with any other modifiers that improve Armour Penetration].",
       "effect": {
         "effects": {
-          "apMod": 1,
           "strengthMod": 1
         },
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Character liderando: +1 AP",
+          "effect": {
+            "effects": {
+              "apMod": 1
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "protocol-of-the-conquering-tyrant",
@@ -507,7 +561,15 @@
       "type": "Canoptek Court – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Start of your Shooting phase.<br><br><b>TARGET:</b> One CRYPTEK model from your army.<br><br><b>EFFECT:</b> Select one objective marker within 18\" of your <span class=\"kwb\">CRYPTEK</span> model. Until the end of the phase, weapons equipped by friendly <span class=\"kwb\">NECRONS</span> models have the [IGNORES COVER] ability while targeting units within range of that objective marker."
+      "description": "<b>WHEN:</b> Start of your Shooting phase.<br><br><b>TARGET:</b> One CRYPTEK model from your army.<br><br><b>EFFECT:</b> Select one objective marker within 18\" of your <span class=\"kwb\">CRYPTEK</span> model. Until the end of the phase, weapons equipped by friendly <span class=\"kwb\">NECRONS</span> models have the [IGNORES COVER] ability while targeting units within range of that objective marker.",
+      "effect": {
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1,
+        "combatType": "ranged"
+      }
     },
     {
       "id": "countertemporal-shift",
@@ -552,9 +614,23 @@
         "isStratagem": true,
         "cpCost": 1,
         "effects": {
-          "hitMod": 1
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
         }
-      }
+      },
+      "options": [
+        {
+          "name": "Cryptek: ignora también penalizadores a herir",
+          "effect": {
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "ignoreWoundPenalties": true
+            },
+            "requiresAttackerKeyword": "cryptek"
+          }
+        }
+      ]
     },
     {
       "id": "untapped-power",
@@ -595,14 +671,32 @@
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Cryptek Infantry unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> If your unit has the Necron Warriors keyword, until the end of the phase, models in your unit have a 5+ invulnerable save. If your unit has the Immortals keyword, until the end of the phase, models in your unit have a 4+ invulnerable save.",
-      "effect": {
-        "effects": {
-          "saveMod": 1
+      "options": [
+        {
+          "name": "5+ (Necron Warriors)",
+          "effect": {
+            "effects": {
+              "invulnerableSave": 5
+            },
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresAttackerKeyword": "necron warriors"
+          }
         },
-        "target": "defender",
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "4+ (Immortals)",
+          "effect": {
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresAttackerKeyword": "immortals"
+          }
+        }
+      ]
     },
     {
       "id": "animus-curse",
@@ -747,7 +841,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One NECRONS VEHICLE unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -860,8 +954,7 @@
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">NECRONS</span> unit (excluding Monsters) from your army that has not been selected to shoot or fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes an attack that targets an enemy unit, re-roll a Hit roll of 1. If the target of that attack is unravelling, re-roll a Wound roll of 1 as well.",
       "effect": {
         "effects": {
-          "rerollHitsOf1": true,
-          "rerollWoundsOf1": true
+          "rerollHitsOf1": true
         },
         "isStratagem": true,
         "cpCost": 1
@@ -918,7 +1011,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Necrons Vehicle or Necrons Mounted unit (excluding Titanic units) from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, each time an attack targets a model in your unit, if the Strength characteristic of that attack is greater than the Toughness characteristic of that unit, subtract 1 from the Wound roll.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "target": "defender",
         "isStratagem": true,
@@ -1043,7 +1136,7 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">NECRONS MOUNTED</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">NECRONS MOUNTED</span> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit with a S greater than your unit's T have -1 to wound rolls.",
       "effect": {
         "effects": {
-          "woundMod": -1
+          "woundModIfStronger": -1
         },
         "target": "defender",
         "isStratagem": true,
@@ -1181,7 +1274,12 @@
         "effects": {
           "rerollHitsOf1": true,
           "rerollWoundsOf1": true
-        }
+        },
+        "appliesToNearby": true,
+        "excludesAttackerKeywords": [
+          "monster",
+          "titanic"
+        ]
       }
     },
     {
@@ -1194,7 +1292,8 @@
       "effect": {
         "effects": {
           "rerollWoundsOf1": true
-        }
+        },
+        "optIn": true
       }
     },
     {
@@ -1211,7 +1310,13 @@
       "cost": 15,
       "detachmentId": "starshatter-arsenal",
       "detachmentName": "Starshatter Arsenal",
-      "description": "<span class=\"kwb\">NECRONS</span> model only. Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability."
+      "description": "<span class=\"kwb\">NECRONS</span> model only. Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability.",
+      "effect": {
+        "effects": {
+          "ignoresCover": true
+        },
+        "combatType": "ranged"
+      }
     },
     {
       "id": "unflinching-will",
@@ -1250,7 +1355,8 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "optIn": true
           }
         }
       ]
@@ -1286,7 +1392,8 @@
               "woundCritThreshold": 5
             },
             "combatType": "ranged",
-            "requiresTargetKeyword": "monster"
+            "requiresTargetKeyword": "monster",
+            "optIn": true
           }
         },
         {
@@ -1296,7 +1403,8 @@
               "woundCritThreshold": 5
             },
             "combatType": "ranged",
-            "requiresTargetKeyword": "vehicle"
+            "requiresTargetKeyword": "vehicle",
+            "optIn": true
           }
         }
       ]
@@ -1310,9 +1418,10 @@
       "description": "<span class=\"kwb\">NECRONS</span> model only. While the bearer is leading a unit, models in that unit have the Stealth ability.",
       "effect": {
         "effects": {
-          "hitMod": -1
+          "stealth": true
         },
-        "target": "defender"
+        "target": "defender",
+        "combatType": "ranged"
       }
     },
     {
@@ -1347,11 +1456,13 @@
       "detachmentName": "Pantheon of Woe",
       "description": "C’tan Shard of the Void Dragon model only. Once per turn, at the start of your opponent’s Shooting phase, select one enemy <span class=\"kwb\">VEHICLE</span> unit visible to the bearer. That unit must take a Leadership test. Until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll and, if that Leadership test was failed, subtract 1 from the Wound roll as well.",
       "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "vehicle",
         "effects": {
-          "hitMod": -1,
-          "woundMod": -1
-        },
-        "requiresAttackerKeyword": "vehicle"
+          "hitMod": -1
+        }
       }
     },
     {
@@ -1406,6 +1517,11 @@
       "detachmentName": "Awakened Dynasty",
       "description": "<span class=\"kwb\">NECRONS</span> model only. While a friendly <span class=\"kwb\">NECRONS</span> unit (excluding CHARACTER units) is within 6\" of the bearer, each time a model in that unit makes an attack, add 1 to the Hit roll.",
       "effect": {
+        "appliesToNearby": true,
+        "optIn": true,
+        "excludesAttackerKeywords": [
+          "character"
+        ],
         "effects": {
           "hitMod": 1
         }
@@ -1437,7 +1553,8 @@
       "effect": {
         "effects": {
           "rerollAllHits": true
-        }
+        },
+        "optIn": true
       }
     },
     {
@@ -1484,7 +1601,8 @@
           "feelNoPainThreshold": 4
         },
         "target": "defender",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -1499,8 +1617,30 @@
           "damageReduction": 1
         },
         "target": "defender",
-        "requiresTargetKeyword": "vehicle"
-      }
+        "requiresTargetKeyword": "vehicle",
+        "optIn": true,
+        "appliesToNearby": true,
+        "excludesAttackerKeywords": [
+          "titanic"
+        ]
+      },
+      "options": [
+        {
+          "name": "Unidad Mounted",
+          "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "requiresTargetKeyword": "mounted",
+            "excludesAttackerKeywords": [
+              "titanic"
+            ],
+            "effects": {
+              "damageReduction": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "enlivened-sentinels-upgrade",
@@ -1552,7 +1692,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -1561,7 +1702,8 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ]
@@ -1735,7 +1877,9 @@
         "enslaved-artifice",
         "phase-melding",
         "merciless-reclamation",
-        "hyperphasic-recall"
+        "hyperphasic-recall",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1877,7 +2021,9 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -1958,7 +2104,9 @@
         "protocol-of-the-hungry-void",
         "protocol-of-the-conquering-tyrant",
         "unnatural-aggression",
-        "dimensional-corridor"
+        "dimensional-corridor",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "chrono-impedance-fields",
@@ -2049,7 +2197,13 @@
           "id": "master-chronomancer",
           "name": "Master Chronomancer",
           "description": "While this model is leading a unit, models in that unit have a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "target": "defender"
+          }
         },
         {
           "id": "the-stars-are-right",
@@ -2257,7 +2411,9 @@
         "methodical-murder",
         "mass-transmogrification",
         "protocol-of-the-conquering-tyrant",
-        "cosmic-precision"
+        "cosmic-precision",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2397,9 +2553,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -2478,7 +2635,9 @@
         "protocol-of-the-hungry-void",
         "reactive-reposition",
         "protocol-of-the-conquering-tyrant",
-        "molecular-targeting"
+        "molecular-targeting",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "arisen-tyrant",
@@ -2652,7 +2811,10 @@
         "reactive-reposition",
         "protocol-of-the-sudden-storm",
         "will-of-the-conqueror",
-        "nanosaturation"
+        "nanosaturation",
+        "solar-pulse",
+        "animus-curse",
+        "microscarab-swarm"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2839,7 +3001,10 @@
         "unnatural-aggression",
         "dominance-protocols",
         "will-of-the-conqueror",
-        "nanosaturation"
+        "nanosaturation",
+        "solar-pulse",
+        "animus-curse",
+        "microscarab-swarm"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2925,7 +3090,15 @@
           "id": "dispersion-shield",
           "name": "Dispersion Shield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         },
         {
           "id": "guardian-protocols",
@@ -2934,9 +3107,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -2999,7 +3173,9 @@
         "methodical-murder",
         "phase-melding",
         "territorial-obsession",
-        "endless-servitude"
+        "endless-servitude",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3152,7 +3328,9 @@
         "molecular-targeting",
         "mortis-protocols",
         "enslaved-artifice",
-        "unnatural-aggression"
+        "unnatural-aggression",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3286,7 +3464,9 @@
         "unnatural-aggression",
         "mass-transmogrification",
         "insanitys-ire",
-        "enslaved-artifice"
+        "enslaved-artifice",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3458,7 +3638,9 @@
         "mortis-protocols",
         "protocol-of-the-sudden-storm",
         "unnatural-aggression",
-        "cosmic-precision"
+        "cosmic-precision",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3593,7 +3775,15 @@
           "id": "targeting-relay",
           "name": "Targeting Relay",
           "description": "In your Shooting phase, each time this model is selected to shoot, after resolving its attacks, select one enemy unit that was hit by one or more of those attacks. Until the end of the phase, that unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true
+          }
         }
       ],
       "keywords": [
@@ -3659,7 +3849,9 @@
         "nanoassembly-protocols",
         "molecular-targeting",
         "protocol-of-the-sudden-storm",
-        "mass-transmogrification"
+        "mass-transmogrification",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3758,7 +3950,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -3782,7 +3975,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -3836,7 +4030,9 @@
         "potentiality-syphon",
         "disharmonisation-cascade",
         "molecular-erosion",
-        "chronodistortion"
+        "chronodistortion",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "quantum-goad"
@@ -3929,7 +4125,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -3959,7 +4156,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -4013,7 +4211,9 @@
         "protocol-of-the-hungry-void",
         "potentiality-syphon",
         "enslaved-artifice",
-        "protocol-of-the-vengeful-stars"
+        "protocol-of-the-vengeful-stars",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "singularity-matrix"
@@ -4157,7 +4357,9 @@
         "protocol-of-the-conquering-tyrant",
         "reactive-reposition",
         "mass-transmogrification",
-        "molecular-targeting"
+        "molecular-targeting",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4316,7 +4518,9 @@
         "nanoassembly-protocols",
         "chronoshift",
         "protocol-of-the-conquering-tyrant",
-        "quantum-deflection"
+        "quantum-deflection",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4413,20 +4617,20 @@
           "name": "Atavistic Instigation",
           "description": "Each time this model targets an enemy unit with its heavy death ray, your opponent must declare if that unit will stand firm or duck for cover:<br><ul><li>If it stands firm, when resolving ranged attacks against that unit this phase, a successful unmodified Hit roll of 5+ scores a Critical Hit.  </li><li>If it ducks for cover, until the start of your next Shooting phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll.</li></ul>",
           "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "critThreshold": 5
+            },
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true
+          },
           "options": [
             {
-              "name": "Stands Firm (defiende contra disparo)",
+              "name": "Se ponen a cubierto: -1 a impactar",
               "effect": {
-                "effects": {
-                  "critThreshold": 5
-                },
-                "target": "defender",
-                "combatType": "ranged"
-              }
-            },
-            {
-              "name": "Ducks for Cover (ataques propios)",
-              "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
                 "effects": {
                   "hitMod": -1
                 }
@@ -4490,7 +4694,9 @@
         "merciless-reclamation",
         "protocol-of-the-hungry-void",
         "nanoassembly-protocols",
-        "cosmic-precision"
+        "cosmic-precision",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4667,7 +4873,10 @@
         "spreading-madness",
         "chronodistortion",
         "enslaved-artifice",
-        "phase-melding"
+        "phase-melding",
+        "solar-pulse",
+        "curse-of-the-cryptek",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4784,7 +4993,14 @@
           "id": "nebuloscope",
           "name": "Nebuloscope",
           "description": "Ranged weapons equipped by the bearer have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true
+          }
         },
         {
           "id": "shadowloom",
@@ -4796,7 +5012,14 @@
           "id": "shieldvanes",
           "name": "Shieldvanes",
           "description": "The bearer has a 3+ Save characteristic and a Move characteristic of 8\".",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "setSave": 3
+            }
+          }
         },
         {
           "id": "evasion-engrams",
@@ -4886,7 +5109,9 @@
         "reactive-reposition",
         "omnilocked-strafing",
         "swift-as-death",
-        "evasive-protocols"
+        "evasive-protocols",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4974,14 +5199,24 @@
             },
             "target": "defender",
             "appliesToNearby": true,
-            "requiresTargetKeyword": "vehicle"
+            "requiresTargetKeyword": "vehicle",
+            "optIn": true
           }
         },
         {
           "id": "gloom-prism-aura",
           "name": "Gloom Prism (Aura)",
           "description": "While a friendly <span class=\"kwb\">NECRONS</span> unit is within 6\" of the bearer, models in that unit have the Feel No Pain 5+ ability against mortal wounds and Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "feelNoPainMortalThreshold": 5,
+              "feelNoPainPsychicThreshold": 5
+            },
+            "appliesToNearby": true,
+            "optIn": true,
+            "target": "defender"
+          }
         },
         {
           "id": "canoptek-swarm",
@@ -5059,7 +5294,10 @@
         "entrophasic-aura-targeting",
         "protocol-of-the-hungry-void",
         "quantum-deflection",
-        "reactive-reposition"
+        "reactive-reposition",
+        "solar-pulse",
+        "curse-of-the-cryptek",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5244,7 +5482,9 @@
         "hyperphasic-recall",
         "molecular-targeting",
         "subsurface-quantumweave",
-        "particle-pulse"
+        "particle-pulse",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5417,7 +5657,9 @@
         "protocol-of-the-sudden-storm",
         "molecular-targeting",
         "dimensional-tunnel",
-        "reactive-reposition"
+        "reactive-reposition",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5576,7 +5818,9 @@
         "mass-transmogrification",
         "potentiality-syphon",
         "quantum-deflection",
-        "reactive-reposition"
+        "reactive-reposition",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5664,7 +5908,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -5688,7 +5933,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -5751,7 +5997,9 @@
         "molecular-erosion",
         "disharmonisation-cascade",
         "molecular-targeting",
-        "protocol-of-the-conquering-tyrant"
+        "protocol-of-the-conquering-tyrant",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "reletavistic-tether"
@@ -5945,7 +6193,9 @@
         "protocol-of-the-hungry-void",
         "subsurface-quantumweave",
         "particle-pulse",
-        "cosmic-storm"
+        "cosmic-storm",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6093,7 +6343,9 @@
         "potentiality-syphon",
         "subsurface-quantumweave",
         "particle-pulse",
-        "cosmic-storm"
+        "cosmic-storm",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6279,7 +6531,9 @@
         "chronodistortion",
         "quantum-deflection",
         "mass-transmogrification",
-        "protocol-of-the-sudden-storm"
+        "protocol-of-the-sudden-storm",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6364,7 +6618,8 @@
             "effects": {
               "feelNoPainThreshold": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -6386,16 +6641,6 @@
           "type": "Datasheet",
           "options": [
             {
-              "name": "Ataques salientes",
-              "effect": {
-                "effects": {
-                  "apMod": 1
-                },
-                "appliesToNearby": true,
-                "requiresAttackerKeyword": "battleline"
-              }
-            },
-            {
               "name": "Ataques entrantes",
               "effect": {
                 "effects": {
@@ -6406,7 +6651,15 @@
                 "requiresTargetKeyword": "battleline"
               }
             }
-          ]
+          ],
+          "effect": {
+            "effects": {
+              "apMod": 1
+            },
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "battleline",
+            "optIn": true
+          }
         },
         {
           "id": "atomic-energy-manipulator",
@@ -6839,7 +7092,9 @@
         "murderous-reanimation",
         "entrophasic-aura-targeting",
         "protocol-of-the-vengeful-stars",
-        "driven-to-butchery"
+        "driven-to-butchery",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "arisen-tyrant",
@@ -6920,7 +7175,14 @@
           "id": "plasmacyte",
           "name": "Plasmacyte",
           "description": "Once per battle for each Plasmacyte this unit has, when this unit is selected to fight, you can use this ability. If you do, until the end of the phase, melee weapons equipped by models in this unit have the [DEVASTATING WOUNDS] ability.  <br><br><b>Designer’s Note:</b> <i>Place the relevant number of Plasmacyte tokens next to the unit, removing one each time this unit uses this ability.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "devastatingWoundsBonus": true
+            },
+            "combatType": "melee",
+            "optIn": true
+          }
         },
         {
           "id": "whirling-onslaught",
@@ -7022,7 +7284,9 @@
         "protocol-of-the-sudden-storm",
         "mass-transmogrification",
         "mortis-protocols",
-        "phase-melding"
+        "phase-melding",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7099,11 +7363,14 @@
           "description": "While this unit is in the same unit as a Cryptek model, that <span class=\"kwb\">CRYPTEK</span> model has the Feel No Pain 4+ ability.",
           "type": "Datasheet",
           "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "cryptek",
             "effects": {
               "feelNoPainThreshold": 4
-            },
-            "target": "defender",
-            "appliesToNearby": true
+            }
           }
         },
         {
@@ -7170,7 +7437,9 @@
         "hyperphasic-recall",
         "merciless-reclamation",
         "protocol-of-the-undying-legions",
-        "cosmic-precision"
+        "cosmic-precision",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7312,7 +7581,10 @@
         "protocol-of-the-sudden-storm",
         "protocol-of-the-conquering-tyrant",
         "molecular-targeting",
-        "chronodistortion"
+        "chronodistortion",
+        "solar-pulse",
+        "curse-of-the-cryptek",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7438,7 +7710,10 @@
         "unnatural-aggression",
         "phase-melding",
         "molecular-targeting",
-        "protocol-of-the-undying-legions"
+        "protocol-of-the-undying-legions",
+        "solar-pulse",
+        "curse-of-the-cryptek",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7605,7 +7880,10 @@
         "phase-melding",
         "cynosure-of-eradication",
         "endless-servitude",
-        "enslaved-artifice"
+        "enslaved-artifice",
+        "solar-pulse",
+        "curse-of-the-cryptek",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7702,7 +7980,8 @@
           "effect": {
             "effects": {
               "rerollWoundsOf1": true
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -7796,7 +8075,9 @@
         "image-of-death",
         "omnilocked-strafing",
         "swift-as-death",
-        "evasive-protocols"
+        "evasive-protocols",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7944,7 +8225,9 @@
         "your-time-is-nigh",
         "enslaved-artifice",
         "unnatural-aggression",
-        "potentiality-syphon"
+        "potentiality-syphon",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "enaegic-dermal-bond",
@@ -8054,7 +8337,15 @@
           "id": "nanoscarab-amulet",
           "name": "Nanoscarab Amulet",
           "description": "The bearer has the Feel No Pain 5+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "feelNoPainThreshold": 5
+            }
+          }
         },
         {
           "id": "resurrection-orb",
@@ -8066,7 +8357,13 @@
           "id": "destroyer-cult",
           "name": "Destroyer Cult",
           "description": "While this model is leading a unit, each time a model in that unit makes a ranged attack, a successful unmodifed Hit roll of 5+ scores a Critical Hit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "critThreshold": 5
+            },
+            "combatType": "ranged"
+          }
         },
         {
           "id": "driven-by-hatred",
@@ -8077,7 +8374,9 @@
             "effects": {
               "rerollAllHits": true,
               "rerollAllWounds": true
-            }
+            },
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -8154,7 +8453,9 @@
         "unyielding-forms",
         "omnilocked-strafing",
         "swift-as-death",
-        "evasive-protocols"
+        "evasive-protocols",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "cursed-circlet",
@@ -8254,7 +8555,13 @@
           "id": "rites-of-reanimation",
           "name": "Rites of Reanimation",
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 5+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "feelNoPainThreshold": 5
+            },
+            "target": "defender"
+          }
         },
         {
           "id": "technomancer",
@@ -8608,10 +8915,24 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": -1
+              "stealth": true
             },
-            "target": "defender"
-          }
+            "target": "defender",
+            "combatType": "ranged"
+          },
+          "options": [
+            {
+              "name": "-1 a impactar en CaC recibido",
+              "always": true,
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
+            }
+          ]
         },
         {
           "id": "chronometron",
@@ -8875,7 +9196,9 @@
         "protocol-of-the-conquering-tyrant",
         "methodical-murder",
         "hyperphasic-recall",
-        "your-time-is-nigh"
+        "your-time-is-nigh",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "cursed-circlet",
@@ -9037,7 +9360,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -9061,7 +9385,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -9119,7 +9444,9 @@
         "molecular-erosion",
         "protocol-of-the-conquering-tyrant",
         "disharmonisation-cascade",
-        "protocol-of-the-vengeful-stars"
+        "protocol-of-the-vengeful-stars",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "animus-damper"
@@ -9190,7 +9517,8 @@
             "effects": {
               "devastatingWoundsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -9273,7 +9601,9 @@
         "insanitys-ire",
         "pitiless-hunters-necrons",
         "cosmic-precision",
-        "chronodistortion"
+        "chronodistortion",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9464,7 +9794,9 @@
         "dimensional-tunnel",
         "omnilocked-strafing",
         "swift-as-death",
-        "evasive-protocols"
+        "evasive-protocols",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9718,7 +10050,9 @@
         "nanoassembly-protocols",
         "quantum-deflection",
         "protocol-of-the-conquering-tyrant",
-        "suffer-no-rival"
+        "suffer-no-rival",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9894,7 +10228,9 @@
         "merciless-reclamation",
         "chronoshift",
         "dimensional-tunnel",
-        "protocol-of-the-undying-legions"
+        "protocol-of-the-undying-legions",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10039,7 +10375,9 @@
         "merciless-reclamation",
         "potentiality-syphon",
         "mortis-protocols",
-        "dimensional-corridor"
+        "dimensional-corridor",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [
         "nether-realm-casket",
@@ -10174,6 +10512,12 @@
           "description": "While an enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) is within 3\" of this unit, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
             "effects": {
               "hitMod": -1
             }
@@ -10183,7 +10527,16 @@
           "id": "accelerator-mandible",
           "name": "Accelerator Mandible",
           "description": "At the start of the Fight phase, select one friendly Canoptek unit within 3\" of the bearer’s unit. Until the end of the phase, improve the Weapon Skill characteristic of weapons equipped by models in that unit by 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "wsMod": -1
+            },
+            "combatType": "melee",
+            "requiresAttackerKeyword": "canoptek",
+            "appliesToNearby": true,
+            "optIn": true
+          }
         },
         {
           "id": "nanoscarab-projector",
@@ -10260,7 +10613,10 @@
         "cosmic-precision",
         "mass-transmogrification",
         "merciless-reclamation",
-        "cynosure-of-eradication"
+        "cynosure-of-eradication",
+        "solar-pulse",
+        "curse-of-the-cryptek",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10354,10 +10710,12 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1,
-              "woundMod": 1
+              "ignoreBsWsPenalties": true,
+              "ignoreHitPenalties": true,
+              "ignoreWoundPenalties": true
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -10426,7 +10784,10 @@
         "endless-servitude",
         "protocol-of-the-undying-legions",
         "cosmic-precision",
-        "unnatural-aggression"
+        "unnatural-aggression",
+        "solar-pulse",
+        "curse-of-the-cryptek",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10752,14 +11113,23 @@
               "rerollWoundsOf1": true
             },
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "destroyer cult"
+            "requiresAttackerKeyword": "destroyer cult",
+            "optIn": true
           }
         },
         {
           "id": "nullstone-field-generator-aura",
           "name": "Nullstone Field Generator (Aura)",
           "description": "While a friendly <span class=\"kwb\">NECRONS</span> unit is within 6\" of the bearer, models in that unit have the Feel No Pain 5+ ability against mortal wounds and Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "feelNoPainMortalThreshold": 5,
+              "feelNoPainPsychicThreshold": 5
+            },
+            "appliesToNearby": true,
+            "target": "defender"
+          }
         }
       ],
       "keywords": [
@@ -10835,7 +11205,9 @@
         "protocol-of-the-vengeful-stars",
         "mortis-protocols",
         "molecular-targeting",
-        "dimensional-corridor"
+        "dimensional-corridor",
+        "solar-pulse",
+        "animus-curse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

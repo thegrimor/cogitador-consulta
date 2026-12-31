@@ -11,7 +11,7 @@
           "name": "Riled Up (5+ Invulnerable Save)",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 5
+              "invulnerableSave": 5
             },
             "target": "defender"
           }
@@ -68,8 +68,25 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "melee"
-          }
+            "combatType": "melee",
+            "requiresAttackerKeyword": "boyz"
+          },
+          "options": [
+            {
+              "name": "Carga (ORKS INFANTRY): Lethal Hits",
+              "effect": {
+                "effects": {
+                  "lethalHitsBonus": true
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "infantry",
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -84,12 +101,28 @@
           "id": "displays-of-savagery",
           "name": "Displays of Savagery",
           "description": "Nobz have a position of dominance to maintain, and do so in vicious eruptions of violence. Friendly <span class=\"kwb\">MEGANOBZ/NOBZ</span> units' melee attacks have <span class=\"kwb\">[SUSTAINED HITS 1]</span>.",
-          "effect": {
-            "effects": {
-              "sustainedHitsBonus": 1
+          "options": [
+            {
+              "name": "Meganobz",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "meganobz"
+              }
             },
-            "combatType": "melee"
-          }
+            {
+              "name": "Nobz",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "nobz"
+              }
+            }
+          ]
         }
       ]
     },
@@ -146,12 +179,38 @@
           "id": "wreckin-and-lootin",
           "name": "Wreckin' and Lootin'",
           "description": "Whether piratical or merely larcenous, Orks with an eye for loot react forcefully to rival claims. In your Shooting phase, when a friendly <span class=\"kwb\">BREAKA BOYZ/FLASH GITZ/TANKBUSTAS</span> unit is selected to shoot, if that unit or its target is within range of an objective, that unit's attacks can re-roll hit rolls of 1.",
-          "effect": {
-            "effects": {
-              "rerollHitsOf1": true
+          "options": [
+            {
+              "name": "Breaka Boyz",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "breaka boyz"
+              }
             },
-            "combatType": "ranged"
-          }
+            {
+              "name": "Flash Gitz",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "flash gitz"
+              }
+            },
+            {
+              "name": "Tankbustas",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "tankbustas"
+              }
+            }
+          ]
         }
       ]
     },
@@ -201,7 +260,129 @@
         {
           "id": "unpredictable-genius",
           "name": "Unpredictable Genius",
-          "description": "Meks haul all manner of weird bullets, unstable power cells and kustomised extras to battle. In your Shooting phase, when all of a friendly <span class=\"kwb\">BIG MEK/MEK GUNZ/MORKANAUT/WAZBOM BLASTAJET</span> unit's ranged attacks target a single enemy unit, roll one D6: on a 1 (\"Dat's Weird\"), the target unit has 4+ InSv until your unit has shot; on a 2-3 (\"Hop Splat\"), select one other enemy unit within 3\" of the target – that unit suffers D3 mortal wounds; on a 4 (\"Seekerz\"), those attacks have +1 to hit rolls; on a 5 (\"Lifted\"), the target unit has FLY and cannot have the benefit of cover until your unit has shot; on a 6 (\"Runtified\"), the target unit has -1 T until your unit has shot."
+          "description": "Meks haul all manner of weird bullets, unstable power cells and kustomised extras to battle. In your Shooting phase, when all of a friendly <span class=\"kwb\">BIG MEK/MEK GUNZ/MORKANAUT/WAZBOM BLASTAJET</span> unit's ranged attacks target a single enemy unit, roll one D6: on a 1 (\"Dat's Weird\"), the target unit has 4+ InSv until your unit has shot; on a 2-3 (\"Hop Splat\"), select one other enemy unit within 3\" of the target – that unit suffers D3 mortal wounds; on a 4 (\"Seekerz\"), those attacks have +1 to hit rolls; on a 5 (\"Lifted\"), the target unit has FLY and cannot have the benefit of cover until your unit has shot; on a 6 (\"Runtified\"), the target unit has -1 T until your unit has shot.",
+          "options": [
+            {
+              "name": "4 Seekerz: +1 impactar (Big Mek)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "big mek",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "4 Seekerz: +1 impactar (Mek Gunz)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "mek gunz",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "4 Seekerz: +1 impactar (Morkanaut)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "morkanaut",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "4 Seekerz: +1 impactar (Wazbom Blastajet)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "wazbom blastajet",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "5 Lifted: sin cobertura (Big Mek)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "big mek",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "5 Lifted: sin cobertura (Mek Gunz)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "mek gunz",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "5 Lifted: sin cobertura (Morkanaut)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "morkanaut",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "5 Lifted: sin cobertura (Wazbom Blastajet)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "wazbom blastajet",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "6 Runtified: -1 R del objetivo (Big Mek)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "big mek",
+                "effects": {
+                  "toughnessMod": -1
+                }
+              }
+            },
+            {
+              "name": "6 Runtified: -1 R del objetivo (Mek Gunz)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "mek gunz",
+                "effects": {
+                  "toughnessMod": -1
+                }
+              }
+            },
+            {
+              "name": "6 Runtified: -1 R del objetivo (Morkanaut)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "morkanaut",
+                "effects": {
+                  "toughnessMod": -1
+                }
+              }
+            },
+            {
+              "name": "6 Runtified: -1 R del objetivo (Wazbom Blastajet)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "wazbom blastajet",
+                "effects": {
+                  "toughnessMod": -1
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -215,7 +396,90 @@
         {
           "id": "try-dat-button",
           "name": "Try Dat Button!",
-          "description": "Inviting Mek-wired buttons offer varied and erratic lethality. In your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">ORKS WALKER</span> unit (excluding <span class=\"kwb\">TITANIC</span> units) is selected to attack, you can roll either one D6 or two D6 (keep re-rolling duplicate results). This unit's attacks have the relevant rule(s): 1-2, +1 A; 3-4, +2 S; 5-6, +1 AP. If you rolled two D6, when this unit has attacked, this unit makes one hazard roll."
+          "description": "Inviting Mek-wired buttons offer varied and erratic lethality. In your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">ORKS WALKER</span> unit (excluding <span class=\"kwb\">TITANIC</span> units) is selected to attack, you can roll either one D6 or two D6 (keep re-rolling duplicate results). This unit's attacks have the relevant rule(s): 1-2, +1 A; 3-4, +2 S; 5-6, +1 AP. If you rolled two D6, when this unit has attacked, this unit makes one hazard roll.",
+          "options": [
+            {
+              "name": "1-2: +1 A (Deff Dread)",
+              "effect": {
+                "requiresAttackerKeyword": "deff dread",
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "1-2: +1 A (Killa Kans)",
+              "effect": {
+                "requiresAttackerKeyword": "killa kans",
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "1-2: +1 A (Big Mek Dakkarig)",
+              "effect": {
+                "requiresAttackerKeyword": "big mek dakkarig",
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "3-4: +2 F (Deff Dread)",
+              "effect": {
+                "requiresAttackerKeyword": "deff dread",
+                "effects": {
+                  "strengthMod": 2
+                }
+              }
+            },
+            {
+              "name": "3-4: +2 F (Killa Kans)",
+              "effect": {
+                "requiresAttackerKeyword": "killa kans",
+                "effects": {
+                  "strengthMod": 2
+                }
+              }
+            },
+            {
+              "name": "3-4: +2 F (Big Mek Dakkarig)",
+              "effect": {
+                "requiresAttackerKeyword": "big mek dakkarig",
+                "effects": {
+                  "strengthMod": 2
+                }
+              }
+            },
+            {
+              "name": "5-6: +1 FP (Deff Dread)",
+              "effect": {
+                "requiresAttackerKeyword": "deff dread",
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            },
+            {
+              "name": "5-6: +1 FP (Killa Kans)",
+              "effect": {
+                "requiresAttackerKeyword": "killa kans",
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            },
+            {
+              "name": "5-6: +1 FP (Big Mek Dakkarig)",
+              "effect": {
+                "requiresAttackerKeyword": "big mek dakkarig",
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -258,13 +522,28 @@
           "id": "skyborne-loons",
           "name": "Skyborne Loons",
           "description": "When attacking en masse, crazed and excitable Flyboyz unleash torrential quantities of dakka.<ul><li>Friendly <span class=\"kwb\">ORKS AIRCRAFT</span> units do not count towards the combined points value of your strategic reserves units.</li><li>While a friendly <span class=\"kwb\">ORKS AIRCRAFT/DEFFKOPTAS</span> unit is riled up, this unit's ranged attacks have +1 to hit rolls.</li></ul>",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Aircraft",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "aircraft"
+              }
             },
-            "combatType": "ranged",
-            "requiresAttackerKeyword": "aircraft"
-          }
+            {
+              "name": "Deffkoptas",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "deffkoptas"
+              }
+            }
+          ]
         }
       ]
     },
@@ -297,7 +576,8 @@
             "effects": {
               "strengthMod": 1
             },
-            "requiresAttackerKeyword": "psyker"
+            "requiresAttackerKeyword": "psyker",
+            "perModel": true
           }
         }
       ]
@@ -475,7 +755,7 @@
           "name": "Base",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "combatType": "ranged",
             "target": "defender",
@@ -543,7 +823,11 @@
         },
         "combatType": "ranged",
         "isStratagem": true,
-        "cpCost": 1
+        "cpCost": 1,
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ]
       }
     },
     {
@@ -622,16 +906,7 @@
       "type": "Wreckas – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS TRANSPORT</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS TRANSPORT</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks with weapons selected for the Firing Deck ability have +1 to hit rolls.",
-      "effect": {
-        "effects": {
-          "hitMod": 1
-        },
-        "combatType": "ranged",
-        "isStratagem": true,
-        "cpCost": 1,
-        "requiresAttackerKeyword": "transport"
-      }
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS TRANSPORT</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS TRANSPORT</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks with weapons selected for the Firing Deck ability have +1 to hit rolls."
     },
     {
       "id": "grab-it",
@@ -846,7 +1121,16 @@
       "type": "Flyboyz – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS AIRCRAFT/DEFFKOPTAS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS AIRCRAFT/DEFFKOPTAS</span> unit.<br><br><b>EFFECT:</b> When your unit's ranged attacks target a <span class=\"kwb\">FLY</span> unit, those attacks can re-roll hit rolls."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS AIRCRAFT/DEFFKOPTAS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS AIRCRAFT/DEFFKOPTAS</span> unit.<br><br><b>EFFECT:</b> When your unit's ranged attacks target a <span class=\"kwb\">FLY</span> unit, those attacks can re-roll hit rolls.",
+      "effect": {
+        "combatType": "ranged",
+        "requiresTargetKeyword": "fly",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "rerollAllHits": true
+        }
+      }
     },
     {
       "id": "whirligig-evasion",
@@ -872,7 +1156,8 @@
           "apMod": 1
         },
         "combatType": "melee",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       }
     },
     {
@@ -908,26 +1193,24 @@
       "description": "<span class=\"kwb\">ORKS INFANTRY</span> model only. This model's melee attacks have +1 A, or: if this unit has 11+ models, +2 A.",
       "options": [
         {
-          "name": "Base",
+          "name": "11+ modelos (+1 A adicional)",
           "effect": {
             "effects": {
               "attacksMod": 1
             },
             "combatType": "melee",
-            "bearerOnly": true
-          }
-        },
-        {
-          "name": "11+ modelos",
-          "effect": {
-            "effects": {
-              "attacksMod": 2
-            },
-            "combatType": "melee",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         }
-      ]
+      ],
+      "effect": {
+        "effects": {
+          "attacksMod": 1
+        },
+        "combatType": "melee",
+        "bearerOnly": true
+      }
     },
     {
       "id": "ardboyz",
@@ -936,7 +1219,13 @@
       "upgrade": true,
       "detachmentId": "green-tide",
       "detachmentName": "Green Tide",
-      "description": "<span class=\"kwb\">BOYZ</span> unit only. This unit has 4+ Sv. (Upgrade – can be taken more than once per army.)"
+      "description": "<span class=\"kwb\">BOYZ</span> unit only. This unit has 4+ Sv. (Upgrade – can be taken more than once per army.)",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "setSave": 4
+        }
+      }
     },
     {
       "id": "wimp-kickaz",
@@ -986,7 +1275,21 @@
         },
         "combatType": "ranged",
         "bearerOnly": true
-      }
+      },
+      "options": [
+        {
+          "name": "Anti-Infantry 4+",
+          "effect": {
+            "effects": {
+              "woundCritThreshold": 4
+            },
+            "combatType": "ranged",
+            "bearerOnly": true,
+            "requiresTargetKeyword": "infantry"
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "targetin-squigs",
@@ -1016,7 +1319,11 @@
         "effects": {
           "lethalHitsBonus": true
         },
-        "combatType": "melee"
+        "combatType": "melee",
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ]
       }
     },
     {
@@ -1050,7 +1357,14 @@
       "cost": 20,
       "detachmentId": "da-big-hunt",
       "detachmentName": "Da Big Hunt",
-      "description": "<span class=\"kwb\">BEASTBOSS ON SQUIGOSAUR</span> model only. This model has +1 T."
+      "description": "<span class=\"kwb\">BEASTBOSS ON SQUIGOSAUR</span> model only. This model has +1 T.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "toughnessMod": 1
+        },
+        "bearerOnly": true
+      }
     },
     {
       "id": "mekwaaagh-mastermind",
@@ -1058,7 +1372,13 @@
       "cost": 30,
       "detachmentId": "madcap-meks",
       "detachmentName": "Madcap Meks",
-      "description": "<span class=\"kwb\">BIG MEK</span> model only. This unit is riled up."
+      "description": "<span class=\"kwb\">BIG MEK</span> model only. This unit is riled up.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "invulnerableSave": 5
+        }
+      }
     },
     {
       "id": "temperamental-shokka",
@@ -1092,7 +1412,18 @@
       "cost": 30,
       "detachmentId": "dread-mob",
       "detachmentName": "Dread Mob",
-      "description": "<span class=\"kwb\">BIG MEK</span> model only. While this model is within 3\" of a friendly <span class=\"kwb\">ORKS WALKER</span> unit (excluding <span class=\"kwb\">BIG MEK</span> units): this model has Lone Operative; in your Shooting phase, you can select one friendly <span class=\"kwb\">ORKS WALKER</span> unit within 3\" of this model – that unit's attacks can re-roll hit rolls of 1 until the end of the turn."
+      "description": "<span class=\"kwb\">BIG MEK</span> model only. While this model is within 3\" of a friendly <span class=\"kwb\">ORKS WALKER</span> unit (excluding <span class=\"kwb\">BIG MEK</span> units): this model has Lone Operative; in your Shooting phase, you can select one friendly <span class=\"kwb\">ORKS WALKER</span> unit within 3\" of this model – that unit's attacks can re-roll hit rolls of 1 until the end of the turn.",
+      "effect": {
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "walker",
+        "excludesAttackerKeywords": [
+          "big mek"
+        ],
+        "effects": {
+          "rerollHitsOf1": true
+        }
+      }
     },
     {
       "id": "targetin-gizmos",
@@ -1101,7 +1432,14 @@
       "upgrade": true,
       "detachmentId": "blitz-brigade",
       "detachmentName": "Blitz Brigade",
-      "description": "<span class=\"kwb\">WAGON</span> unit only. While a <span class=\"kwb\">BIG MEK</span> model is embarked within this unit: this unit's ranged attacks have <span class=\"kwb\">[IGNORES COVER]</span>; if this unit is riled up, this unit's ranged attacks have <span class=\"kwb\">[SUSTAINED HITS 1]</span>. (Upgrade.)"
+      "description": "<span class=\"kwb\">WAGON</span> unit only. While a <span class=\"kwb\">BIG MEK</span> model is embarked within this unit: this unit's ranged attacks have <span class=\"kwb\">[IGNORES COVER]</span>; if this unit is riled up, this unit's ranged attacks have <span class=\"kwb\">[SUSTAINED HITS 1]</span>. (Upgrade.)",
+      "effect": {
+        "combatType": "ranged",
+        "optIn": true,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "boss-boomer",
@@ -1271,7 +1609,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "4"
+            "rapidFireValue": "4",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -1341,7 +1687,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -1422,8 +1768,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -1507,7 +1852,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -1588,7 +1941,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -1605,7 +1958,13 @@
           "id": "nazdregs-know-wotz",
           "name": "Nazdreg's Know-wotz",
           "description": "This unit has Deep Strike. This unit's ranged attacks have <span class=\"kwb\">[IGNORES COVER]</span>.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         },
         {
           "id": "supreme-kunnin",
@@ -1651,8 +2010,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -1734,7 +2092,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -1750,7 +2116,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -1782,7 +2156,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -1837,7 +2219,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -1854,7 +2236,8 @@
               "hitMod": 1
             },
             "combatType": "ranged",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -1868,7 +2251,8 @@
               "strengthMod": 2
             },
             "combatType": "melee",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {
@@ -1923,8 +2307,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -1993,7 +2376,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -2035,7 +2426,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -2091,8 +2482,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -2232,7 +2622,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -2246,7 +2636,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -2303,8 +2693,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -2375,7 +2764,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -2435,7 +2832,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -2513,7 +2918,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -2533,7 +2938,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -2546,10 +2951,11 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "combatType": "ranged",
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -2599,8 +3005,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -2702,7 +3107,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -2716,7 +3121,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -2765,8 +3170,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -2839,7 +3243,15 @@
           "D": "2",
           "rules": {
             "isIgnoresCover": true,
-            "isLethalHits": true
+            "isLethalHits": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -2889,7 +3301,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -2905,7 +3317,8 @@
             "effects": {
               "sustainedHitsBonus": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -2945,19 +3358,14 @@
       ],
       "options": [],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "crazed-rampage",
         "dread-power",
-        "stomping-juggernaut",
-        "flyin-headbutt"
+        "stomping-juggernaut"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -3060,7 +3468,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -3074,7 +3482,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "bsMod": -1
+              "ignoresCover": true
             },
             "combatType": "ranged",
             "bearerOnly": true
@@ -3122,8 +3530,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -3185,7 +3592,15 @@
           "D": "1",
           "rules": {
             "isAssault": true,
-            "isLethalHits": true
+            "isLethalHits": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -3280,7 +3695,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -3334,9 +3749,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -3402,7 +3815,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -3416,7 +3837,17 @@
           "S": 12,
           "AP": -2,
           "D": "2",
-          "rules": {}
+          "rules": {
+            "keywordConditions": {
+              "sustainedHits": {
+                "anyOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            },
+            "sustainedHitsValue": 2
+          }
         }
       ],
       "abilities": [
@@ -3424,13 +3855,7 @@
           "id": "feel-no-pain-6",
           "name": "Feel No Pain 6+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 6
-            },
-            "target": "defender"
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -3454,7 +3879,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -3471,7 +3896,13 @@
           "id": "dodge-dis",
           "name": "Dodge Dis!",
           "description": "This model's attacks have +1 to hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "bearerOnly": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -3511,7 +3942,9 @@
         "never-enough-dakka",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt"
+        "where-dya-fink-youre-going",
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -3586,7 +4019,15 @@
               }
             ],
             "isDevastatingWounds": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "anyOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -3620,7 +4061,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -3631,7 +4072,13 @@
           "id": "super-runts",
           "name": "Super Runts",
           "description": "This unit is riled up. Friendly <span class=\"kwb\">GRETCHIN</span> units' Scavenged Shivs weapons have +1 A, +1 to WS rolls and +1 S while this model is leading them.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         }
       ],
       "keywords": [
@@ -3670,8 +4117,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -3750,7 +4196,15 @@
           "rules": {
             "isAssault": true,
             "isLethalHits": true,
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -3830,7 +4284,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -3885,11 +4339,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -4019,7 +4469,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -4032,7 +4483,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -4060,7 +4511,8 @@
                 "combatType": "melee",
                 "requiresTargetKeyword": "monster",
                 "bearerOnly": true
-              }
+              },
+              "always": true
             },
             {
               "name": "vs Vehicle",
@@ -4071,7 +4523,8 @@
                 "combatType": "melee",
                 "requiresTargetKeyword": "vehicle",
                 "bearerOnly": true
-              }
+              },
+              "always": true
             }
           ]
         },
@@ -4115,11 +4568,10 @@
         "hit-em-harder",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "where-dya-fink-youre-going",
-        "flyin-headbutt"
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -4177,7 +4629,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -4260,7 +4720,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -4279,7 +4740,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -4343,11 +4804,10 @@
         "hit-em-harder",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "where-dya-fink-youre-going",
-        "flyin-headbutt"
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -4466,7 +4926,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -4477,7 +4937,14 @@
           "id": "waaagh-energy",
           "name": "Waaagh! Energy",
           "description": "(Psyker level 1): This model has the following psychic abilities.<br><br><b>Da Jump</b> (psychic level 1, once per army, per battle round): In your Movement phase, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do, on a 1 this unit is battle-shocked; otherwise, select one other friendly <span class=\"kwb\">ORKS</span> unit and place it into strategic reserves, and it can then be set up on the battlefield using Deep Strike.<br><br><b>Warpath</b> (psychic level 1): In the Fight phase, when this unit is selected to fight, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do, on a 1 this unit is battle-shocked; otherwise this unit's melee attacks can re-roll wound rolls of 1 and have <span class=\"kwb\">[PSYCHIC]</span>.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "rerollWoundsOf1": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -4515,8 +4982,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -4583,7 +5049,15 @@
           "rules": {
             "isLethalHits": true,
             "isPrecision": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -4643,7 +5117,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -4700,8 +5174,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -4763,7 +5236,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -4797,7 +5278,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -4845,8 +5326,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -4908,7 +5388,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -4944,7 +5432,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -4999,8 +5487,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5069,7 +5556,14 @@
               }
             ],
             "isDevastatingWounds": true,
-            "isExtraAttacks": true
+            "isExtraAttacks": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "anyOf": [
+                  "infantry"
+                ]
+              }
+            }
           }
         },
         {
@@ -5103,7 +5597,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -5157,8 +5651,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5245,7 +5738,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -5265,7 +5758,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "woundMod": -1
+              "woundModIfStronger": -1
             },
             "target": "defender"
           }
@@ -5309,7 +5802,9 @@
         "never-enough-dakka",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt"
+        "where-dya-fink-youre-going",
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5402,7 +5897,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -5458,8 +5953,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5531,7 +6025,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -5565,7 +6067,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -5613,8 +6115,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5688,7 +6189,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -5733,7 +6242,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -5749,7 +6266,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -5781,7 +6306,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -5825,7 +6358,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -5841,7 +6382,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -5910,7 +6459,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -5926,7 +6475,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -5938,7 +6488,8 @@
             "effects": {
               "lethalHitsBonus": true
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         },
         {
@@ -6019,7 +6570,7 @@
         "while-their-backs-are-turned",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt"
+        "ere-we-go"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -6150,7 +6701,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -6231,7 +6790,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -6299,8 +6858,7 @@
         "goaded-into-action",
         "instinctive-hunters",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -6412,7 +6970,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -6457,7 +7023,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -6529,7 +7103,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -6557,7 +7131,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -6613,8 +7188,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -6737,7 +7311,15 @@
           "AP": 0,
           "D": "1",
           "rules": {
-            "isLethalHits": true
+            "isLethalHits": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -6766,7 +7348,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "1"
+            "rapidFireValue": "1",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -6782,7 +7372,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -6838,7 +7436,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -6860,7 +7458,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -6874,7 +7473,7 @@
               "rerollAllWounds": true
             },
             "combatType": "melee",
-            "bearerOnly": true
+            "optIn": true
           }
         }
       ],
@@ -6928,8 +7527,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -7046,7 +7644,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -7090,7 +7696,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -7171,7 +7785,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -7198,7 +7812,8 @@
           "effect": {
             "effects": {
               "hitMod": 1
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -7268,8 +7883,7 @@
         "mind-mostly-on-the-mission",
         "while-their-backs-are-turned",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -7352,7 +7966,15 @@
           "D": "2",
           "rules": {
             "isLethalHits": true,
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -7395,7 +8017,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -7411,7 +8033,8 @@
             "effects": {
               "apMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         }
       ],
@@ -7452,7 +8075,6 @@
         "gun-crazy-show-offs",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt",
         "grab-it"
       ],
       "enhancementIds": [
@@ -7544,7 +8166,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -7604,7 +8234,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -7621,7 +8251,8 @@
               "attacksMod": 1,
               "strengthMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -7675,9 +8306,7 @@
         "mind-mostly-on-the-mission",
         "while-their-backs-are-turned",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt",
-        "long-uncontrolled-bursts"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -7875,7 +8504,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -7952,7 +8581,6 @@
         "while-their-backs-are-turned",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt",
         "grab-it"
       ],
       "enhancementIds": [
@@ -8133,7 +8761,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -8182,12 +8810,9 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
         "kustom-dakka",
-        "where-dya-fink-youre-going",
-        "vindictive-artillerists",
-        "flyin-headbutt"
+        "vindictive-artillerists"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -8375,7 +9000,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -8478,7 +9103,6 @@
         "never-enough-dakka",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt",
         "grab-it"
       ],
       "enhancementIds": [
@@ -8590,7 +9214,15 @@
           "D": "1",
           "rules": {
             "isAssault": true,
-            "isLethalHits": true
+            "isLethalHits": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -8621,7 +9253,15 @@
           "D": "1",
           "rules": {
             "isAssault": true,
-            "isLethalHits": true
+            "isLethalHits": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -8662,7 +9302,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -8679,7 +9319,8 @@
               "strengthMod": 1,
               "damageMod": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "optIn": true
           }
         }
       ],
@@ -8721,9 +9362,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -8817,7 +9456,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -8858,7 +9505,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -8875,7 +9522,15 @@
           "id": "bust-em",
           "name": "Bust 'Em",
           "description": "In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. That unit is busted until the end of the turn — friendly <span class=\"kwb\">SPEED FREEKS</span> units' attacks that target a busted unit have <span class=\"kwb\">[LETHAL HITS]</span>.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "speed freeks",
+            "optIn": true,
+            "effects": {
+              "lethalHitsBonus": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -8910,9 +9565,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -9021,7 +9674,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -9071,7 +9732,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -9087,7 +9748,8 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "optIn": true
           }
         },
         {
@@ -9140,9 +9802,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "flyin-headbutt",
         "long-uncontrolled-bursts",
         "whirligig-evasion",
         "dakkastorm",
@@ -9217,7 +9877,15 @@
           "D": "1",
           "rules": {
             "isAssault": true,
-            "isLethalHits": true
+            "isLethalHits": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -9268,7 +9936,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -9279,7 +9947,18 @@
           "id": "squig-barrage",
           "name": "Squig Barrage",
           "description": "In your Shooting phase, when this unit has shot, select one enemy unit (excluding <span class=\"kwb\">MONSTER</span> and <span class=\"kwb\">VEHICLE</span> units) hit by this unit's Squig Launchas weapons. That unit is covered in Squigs until the start of your next turn — while a unit is covered in Squigs, that unit's attacks have -1 to hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
       ],
       "keywords": [
@@ -9316,12 +9995,8 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "delicious-eating-squigs",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -9387,7 +10062,15 @@
           "rules": {
             "isAssault": true,
             "isLethalHits": true,
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -9409,7 +10092,14 @@
               }
             ],
             "isAssault": true,
-            "isDevastatingWounds": true
+            "isDevastatingWounds": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "anyOf": [
+                  "infantry"
+                ]
+              }
+            }
           }
         },
         {
@@ -9432,7 +10122,14 @@
             ],
             "isAssault": true,
             "isDevastatingWounds": true,
-            "isTorrent": true
+            "isTorrent": true,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "anyOf": [
+                  "infantry"
+                ]
+              }
+            }
           }
         },
         {
@@ -9449,7 +10146,15 @@
           "rules": {
             "isAssault": true,
             "isLethalHits": true,
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -9501,7 +10206,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -9554,11 +10259,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -9650,7 +10351,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "isCloseQuarters": true
+            "isCloseQuarters": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -9742,7 +10451,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -9763,7 +10472,8 @@
           "effect": {
             "effects": {
               "damageMod": 1
-            }
+            },
+            "optIn": true
           }
         }
       ],
@@ -9811,12 +10521,13 @@
         "orks-is-never-beaten",
         "close-range-dakka",
         "unbridled-carnage",
-        "mob-mentality",
         "grot-shields",
         "dubious-restraint",
         "mind-mostly-on-the-mission",
         "while-their-backs-are-turned",
-        "flyin-headbutt"
+        "where-dya-fink-youre-going",
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -9926,7 +10637,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "4"
+            "rapidFireValue": "4",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -10027,7 +10746,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -10088,13 +10807,9 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
         "keep-it-runnin",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -10160,7 +10875,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -10233,7 +10956,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -10247,7 +10970,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "damageMod": -1
+              "damageReduction": 1
             },
             "combatType": "ranged",
             "target": "defender"
@@ -10300,15 +11023,11 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
         "keep-it-runnin",
         "readied-brawlers",
-        "impending-krunch",
-        "flyin-headbutt"
+        "impending-krunch"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -10375,7 +11094,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -10467,7 +11194,15 @@
             ],
             "isDevastatingWounds": true,
             "rapidFireValue": "2",
-            "sustainedHitsValue": 2
+            "sustainedHitsValue": 2,
+            "keywordConditions": {
+              "devastatingWounds": {
+                "anyOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -10534,7 +11269,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -10612,15 +11347,11 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
         "keep-it-runnin",
         "readied-brawlers",
-        "impending-krunch",
-        "flyin-headbutt"
+        "impending-krunch"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -10803,7 +11534,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -10870,15 +11601,14 @@
         "hit-em-harder",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
         "where-dya-fink-youre-going",
         "keep-it-runnin",
         "readied-brawlers",
         "impending-krunch",
-        "flyin-headbutt"
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -11073,7 +11803,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -11084,7 +11814,14 @@
           "id": "wurrboy",
           "name": "Wurrboy",
           "description": "(Psyker level 1): This model has the following psychic abilities.<br><br><b>Beastscent</b> (psychic level 1): In your Movement phase, when a unit embarked within this unit is selected to make a disembark move, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do, on a 1 this unit is battle-shocked; otherwise, that disembarking unit's attacks that target a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit have +1 to wound rolls until the end of the turn.<br><br><b>Warpath</b> (psychic level 1): In the Fight phase, when this unit is selected to fight, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do, on a 1 this unit is battle-shocked; otherwise this unit's melee attacks have <span class=\"kwb\">[LETHAL HITS]</span> and <span class=\"kwb\">[PSYCHIC]</span>.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "lethalHitsBonus": true
+            }
+          }
         },
         {
           "id": "transport",
@@ -11139,15 +11876,14 @@
         "hit-em-harder",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
         "where-dya-fink-youre-going",
         "keep-it-runnin",
         "readied-brawlers",
         "impending-krunch",
-        "flyin-headbutt"
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -11281,7 +12017,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -11320,19 +12056,14 @@
       ],
       "options": [],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "crazed-rampage",
         "dread-power",
-        "stomping-juggernaut",
-        "flyin-headbutt"
+        "stomping-juggernaut"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -11406,7 +12137,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -11516,7 +12255,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -11530,7 +12269,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "damageMod": -1
+              "damageReduction": 1
             },
             "target": "defender"
           }
@@ -11573,19 +12312,14 @@
         }
       ],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "crazed-rampage",
         "dread-power",
-        "stomping-juggernaut",
-        "flyin-headbutt"
+        "stomping-juggernaut"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -11650,7 +12384,15 @@
           "AP": -1,
           "D": "1",
           "rules": {
-            "isLethalHits": true
+            "isLethalHits": true,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -11681,7 +12423,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "4"
+            "rapidFireValue": "4",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -11767,7 +12517,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -11838,21 +12588,14 @@
       ],
       "options": [],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
-        "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
-        "crazed-rampage",
         "dread-power",
         "stomping-juggernaut",
-        "keep-it-runnin",
-        "flyin-headbutt"
+        "keep-it-runnin"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -11918,7 +12661,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "4"
+            "rapidFireValue": "4",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -12019,7 +12770,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -12090,21 +12841,14 @@
       ],
       "options": [],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
-        "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
-        "crazed-rampage",
         "dread-power",
         "stomping-juggernaut",
-        "keep-it-runnin",
-        "flyin-headbutt"
+        "keep-it-runnin"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -12170,7 +12914,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -12217,7 +12969,15 @@
           "D": "2",
           "rules": {
             "isLethalHits": true,
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -12274,7 +13034,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -12340,21 +13100,14 @@
       ],
       "options": [],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
-        "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
-        "crazed-rampage",
         "dread-power",
         "stomping-juggernaut",
-        "keep-it-runnin",
-        "flyin-headbutt"
+        "keep-it-runnin"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -12420,7 +13173,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -12475,7 +13236,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -12543,13 +13304,9 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
-        "keep-it-runnin",
-        "flyin-headbutt"
+        "keep-it-runnin"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -12609,7 +13366,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "2"
+            "rapidFireValue": "2",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -12625,7 +13390,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "4"
+            "rapidFireValue": "4",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -12659,7 +13432,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -12708,10 +13481,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "flyin-headbutt",
         "long-uncontrolled-bursts",
         "dakkastorm",
@@ -12778,7 +13548,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "4"
+            "rapidFireValue": "4",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -12812,7 +13590,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -12828,7 +13606,10 @@
             "effects": {
               "hitMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "fly"
+            ]
           }
         }
       ],
@@ -12868,10 +13649,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "flyin-headbutt",
         "long-uncontrolled-bursts",
         "dakkastorm",
@@ -12938,7 +13716,15 @@
           "D": "1",
           "rules": {
             "isLethalHits": true,
-            "rapidFireValue": "4"
+            "rapidFireValue": "4",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -12955,7 +13741,15 @@
           "rules": {
             "isLethalHits": true,
             "rapidFireValue": "4",
-            "sustainedHitsValue": 1
+            "sustainedHitsValue": 1,
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -13005,7 +13799,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -13016,7 +13810,19 @@
           "id": "burna-bomb",
           "name": "Burna Bomb",
           "description": "At the end of your opponent's Fight phase, select one visible enemy unit (excluding Lone Operative, <span class=\"kwb\">MONSTER</span> and <span class=\"kwb\">VEHICLE</span> units) within 36\" of this unit and roll one D6 for that unit: on a 2+, that unit suffers D3 mortal wounds, cannot be hidden until the end of your next turn, and ranged attacks that target it have <span class=\"kwb\">[IGNORES COVER]</span> until the end of your next turn.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            },
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
+          }
         }
       ],
       "keywords": [
@@ -13059,10 +13865,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "flyin-headbutt",
         "long-uncontrolled-bursts",
         "dakkastorm",
@@ -13130,7 +13933,15 @@
           "rules": {
             "isIgnoresCover": true,
             "isLethalHits": true,
-            "rapidFireValue": "4"
+            "rapidFireValue": "4",
+            "keywordConditions": {
+              "lethalHits": {
+                "noneOf": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
           }
         },
         {
@@ -13212,7 +14023,7 @@
               "name": "Riled Up (5+ Invulnerable Save)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -13233,7 +14044,8 @@
                 },
                 "combatType": "ranged",
                 "requiresTargetKeyword": "monster"
-              }
+              },
+              "always": true
             },
             {
               "name": "vs Vehicle",
@@ -13243,7 +14055,8 @@
                 },
                 "combatType": "ranged",
                 "requiresTargetKeyword": "vehicle"
-              }
+              },
+              "always": true
             }
           ]
         },
@@ -13254,9 +14067,10 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 5
+              "invulnerableSave": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "optIn": true
           }
         }
       ],
@@ -13309,10 +14123,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "flyin-headbutt",
         "long-uncontrolled-bursts",
         "dakkastorm",

@@ -38,6 +38,7 @@ npm run extract-pdf -- "path/to/book.pdf" <first> <last> [outFile]  # cheap PDF 
 
 npm run chat-test   # the chat assistant's tools over the real data (scripts/chat-tools/)
 npm run ys-test     # checks the Tabletop Simulator export over every datasheet (scripts/yellowscribe/)
+npm run mh-test     # mathhammer engine against exact cases and Monte Carlo (scripts/mathhammer/)
 npm run roster-test # node:test over the roster screen's pure logic (scripts/roster-view/)
 npm run strat-map   # lists stratagems no unit offers (DRY RUN; `-- --write` to save); strat-test checks it
 npm run wopt-test   # weapon option ids stay put + the `wor-N` migration, see "Weapon option ids"
@@ -191,7 +192,7 @@ no changes — already accurate from the prior pass.
 *Enemy Position Identified*), Abhuman Auxiliaries (same ability for Commissar/Ratlings) and Bridgehead Strike (Fire Zone Purge rewritten: Warlord-Officer
 gives Tempestus Scions Battleline +1 OC, +1 to hit only if set up this turn, Command Squad gets Enemy Position Identified). **Bridgehead Strike's
 "Only the Best" was removed** — the app's rules page shows Fire Zone Purge as the only detachment rule — and its id dropped from the 32 datasheets
-that carried it. *Enemy Position Identified* is modelled as `bsMod: -1` ranged, `requiresAttackerKeyword: astra militarum` (the [IGNORES COVER]
+that carried it. *Enemy Position Identified* is modelled as `ignoresCover: true` ranged, `requiresAttackerKeyword: astra militarum` (the [IGNORES COVER]
 convention; a toggle, since it is once per phase per army). Not modelled: OC/Battleline, detection range, the designation itself.
 
 **Chapter files: stats and weapon profiles brought to 11th ed (2026-12-10).** In the five chapter files, model
@@ -361,7 +362,7 @@ Weapon conditionals like `[LETHAL HITS: MONSTER/VEHICLE]` set the plain boolean 
 keywords); `calculateDamage` only applies the ability when the defender satisfies it. Custodes' four conditional
 weapons carry it (Galatus Warblade and Iliastus Accelerator Cannon `sustainedHits` noneOf monster/vehicle, Arachnus
 Blaze Carronade `lethalHits` anyOf monster/vehicle, Executioner Greatblade `devastatingWounds` anyOf psyker); other
-factions' conditional weapons are still stored unconditional (overstated) until someone adds the same field.
+every faction's conditional weapons carry it (a test checks it).
 `Weapon.blastValue` (N of "Blast N") is derived from the weapon description in `reconstructWeapon` (no JSON field) and drives the badge ("Blast 2") and the math: Blast N adds N attacks per 5 models in the target (`floor(models/5) × N`, N defaulting to 1).
 `[CLOSE-QUARTERS]` weapons carry `rules.isCloseQuarters` (set from the weapon description for every faction: 106 weapons) and
 show a "Close-Quarters" badge; it is display-only, the damage calculator does not model close-quarters shooting.
@@ -379,8 +380,7 @@ tiers); In Auramite Clad (×2) `apMod` was `+1` for a *defensive* "-1 AP" — de
 (`+1` is the attacker improving AP); Prime Target (dropped a bogus `rerollDamageOf1`, split into per-roll `options` incl. the new `rerollOneDamage`);
 Auriferous Orb is `ANTI-non-MONSTER/VEHICLE 2+` (was written `ANTI-INFANTRY/MONSTER/VEHICLE`); Bane of Abominations and
 Grim Responsibility split into per-keyword `options` (CHARACTER/MONSTER[/VEHICLE]); Magna Imperator split into
-one-hit/one-wound `options`; Flare Shields (4+ InSv vs ranged) now `feelNoPainThreshold: 4` per the invulnerable-save
-convention. Dawneagle Shield-Captain had **no** Leader ability in our data, yet `vertus-praetors.canBeLedBy` listed it —
+one-hit/one-wound `options`; Flare Shields (4+ InSv vs ranged) is `invulnerableSave: 4`. Dawneagle Shield-Captain had **no** Leader ability in our data, yet `vertus-praetors.canBeLedBy` listed it —
 the MFM v1.6 tags it `LEADER` (Gyrfalcon Jetbike Sodality, Vertus Praetors), so the Core Leader ability was added (2026-10-14).
 **Witchseekers and the Anathema Psykana Rhino re-stated to the new book (2026-10-06, from a low-resolution photo).**
 Both were still previous-edition data: Witchseekers M 7"/Scouts 7", `Flamer [ANTI-PSYKER 4+, ASSAULT, BLAST 1, TORRENT]`
@@ -389,7 +389,7 @@ Emperor; Rhino faction keyword `Anathema Psykana`, Hunter-killer Missile D3+3, S
 Transport (12 ANATHEMA PSYKANA INFANTRY) replacing Self Repair/One Shot. **Unreadable in the photo, left as they were
 (old values, may be wrong): the Flamer's range, Attacks and BS column** (currently 12"/D6/N/A).
 **Martial Ka'tah (2026-10-17)**: the army rule is now the Command-phase "readied" text only; the six ka'tah abilities (Rendax, Kaptaris, Dacatarai, Calistus, Salvus, Conservai) are their own `armyRules` entries (`group: "Ka’tah"`) and carry the effects. The old stance `options` on `martial-katah` (and its 18 datasheet copies) were removed — they duplicated Dacatarai/Rendax.
-**"Ignore modifiers" (Salvus Ka'tah)** uses `ignoreBsWsPenalties`/`ignoreHitPenalties`/`ignoreWoundPenalties` (CombatModifiers): they drop the attacker's penalties (e.g. Cover's `hitMod: -1`) and keep its bonuses, so they change nothing when no penalty applies. Do not model "ignore modifiers" as an opposite `hitMod`/`bsMod` bonus.
+**"Ignore modifiers"** rules use the `ignore*Penalties` flags, never an opposite bonus (see the CombatEffect convention).
 **Known gap**: Shield-Captain and Trajann list the army rule **Aquila Commander** in the photos, but its text was
 never photographed, so it exists nowhere in `armyRules` yet.
 
@@ -447,7 +447,7 @@ Assault Intercessor, Heavy Intercessor Squad) were missing those four and now ha
 the keyword, not the `Battleline` role, so Victrix, Jump Pack Assault Intercessors and Hellblasters (role only) are not
 included. Other Imperium factions' Battleline units were already covered.
 
-No general test suite: only the narrow `node:test` ones (`roster-test`, `strat-test`, `fp-test`, `ys-test`, `chat-test`).
+No general test suite: only the narrow `node:test` ones (`roster-test`, `strat-test`, `fp-test`, `ys-test`, `mh-test`, `chat-test`).
 
 ## Architecture
 
@@ -572,6 +572,9 @@ Rosters saved before the split all carry `space-marines`. `authThunks.ts` reassi
 login (chapter-specific detachment first, then any unit only one chapter can field, reading the
 generated `smChapterDatasheets.ts` because rosters are fetched before `GameDataContext` holds
 any datasheets); a roster naming two chapters at once is left alone rather than forced into one.
+
+**Limit set by the user (2026-12-31): a task may change what only the Mathhammer reads (`effect`/`options`) in
+the JSON, but not values** (stats, weapon profiles and abilities, points, costs, rule text) unless the user asks.
 
 To correct or add data (fix a rule, add a new codex release, patch an errata), edit the relevant `public/data/factions/<slug>.json` (or `public/data/catalog/*.json`) file directly — there's no regeneration step to run afterward.
 
@@ -851,8 +854,11 @@ those two. It reuses `buildGameData`, and from `src/features/mathhammer/utils/`:
 the UI). Anything imported from there must stay free of React, the DOM and `import.meta.env`.
 `simulate` differs from the page in three ways: weapons come from the datasheet's default loadout
 (or `weapons`), a weapon with several profiles uses the best one against that target, and rules that
-need a choice (stratagems, stances, cover) are applied only when named in `rules`. A change to how
-`MathhammerPage` combines modifiers must be repeated in `simulate.ts`.
+need a choice (stratagems, stances, cover) are applied only when named in `rules`. Which rules
+are in scope, how modifiers combine, the front target and the volley live in `utils/matchup.ts`, which the page
+and `simulate.ts` both call: put such logic there, never in either caller. Its damage, kills, P10-P90 and
+kill chance come from the exact distribution (with damage allocation, as on the page); the per-weapon
+figures are gross.
 
 The other lookups use `server/src/lib/gameDataIndex.js` (all faction JSON indexed in memory at
 startup; faction-scoped lookups walk the parent/child family — see "Faction inheritance" above).
@@ -1312,14 +1318,38 @@ Everything else (catalog, core rules, missions, mathhammer) is local component s
 
 ### Mathhammer (`/mathhammer`)
 
-Standalone feature folder at `src/features/mathhammer/`. Computes expected-value damage output (hits → wounds → saves → damage → Feel No Pain, with full probability distribution — stddev/percentiles/kill probability) for an attacker unit's weapons against a defender profile.
+Standalone feature folder at `src/features/mathhammer/`. Computes what an attacker unit's weapons do to a defender profile: an **exact distribution** of models destroyed and wounds lost (not a normal approximation), plus a per-weapon table of expected values.
+
+- `utils/mathhammer.ts` `weaponAttack` / `copyOutcome` — the attack sequence of one weapon copy (hit and wound dice, re-rolls, Lethal/Sustained/Devastating); shared by the per-weapon table (`calculateDamage`, **gross** damage: overkill not discarded) and by
+- `utils/distribution.ts` `damageDistribution` — walks the defender's state: excess damage of an attack is lost, the wounded model keeps taking damage, Devastating mortals go after the normal damage and reach one model each. Weapons resolve in list order. "Re-roll one Damage roll" is pooled as one per copy of the group.
+- Rules that look optional are decisions taken once per weapon: [LETHAL HITS] rolls to wound instead when Devastating makes that better; a die is never re-rolled twice ; the same weapon ability from two sources does not stack (`max`) — both confirmed by the user, neither is in `core-rules.json`; snap shooting (overwatch) allows no Hit re-rolls.
+- **Damage allocation** (`utils/allocation.ts`, `utils/defenderGroups.ts`, core rules 05.02.01/05.03/06.02/24.28):
+  whenever the defender has more than one kind of model (model lines, attached character, wargear bearers) the damage
+  is walked group by group with each group's own W/Sv/InSv/FNP, saves resolved from the lowest die up, Toughness the
+  bodyguards' highest. **Always in the defender's favour**: the best order per weapon and the best single order for the
+  whole attack are both computed and the one losing fewest characters, then models, then wounds is shown; the player
+  can fix an order. A squad's leader model (Nob, Sergeant: the one or two the composition sets apart from a larger
+  rank and file) is by default kept until last among non-Characters; a selector lets it take damage first. Four or more kinds of non-character model only search the first two places. Model counts per line
+  are guessed from `unitComposition` (`modelLines`) and editable, as is which line is a Character. Characters without
+  the keyword only count as such when the sheet is a lone model (Wardens of Ultramar are bodyguard-like soakers).
+  Attacks are not split per model when choosing within a group.
+- **Cover and Stealth** do the same thing (+1 to the attacker's BS against ranged attacks) and never add up: `effects.benefitOfCover` / `effects.stealth` on a defender effect — **never `hitMod: -1` or `bsMod: 1`** (`hitMod: -1` is only a real "-1 to the Hit roll"). **[IGNORES COVER]** (weapon keyword, or `effects.ignoresCover: true` on a rule — never `bsMod: -1`, which is only a real BS improvement) cancels cover but never Stealth (WA016).
+- A compound ANTI keyword (`monster/vehicle`, `non-monster/vehicle`) is matched by `antiApplies`.
+- "Re-roll one Damage roll" is one per weapon copy (pooled over the group when there are mortal wounds), so a per-unit ability is still overstated.
+- Saved toggles store `knownDefaults` so a new own ability turns on; default weapon counts come from `defaultWeaponQuantity` (`roster.ts`); the defender's model profile and model count live in `MathhammerPage`.
+- **Known approximations**: the automatic [LETHAL HITS] choice with Devastating judges one critical on its own (up to ~2% off); re-rolls only re-roll failures (never fishing for criticals); "re-roll one Hit/Wound" is granted per weapon copy, overstating per-unit abilities.
+- **[CLOSE-QUARTERS] / [PISTOL]** (`utils/closeQuarters.ts`, `legalShots`, used by the page and the chat): outside
+  MONSTER/VEHICLE each model fires its pistols or its other ranged weapons, so the two kinds share the unit's
+  models; what the player picked last wins and the other kind keeps the models left over.
+- **Not modelled**: returning fire, Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, a second attached defender unit (leader and support at once).
+- Tests: `npm run mh-test` (`scripts/mathhammer/`).
 
 - `types.ts` — `CombatModifiers` (every numeric/boolean modifier a rule can apply), `ModifierRule` (a single rule's targeting conditions + effects, keyed by faction/detachment/enhancement/datasheet/leader/keyword), `DamageBreakdown` (per-weapon calculation output).
 - `utils/deriveRules.ts` — derives the modifier panel's toggleable rule list directly from the `effect`/`options` fields on whichever Ability/Stratagem/Enhancement/DetachmentAbility are in scope for the current selection (see Data layer above) — there's no separate flat rule catalog. Also exports `isRuleApplicable` (+ its `RuleVisibilityContext`), the single predicate deciding whether a given rule is currently in scope (combat type, equipped enhancement, weapon-conditional keywords like Heavy/Lance/Torrent/Indirect/Psychic, ANTI-/target-/attacker-keyword requirements). `UnitPanel` uses it to build the rules it shows as toggleable, and `MathhammerPage` runs the player's *active* modifier ids through the same check before calling `resolveModifiers` — a rule can fall out of scope after being toggled on (e.g. switching the selected weapon from melee to ranged after activating a melee-only Ka'tah stance) without the player un-toggling it, so both call sites must agree on what counts as "applicable" or a hidden rule keeps silently contributing its effect.
-- `utils/mathhammer.ts` — the core probability math.
+- `utils/mathhammer.ts` — the core probability math (see above).
   `feelNoPainMortalThreshold` (CombatModifiers) is a Feel No Pain that only covers mortal wounds — the calculator applies it to the Devastating Wounds share of failed saves (best of it and `feelNoPainThreshold`); Custodes' Aegis of the Emperor uses it. Use it for "FNP x+ against mortal wounds" instead of `feelNoPainThreshold`, which hits all damage.
   `isRuleApplicable` lowercases both sides of the `requiresAttackerKeyword` check: `UnitPanel` passes lowercased keywords but `MathhammerPage` passed them in original case, so a rule showed as a toggle yet was silently dropped at calculation time (found with Cawl's Shroudpsalm aura, 2026-10-06). Verify a new `requiresAttackerKeyword` rule changes the damage figure, not just that its button appears.
-- `components/`: `UnitSelector` (pick attacker/defender), `UnitPanel`, `ModifierPanel` (toggle applicable rules/stratagems), `DamageCalculator` + `GaussianChart` (results + distribution chart), plus `StatsBar`/`WeaponCard`/`AbilityList`/`StratList` variants local to this feature.
+- `components/`: `UnitSelector` (pick attacker/defender), `UnitPanel`, `ModifierPanel` (toggle applicable rules/stratagems), `DamageCalculator` + `ResultSummary` (the answer first: likely range from `utils/summary.ts`, one bar chart, who is left per kind of model; settings and per-weapon detail folded), plus `StatsBar`/`WeaponCard`/`AbilityList`/`StratList` variants local to this feature.
 - `hooks/usePanelState.ts` — panel selection state, synced to the `?faction=&datasheet=&detachments=&character=&roster=` query params via `mathhammerAttackerPath`.
 - **Default-active own abilities** (`MathhammerPage.tsx`): a selected unit's or attached
   character's own (non-`isOption`) ability rules — `ModifierRule.datasheetId`/`leaderDatasheetId`
@@ -1332,36 +1362,26 @@ Standalone feature folder at `src/features/mathhammer/`. Computes expected-value
   Stratagems and mutually-exclusive `options[]` variants (e.g. Ka'tah stances) are deliberately
   excluded — those still need an explicit player choice (a CP cost, or a pick between
   alternatives).
-- **Default-active Cover-for-Stealth**: one more defender-only default, seeded at the same point
-  as the own-ability one above (only when there's no saved per-unit state). A unit's *own* FNP
-  (e.g. "Feel No Pain 5+", or a bespoke ability like Adeptus Custodes' "Living Fortress") is
-  already covered by `ownAbilityIds` above, since it's just another `datasheetId`-scoped ability
-  effect — **deliberately not** broadened to FNP from other sources (a Detachment Ability, an
-  Army Rule) even though those are otherwise real, applicable rules: an earlier version of this
-  default did include those via a `feelNoPainDefaultIds()` helper, but per explicit instruction
-  that over-defaulted things the player hadn't actually chosen — a Detachment/Army-Rule FNP grant
-  stays a manual toggle like any other Reglas de Ejército entry. `hasAbilityNamed(unit,
-  'Stealth')` checks whether the selected defender's own datasheet carries a literal "Stealth"
-  ability, and if so defaults on the universal `cover` core rule (`gameData.coreCombatEffects`,
-  "Cobertura", `bsMod: 1`/`target: 'defender'`) for it — **not** a dedicated Stealth rule, because
-  there isn't one: Mathhammer had a separate `unit-stealth` universal effect at one point, but it
-  modeled the exact same 13.08 Benefit of Cover rule as "Cobertura" and the two double-stacked
-  when both were toggled on (Benefit of Cover doesn't stack with itself no matter how many
-  sources grant it), so `unit-stealth` was removed from `core-rules.json` entirely rather than
-  re-modeled (see git log on that file) — per-datasheet "Stealth" is a bare `{id, name,
-  description, type: 'Core'}` stub with **no** `effect` of its own in every faction that has it,
-  so this ability-name check plus a Stealth unit's benefit of cover being unconditional (unlike
-  the terrain-dependent "Cobertura" toggle for everyone else) is what defaults it on for exactly
-  the units that should have it, without reviving the double-count bug. The `leftRuleCtx`/
-  `rightRuleCtx`/`applicableLeftRules`/`applicableRightRules` computation (used both by the final
-  `resolveModifiers` calls and by this default-seeding logic) sits right after the
-  `attackerActiveIds`/`defenderActiveIds` memos — earlier than it actually needs to be for the
-  render itself — specifically so the restore-on-select logic further down can read
-  `applicableRightRules` for the Cover-for-Stealth check; don't move it back below the restore
-  blocks without re-threading that dependency.
+- **What the player turns off stays off** (across reload and side swap). The per-unit localStorage state keeps
+  `knownDefaults` (every rule that turns on by itself for unit, character and enhancement, `autoIds`) plus the
+  character and enhancement it was saved with; `turnedOff` state covers attaching them again. Restore seeds from
+  `autoIds`, and `withNewDefaults` drops saved ids that were only on as defaults and are no longer granted (two
+  characters can share a rule id, on for one and `optIn` for the other). This logic has regressed repeatedly: check
+  swap and reload in the browser after touching it.
+- **Attached units and keywords** (`utils/unitKeywords.ts`): an attached character adds its keywords to the unit;
+  a `perModel: true` effect only applies to models whose own datasheet has the required keyword. A defender's
+  `bearerOnly` rule from a character or enhancement reaches only the character's allocation group.
+- [SUSTAINED HITS D3] rolls the D3 (`Weapon.sustainedHitsDice`, derived from the description; no JSON field).
+- A bare `Feel No Pain X+` Core ability is also read by name and always applies; one that carries its own `effect`
+  is only a toggle (auto-on unless `optIn`). Identical auras from two datasheets are one button (`withoutCopies`).
+- **Stealth** has no toggle and no `effect` on the datasheet ability: `MathhammerPage` reads it by name
+  (`hasAbilityNamed`) and sets `stealth` on the merged modifiers.
 - **A weapon's `line` is not unique** inside a datasheet (plasma profiles share one; many copied datasheets are all
   0). Identify a weapon with `weaponKey` (`utils/weaponKey.ts`, line + name + range); saved attacker selections go
   through `restoreUnitWeapons`, which also reads the old `weaponLines` format. Never add nameless weapon rows.
+- **Selected weapons only live while their owner is on the attacker side** (`ownedWeapons`, applied during render in
+  `MathhammerPage`): removing the attached character or changing faction/unit drops them, and a new character starts
+  without the previous one's `char:` quantities and half-range toggles.
 - **Sticky mobile tab bar**: on the `md:hidden` mobile layout, the Atacante/Resultado/Defensor tab
   switcher is `sticky` (`style={{ top: 'var(--header-h, 2.5rem)' }}`, same convention
   `RosterEditPage`'s sticky points bar already uses) so it stays reachable below the app header
@@ -1389,8 +1409,8 @@ value look plausible."
 
 - `effects` should only use `CombatModifiers` keys that represent what the rule text describes.
   If the text describes something this app doesn't model in `CombatModifiers` (Leadership,
-  healing wounds, Lone Operative, Objective Control, a SET/override of a named characteristic
-  rather than a relative modifier — "change the Damage characteristic of that attack to 0/1", a
+  healing wounds, Lone Operative, Objective Control, a SET/override of a characteristic
+  other than Save or Damage (those have `setSave`/`setDamage`/`zeroOneDamage`, see below), a
   condition tied to one specific dice-roll outcome like "on a Critical Wound", a per-attack
   numeric comparison like "if this attack's Strength is greater than the target's Toughness"),
   **do not** invent a loose substitute modifier — leave `effect` off entirely (or leave that one
@@ -1405,22 +1425,16 @@ value look plausible."
   (rerolls every qualifying die across the whole sequence that shows a natural 1) and `rerollAllX`
   (unlimited reroll of every die), and conflating it with either was tried and reverted twice
   before a precise, purpose-built mechanic was added: `rerollOneHit`/`rerollOneWound` in
-  `CombatModifiers` (`src/types/index.ts`), applied in `mathhammer.ts` via
-  `rerollOneBonus(p, n) = p * (1 - p^n)` — the exact expected-value gain from optimally rerolling
-  one die in a pool of `n` i.i.d. Bernoulli(p) trials (reroll only if at least one die missed,
-  `1 - p^n`, and the reroll itself succeeds with probability `p`). Exact for integer `n`, and a
-  consistent expected-value extension for the fractional/dice-average `n` this engine already uses
-  everywhere else (e.g. `D6` attacks). Use these two fields for this exact phrasing — don't fall
+  `CombatModifiers` (`src/types/index.ts`), spent by `copyOutcome` on the first failed die of each
+  weapon copy. Use these two fields for this exact phrasing — don't fall
   back to `rerollXOf1`/`rerollAllX` as a stand-in, and don't leave the ability unmodeled either.
   Don't confuse this with "re-roll **a** Hit roll **of 1**" (note the "of 1") — that phrasing
   genuinely means "for every Hit roll that comes up a natural 1, you may re-roll it," which
   `rerollHitsOf1` represents exactly, no new mechanic needed. The tell is the word "of": "one Hit
   roll" (no value named) → `rerollOneHit`/`rerollOneWound`; "a Hit roll **of 1**" (a value named)
   → `rerollHitsOf1`/`rerollWoundsOf1`.
-  `rerollOneDamage` covers "re-roll one Damage roll" the same way (`rerollOneDamageBonus` in `mathhammer.ts`: the best
-  use re-rolls the *lowest* of the failed saves' damage rolls when below the mean, `E[max(E[D]−min,0)]` with
-  `P(min ≥ k) = P(D ≥ k)ⁿ`; zero for fixed Damage). Give it its own `options[]` entry like Hit/Wound. Its variance
-  contribution is not modelled (small), so the spread/percentiles ignore it.
+  `rerollOneDamage` covers "re-roll one Damage roll" the same way (`distribution.ts` spends it on the first roll worth
+  re-rolling given the wounds left; zero for fixed Damage). Give it its own `options[]` entry like Hit/Wound.
   **Always split `rerollOneHit`/`rerollOneWound` into separate `options[]` entries, one per reroll
   type, even when the ability's own wording grants both simultaneously with "and" rather than
   offering a choice with "or".** This was tried the other way first (a single combined `effect`
@@ -1490,28 +1504,34 @@ value look plausible."
   self-restriction; the choice only matters once `appliesToNearby` puts the rule on *other* units'
   panels (see below), where `requiresAttackerKeyword` is what actually gates who the buffed unit
   must be.
-- **"Mark an enemy unit, then *that same marked unit's own future attacks* are debuffed"**
-  (worded as "that unit is suppressed/stunned/prosecuted/pinned...; while a unit is
-  suppressed/stunned/..., each time a model in that unit makes an attack, subtract 1 from the Hit
-  roll") is **not representable at all, under any `target` value** — leave `effect` off entirely.
-  This was traced through `deriveRules.ts`/`UnitPanel.tsx` directly: `target: "attacker"`
-  (default) only ever applies the modifier when *this ability's own bearer* is the unit loaded as
-  attacker; `target: "defender"` only ever applies it when the bearer is loaded as defender.
-  Neither one reaches a dynamically-marked *third-party* unit's own attacks — there is no keyword
-  or aura mechanism for "some other, arbitrarily-chosen unit's stats change," so every value tried
-  (including `target: "defender"`, which looks plausible but is backwards for this exact shape)
-  produces a real, wrong result rather than an incomplete one. Confirmed instances span at least
-  11 factions and several different marking verbs — don't assume this is a solved/rare case.
+- **"Mark an enemy unit, then that unit's own attacks are worse"** (suppressed, stunned, "-1 to Hit while...") →
+  `onMarkedEnemy: true` with attacker-type modifiers (`hitMod: -1`, `woundMod`, `bsMod`, `wsMod`, `attacksMod`) and
+  **never a `target`**. It is not a rule for its owner: when that army is loaded as *defender*, `deriveDebuffRules`
+  offers it on the attacker's panel under "Penalizadores que sufres", never on by itself. `excludesAttackerKeywords`
+  for "excluding MONSTER/VEHICLE"; an OR of keywords is two `options`. "Attacks that target your unit get -1" is an
+  ordinary `target: "defender"` rule, not this.
 - If the rule benefits a friendly unit **other than its own bearer** — a classic proximity aura
   ("while a friendly X unit is within 6\" of this model..."), a "mark an enemy unit, then units
   that attack it get +1" mechanic, or "pick one other friendly model within X\" and buff it" —
   set `appliesToNearby: true` so `deriveRules.ts`'s aura loop offers it on *other* units' panels,
   not just the bearer's own card. Leave it unset when the bearer is the only beneficiary.
-  `appliesToNearby` is **only consulted on datasheet Abilities** — the aura-scan loop never reads
-  Enhancement/Stratagem/DetachmentAbility entries, so setting it there is a silent no-op. (An
-  Enhancement that buffs a nearby *other* unit doesn't need the flag at all: its effect already
-  surfaces on whichever unit is loaded wherever that specific `enhancementId` is selected — just
-  set the right keyword restriction.)
+  `appliesToNearby` works on datasheet Abilities and on Enhancements (offered to other units of the selected
+  detachment as `aura-enh:<id>`, never on by itself, hidden on the bearer); on Stratagems and DetachmentAbilities it
+  is a no-op. An Enhancement that only buffs its own bearer's unit must not set it.
+- **Narrow defences** (all `target: "defender"`): `feelNoPainPsychicThreshold` (only against [PSYCHIC] weapons; keep
+  `feelNoPainMortalThreshold` too when the card covers both), `feelNoPainDamage1Threshold` (weapon's printed D is 1),
+  `halveDamage` (rounds up, before additions/reductions), `setDamage` ("change the Damage to 1"), `setSave` ("a Save
+  characteristic of X+", used when better than the model's), `zeroOneDamage` ("change the Damage to 0", once):
+  `firstSave` (the card forces the first failed save), `highestSave` (the player picks a failed save), `highestAny`
+  (the player picks an attack at allocation, mortals included). The zeroed attack is only in the distribution, not in
+  the per-weapon table, and with dice damage it is a heuristic. "Ignore Damage penalties" cancels halve/set/zero.
+  `saveModDamage1` is "+1 to the armour save against Damage 1 attacks" (printed D; armour only, not InSv), and
+  `psychicWoundMod` a Wound-roll penalty that only reaches [PSYCHIC] weapons (used with `onMarkedEnemy`).
+- **`characterAlone: true`**: "this CHARACTER has Feel No Pain" is offered when a Character is in the defending unit
+  and reaches only the Character model.
+- **`bearerModel: true`** (+ `optIn`): defensive wargear only some models carry ("The bearer has a 4+ invulnerable
+  save"); the player says how many and they are allocated as models of their own. `setWounds` / `woundsMod` change the
+  Wounds characteristic (Storm Shield, Slabshield, Relic Shield).
 - If the ability's own wording is "this model"/"the bearer" (not "models in this unit") **and**
   the bearer's datasheet has the Leader ability (can attach to and lead another unit), set
   `bearerOnly: true` — otherwise the Mathhammer calculator lets the bonus leak onto the whole
@@ -1519,28 +1539,36 @@ value look plausible."
   **attacker** side of the calculation (`MathhammerPage.tsx` splits `attackerBearerMods` out
   separately; the defender side applies all matching rules unfiltered), so it's a no-op to set on
   a `target: "defender"` effect — don't add it there even if the text says "the bearer."
-- "[IGNORES COVER]" on the bearer's own attacks → `bsMod: -1`, no `target` (defaults to attacker).
-  "Stealth" / "this unit has the Benefit of Cover against ranged attacks" → `hitMod: -1`,
-  `target: "defender"`, **no** `combatType` — never `bsMod` for either of these (a recurring
-  copy-paste error: `bsMod` improves the *bearer's own* Ballistic Skill, which has no defensive
-  meaning at all when paired with `target: "defender"`).
-- "You can ignore any or all modifiers to the Hit roll [and/or BS/WS]" → `hitMod: 1` only. If the
-  *same sentence* also explicitly extends the ignore-modifiers grant to the Wound roll and/or AP,
-  add `woundMod: 1`/`apMod: 1` too — but only for what's explicitly named in that sentence, never
-  invented from a broader "ignore any modifiers to ... any roll or test" phrasing.
-- A stratagem worded "WHEN: opponent's Shooting/Fight phase, just after the enemy selected
-  targets... EFFECT: your unit has a X+ invulnerable save" is a **reactive** grant → always
-  `saveMod: 1` regardless of the stated X, never `feelNoPainThreshold`. An ability granting a
-  **permanent**/leader/aura/self-declared-per-phase invulnerable save (not a reactive
-  "just after enemy targets" trigger) → always `feelNoPainThreshold`, never `saveMod`. The
-  distinguishing feature is the reactive-vs-permanent trigger *shape*, not whether the source is a
-  Stratagem or an Enhancement/Ability — a reactive Enhancement follows the Stratagem rule too.
+- "[IGNORES COVER]" on the bearer's own attacks → `ignoresCover: true`, no `target` (defaults to attacker).
+  "Stealth" → `stealth: true`, "Benefit of Cover" → `benefitOfCover: true`, both `target: "defender"`,
+  `combatType: "ranged"`. A "Stealth, and -1 to Hit in melee" card needs both: the effect plus an `options[]` melee `hitMod: -1` with `"always": true` (an option that is part of the card, not a choice: it defaults on like the ability itself).
+- **"Ignore (any or all) modifiers to X" is never a `+1`**: use the matching flag, only for what the text names —
+  `ignoreBsWsPenalties` (BS/WS), `ignoreHitPenalties`, `ignoreWoundPenalties`, `ignoreStrengthPenalties`,
+  `ignoreApPenalties`, `ignoreDamagePenalties`. "WS/BS … any roll or test (excluding saves)" = BS/WS + Hit + Wound.
+  A conditional extra ("if you spend 1YP" / "if CRYPTEK") is an `options[]` entry. They drop penalties only (so
+  also Cover/Stealth for BS), and `mergeMods` drops them per source.
+- **Invulnerable saves → `invulnerableSave: X`** (the X of the card), `target: "defender"`, whether reactive or
+  permanent. The calculator takes the best of it and the model's own InSv; AP and `saveMod` never touch it.
+  **`feelNoPainThreshold` is only a general Feel No Pain** and `saveMod` only a relative bonus to the Sv characteristic
+  ("+1 Sv"); a card that *sets* Sv uses `setSave`. Two different saves by
+  keyword or condition are `options[]`. A Feel No Pain the app cannot scope (only against Psychic attacks or Damage 1,
+  or only for a CHARACTER model in the unit — the defender has no attached character) gets no `effect`: several of
+  these auto-activated against every weapon (2026-12-31). `scripts/mathhammer/defence.test.mjs` checks the data.
+  Defender rules see the defender's own keywords as "the target", so `requiresTargetKeyword` works on them too.
 - Always double check `combatType` (`'melee'`/`'ranged'`/omitted = either) and `target`
   (`'attacker'`/`'defender'`, defaults to `'attacker'` if omitted) match the text — including
   *duration*, not just the trigger phase: an effect whose WHEN clause fires in one phase but whose
   wording says "until the end of the turn" (rather than "until the end of the phase") carries over
   into whichever phase comes next before that turn ends, so a `combatType` restricting it to only
   the triggering phase's attack type is usually wrong.
+- **Rule ids in Mathhammer**: stratagem rules are `strat:<id>`; any other two different rules sharing an id get an
+  `@source` suffix on the later one (`withDistinctIds`, `deriveRules.ts`).
+- **`optIn: true`** on a `CombatEffect`: conditional (once per battle, needs a roll, distance or state) or only some
+  models/optional wargear. It is offered but never turned on by itself. Options never turn on by themselves unless
+  `always: true`.
+- **Strength against Toughness** is representable: `woundModIfStronger` (S > T), `woundModIfNotStronger` (S <= T),
+  `woundModIfWeaker` (S < T), compared per weapon. `toughnessMod` changes the target's Toughness (Death Guard's -1).
+  Never use a flat `woundMod` for these.
 - Army-rule-shaped abilities (`Ability`/`DetachmentAbility` entries that apply to the whole
   faction, e.g. Doctrina Imperatives, Harbingers of Dread, Cabal of Sorcerers, Code Chivalric) are
   frequently **denormalized** — the same `id` repeats once per datasheet that carries the ability,
