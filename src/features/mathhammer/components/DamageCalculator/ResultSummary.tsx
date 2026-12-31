@@ -42,6 +42,46 @@ function Chart({ values, lo, hi }: { values: number[]; lo: number; hi: number })
   )
 }
 
+/**
+ * A lone model as its life bar: one box per wound, the last ones lost first. Each box empties from
+ * the top as much as that wound is likely to be lost.
+ */
+function LifeBar({ damage, wounds }: { damage: number[]; wounds: number }) {
+  // P(loses at least k wounds)
+  const atLeast = Array.from({ length: wounds + 1 }, (_, k) => damage.slice(k).reduce((s, v) => s + v, 0))
+  const numbered = wounds <= 12
+  // Too long to number every box: the wounds it loses in 3, 2 and 1 cases out of 4.
+  const found = [0.75, 0.5, 0.25].map(t => atLeast.findLastIndex(p => p >= t)).filter(k => k > 0)
+  // Rarely hurt: still say how much, and how often.
+  const any = atLeast[1] ?? 0
+  const marks = [...new Set(found.length || any < 0.005 ? found : [atLeast.findLastIndex(p => p >= any - 1e-9)])]
+  return (
+    <div>
+      <div className={`flex ${wounds > 30 ? '' : 'gap-0.5'}`}>
+        {Array.from({ length: wounds }, (_, i) => {
+          const p = atLeast[wounds - i]
+          return (
+            <div key={i} className="flex-1 min-w-0">
+              <div className="h-10 flex flex-col bg-crimson-bright">
+                {p >= 0.005 && <div className="bg-gold" style={{ height: `${Math.max(8, p * 100)}%` }} />}
+              </div>
+              {numbered && <span className="block text-center text-[9px] font-mono text-gold mt-1">{p < 0.005 ? '' : pct(p)}</span>}
+            </div>
+          )
+        })}
+      </div>
+      {!numbered && marks.length > 0 && (
+        <p className="text-[10px] font-mono text-gold text-center mt-2">
+          {marks.map(k => `pierde ${k} o más: ${pct(atLeast[k])}`).join(' · ')}
+        </p>
+      )}
+      <p className="text-[9px] font-mono text-parchment-dim text-center mt-2">
+        Cada casilla es una herida. En dorado, la probabilidad de perderla
+      </p>
+    </div>
+  )
+}
+
 /** One kind of model: who is left standing, on average. */
 function GroupRow({ group }: { group: GroupResult }) {
   const single = group.count === 1
@@ -115,10 +155,11 @@ export function ResultSummary({ result, groups, footnote }: {
         <p className="text-[11px] font-mono text-gold mt-1">{notes.join(' · ')}</p>
       </div>
       <div className="border border-rim-bright bg-surface-2 px-3 py-3">
-        <Chart values={values} lo={lo} hi={hi} />
+        {oneModel ? <LifeBar damage={result.damage} wounds={result.wounds} /> : <Chart values={values} lo={lo} hi={hi} />}
         <p className="text-[9px] font-mono text-parchment-dim text-center mt-2">
-          {oneModel ? 'Heridas hechas' : 'Bajas'} · destacado, lo más probable ({pct(p)}) · media {dec(oneModel ? result.expectedDamage : result.expectedKills)}
-          {!oneModel && ` (${dec(result.expectedDamage)} heridas)`}
+          {oneModel
+            ? `Media: ${dec(result.expectedDamage)} heridas`
+            : `Bajas · destacado, lo más probable (${pct(p)}) · media ${dec(result.expectedKills)} (${dec(result.expectedDamage)} heridas)`}
         </p>
         {footnote && <p className="text-[9px] font-mono text-gold text-center uppercase tracking-wider mt-1">{footnote}</p>}
       </div>
