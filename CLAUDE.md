@@ -1484,6 +1484,8 @@ value look plausible."
   `firstSave` (the card forces the first failed save), `highestSave` (the player picks a failed save), `highestAny`
   (the player picks an attack at allocation, mortals included). The zeroed attack is only in the distribution, not in
   the per-weapon table, and with dice damage it is a heuristic. "Ignore Damage penalties" cancels halve/set/zero.
+  `saveModDamage1` is "+1 to the armour save against Damage 1 attacks" (printed D; armour only, not InSv), and
+  `psychicWoundMod` a Wound-roll penalty that only reaches [PSYCHIC] weapons (used with `onMarkedEnemy`).
 - **`characterAlone: true`**: "this CHARACTER has Feel No Pain" is only offered when the defender is a Character with
   nothing attached (a simplification: the app has no per-model allocation).
 - If the ability's own wording is "this model"/"the bearer" (not "models in this unit") **and**

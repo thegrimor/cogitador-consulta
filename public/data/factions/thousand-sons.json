@@ -182,7 +182,14 @@
         {
           "id": "all-is-dust",
           "name": "All is Dust",
-          "description": "Each time an attack with an unmodified Damage characteristic of 1 is allocated to a Rubricae model from your army, add 1 to any armour saving throw made against that attack."
+          "description": "Each time an attack with an unmodified Damage characteristic of 1 is allocated to a Rubricae model from your army, add 1 to any armour saving throw made against that attack.",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "rubricae",
+            "effects": {
+              "saveModDamage1": 1
+            }
+          }
         }
       ]
     },

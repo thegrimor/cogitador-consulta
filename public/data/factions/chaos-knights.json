@@ -1016,7 +1016,20 @@
         "effects": {
           "toughnessMod": 1
         }
-      }
+      },
+      "options": [
+        {
+          "name": "Unnatural Fortitude: +1 salvación contra daño 1",
+          "effect": {
+            "target": "defender",
+            "bearerOnly": true,
+            "optIn": true,
+            "effects": {
+              "saveModDamage1": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "malevolent-heraldry",

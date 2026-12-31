@@ -4370,7 +4370,13 @@
           "id": "honour-guard-of-macragge",
           "name": "Honour Guard of Macragge",
           "description": "Attacks that target this unit have -1 to wound rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "woundMod": -1
+            }
+          }
         },
         {
           "id": "banner-of-macragge",

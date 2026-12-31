@@ -82,6 +82,7 @@ function profile(g, def, targetModels, keywords) {
   }
 
   let wm = m.ignoreWoundPenalties ? Math.max(0, m.woundMod) : m.woundMod
+  if (w.isPsychic && !m.ignoreWoundPenalties) wm += m.psychicWoundMod ?? 0
   wm = Math.max(-1, Math.min(1, wm))
   const need = clampRoll(woundNeed(w.S + m.strengthMod, def.T) - wm)
   const dev = (w.isDevastatingWounds && met(w.keywordConditions?.devastatingWounds)) || m.devastatingWoundsBonus
@@ -90,7 +91,7 @@ function profile(g, def, targetModels, keywords) {
   for (const a of w.antiEntries) if (kw.includes(a.keyword)) crit = Math.min(crit, a.threshold)
   if (crit <= 6) crit = Math.max(2, crit)
 
-  const ap = Math.min(0, w.AP - m.apMod) + m.saveMod
+  const ap = Math.min(0, w.AP - m.apMod) + m.saveMod + (String(w.D).trim() === '1' ? m.saveModDamage1 ?? 0 : 0)
   let sv = stat(def.Sv)
   if (m.setSave != null && (sv === null || m.setSave < sv)) sv = m.setSave
   const invs = [def.invSv ? stat(def.invSv) : null, m.invulnerableSave ?? null].filter(x => x !== null)

@@ -188,6 +188,10 @@ export interface CombatModifiers {
   /** "Change the Damage of one attack to 0", once. `firstSave`: the first failed save, no choice.
    * `highestSave`: the player picks, on a failed save. `highestAny`: picked on allocation, so it may
    * also be a mortal wound from Devastating Wounds. */
+  /** Added to the armour save against weapons whose printed Damage is 1. */
+  saveModDamage1: number
+  /** Wound roll modifier that only reaches [PSYCHIC] weapons. */
+  psychicWoundMod: number
   zeroOneDamage: 'firstSave' | 'highestSave' | 'highestAny' | null
   woundCritThreshold: number
   devastatingWoundsBonus: boolean

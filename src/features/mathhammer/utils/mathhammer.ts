@@ -209,6 +209,8 @@ export const DEFAULT_MODS: CombatModifiers = {
   setDamage: null,
   setSave: null,
   zeroOneDamage: null,
+  saveModDamage1: 0,
+  psychicWoundMod: 0,
   woundCritThreshold: 7,
   devastatingWoundsBonus: false,
   ignoresCover: false,
@@ -272,6 +274,8 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
       : Math.min(result.feelNoPainMortalThreshold, e.feelNoPainMortalThreshold)
   }
   if (e.halveDamage) result.halveDamage = true
+  if (e.saveModDamage1) result.saveModDamage1 = Math.max(result.saveModDamage1, e.saveModDamage1)
+  if (e.psychicWoundMod) result.psychicWoundMod += e.psychicWoundMod
   result.feelNoPainPsychicThreshold = best(result.feelNoPainPsychicThreshold, e.feelNoPainPsychicThreshold)
   result.feelNoPainDamage1Threshold = best(result.feelNoPainDamage1Threshold, e.feelNoPainDamage1Threshold)
   result.setDamage = best(result.setDamage, e.setDamage)
@@ -331,6 +335,8 @@ export function mergeMods(
     bsMod:              sum('bsMod', flag('ignoreBsWsPenalties'), 1),
     wsMod:              sum('wsMod', flag('ignoreBsWsPenalties'), 1),
     woundMod:           sum('woundMod', flag('ignoreWoundPenalties'), -1),
+    saveModDamage1:     Math.max(base.saveModDamage1, defenderRuleMods.saveModDamage1),
+    psychicWoundMod:    flag('ignoreWoundPenalties') ? 0 : sources.reduce((t, x) => t + x.psychicWoundMod, 0),
     woundModIfStronger:    sources.reduce((t, x) => t + x.woundModIfStronger, 0),
     woundModIfNotStronger: sources.reduce((t, x) => t + x.woundModIfNotStronger, 0),
     woundModIfWeaker:      sources.reduce((t, x) => t + x.woundModIfWeaker, 0),
@@ -530,13 +536,17 @@ export function weaponAttack(
   }
   const rerollAllWounds = weapon.isTwinLinked || mods.rerollAllWounds
   const woundDie = die(
-    woundProbabilityWithMods(weapon.S, defenderModel.T, { ...mods, rerollAllWounds: false, rerollWoundsOf1: false }),
+    woundProbabilityWithMods(weapon.S, defenderModel.T, {
+      ...mods, rerollAllWounds: false, rerollWoundsOf1: false,
+      woundMod: mods.woundMod + (weapon.isPsychic ? mods.psychicWoundMod : 0),
+    }),
     critOn <= 6 ? clamp((7 - critOn) / 6) : 0,
     rerollAllWounds,
     mods.rerollWoundsOf1,
   )
 
   const effectiveAP = Math.min(0, weapon.AP - mods.apMod) + mods.saveMod
+    + (weapon.D.trim() === '1' ? mods.saveModDamage1 : 0)
   const pFailSave = saveFailProbability(effectiveSv(defenderModel.Sv, mods.setSave), effectiveInvSv(defenderModel.invSv, mods.invulnerableSave), effectiveAP)
 
   const damage = damageRolls(weapon.D, mods.rerollAllDamage, mods.rerollDamageOf1)

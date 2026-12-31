@@ -520,6 +520,7 @@ export function DamageCalculator({
           {mods.feelNoPainMortalThreshold !== null && ` FNP mortales:${mods.feelNoPainMortalThreshold}+`}
           {mods.feelNoPainPsychicThreshold !== null && ` FNP psíquico:${mods.feelNoPainPsychicThreshold}+`}
           {mods.feelNoPainDamage1Threshold !== null && ` FNP daño 1:${mods.feelNoPainDamage1Threshold}+`}
+          {mods.saveModDamage1 !== 0 && ` Sv +${mods.saveModDamage1} contra daño 1`}
           {mods.halveDamage && ' [Daño a la mitad]'}
           {mods.setDamage !== null && ` [Daño pasa a ${mods.setDamage}]`}
           {mods.zeroOneDamage && ' [Un ataque a daño 0]'}

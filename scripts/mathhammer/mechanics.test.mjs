@@ -98,7 +98,7 @@ test('data: the new flags are consistent', () => {
     if (e?.onMarkedEnemy && (e.target || e.appliesToNearby)) bad.push(`${where} ${o.name}: onMarkedEnemy with target`)
     if (e?.characterAlone && e.target !== 'defender') bad.push(`${where} ${o.name}: characterAlone not defensive`)
     const f = e?.effects ?? {}
-    for (const k of ['halveDamage', 'setDamage', 'setSave', 'zeroOneDamage', 'feelNoPainPsychicThreshold', 'feelNoPainDamage1Threshold']) {
+    for (const k of ['saveModDamage1', 'halveDamage', 'setDamage', 'setSave', 'zeroOneDamage', 'feelNoPainPsychicThreshold', 'feelNoPainDamage1Threshold']) {
       if (f[k] != null && e.target !== 'defender') bad.push(`${where} ${o.name}: ${k} without target defender`)
     }
     if (f.zeroOneDamage && !['firstSave', 'highestSave', 'highestAny'].includes(f.zeroOneDamage)) bad.push(`${where} ${o.name}: mode`)
@@ -106,6 +106,16 @@ test('data: the new flags are consistent', () => {
   }
   for (const f of readdirSync(dir)) walk(JSON.parse(readFileSync(new URL(f, dir))), f)
   assert.deepEqual(bad, [])
+})
+
+test('a save bonus against Damage 1, and a Wound penalty on Psychic attacks only', () => {
+  const w = gun({ AP: -1 }), def = target({ Sv: '3+' })
+  near(mean(w, mods({ saveModDamage1: 1 }), def), mean(w, mods(), def) * (2 / 3))
+  near(mean(gun({ D: '2', AP: -1 }), mods({ saveModDamage1: 1 }), def), mean(gun({ D: '2', AP: -1 }), mods(), def))
+  const syphon = mods({ psychicWoundMod: -1 })
+  near(mean(gun(), syphon), mean(gun(), mods()))
+  near(mean(gun({ isPsychic: true }), syphon), mean(gun(), mods()) * (4 / 5))
+  assert.equal(E.mergeMods(E.DEFAULT_MODS, mods({ ignoreWoundPenalties: true }), mods(), syphon).psychicWoundMod, 0)
 })
 
 // The same mechanics with real dice everywhere, against the simulator.
@@ -117,6 +127,8 @@ const DICE = [
   ['first save zeroed', { zeroOneDamage: 'firstSave' }, { D: 'D3' }],
   ['hardest save zeroed', { zeroOneDamage: 'highestSave' }, { D: 'D6' }],
   ['hardest wound zeroed, mortals too', { zeroOneDamage: 'highestAny', rerollOneDamage: true }, { D: 'D6', isDevastatingWounds: true }],
+  ['save bonus against Damage 1', { saveModDamage1: 1 }, { D: '2' }],
+  ['Psychic Wound penalty', { psychicWoundMod: -1 }, { isPsychic: true, D: 'D3' }],
   ['fewer Attacks', { attacksMod: -1 }, { A: 'D3' }],
 ]
 for (const [name, m, w] of DICE) {
