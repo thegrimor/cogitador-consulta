@@ -233,12 +233,18 @@ export function MathhammerPage() {
   }, [selectedWeapons, attackerIdsArr, meltaActiveKeys, rapidFireActiveKeys, overwatchActive, weaponQuantities]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const [attackerTurnedOff, setAttackerTurnedOff] = useState<Set<string>>(new Set())
+  // Only the unit the page loads with: later unit changes attach and equip from scratch.
+  const [attackerPageLoad, setAttackerPageLoad] = useState(() => leftPanel.selection.datasheetId !== null)
   const [defenderTurnedOff, setDefenderTurnedOff] = useState<Set<string>>(new Set())
+  // Only the unit the page loads with: later unit changes attach and equip from scratch.
+  const [defenderPageLoad, setDefenderPageLoad] = useState(() => rightPanel.selection.datasheetId !== null)
 
   // Restore attacker state when the selected unit resolves (page load or unit change)
   const [restoredAttackerId, setRestoredAttackerId] = useState<string | null>(null)
   if (leftPanel.selectedUnit && leftPanel.selection.datasheetId && leftPanel.selection.datasheetId !== restoredAttackerId) {
     setRestoredAttackerId(leftPanel.selection.datasheetId)
+    setAttackerPageLoad(false)
+    setAttackerTurnedOff(new Set())
 
     const unit = leftPanel.selectedUnit
     function fillMissingQtys(
@@ -261,7 +267,7 @@ export function MathhammerPage() {
         const saved = JSON.parse(raw)
         const restoredWeapons = restoreUnitWeapons(unit.weapons, saved)
         setSelectedWeapons(restoredWeapons)
-        setAttackerTurnedOff(turnedOff(saved))
+        if (attackerPageLoad) setAttackerTurnedOff(turnedOff(saved))
         setAttackerIdsArr(withNewDefaults(saved, ownAbilityIds(leftRules, 'datasheetId', unit.id)))
         setMeltaActiveKeys(saved.meltaActiveKeys ?? [])
         setRapidFireActiveKeys(saved.rapidFireActiveKeys ?? [])
@@ -326,6 +332,8 @@ export function MathhammerPage() {
   const [restoredDefenderId, setRestoredDefenderId] = useState<string | null>(null)
   if (rightPanel.selectedUnit && rightPanel.selection.datasheetId && rightPanel.selection.datasheetId !== restoredDefenderId) {
     setRestoredDefenderId(rightPanel.selection.datasheetId)
+    setDefenderPageLoad(false)
+    setDefenderTurnedOff(new Set())
 
     // Default-active for a defender with no saved state: its own abilities (this already
     // covers the unit's own Feel No Pain if that's how the datasheet models it, e.g. "Feel No
@@ -339,7 +347,7 @@ export function MathhammerPage() {
       const raw = localStorage.getItem(`mathhammer-defender-${rightPanel.selection.datasheetId}`)
       if (raw) {
         const saved = JSON.parse(raw)
-        setDefenderTurnedOff(turnedOff(saved))
+        if (defenderPageLoad) setDefenderTurnedOff(turnedOff(saved))
         setDefenderIdsArr(withNewDefaults(saved, defaultDefenderIds()))
       } else {
         setDefenderIdsArr(defaultDefenderIds())
