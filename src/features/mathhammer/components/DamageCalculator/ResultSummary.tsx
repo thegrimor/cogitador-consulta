@@ -59,7 +59,7 @@ function LifeBar({ damage, wounds }: { damage: number[]; wounds: number }) {
     <div>
       <div className={`flex ${wounds > 30 ? '' : 'gap-0.5'}`}>
         {Array.from({ length: wounds }, (_, i) => {
-          const p = atLeast[wounds - i]
+          const p = atLeast[i + 1]
           return (
             <div key={i} className="flex-1 min-w-0">
               <div className="h-10 flex flex-col justify-end bg-emerald-700">
