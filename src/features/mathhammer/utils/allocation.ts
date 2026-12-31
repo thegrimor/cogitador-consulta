@@ -41,6 +41,8 @@ export interface GroupResult {
   label: string
   count: number
   character: boolean
+  /** A squad's leader model. */
+  leader: boolean
   expectedKills: number
   pWiped: number
 }
@@ -332,7 +334,7 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
   const damage = new Array<number>(cap.reduce((t, c) => t + c, 0) + 1).fill(0)
   const kills = new Array<number>(total + 1).fill(0)
   const results: GroupResult[] = groups.map(g => ({
-    id: g.id, label: g.label, count: g.count, character: g.character, expectedKills: 0, pWiped: 0,
+    id: g.id, label: g.label, count: g.count, character: g.character, leader: !!g.boss, expectedKills: 0, pWiped: 0,
   }))
   for (const [key, raw] of dist) {
     const p = raw / mass

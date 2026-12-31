@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
 import { calculateDamage, getBlastBonusAttacks, effectiveInvSv, effectiveSv, DEFAULT_MODS } from '../../utils/mathhammer'
 import type { Weapon, ModelProfile, CombatType } from '@/types'
 import type { CombatModifiers } from '../../types'
 import { damageDistribution } from '../../utils/distribution'
 import type { WeaponGroup } from '../../utils/distribution'
-import { DistributionChart } from './DistributionChart'
+import { ResultSummary } from './ResultSummary'
 import { AllocationPanel } from './AllocationPanel'
 import type { AllocationProps } from './AllocationPanel'
 import { useAllocation } from '../../hooks/useAllocation'
@@ -87,6 +88,19 @@ function rapidFireDice(weapon: Weapon, activeKeys: string[] = [], leaderWeapons?
 
 function meltaBonusDamage(weapon: Weapon, activeKeys: string[] = [], leaderWeapons?: Weapon[]): number {
   return weapon.isMelta && activeKeys.includes(wKey(weapon, leaderWeapons)) ? weapon.meltaValue : 0
+}
+
+/** A part of the screen that stays folded until asked for. */
+function Fold({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+  return (
+    <details className="border border-rim-bright bg-surface-2">
+      <summary className="px-3 py-2.5 cursor-pointer text-xs font-display uppercase tracking-wide text-gold-bright">
+        {title}
+        {hint && <span className="normal-case tracking-normal font-mono text-parchment-dim ml-2 text-[10px]">{hint}</span>}
+      </summary>
+      <div className="flex flex-col gap-2 p-2 border-t border-rim-bright">{children}</div>
+    </details>
+  )
 }
 
 function CombatTypeSelector({
@@ -303,7 +317,7 @@ export function DamageCalculator({
       : null,
     [inputKey], // eslint-disable-line react-hooks/exhaustive-deps
   )
-  const allocated = useAllocation(mixed && defenderModel && groups.length > 0 ? inputKey : null, () => ({
+  const { result: allocated, stale } = useAllocation(mixed && defenderModel && groups.length > 0 ? inputKey : null, () => ({
     weapons: groups.map(g => ({ ...g, precision: mixed!.precision })),
     groups: mixed!.groups,
     mods: weapons.map(w => mixed!.groups.map(group => {
@@ -363,7 +377,10 @@ export function DamageCalculator({
   const isSingle = weapons.length === 1
   const calc = isSingle ? calculateDamage(weapons[0], defenderModel, groups[0].mods, defenderKeywords, defenderModels, groups[0].extraAttacks) : null
   const singleQty = getQty(weapons[0])
-  const oneModel = result.models === 1
+  const groupResults = mixed && allocated ? allocated.groups : [{
+    id: 'all', label: defenderName, count: result.models, character: false, leader: false,
+    expectedKills: result.expectedKills, pWiped: result.pWipe,
+  }]
   return (
     <div className="p-4 flex flex-col gap-4">
       {/* Combat type selector */}
@@ -382,17 +399,16 @@ export function DamageCalculator({
       <div className="text-center border-b border-rim-bright pb-3">
         {namesHeader}
         <p className="text-sm font-display uppercase tracking-wide text-parchment mt-1">
-          {isSingle ? weapons[0].name : `${weapons.length} armas`}
+          {isSingle ? `${singleQty} × ${weapons[0].name}` : `${weapons.length} armas`}
         </p>
       </div>
 
-      {/* Composition info */}
-      {compText && (
-        <div className="flex items-center justify-between bg-surface-3 border border-rim-bright px-3 py-1.5 rounded-sm">
-          <span className="text-xs font-display uppercase tracking-wide text-parchment-dim">Composición</span>
-          <span className="text-xs font-mono text-gold">{compText}</span>
-        </div>
-      )}
+      <div className={stale ? 'opacity-40' : ''}>
+        <ResultSummary result={result} groups={groupResults} footnote={hasActiveMods ? 'con modificadores' : undefined} />
+      </div>
+
+      <Fold title="Ajustar modelos y reparto" hint={`${result.models} miniatura${result.models !== 1 ? 's' : ''}`}>
+      {compText && <p className="text-[10px] font-mono text-parchment-dim">Atacante: {compText}</p>}
 
       {allocationPanel}
 
@@ -429,39 +445,9 @@ export function DamageCalculator({
         </div>
       </div>}
 
-      {/* Big number */}
-      <div className="flex flex-col items-center py-2">
-        <span className="text-xs font-display uppercase tracking-[3px] text-gold-bright mb-1 text-center">
-          {oneModel ? 'Heridas que quita' : 'Bajas esperadas'}
-          {isSingle && ` · ×${singleQty} arma${singleQty !== 1 ? 's' : ''}`}
-        </span>
-        <span
-          className="text-6xl font-display font-black text-crimson-bright leading-none"
-          style={{ textShadow: '0 0 20px #ff2222, 0 0 50px #c41e1e' }}
-        >
-          {fmt(oneModel ? result.expectedDamage : result.expectedKills)}
-        </span>
-        <span className="text-xs font-mono text-gold mt-1">
-          {oneModel
-            ? `de ${result.wounds} · destruirlo ${pct(result.pWipe)}`
-            : `de ${result.models} · aniquilar ${pct(result.pWipe)} · ${fmt(result.expectedDamage)} heridas`}
-        </span>
-        <span className="text-xs font-mono text-parchment-dim mt-1">
-          Sin hacer daño: {pct(result.pNoDamage)}
-        </span>
-        {hasActiveMods && (
-          <span className="text-xs font-mono text-gold mt-1 uppercase tracking-wider">
-            con modificadores
-          </span>
-        )}
-      </div>
+      </Fold>
 
-      <DistributionChart
-        title={oneModel ? 'Probabilidad de heridas' : 'Probabilidad de bajas'}
-        unit={oneModel ? 'heridas' : 'bajas'}
-        values={oneModel ? result.damage : result.kills}
-      />
-
+      <Fold title="Desglose por arma">
       {!isSingle && (
         <p className="text-[9px] font-mono text-parchment-dim">
           Las armas se resuelven en el orden de esta lista; el daño que sobra de cada ataque se pierde.
@@ -472,14 +458,6 @@ export function DamageCalculator({
       {/* Desglose por grupo de armas — cada arma es su propio grupo colapsable; el daño
           total del grupo (todas sus copias en la unidad) se ve sin necesidad de abrirlo. */}
       <div className="flex flex-col gap-2">
-        <p className="text-xs font-display uppercase tracking-wide text-gold-bright">
-          Desglose por arma
-          {!isSingle && (
-            <span className="normal-case tracking-normal font-mono text-parchment-dim ml-2 text-[9px]">
-              · ajusta ×cantidad por arma
-            </span>
-          )}
-        </p>
         {weapons.map((w, i) => (
           <WeaponBreakdown
             key={`${w.name}-${i}`}
@@ -567,6 +545,7 @@ export function DamageCalculator({
           <p className="text-parchment-dim/60">* El daño 0 se descuenta en la distribución, no en la tabla por arma.</p>
         )}
       </div>
+      </Fold>
     </div>
   )
 }

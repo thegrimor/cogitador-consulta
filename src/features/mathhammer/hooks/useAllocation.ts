@@ -25,9 +25,13 @@ function ask(key: string, request: AllocationRequest) {
   worker.postMessage({ key, request })
 }
 
-/** The allocation for `key`, or null while it is being worked out (or when there is nothing to). */
-export function useAllocation(key: string | null, request: () => AllocationRequest): AllocationResult | null {
+/**
+ * The allocation for `key`. While it is being worked out the previous answer stays (`stale`), so the
+ * screen does not fold away under the player's finger.
+ */
+export function useAllocation(key: string | null, request: () => AllocationRequest): { result: AllocationResult | null; stale: boolean } {
   const [, setTick] = useState(0)
+  const [previous, setPrevious] = useState<AllocationResult | null>(null)
   useEffect(() => {
     const wake = () => setTick(t => t + 1)
     waiting.add(wake)
@@ -36,5 +40,8 @@ export function useAllocation(key: string | null, request: () => AllocationReque
   useEffect(() => {
     if (key !== null) ask(key, request())
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
-  return key === null ? null : done.get(key) ?? null
+  const current = key === null ? null : done.get(key) ?? null
+  if (current && current !== previous) setPrevious(current)
+  else if (key === null && previous) setPrevious(null)
+  return { result: current ?? (key === null ? null : previous), stale: key !== null && !current }
 }
