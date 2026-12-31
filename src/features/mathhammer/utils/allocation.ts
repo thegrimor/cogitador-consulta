@@ -159,17 +159,25 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
   }
 
   const chosen: number[][] = []
+  /** The CHARACTER the attacker picks with [PRECISION] (24.28): the living one closest to death. */
+  const target = (s: number): number | null => {
+    const left = (g: number) => cap[g] - lostOf(s, g)
+    const living = groups.map((_, g) => g).filter(g => groups[g].character && alive(s, g))
+    return living.length ? living.reduce((a, b) => (left(b) < left(a) ? b : a)) : null
+  }
+
   /** The unit after weapon `w`, with the defender's groups in `order`. */
   const shoot = (entry: AllocationWeapon, w: number, order: number[]): Dist => {
-    const first = entry.precision && entry.weapon.isPrecision
-      ? order.find(g => groups[g].character) ?? null : null
+    const precise = entry.precision && entry.weapon.isPrecision
     // Hit and wound rolls come before allocation: they use the unit's Toughness and are taken
     // against the group that would be current.
     const byClass = new Map<string, Dist>()
     for (const [key, p] of dist) {
       const s = key % states
+      // Picked as the pool starts: if that model dies, the rest follows the defender's order.
+      const first = precise ? target(s) : null
       const g = current(s, order, first)
-      const cls = g < 0 ? 'dead' : `${toughness(s)}|${g}`
+      const cls = g < 0 ? 'dead' : `${toughness(s)}|${g}|${first ?? ''}`
       if (!byClass.has(cls)) byClass.set(cls, new Map())
       byClass.get(cls)!.set(key, p)
     }
@@ -177,16 +185,18 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
     for (const [cls, from] of byClass) {
       if (cls === 'dead') { for (const [k, p] of from) add(next, k, p); continue }
       const [T, g] = cls.split('|').map(Number)
+      const picked = cls.split('|')[2]
+      const first = picked === '' ? null : Number(picked)
       const lead = attackOn(w, g, T)
       const attacks = groups.map((_, i) => attackOn(w, i, T))
-      const one = memo(shared.packets, `${w}|${cls}`, () =>
+      const one = memo(shared.packets, `${w}|${T}|${g}`, () =>
         new Map(copyOutcome({ ...lead, pFailSave: 1 }).packets.map(([a, b, p]) => [a * 4096 + b, p])))
       const hasMortals = [...one.keys()].some(k => k % 4096 > 0)
       // Copy by copy is exact for one group; with several it would break lowest-to-highest
       // across the pool, so the re-rolls are pooled there.
       const copyByCopy = n === 1 && lead.rerollOneDamage && !hasMortals
       const rounds = copyByCopy ? entry.qty : 1
-      const packets = copyByCopy ? one : memo(shared.packets, `${w}|${cls}|all`, () => repeat(one, entry.qty))
+      const packets = copyByCopy ? one : memo(shared.packets, `${w}|${T}|${g}|all`, () => repeat(one, entry.qty))
       const rerolls = lead.rerollOneDamage ? (copyByCopy ? 1 : entry.qty) : 0
       let state = from
       for (let c = 0; c < rounds; c++) state = pool(state, packets, attacks, rerolls, w, order, first)

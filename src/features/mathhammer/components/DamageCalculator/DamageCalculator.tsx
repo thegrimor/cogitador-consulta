@@ -352,7 +352,8 @@ export function DamageCalculator({
         {allocationPanel}
         <p className="text-crimson-dim font-display text-xs uppercase tracking-[4px] text-center leading-loose">
           {computing ? '// calculando\nreparto…'
-            : weapons.length === 0 ? '// selecciona arma\ndel atacante' : '// selecciona\ndefensor'}
+            : weapons.length === 0 ? '// selecciona arma\ndel atacante'
+            : allocation?.lines.length && !allocation.groups.length ? '// sin modelos\nen el objetivo' : '// selecciona\ndefensor'}
         </p>
         <div className="w-px h-12 bg-gradient-to-b from-crimson-dim via-transparent to-transparent" />
       </div>

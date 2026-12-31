@@ -64,6 +64,14 @@ test('Precision sends the attacks to the character, and the toughness is the bod
   near(p.groups[0].expectedKills, 0)
 })
 
+test('Precision moves on to the next Character once one is dead', () => {
+  const hero = id => group(id, 1, 1, '7+', { character: true, bodyguard: false })
+  const shot = { weapon: gun({ S: 20, isPrecision: true }), mods: E.DEFAULT_MODS, qty: 1, precision: true }
+  const r = run([shot, { ...shot }], [group('grunt', 1, 1, '7+'), hero('a'), hero('b')])
+  near(r.groups[0].expectedKills, 0)
+  near(r.groups[1].expectedKills + r.groups[2].expectedKills, 2 * 5 / 6)
+})
+
 test('mortal wounds go to non-characters first, one model per critical', () => {
   const groups = [group('grunt', 2, 1, '2+'), group('hero', 1, 6, '2+', { character: true, bodyguard: false })]
   const r = run([{ weapon: gun({ A: '2', D: '3', isDevastatingWounds: true }), mods: E.DEFAULT_MODS, qty: 1 }], groups, { modsFor: () => mods({ woundCritThreshold: 2 }) })
