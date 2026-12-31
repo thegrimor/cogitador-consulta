@@ -1803,7 +1803,8 @@
           "sustainedHitsBonus": 3
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "optIn": true
       },
       "options": [
         {
@@ -1814,7 +1815,8 @@
               "ignoresCover": true
             },
             "combatType": "ranged",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         }
       ]

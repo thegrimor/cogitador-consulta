@@ -166,6 +166,16 @@ function withDistinctIds(rules: ModifierRule[]): ModifierRule[] {
  */
 function withoutCopies(rules: ModifierRule[]): ModifierRule[] {
   const rank = (r: ModifierRule) => r.datasheetId ? 0 : r.leaderDatasheetId ? 1 : 2
+  // The same stratagem printed in two detachments can still only be used once.
+  const seen = new Set<string>()
+  rules = rules.filter(r => {
+    if (!r.isStratagem) return true
+    const key = JSON.stringify([r.label, r.effects, r.target, r.combatType,
+      r.requiresAttackerKeyword, r.requiresTargetKeyword, r.excludesTargetKeywords])
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
   const best = new Map<string, ModifierRule>()
   for (const rule of rules) {
     const kept = best.get(rule.id)
