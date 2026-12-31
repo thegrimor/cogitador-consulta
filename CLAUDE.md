@@ -566,6 +566,9 @@ login (chapter-specific detachment first, then any unit only one chapter can fie
 generated `smChapterDatasheets.ts` because rosters are fetched before `GameDataContext` holds
 any datasheets); a roster naming two chapters at once is left alone rather than forced into one.
 
+**Limit set by the user (2026-12-31): a task may change what only the Mathhammer reads (`effect`/`options`) in
+the JSON, but not values** (stats, weapon profiles and abilities, points, costs, rule text) unless the user asks.
+
 To correct or add data (fix a rule, add a new codex release, patch an errata), edit the relevant `public/data/factions/<slug>.json` (or `public/data/catalog/*.json`) file directly — there's no regeneration step to run afterward.
 
 **For core game rules (not points — see the MFM rule below for those) this project's own JSON
