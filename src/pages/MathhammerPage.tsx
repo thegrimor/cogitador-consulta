@@ -69,6 +69,12 @@ function hasAbilityNamed(unit: Datasheet | null, name: string): boolean {
   return unit?.abilities.some(a => a.name.trim().toLowerCase() === name.toLowerCase()) ?? false
 }
 
+function swapRefs<T>(a: { current: T }, b: { current: T }) {
+  const kept = a.current
+  a.current = b.current
+  b.current = kept
+}
+
 export function MathhammerPage() {
   const gameData = useGameDataContext()
   const leftPanel = usePanelState(gameData, 'mathhammer-left-panel')
@@ -508,9 +514,11 @@ export function MathhammerPage() {
       setDefenderTurnedOff(off(leftRules, prevLeftSelection, attackerIdsArr))
       setAttackerIdsArr(defenderIdsArr)
       setDefenderIdsArr(attackerIdsArr)
-      // The lists travel whole: the character effects must not take anything out of them.
-      attackerCharacterRuleIds.current = []
-      defenderCharacterRuleIds.current = []
+      // The lists travel whole, so what the auto-toggle effects remember of each side travels with them:
+      // they then see nothing new, and later detaching removes the right rules.
+      swapRefs(attackerCharacterRuleIds, defenderCharacterRuleIds)
+      swapRefs(prevAttackerCharacterId, prevDefenderCharacterId)
+      swapRefs(prevAttackerEnhancementId, prevDefenderEnhancementId)
     }
     leftPanel.replaceSelection(prevRightSelection)
     rightPanel.replaceSelection(prevLeftSelection)
