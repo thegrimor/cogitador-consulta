@@ -329,7 +329,7 @@ export function MathhammerPage() {
     const enhancementId = leftPanel.selection.enhancementId
     if (enhancementId === prevAttackerEnhancementId.current) return
     const prevRuleIds = leftRules.filter(r => r.enhancementId === prevAttackerEnhancementId.current).map(r => r.id)
-    const nextRuleIds = leftRules.filter(r => r.enhancementId === enhancementId && !r.optIn).map(r => r.id)
+    const nextRuleIds = leftRules.filter(r => r.enhancementId === enhancementId && !r.optIn && !r.isOption).map(r => r.id)
     prevAttackerEnhancementId.current = enhancementId
     setAttackerIdsArr(prev => {
       const withoutOld = prev.filter(id => !prevRuleIds.includes(id))
@@ -342,7 +342,7 @@ export function MathhammerPage() {
     const enhancementId = rightPanel.selection.enhancementId
     if (enhancementId === prevDefenderEnhancementId.current) return
     const prevRuleIds = rightRules.filter(r => r.enhancementId === prevDefenderEnhancementId.current).map(r => r.id)
-    const nextRuleIds = rightRules.filter(r => r.enhancementId === enhancementId && !r.optIn).map(r => r.id)
+    const nextRuleIds = rightRules.filter(r => r.enhancementId === enhancementId && !r.optIn && !r.isOption).map(r => r.id)
     prevDefenderEnhancementId.current = enhancementId
     setDefenderIdsArr(prev => {
       const withoutOld = prev.filter(id => !prevRuleIds.includes(id))
