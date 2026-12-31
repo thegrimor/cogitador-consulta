@@ -136,7 +136,25 @@ export function deriveModifierRules(gameData: GameData, panel: ModifierRuleScope
     }
   }
 
-  return rules
+  return withDistinctIds(rules)
+}
+
+/**
+ * Different rules can share an id (a unit's and its character's version of an ability, a stratagem
+ * named like an ability). Identical ones keep it; the others are suffixed with where they come from,
+ * so turning one on never applies the other.
+ */
+function withDistinctIds(rules: ModifierRule[]): ModifierRule[] {
+  const seen = new Map<string, string>()
+  return rules.map(rule => {
+    const what = JSON.stringify([rule.effects, rule.target, rule.combatType, rule.isStratagem, rule.optIn,
+      rule.requiresAttackerKeyword, rule.requiresTargetKeyword])
+    const first = seen.get(rule.id)
+    if (first === undefined) seen.set(rule.id, what)
+    if (first === undefined || first === what) return rule
+    const source = rule.leaderDatasheetId ?? rule.datasheetId ?? rule.enhancementId ?? 'alt'
+    return { ...rule, id: `${rule.id}@${source}` }
+  })
 }
 
 /** Everything ModifierPanel needs to know to decide whether a given rule is currently "in

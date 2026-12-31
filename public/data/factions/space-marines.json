@@ -258,7 +258,14 @@
         {
           "id": "indomitable-defence",
           "name": "Indomitable Defence",
-          "description": "While a friendly <b>GRAVIS</b> unit is within range of an objective, attacks that target that unit with a S greater than that unit's T have -1 to wound rolls."
+          "description": "While a friendly <b>GRAVIS</b> unit is within range of an objective, attacks that target that unit with a S greater than that unit's T have -1 to wound rolls.",
+          "effect": {
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender",
+            "requiresAttackerKeyword": "gravis"
+          }
         }
       ],
       "exclusivityTag": "UNIQUE GRAVIS"
@@ -1571,7 +1578,14 @@
       "name": "Indefatigable Fortitude",
       "cost": 20,
       "detachmentId": "gravis-linebreaker-force",
-      "description": "<b>GRAVIS</b> model only. Attacks that target this unit with a S greater than this unit's T have -1 to wound rolls."
+      "description": "<b>GRAVIS</b> model only. Attacks that target this unit with a S greater than this unit's T have -1 to wound rolls.",
+      "effect": {
+        "effects": {
+          "woundModIfStronger": -1
+        },
+        "target": "defender",
+        "bearerOnly": true
+      }
     },
     {
       "id": "relentless-advance",
@@ -5380,7 +5394,13 @@
           "id": "rites-of-tempering",
           "name": "Rites of Tempering",
           "description": "Attacks that target this unit with a S greater than this unit's T have -1 to wound rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender"
+          }
         },
         {
           "id": "iron-father",
@@ -11708,7 +11728,14 @@
           "id": "never-shall-the-standard-fall",
           "name": "Never Shall the Standard Fall",
           "description": "While this unit is within range of an objective, attacks that target this unit with a S greater than this unit's T have -1 to wound rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -21960,7 +21987,13 @@
           "id": "duty-eternal",
           "name": "Duty Eternal",
           "description": "Attacks that target this unit with a S greater than this unit's T have -1 to wound rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "woundModIfStronger": -1
+            },
+            "target": "defender"
+          }
         }
       ],
       "keywords": [

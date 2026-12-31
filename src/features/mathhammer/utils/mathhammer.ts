@@ -256,8 +256,8 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
 export function resolveModifiers(activeIds: string[], rules: ModifierRule[]): CombatModifiers {
   const result = { ...DEFAULT_MODS }
   for (const id of new Set(activeIds)) {
-    const distinct = new Map(rules.filter(r => r.id === id).map(r => [JSON.stringify(r.effects), r.effects]))
-    for (const effects of distinct.values()) applyEffects(result, effects)
+    const rule = rules.find(r => r.id === id)
+    if (rule) applyEffects(result, rule.effects)
   }
   return result
 }

@@ -1102,7 +1102,8 @@
               "ignoreHitPenalties": true
             },
             "combatType": "ranged",
-            "bearerOnly": true
+            "bearerOnly": true,
+            "optIn": true
           }
         },
         {

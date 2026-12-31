@@ -155,7 +155,8 @@
             "effects": {
               "woundModIfWeaker": 1
             },
-            "combatType": "melee"
+            "combatType": "melee",
+            "requiresAttackerKeyword": "paladin squad"
           }
         }
       ]
