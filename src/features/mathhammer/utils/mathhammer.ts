@@ -402,7 +402,7 @@ export function weaponAttack(
   { defenderKeywords = [], targetModels = 0, extraAttacks = '' }: AttackOptions = {},
 ) {
   const blastBonus = weapon.isBlast ? getBlastBonusAttacks(targetModels) * (weapon.blastValue || 1) : 0
-  // The same ability from two sources does not add up (core-rules CO067): the best one applies.
+  // The same ability from two sources does not add up (confirmed by the user, not in core-rules): the best one applies.
   const cleaveTotal = Math.max(weapon.cleaveValue, mods.cleaveBonus)
   const cleaveBonus = cleaveTotal > 0 ? cleaveTotal * getBlastBonusAttacks(targetModels) : 0
   const flat = blastBonus + cleaveBonus + mods.attacksMod

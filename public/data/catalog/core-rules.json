@@ -425,7 +425,7 @@
       "name": "Damage Allocation",
       "category": "concept",
       "summary": "Divide the target unit into allocation groups; resolve attacks against the current group in order.",
-      "description": "The opposing player divides the target unit into allocation groups: one per CHARACTER model, plus one group per set of non-CHARACTER models sharing the same W, Sv, and InSv characteristics. Groups with wounded non-CHARACTER models go first. CHARACTER groups are always last. Attacks are resolved against the current group from lowest to highest dice result. Each attack that inflicts damage is resolved against one model, a model that has already lost wounds first; damage in excess of its remaining wounds is lost."
+      "description": "The opposing player divides the target unit into allocation groups: one per CHARACTER model, plus one group per set of non-CHARACTER models sharing the same W, Sv, and InSv characteristics. Groups with wounded non-CHARACTER models go first. CHARACTER groups are always last. Attacks are resolved against the current group from lowest to highest dice result."
     },
     {
       "id": "CO028",
@@ -706,20 +706,6 @@
       "category": "unit_ability",
       "summary": "Mighty heroes fight at the forefront of battle — attaches to a Bodyguard unit to form an Attached unit.",
       "description": "Some units have the Leader or Support ability listed on their datasheet. Such units are known as leader units and support units respectively. Both of these abilities allow such units to lead other friendly units (known as bodyguard units) to form Attached units. An Attached unit is a single unit for all rules purposes. Leader and support units can only lead specific bodyguard units, as listed on their datasheet. Before the battle, in the Muster Armies step, for each leader and support unit in your army, you can select one friendly bodyguard unit that unit can lead. Unless otherwise stated, each bodyguard unit can only have one leader unit and one support unit attached to it. See Attached Units."
-    },
-    {
-      "id": "CO067",
-      "name": "Duplicated Abilities",
-      "category": "concept",
-      "summary": "Multiple instances of the same ability are not cumulative.",
-      "description": "Unless a rule says otherwise, multiple instances of the same core ability or weapon ability are not cumulative, even if their numbers differ (e.g. [SUSTAINED HITS 1] and [SUSTAINED HITS 2]): only one of them applies."
-    },
-    {
-      "id": "CO068",
-      "name": "Re-rolls",
-      "category": "concept",
-      "summary": "A dice can never be re-rolled more than once.",
-      "description": "You can never re-roll a dice more than once, and re-rolls happen before modifiers are applied."
     }
   ],
   "coreStratagems": [
