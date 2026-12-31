@@ -8096,7 +8096,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "target": "defender"
           }
@@ -8452,13 +8452,7 @@
           "id": "ogryn-bodyguard",
           "name": "Ogryn Bodyguard",
           "description": "While one or more Officer models are in the same unit as this model, those <span class=\"kwb\">OFFICER</span> models have the Feel No Pain 4+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "thunderous-head-butt",
@@ -9114,13 +9108,7 @@
           "id": "malign-wardings-psychic",
           "name": "Malign Wardings(Psychic)",
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "psychic-barrier-psychic",
@@ -9462,7 +9450,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "target": "defender",
             "appliesToNearby": true,
@@ -9671,13 +9659,7 @@
           "id": "ogryn-bodyguard",
           "name": "Ogryn Bodyguard",
           "description": "While one or more Officer models are in the same unit as this model, those <span class=\"kwb\">OFFICER</span> models have the Feel No Pain 4+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "brute-shield",
@@ -13557,11 +13539,12 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "target": "defender",
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "infantry"
+            "requiresAttackerKeyword": "infantry",
+            "requiresTargetKeyword": "infantry"
           }
         },
         {

@@ -451,7 +451,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Kâhl, Ûthar the Destined or Einhyr Hearthguard unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,

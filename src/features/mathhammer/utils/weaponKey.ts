@@ -52,3 +52,13 @@ export function cleanSavedQuantities(
   }
   return quantities
 }
+
+/** The selected weapons that still belong to the attacking unit or its attached character. */
+export function ownedWeapons(selected: Weapon[], unit: { weapons: Weapon[] } | null, character: { weapons: Weapon[] } | null): Weapon[] {
+  return selected.filter(w => unit?.weapons.includes(w) || character?.weapons.includes(w))
+}
+
+/** Drops the saved state of the attached character's weapons (`char:` keys). */
+export function withoutCharacterKeys(keys: string[]): string[] {
+  return keys.filter(k => !k.startsWith('char:'))
+}

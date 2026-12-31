@@ -137,14 +137,7 @@
         {
           "id": "stitchflesh-abominations",
           "name": "Stitchflesh Abominations",
-          "description": "Each time an attack targets a Haemonculus Covens unit from your army, if the Strength characteristic of that attack is greater than the Toughness characteristic of your unit, subtract 1 from the Wound roll.",
-          "effect": {
-            "effects": {
-              "woundMod": -1
-            },
-            "target": "defender",
-            "requiresTargetKeyword": "haemonculus covens"
-          }
+          "description": "Each time an attack targets a Haemonculus Covens unit from your army, if the Strength characteristic of that attack is greater than the Toughness characteristic of your unit, subtract 1 from the Wound roll."
         }
       ]
     },
@@ -731,7 +724,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Drukhari Vehicle unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -749,7 +742,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Wych Cult unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 5+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 5
         },
         "target": "defender",
         "isStratagem": true,
@@ -1244,7 +1237,7 @@
       "description": "<span class=\"kwb\">CRONOS</span>/<span class=\"kwb\">TALOS</span> unit only. This unit has 5+ InSv.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 5
+          "invulnerableSave": 5
         },
         "target": "defender"
       }
@@ -6318,7 +6311,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 5
+              "invulnerableSave": 5
             },
             "target": "defender"
           }

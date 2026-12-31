@@ -423,7 +423,7 @@
           "description": "Friendly GRAV-ASSAULT units have the 4+ invulnerable save characteristic against ranged attacks.",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "target": "defender",
             "combatType": "ranged",

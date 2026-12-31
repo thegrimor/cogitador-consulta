@@ -91,7 +91,9 @@ function profile(g, def, targetModels, keywords) {
   if (crit <= 6) crit = Math.max(2, crit)
 
   const ap = Math.min(0, w.AP - m.apMod) + m.saveMod
-  const sv = stat(def.Sv), inv = def.invSv ? stat(def.invSv) : null
+  const sv = stat(def.Sv)
+  const invs = [def.invSv ? stat(def.invSv) : null, m.invulnerableSave ?? null].filter(x => x !== null)
+  const inv = invs.length ? Math.min(...invs) : null
   const options = []
   if (sv !== null) options.push(sv - ap)
   if (inv !== null) options.push(inv)

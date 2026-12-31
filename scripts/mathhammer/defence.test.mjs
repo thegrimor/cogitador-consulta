@@ -1,0 +1,87 @@
+import test, { after } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { loadEngine, weapon, model, maxZ } from './engine.mjs'
+import { simulate } from './sim.mjs'
+
+const E = await loadEngine()
+after(async () => { await E.vite.close() })
+const { ownedWeapons, withoutCharacterKeys } = await E.vite.ssrLoadModule('/src/features/mathhammer/utils/weaponKey.ts')
+const { describeEffects } = await E.vite.ssrLoadModule('/src/features/mathhammer/utils/describeEffects.ts')
+
+const mods = over => ({ ...E.DEFAULT_MODS, ...over })
+const mean = (w, def, m) => E.calculateDamage(w, def, m).expectedTotalDamage
+const attack = over => weapon({ A: '10', ...over })
+
+test('a rule\'s invulnerable save only matters when the armour is worse', () => {
+  const boyz = model({ Sv: '5+', W: 1 })
+  const inv5 = mods({ invulnerableSave: 5 })
+  assert.equal(mean(attack({ AP: 0 }), boyz, inv5), mean(attack({ AP: 0 }), boyz, mods()))
+  assert.ok(mean(attack({ AP: -2 }), boyz, inv5) < mean(attack({ AP: -2 }), boyz, mods()))
+})
+
+test('invulnerable saves do not stack, and neither AP nor a Sv bonus touches them', () => {
+  const def = model({ Sv: '3+', invSv: '4+' })
+  const w = attack({ AP: -4 })
+  assert.equal(mean(w, def, mods({ invulnerableSave: 5 })), mean(w, def, mods()))
+  assert.equal(mean(w, def, mods({ invulnerableSave: 4, saveMod: 1 })), mean(w, def, mods()))
+  assert.equal(E.effectiveInvSv('4+', 5), '4+')
+  assert.equal(E.effectiveInvSv('4+', 3), '3+')
+  assert.equal(E.effectiveInvSv('', null), '')
+})
+
+test('Devastating Wounds ignore the invulnerable save', () => {
+  const w = attack({ AP: -4, isDevastatingWounds: true })
+  const def = model({ Sv: '3+' })
+  const plain = attack({ AP: -4 })
+  assert.ok(mean(w, def, mods({ invulnerableSave: 2 })) > mean(plain, def, mods({ invulnerableSave: 2 })))
+})
+
+test('mergeMods and the description carry the invulnerable save', () => {
+  assert.equal(E.mergeMods(E.DEFAULT_MODS, mods(), mods({ invulnerableSave: 4 })).invulnerableSave, 4)
+  assert.ok(String(describeEffects({ invulnerableSave: 4 })).includes('InSv 4+'))
+})
+
+test('matches the dice: rule invulnerable save with a Feel No Pain', () => {
+  const groups = [{ weapon: attack({ AP: -3, D: '2' }), mods: mods({ invulnerableSave: 4, feelNoPainThreshold: 5 }), qty: 2 }]
+  const def = model({ Sv: '3+', W: 3 })
+  const exact = E.damageDistribution(groups, def, 4)
+  const sim = simulate(groups, def, 4, { trials: 100000 })
+  assert.ok(maxZ(exact.kills, sim.kills, 100000) < 4.5)
+})
+
+test('only weapons of the current unit or character stay selected', () => {
+  const unit = { weapons: [weapon({ name: 'rifle' })] }
+  const character = { weapons: [weapon({ name: 'sword' })] }
+  const all = [...unit.weapons, ...character.weapons]
+  assert.deepEqual(ownedWeapons(all, unit, character), all)
+  assert.deepEqual(ownedWeapons(all, unit, null), unit.weapons)
+  assert.deepEqual(ownedWeapons(all, null, null), [])
+  assert.deepEqual(withoutCharacterKeys(['unit:1:a', 'char:1:b']), ['unit:1:a'])
+})
+
+test('data: invulnerable saves are stored as such', () => {
+  const dir = new URL('../../public/data/factions/', import.meta.url)
+  const text = s => String(s ?? '').replace(/<[^>]+>/g, ' ')
+  const bad = []
+  const walk = (o, file, inherited) => {
+    if (Array.isArray(o)) return o.forEach(x => walk(x, file, inherited))
+    if (!o || typeof o !== 'object') return
+    const desc = text(o.description) || inherited
+    const e = o.effect
+    if (e?.effects) {
+      const f = e.effects
+      const where = `${file}: ${o.name}`
+      if (f.invulnerableSave != null) {
+        if (e.target !== 'defender') bad.push(`${where} without target defender`)
+        if (!(f.invulnerableSave >= 2 && f.invulnerableSave <= 6)) bad.push(`${where} value`)
+      }
+      const saysInv = /invulnerable|insv/i.test(desc)
+      const saysFnp = /feel no pain/i.test(desc)
+      if (saysInv && !saysFnp && (f.feelNoPainThreshold != null || f.saveMod != null)) bad.push(where)
+    }
+    for (const v of Object.values(o)) walk(v, file, desc)
+  }
+  for (const f of readdirSync(dir)) walk(JSON.parse(readFileSync(new URL(f, dir), 'utf8')), f, '')
+  assert.deepEqual(bad, [])
+})

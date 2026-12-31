@@ -373,8 +373,7 @@ tiers); In Auramite Clad (×2) `apMod` was `+1` for a *defensive* "-1 AP" — de
 (`+1` is the attacker improving AP); Prime Target (dropped a bogus `rerollDamageOf1`, split into per-roll `options` incl. the new `rerollOneDamage`);
 Auriferous Orb is `ANTI-non-MONSTER/VEHICLE 2+` (was written `ANTI-INFANTRY/MONSTER/VEHICLE`); Bane of Abominations and
 Grim Responsibility split into per-keyword `options` (CHARACTER/MONSTER[/VEHICLE]); Magna Imperator split into
-one-hit/one-wound `options`; Flare Shields (4+ InSv vs ranged) now `feelNoPainThreshold: 4` per the invulnerable-save
-convention. Dawneagle Shield-Captain had **no** Leader ability in our data, yet `vertus-praetors.canBeLedBy` listed it —
+one-hit/one-wound `options`; Flare Shields (4+ InSv vs ranged) is `invulnerableSave: 4`. Dawneagle Shield-Captain had **no** Leader ability in our data, yet `vertus-praetors.canBeLedBy` listed it —
 the MFM v1.6 tags it `LEADER` (Gyrfalcon Jetbike Sodality, Vertus Praetors), so the Core Leader ability was added (2026-10-14).
 **Witchseekers and the Anathema Psykana Rhino re-stated to the new book (2026-10-06, from a low-resolution photo).**
 Both were still previous-edition data: Witchseekers M 7"/Scouts 7", `Flamer [ANTI-PSYKER 4+, ASSAULT, BLAST 1, TORRENT]`
@@ -1323,6 +1322,9 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 - **A weapon's `line` is not unique** inside a datasheet (plasma profiles share one; many copied datasheets are all
   0). Identify a weapon with `weaponKey` (`utils/weaponKey.ts`, line + name + range); saved attacker selections go
   through `restoreUnitWeapons`, which also reads the old `weaponLines` format. Never add nameless weapon rows.
+- **Selected weapons only live while their owner is on the attacker side** (`ownedWeapons`, applied during render in
+  `MathhammerPage`): removing the attached character or changing faction/unit drops them, and a new character starts
+  without the previous one's `char:` quantities and half-range toggles.
 - **Sticky mobile tab bar**: on the `md:hidden` mobile layout, the Atacante/Resultado/Defensor tab
   switcher is `sticky` (`style={{ top: 'var(--header-h, 2.5rem)' }}`, same convention
   `RosterEditPage`'s sticky points bar already uses) so it stays reachable below the app header
@@ -1482,13 +1484,14 @@ value look plausible."
   `ignoreApPenalties`, `ignoreDamagePenalties`. "WS/BS … any roll or test (excluding saves)" = BS/WS + Hit + Wound.
   A conditional extra ("if you spend 1YP" / "if CRYPTEK") is an `options[]` entry. They drop penalties only (so
   also Cover/Stealth for BS), and `mergeMods` drops them per source.
-- A stratagem worded "WHEN: opponent's Shooting/Fight phase, just after the enemy selected
-  targets... EFFECT: your unit has a X+ invulnerable save" is a **reactive** grant → always
-  `saveMod: 1` regardless of the stated X, never `feelNoPainThreshold`. An ability granting a
-  **permanent**/leader/aura/self-declared-per-phase invulnerable save (not a reactive
-  "just after enemy targets" trigger) → always `feelNoPainThreshold`, never `saveMod`. The
-  distinguishing feature is the reactive-vs-permanent trigger *shape*, not whether the source is a
-  Stratagem or an Enhancement/Ability — a reactive Enhancement follows the Stratagem rule too.
+- **Invulnerable saves → `invulnerableSave: X`** (the X of the card), `target: "defender"`, whether reactive or
+  permanent. The calculator takes the best of it and the model's own InSv; AP and `saveMod` never touch it.
+  **`feelNoPainThreshold` is only a real Feel No Pain** and `saveMod` only a relative bonus to the Sv characteristic
+  ("+1 Sv"); a card that *sets* Sv ("a Save characteristic of 3+") is not representable. Two different saves by
+  keyword or condition are `options[]`. A Feel No Pain the app cannot scope (only against Psychic attacks or Damage 1,
+  or only for a CHARACTER model in the unit — the defender has no attached character) gets no `effect`: several of
+  these auto-activated against every weapon (2026-12-31). `scripts/mathhammer/defence.test.mjs` checks the data.
+  Defender rules see the defender's own keywords as "the target", so `requiresTargetKeyword` works on them too.
 - Always double check `combatType` (`'melee'`/`'ranged'`/omitted = either) and `target`
   (`'attacker'`/`'defender'`, defaults to `'attacker'` if omitted) match the text — including
   *duration*, not just the trigger phase: an effect whose WHEN clause fires in one phase but whose

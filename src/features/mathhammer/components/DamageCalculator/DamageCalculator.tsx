@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { calculateDamage, getBlastBonusAttacks } from '../../utils/mathhammer'
+import { calculateDamage, getBlastBonusAttacks, effectiveInvSv } from '../../utils/mathhammer'
 import type { Weapon, ModelProfile, CombatType } from '@/types'
 import type { CombatModifiers } from '../../types'
 import { damageDistribution } from '../../utils/distribution'
@@ -272,12 +272,13 @@ export function DamageCalculator({
       m.strengthMod !== 0 || m.rerollWoundsOf1 || m.rerollAllWounds || m.rerollOneWound ||
       m.woundMod !== 0 || m.apMod !== 0 || m.saveMod !== 0 ||
       m.attacksMod !== 0 || m.rerollOneDamage || m.rerollDamageOf1 || m.rerollAllDamage ||
-      m.feelNoPainThreshold !== null || m.feelNoPainMortalThreshold !== null || m.ignoresCover || m.benefitOfCover || m.stealth
+      m.invulnerableSave !== null || m.feelNoPainThreshold !== null || m.feelNoPainMortalThreshold !== null || m.ignoresCover || m.benefitOfCover || m.stealth
     )
   }
   const hasActiveMods = weapons.some(w => isActive(modsFor(w)))
 
   const weaponLocked = weapons.length > 0
+  const invSv = defenderModel ? effectiveInvSv(defenderModel.invSv, mods.invulnerableSave) : ''
 
   const compText = unitMin === undefined ? '' :
     unitMin === unitMax
@@ -514,13 +515,13 @@ export function DamageCalculator({
         <p>
           <span className="text-gold">Defensor</span> — T:{defenderModel.T}
           {' '}Sv:{defenderModel.Sv}
-          {defenderModel.invSv && ` Inv:${defenderModel.invSv}`}
+          {invSv && ` Inv:${invSv}`}
           {combatType === 'ranged' && mods.benefitOfCover && ' [Cobertura]'}
           {mods.stealth && ' [Stealth]'}
           {mods.feelNoPainThreshold !== null && ` FNP:${mods.feelNoPainThreshold}+`}
           {mods.feelNoPainMortalThreshold !== null && ` FNP mortales:${mods.feelNoPainMortalThreshold}+`}
         </p>
-        {defenderModel.invSv && (
+        {invSv && (
           <p className="text-parchment-dim/60">* Se aplica la mejor salvación disponible.</p>
         )}
       </div>

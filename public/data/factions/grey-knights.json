@@ -287,16 +287,7 @@
       "type": "Banishers – Epic Deed Stratagem",
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights Psyker unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have the Feel No Pain 5+ ability against attacks with an unmodified Damage characteristic of 1.",
-      "effect": {
-        "effects": {
-          "feelNoPainThreshold": 5
-        },
-        "target": "defender",
-        "isStratagem": true,
-        "cpCost": 1,
-        "requiresAttackerKeyword": "psyker"
-      }
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights Psyker unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have the Feel No Pain 5+ ability against attacks with an unmodified Damage characteristic of 1."
     },
     {
       "id": "chaos-bane",
@@ -669,7 +660,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights Infantry unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit that are wholly within your Hallowed Ground have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -6531,13 +6522,7 @@
           "id": "sanctic-hood",
           "name": "Sanctic Hood",
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "haloed-in-soulfire-psychic",

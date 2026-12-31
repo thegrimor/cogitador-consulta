@@ -7,7 +7,7 @@ import { UnitPanel } from '@/features/mathhammer/components/UnitPanel'
 import { DamageCalculator } from '@/features/mathhammer/components/DamageCalculator'
 import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS, getInnateFeelNoPain } from '@/features/mathhammer/utils/mathhammer'
 import { deriveModifierRules, isRuleApplicable } from '@/features/mathhammer/utils/deriveRules'
-import { weaponKey, restoreUnitWeapons, cleanSavedQuantities } from '@/features/mathhammer/utils/weaponKey'
+import { weaponKey, restoreUnitWeapons, cleanSavedQuantities, ownedWeapons, withoutCharacterKeys } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
 import { selectRosterById } from '@/store/rosterSlice'
 import { defaultWeaponQuantity } from '@/core/utils/roster'
@@ -166,7 +166,8 @@ export function MathhammerPage() {
     anySelectedIndirect: false,
     anySelectedPsychic: false,
     weaponAntiKeywords: [] as string[],
-    defenderKeywords: [] as string[],
+    // For a defender's rule, "the target" is the defender itself.
+    defenderKeywords,
     attackerKeywords: defenderKeywords,
   }
   const applicableLeftRules = leftRules.filter(r => isRuleApplicable(r, leftRuleCtx))
@@ -180,6 +181,9 @@ export function MathhammerPage() {
     const isRanged = firstWeaponRange !== 'Melee'
     setCombatType(isRanged ? 'ranged' : 'melee')
     if (!isRanged) setOverwatchActive(false)
+  } else if (firstWeaponRange === null && syncedWeaponRange !== null) {
+    // Forget it, or picking the same kind of weapon again would not resync the combat type.
+    setSyncedWeaponRange(null)
   }
 
   // Save all attacker unit-state together under a per-unit key
@@ -256,6 +260,26 @@ export function MathhammerPage() {
       setOverwatchActive(false)
       setWeaponQuantities({})
     }
+  }
+
+  // Weapons only stay selected while their owner is on the attacker side (the character can be
+  // removed, or the faction or unit changed). After the restore block and with functional
+  // updaters, so it filters what that block has just queued instead of overwriting it.
+  if (ownedWeapons(selectedWeapons, leftPanel.selectedUnit, leftPanel.selectedCharacter).length !== selectedWeapons.length) {
+    const unit = leftPanel.selectedUnit
+    const character = leftPanel.selectedCharacter
+    setSelectedWeapons(prev => ownedWeapons(prev, unit, character))
+  }
+  // With no unit left, choosing the same one again has to restore it from storage.
+  if (!leftPanel.selectedUnit && restoredAttackerId !== null) setRestoredAttackerId(null)
+
+  // A new character must not inherit the previous one's quantities or half-range toggles.
+  const [stateCharacterId, setStateCharacterId] = useState(leftPanel.selection.characterId)
+  if (stateCharacterId !== leftPanel.selection.characterId) {
+    setStateCharacterId(leftPanel.selection.characterId)
+    setWeaponQuantities(prev => Object.fromEntries(withoutCharacterKeys(Object.keys(prev)).map(k => [k, prev[k]])))
+    setMeltaActiveKeys(withoutCharacterKeys)
+    setRapidFireActiveKeys(withoutCharacterKeys)
   }
 
   // Save defender modifier IDs per unit
@@ -543,6 +567,7 @@ export function MathhammerPage() {
             gameData={gameData}
             panel={rightPanel}
             side="right"
+            defenderKeywords={defenderKeywords}
             modelIdx={defenderModelIdx}
             onModelIdxChange={chooseModel}
             combatType={combatType}
@@ -608,6 +633,7 @@ export function MathhammerPage() {
             gameData={gameData}
             panel={rightPanel}
             side="right"
+            defenderKeywords={defenderKeywords}
             modelIdx={defenderModelIdx}
             onModelIdxChange={chooseModel}
             combatType={combatType}

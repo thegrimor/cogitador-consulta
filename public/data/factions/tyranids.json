@@ -154,7 +154,7 @@
               "name": "Synaptic Augmentation",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -1506,7 +1506,7 @@
       "description": "<span class=\"kwb\">NORN</span> <span class=\"kwb\">ASSIMILATOR</span> unit only. This unit has a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 4
+          "invulnerableSave": 4
         },
         "target": "defender"
       }
@@ -3220,14 +3220,7 @@
           "id": "guardian-organism",
           "name": "Guardian Organism",
           "description": "While a Character model is leading this unit, that <span class=\"kwb\">CHARACTER</span> has the Feel No Pain 5+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender",
-            "requiresTargetKeyword": "character"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -3894,7 +3887,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 6
+              "invulnerableSave": 6
             },
             "target": "defender",
             "appliesToNearby": true

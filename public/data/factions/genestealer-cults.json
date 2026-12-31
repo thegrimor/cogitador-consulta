@@ -570,7 +570,7 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Achilles Ridgerunners or Atalan Jackals unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -4024,13 +4024,7 @@
           "id": "bodyguard",
           "name": "Bodyguard",
           "description": "While this model is leading a unit, other Character models attached to that unit have the Feel No Pain 4+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -9826,13 +9820,7 @@
           "id": "malign-wardings-psychic",
           "name": "Malign Wardings(Psychic)",
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "psychic-barrier-psychic",
@@ -11846,11 +11834,12 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "target": "defender",
             "appliesToNearby": true,
-            "requiresAttackerKeyword": "infantry"
+            "requiresAttackerKeyword": "infantry",
+            "requiresTargetKeyword": "infantry"
           }
         },
         {

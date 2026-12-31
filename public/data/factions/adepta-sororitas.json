@@ -864,7 +864,7 @@
       "description": "PENITENT model only. While the bearer is leading a unit, models in that unit have a 5+ invulnerable save.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 5
+          "invulnerableSave": 5
         },
         "target": "defender"
       }
@@ -2022,7 +2022,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "target": "defender"
           }

@@ -111,7 +111,7 @@
               "name": "Acquire At All Costs",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 5
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -407,7 +407,7 @@
       "description": "<b>WHEN:</b> Your opponent's Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One AGENTS OF THE IMpERIUM CHARACTER unit from your army (excluding OFFICIO ASSASSINORUM units) that was selected as the target of one or more of the attacking unit's attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save and, after the attacking unit has resolved its attacks, unless your unit is within Engagement Range of one or more enemy units, it can make a Normal move of up to 6\" (when doing so, models in this unit move as if they have the Fly keyword).",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -1860,7 +1860,7 @@
               "name": "6+ Invulnerable (base)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 6
+                  "invulnerableSave": 6
                 },
                 "target": "defender"
               }
@@ -1869,7 +1869,7 @@
               "name": "4+ Invulnerable (vs Daemon attacker)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 4
+                  "invulnerableSave": 4
                 },
                 "target": "defender",
                 "requiresAttackerKeyword": "daemon"
@@ -2106,7 +2106,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 6
+              "invulnerableSave": 6
             },
             "target": "defender"
           }

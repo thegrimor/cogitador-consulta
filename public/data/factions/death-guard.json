@@ -4657,13 +4657,7 @@
           "id": "silent-bodyguard",
           "name": "Silent Bodyguard",
           "description": "While a Character model is leading this unit, that <span class=\"kwb\">CHARACTER</span> model has the Feel No Pain 4+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "death-approaches",

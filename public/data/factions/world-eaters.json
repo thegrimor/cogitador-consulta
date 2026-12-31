@@ -115,7 +115,7 @@
               "name": "Idol of Blessed Blood (Jakhals)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 4
+                  "invulnerableSave": 4
                 },
                 "target": "defender",
                 "requiresTargetKeyword": "jakhals"
@@ -125,7 +125,7 @@
               "name": "Idol of Blessed Blood (Goremongers)",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 4
+                  "invulnerableSave": 4
                 },
                 "target": "defender",
                 "requiresTargetKeyword": "goremongers"
@@ -161,7 +161,7 @@
               "name": "Boon of Blood",
               "effect": {
                 "effects": {
-                  "feelNoPainThreshold": 4
+                  "invulnerableSave": 4
                 },
                 "target": "defender",
                 "requiresTargetKeyword": "blood legions"
@@ -575,15 +575,32 @@
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Blood Legions unit from your army that is within 6\" of a friendly World Eaters unit that was selected as the target as one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your <span class=\"kwb\">WORLD</span> <span class=\"kwb\">EATERS</span> unit have a 5+ invulnerable save. If the Boon of Blood ability is active for your army, then until the end of the phase, models in your <span class=\"kwb\">WORLD</span> <span class=\"kwb\">EATERS</span> unit have a 4+ invulnerable save.",
-      "effect": {
-        "effects": {
-          "saveMod": 1
+      "options": [
+        {
+          "name": "5+ Invulnerable",
+          "effect": {
+            "effects": {
+              "invulnerableSave": 5
+            },
+            "target": "defender",
+            "requiresTargetKeyword": "world eaters",
+            "isStratagem": true,
+            "cpCost": 1
+          }
         },
-        "target": "defender",
-        "requiresTargetKeyword": "world eaters",
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "4+ Invulnerable (Boon of Blood activo)",
+          "effect": {
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "target": "defender",
+            "requiresTargetKeyword": "world eaters",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "a-worthy-skull",
@@ -6548,14 +6565,7 @@
           "id": "collar-of-khorne",
           "name": "Collar of Khorne",
           "description": "The bearer has the Feel No Pain 3+ ability against Psychic Attacks.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 3
-            },
-            "target": "defender",
-            "bearerOnly": true
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [

@@ -47,6 +47,7 @@ export function describeEffects(effects: Partial<CombatModifiers>, combatType?: 
   if (effects.rerollOneDamage)     parts.push('[RR un daño]')
   if (effects.rerollDamageOf1)     parts.push('[RR daño 1]')
   if (effects.rerollAllDamage)     parts.push('[RR daño]')
+  if (effects.invulnerableSave != null) parts.push(`[InSv ${effects.invulnerableSave}+]`)
   if (effects.feelNoPainThreshold != null) parts.push(`[FNP ${effects.feelNoPainThreshold}+]`)
   if (effects.feelNoPainMortalThreshold != null) parts.push(`[FNP mortales ${effects.feelNoPainMortalThreshold}+]`)
   if (effects.woundCritThreshold !== undefined && effects.woundCritThreshold !== 6)

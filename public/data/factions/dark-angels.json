@@ -1430,14 +1430,7 @@
           "id": "psychic-hood",
           "name": "Psychic Hood",
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender",
-            "requiresAttackerKeyword": "psyker"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "engulfing-fear-psychic",

@@ -1775,13 +1775,7 @@
           "id": "sanguinary-priest",
           "name": "Narthecium",
           "description": "While this model is leading a unit, in your Command phase, you can heal that unit D3+1 wounds, allocated as you choose.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "blood-chalice",

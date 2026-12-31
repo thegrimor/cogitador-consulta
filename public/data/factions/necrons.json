@@ -607,14 +607,32 @@
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Cryptek Infantry unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> If your unit has the Necron Warriors keyword, until the end of the phase, models in your unit have a 5+ invulnerable save. If your unit has the Immortals keyword, until the end of the phase, models in your unit have a 4+ invulnerable save.",
-      "effect": {
-        "effects": {
-          "saveMod": 1
+      "options": [
+        {
+          "name": "5+ (Necron Warriors)",
+          "effect": {
+            "effects": {
+              "invulnerableSave": 5
+            },
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresTargetKeyword": "necron warriors"
+          }
         },
-        "target": "defender",
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "4+ (Immortals)",
+          "effect": {
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresTargetKeyword": "immortals"
+          }
+        }
+      ]
     },
     {
       "id": "animus-curse",
@@ -759,7 +777,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One NECRONS VEHICLE unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -7109,14 +7127,7 @@
           "id": "bound-creation",
           "name": "Bound Creation",
           "description": "While this unit is in the same unit as a Cryptek model, that <span class=\"kwb\">CRYPTEK</span> model has the Feel No Pain 4+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender",
-            "appliesToNearby": true
-          }
+          "type": "Datasheet"
         },
         {
           "id": "systematic-vigour",

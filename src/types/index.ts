@@ -161,6 +161,8 @@ export interface CombatModifiers {
   rerollOneDamage: boolean
   rerollDamageOf1: boolean
   rerollAllDamage: boolean
+  /** Invulnerable save granted by a rule: AP and save modifiers never touch it. */
+  invulnerableSave: number | null
   feelNoPainThreshold: number | null
   /** Feel No Pain that only applies to mortal wounds — in the calculator, the wounds Devastating
    * Wounds turns into mortal wounds. Combined with `feelNoPainThreshold` (best one wins) there. */

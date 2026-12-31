@@ -226,7 +226,8 @@
           "description": "Friendly <span class=\"kwb\">TECH-PRIEST</span> models have:<br><ul><li>4+ InSv.</li><li>Feel No Pain 5+.</li></ul><br>Friendly <span class=\"kwb\">TECH-PRIEST</span> models have the following ability:<br><br><span class=\"hi_custom\">Baffling Data Screed:</span> In your Shooting phase, when this unit is selected to shoot, if this unit is not battle-shocked, you can use this ability. If you do, roll one D6: On a 2+, select one enemy <span class=\"kwb\">VEHICLE</span> unit within 12\" of this unit. That enemy unit makes a battle-shock roll, with -1 to that battle-shock roll. A unit cannot be selected for this ability more than once per turn. Or: On 2+, those ranged attacks do not prevent this unit from being hidden.",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4,
+              "feelNoPainThreshold": 5
             },
             "target": "defender",
             "requiresTargetKeyword": "tech-priest"
@@ -412,7 +413,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One CULT MECHANICUS unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, <span class=\"kwb\">CULT</span> <span class=\"kwb\">MECHANICUS</span> models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -784,7 +785,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One SKITARII unit from your army that was selected as the target of one or more of the attacking unit’s attacks. If that unit is BATTLELINE, you can also target one friendly <span class=\"kwb\">SKITARII</span> unit (excluding <span class=\"kwb\">BATTLELINE</span> units) within 6\" of it.<br><br><b>EFFECT:</b> Until the end of the phase, models in those units from your army have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -1042,14 +1043,7 @@
       "cost": 40,
       "detachmentId": "cohort-cybernetica",
       "detachmentName": "Cohort Cybernetica",
-      "description": "TECH-PRIEST model only. Once per battle round, when a saving throw made for a friendly LEGIO CYBERNETICA or ADEPTUS MECHANICUS VEHICLE model within 12\" of the bearer is failed, the bearer can use this Enhancement. If they do, change the Damage characteristic of that attack to 0.",
-      "effect": {
-        "effects": {
-          "damageReduction": 1
-        },
-        "target": "defender",
-        "requiresTargetKeyword": "vehicle"
-      }
+      "description": "TECH-PRIEST model only. Once per battle round, when a saving throw made for a friendly LEGIO CYBERNETICA or ADEPTUS MECHANICUS VEHICLE model within 12\" of the bearer is failed, the bearer can use this Enhancement. If they do, change the Damage characteristic of that attack to 0."
     },
     {
       "id": "transoracular-dyad-wafers",
@@ -1182,7 +1176,7 @@
       "description": "TECH-PRIEST model only. While the bearer is leading a unit that is within range of your Acquisition objective marker, models in that unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 4
+          "invulnerableSave": 4
         },
         "target": "defender"
       }
@@ -3111,13 +3105,7 @@
           "id": "robotic-bodyguard",
           "name": "Robotic Bodyguard",
           "description": "While a Cybernetica Datasmith model is leading this unit, that model has the Feel No Pain 4+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "repulsor-grid",
@@ -4925,7 +4913,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "combatType": "ranged",
             "target": "defender",

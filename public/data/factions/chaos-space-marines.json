@@ -2448,7 +2448,7 @@
       "description": "<span class=\"kwb\">CHAOS LORD WITH JUMP PACK</span> model only. This unit has 5+ InSv.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 5
+          "invulnerableSave": 5
         },
         "target": "defender"
       }
@@ -14399,13 +14399,7 @@
           "id": "mutated-bodyguard",
           "name": "Mutated Bodyguard",
           "description": "While this unit contains a Traitor Ogryn model, <span class=\"kwb\">CHARACTER</span> models in this unit have the Feel No Pain 4+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [

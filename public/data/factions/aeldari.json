@@ -1199,7 +1199,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Asuryani Mounted or VYPER unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "target": "defender",
         "isStratagem": true,
@@ -1795,7 +1795,7 @@
       "description": "Anhrathe Infantry unit only. Models in this unit have a 5+ invulnerable save.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 5
+          "invulnerableSave": 5
         },
         "target": "defender"
       }
@@ -5142,7 +5142,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 5
+              "invulnerableSave": 5
             },
             "target": "defender"
           }
@@ -8024,7 +8024,7 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "target": "defender"
           }
@@ -10162,8 +10162,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4,
-              "damageReduction": 1
+              "damageReduction": 1,
+              "invulnerableSave": 4
             },
             "target": "defender"
           }
@@ -13648,13 +13648,7 @@
           "id": "yvraines-champion",
           "name": "Yvraine’s Champion",
           "description": "While this model is leading a unit, other Character models attached to that unit have the Feel No Pain 4+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         },
         {
           "id": "servant-of-the-whispering-god",
@@ -14971,8 +14965,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4,
-              "damageReduction": 1
+              "damageReduction": 1,
+              "invulnerableSave": 4
             },
             "target": "defender"
           }

@@ -135,6 +135,14 @@ export function saveFailProbability(svRaw: string, invSvRaw: string, AP: number)
   return Math.min(1, Math.max(1 / 6, (bestThreshold - 1) / 6))
 }
 
+/** The better of the model's own invulnerable save and the one a rule grants; '' when neither. */
+export function effectiveInvSv(invSvRaw: string, granted: number | null): string {
+  const own = invSvRaw ? parseStat(invSvRaw) : null
+  // A sheet without one writes '' or '-'.
+  if (granted === null || (own !== null && own <= granted)) return own === null ? '' : invSvRaw
+  return `${granted}+`
+}
+
 export const DEFAULT_MODS: CombatModifiers = {
   hitMod: 0,
   bsMod: 0,
@@ -167,6 +175,7 @@ export const DEFAULT_MODS: CombatModifiers = {
   rerollOneDamage: false,
   rerollDamageOf1: false,
   rerollAllDamage: false,
+  invulnerableSave: null,
   feelNoPainThreshold: null,
   feelNoPainMortalThreshold: null,
   woundCritThreshold: 7,
@@ -212,6 +221,11 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
   if (e.critThreshold != null)      result.critThreshold      = Math.min(result.critThreshold, e.critThreshold)
   if (e.woundCritThreshold != null) result.woundCritThreshold = Math.min(result.woundCritThreshold, e.woundCritThreshold)
   if (e.overwatchThreshold != null) result.overwatchThreshold = Math.min(result.overwatchThreshold, e.overwatchThreshold)
+  if (e.invulnerableSave != null) {
+    result.invulnerableSave = result.invulnerableSave === null
+      ? e.invulnerableSave
+      : Math.min(result.invulnerableSave, e.invulnerableSave)
+  }
   if (e.feelNoPainThreshold != null) {
     result.feelNoPainThreshold = result.feelNoPainThreshold === null
       ? e.feelNoPainThreshold
@@ -293,6 +307,7 @@ export function mergeMods(
     stealth:            base.stealth            || attackerRuleMods.stealth        || defenderRuleMods.stealth,
     critThreshold:      Math.min(base.critThreshold, attackerRuleMods.critThreshold),
     woundCritThreshold: Math.min(base.woundCritThreshold, attackerRuleMods.woundCritThreshold),
+    invulnerableSave: defenderRuleMods.invulnerableSave ?? base.invulnerableSave,
     feelNoPainThreshold:
       defenderRuleMods.feelNoPainThreshold !== null
         ? defenderRuleMods.feelNoPainThreshold
@@ -446,7 +461,7 @@ export function weaponAttack(
   )
 
   const effectiveAP = Math.min(0, weapon.AP - mods.apMod) + mods.saveMod
-  const pFailSave = saveFailProbability(defenderModel.Sv, defenderModel.invSv, effectiveAP)
+  const pFailSave = saveFailProbability(defenderModel.Sv, effectiveInvSv(defenderModel.invSv, mods.invulnerableSave), effectiveAP)
 
   const damage = damageRolls(weapon.D, mods.rerollAllDamage, mods.rerollDamageOf1)
   const dealt = (raw: number) => {

@@ -106,7 +106,7 @@
               "name": "Unnatural Fortitude — 5+ Invulnerable Save",
               "effect": {
                 "effects": {
-                  "saveMod": 1
+                  "invulnerableSave": 5
                 },
                 "target": "defender"
               }
@@ -439,7 +439,7 @@
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Chaos Knights unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a 4+ invulnerable save.",
       "effect": {
         "effects": {
-          "saveMod": 1
+          "invulnerableSave": 4
         },
         "combatType": "ranged",
         "target": "defender",
@@ -916,7 +916,7 @@
           "name": "4+ Invulnerable Save (Ranged)",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 4
+              "invulnerableSave": 4
             },
             "combatType": "ranged",
             "target": "defender",
@@ -927,7 +927,7 @@
           "name": "5+ Invulnerable Save (Melee)",
           "effect": {
             "effects": {
-              "feelNoPainThreshold": 5
+              "invulnerableSave": 5
             },
             "combatType": "melee",
             "target": "defender",
@@ -6322,13 +6322,7 @@
           "id": "mutated-bodyguard",
           "name": "Mutated Bodyguard",
           "description": "While this unit contains a Traitor Ogryn model, <span class=\"kwb\">CHARACTER</span> models in this unit have the Feel No Pain 4+ ability.",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 4
-            },
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
