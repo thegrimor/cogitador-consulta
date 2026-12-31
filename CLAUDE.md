@@ -1320,6 +1320,17 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
   Stratagems and mutually-exclusive `options[]` variants (e.g. Ka'tah stances) are deliberately
   excluded — those still need an explicit player choice (a CP cost, or a pick between
   alternatives).
+- **What the player turns off stays off** (across reload and side swap). The per-unit localStorage state keeps
+  `knownDefaults` (every rule that turns on by itself for unit, character and enhancement, `autoIds`) plus the
+  character and enhancement it was saved with; `turnedOff` state covers attaching them again. Restore seeds from
+  `autoIds`, and `withNewDefaults` drops saved ids that were only on as defaults and are no longer granted (two
+  characters can share a rule id, on for one and `optIn` for the other). This logic has regressed repeatedly: check
+  swap and reload in the browser after touching it.
+- **Attached units and keywords** (`utils/unitKeywords.ts`): an attached character adds its keywords to the unit;
+  a `perModel: true` effect only applies to models whose own datasheet has the required keyword. A defender's
+  `bearerOnly` rule from a character or enhancement is hidden when a character is attached (the app has no
+  separate defender character model).
+- [SUSTAINED HITS D3] rolls the D3 (`Weapon.sustainedHitsDice`, derived from the description; no JSON field).
 - **Stealth** has no toggle and no `effect` on the datasheet ability: `MathhammerPage` reads it by name
   (`hasAbilityNamed`) and sets `stealth` on the merged modifiers.
 - **A weapon's `line` is not unique** inside a datasheet (plasma profiles share one; many copied datasheets are all

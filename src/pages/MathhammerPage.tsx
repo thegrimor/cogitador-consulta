@@ -58,7 +58,10 @@ const RULES_VERSION = 2
 function withNewDefaults(saved: { activeModIds?: string[]; knownDefaults?: string[]; rulesVersion?: number }, own: string[]): string[] {
   if (saved.rulesVersion !== RULES_VERSION) return own
   const added = own.filter(id => !saved.knownDefaults?.includes(id))
-  return Array.from(new Set([...(saved.activeModIds ?? []), ...added]))
+  // A saved id that only was on because it was a default goes away with whatever granted it: two characters
+  // can share a rule id that is on by default for one and opt-in for the other.
+  const kept = (saved.activeModIds ?? []).filter(id => !saved.knownDefaults?.includes(id) || own.includes(id))
+  return Array.from(new Set([...kept, ...added]))
 }
 
 /** For abilities that are a bare Core stub with no `effect` of their own (Stealth). */
