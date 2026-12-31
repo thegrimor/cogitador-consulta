@@ -66,7 +66,10 @@ export function modelLines(sheet: Datasheet, total: number = sheet.modelCountMin
     // The squad's leader: the one or two models the composition sets apart from a larger rank and file.
   const small = (slot: typeof slots[number]) => slot.min === 1 && (slot.firstMax ?? slot.max) <= 2
   const bosses = slots.some(s => s.max >= 3) ? slots.filter(small).map(s => singular(s.role)) : []
-  const isBoss = (i: number) => i !== characterLine && names[i].some(part => bosses.includes(part))
+  // Set apart the same way, but not anybody's leader.
+  const notLeader = /platform|wolves|wolfquad|assistant|gravis veteran/i
+  const isBoss = (i: number) => i !== characterLine && !notLeader.test(models[i].name)
+    && names[i].some(part => bosses.includes(part))
   return models.map((model, i) => ({ name: model.name, model, count: counts[i], character: i === characterLine, boss: isBoss(i) }))
 }
 
