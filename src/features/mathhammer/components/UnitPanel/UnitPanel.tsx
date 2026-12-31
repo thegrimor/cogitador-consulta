@@ -7,8 +7,9 @@ import { AbilityList } from '../AbilityList'
 import { StratList } from '../StratList'
 import { ModifierPanel } from '../ModifierPanel'
 import { deriveModifierRules, isRuleApplicable } from '../../utils/deriveRules'
+import { defaultWeaponQuantity } from '../../utils/defaults'
 import { parseBcpList } from '../../utils/parseBcpList'
-import { defaultWeaponQuantity, isCharacterDatasheet } from '@/core/utils/roster'
+import { isCharacterDatasheet } from '@/core/utils/roster'
 import type { ModifierRule } from '../../types'
 import type { GameData, Weapon, CombatType, Datasheet } from '@/types'
 import type { PanelState } from '../../hooks/usePanelState'
@@ -142,15 +143,16 @@ export function UnitPanel({
   }
 
   function defaultQtyFor(w: Weapon, owner: WeaponOwner): number {
+    // Un personaje es una sola miniatura y lleva su propio equipo, no el de la unidad.
     const sheet = ownerSheet(owner)
-    return (sheet && defaultWeaponQuantity(sheet, w.name, sheet.modelCountMin)) || 1
+    return sheet ? defaultWeaponQuantity(sheet, w, owner === 'char' ? 1 : sheet.modelCountMin || 1) : 1
   }
 
   /** The stepper must never clamp below what the sheet carries (e.g. a single model with two). */
   function maxQtyFor(w: Weapon, owner: WeaponOwner): number {
     const sheet = ownerSheet(owner)
     if (!sheet) return 99
-    return Math.max(sheet.modelCountMax, defaultQtyFor(w, owner), defaultWeaponQuantity(sheet, w.name, sheet.modelCountMax))
+    return Math.max(sheet.modelCountMax, defaultQtyFor(w, owner), defaultWeaponQuantity(sheet, w, sheet.modelCountMax))
   }
 
   function getQty(w: Weapon, owner: WeaponOwner): number {

@@ -57,6 +57,7 @@
       "abilities": [
         {
           "id": "root-out-heresy",
+          "weaponGrants": [{"weapons": "ranged", "abilities": ["Ignores Cover"], "anyKeywords": ["adeptus arbites", "inquisitor", "inquisitorial agents", "ordo hereticus"]}],
           "name": "Root out Heresy",
           "description": "Ranged weapons equipped by ADEPTUS ARbITES, INqUISITOR, INqUISITORIAl AGENTS and ORDO HERETICUS models from your army have the [IGNORES COvER] ability.<br><br>Each time an <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ARBITES</span>, <span class=\"kwb\">INQUISITOR</span>, <span class=\"kwb\">INQUISITORIAL</span> <span class=\"kwb\">AGENTS</span> or <span class=\"kwb\">ORDO</span> <span class=\"kwb\">HERETICUS</span> model from your army makes an attack that targets a <span class=\"kwb\">CHAOS</span> unit containing 5 or more models, that attack has the [SUSTAINED HITS 1] ability.",
           "options": [

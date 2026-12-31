@@ -28,6 +28,15 @@ export interface Detachment {
   exclusivityTag?: string
 }
 
+export interface WeaponGrant {
+  weapons: 'ranged' | 'melee' | 'all'
+  abilities: string[]
+  /** Lowercase. The unit needs one of these, every one of `allKeywords` and none of `excludeKeywords`. */
+  anyKeywords: string[]
+  allKeywords?: string[]
+  excludeKeywords?: string[]
+}
+
 export interface DetachmentAbility {
   id: string
   detachmentId: string
@@ -35,6 +44,9 @@ export interface DetachmentAbility {
   description: string
   effect?: CombatEffect
   options?: { name: string; effect?: CombatEffect; always?: boolean }[]
+  /** Weapon abilities the detachment gives at all times. Grants that depend on a moment or a choice
+   * don't go here: the Tabletop Simulator export prints these on the weapons. */
+  weaponGrants?: WeaponGrant[]
   /** Id of a faction-level `armyRules` entry this ability references but doesn't repeat in full
    * (e.g. a "Favoured Ka'tah" granting access to a specific Ka'tah stance already fully written
    * out elsewhere) — lets the UI offer the referenced rule's own text on demand instead of making
@@ -296,6 +308,9 @@ export interface DefaultWeaponGroup {
 }
 
 export interface Datasheet {
+  /** The Tabletop Simulator export names the figures "<stat line> w/ <melee weapon>": set it only
+   * where an army-spawning mod picks the model by that name. */
+  tabletopNameWithWeapon?: boolean
   id: string
   name: string
   factionId: string

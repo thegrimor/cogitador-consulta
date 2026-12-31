@@ -63,6 +63,7 @@
       "abilities": [
         {
           "id": "fervent-purgation",
+          "weaponGrants": [{"weapons": "ranged", "abilities": ["Assault"], "anyKeywords": ["adepta sororitas"]}],
           "name": "Fervent Purgation",
           "description": "Ranged weapons equipped by <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> models from your army have the [ASSAULT] ability, and each time an attack made with such a weapon targets a unit within 6\", add 1 to the Strength characteristic of that attack.",
           "effect": {

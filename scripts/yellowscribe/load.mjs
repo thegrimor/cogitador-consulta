@@ -7,9 +7,13 @@ export async function loadData(vite) {
   const datasheets = []
   const enhancements = []
   const wargearCostMap = {}
+  const detachmentAbilities = []
   for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
     const faction = JSON.parse(fs.readFileSync(new URL(file, dir), 'utf8'))
     enhancements.push(...faction.enhancements)
+    for (const det of faction.detachments) {
+      detachmentAbilities.push(...det.abilities.map(a => ({ ...a, detachmentId: det.id })))
+    }
     for (const d of faction.datasheets) {
       const unitSlots = parseUnitSlots(d.unitComposition)
       wargearCostMap[d.id] = d.wargearCosts
@@ -23,5 +27,5 @@ export async function loadData(vite) {
       })
     }
   }
-  return { datasheets, enhancements, wargearCostMap }
+  return { datasheets, enhancements, detachmentAbilities, wargearCostMap }
 }

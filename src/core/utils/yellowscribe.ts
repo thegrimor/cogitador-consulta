@@ -5,7 +5,7 @@
 // Everything here ends up inside Lua code on the table, and a list can arrive in someone else's QR,
 // so every string goes through one of the cleaners below. The server repeats it
 // (server/src/lib/yellowscribeArmy.js): keep both in step.
-import type { Datasheet, Enhancement, ModelProfile, RosterEntry, RosterList, WargearCost, Weapon } from '@/types'
+import type { Datasheet, DetachmentAbility, Enhancement, ModelProfile, RosterEntry, RosterList, WargearCost, Weapon, WeaponGrant } from '@/types'
 import {
   attachmentKind, getRuleSelection, resolveWarlord, resolveWeaponQuantities, squadBossRole, weaponKeyResolver,
 } from '@/core/utils/roster'
@@ -17,10 +17,10 @@ export interface YsProfile {
   name: string; m: string; t: string; sv: string; w: string; ld: string; oc: string; insv: string
 }
 export interface YsWeapon {
-  name: string; range: string; a: string; bsws: string; s: string; ap: string; d: string
+  name: string; type: string; range: string; a: string; bsws: string; s: string; ap: string; d: string
   abilities: string; shortAbilities: string; number: number
 }
-export interface YsModel { name: string; number: number; abilities: string[]; weapons: { name: string; number: number }[] }
+export interface YsModel { name: string; profileID?: string; number: number; abilities: string[]; weapons: { name: string; number: number }[] }
 export interface YsUnit {
   uuid: string
   name: string
@@ -185,13 +185,29 @@ function unique<T>(record: Record<string, T>, name: string): string {
   return `${name} ${n}`
 }
 
-function weaponKeywords(w: Weapon): string {
+/** The weapon abilities the list's detachments give this datasheet at all times. */
+function grantsFor(datasheet: Datasheet, grants: WeaponGrant[]): WeaponGrant[] {
+  const own = new Set([...datasheet.keywords, ...datasheet.factionKeywords].map(k => k.toLowerCase()))
+  return grants.filter(g => g.anyKeywords.some(k => own.has(k))
+    && (g.allKeywords ?? []).every(k => own.has(k))
+    && !(g.excludeKeywords ?? []).some(k => own.has(k)))
+}
+
+/** "Sustained Hits 2" and "Sustained Hits 1" are the same ability. */
+const abilityBase = (s: string) => s.toLowerCase().replace(/\s+(\d+|d\d+(\+\d+)?)$/, '')
+
+function weaponKeywords(w: Weapon, grants: WeaponGrant[]): string {
   const list = w.description.split(',').map(s => cleanName(s).replace(/(^|\s)\p{L}/gu, c => c.toUpperCase())).filter(Boolean)
+  const type = w.type.toLowerCase() === 'melee' ? 'melee' : 'ranged'
+  for (const ability of grants.filter(g => g.weapons === 'all' || g.weapons === type).flatMap(g => g.abilities)) {
+    if (!list.some(own => abilityBase(own) === abilityBase(ability))) list.push(ability)
+  }
   return list.join(', ') || '-'
 }
 
 function buildUnit(
   entry: RosterEntry, datasheet: Datasheet, wargearCosts: WargearCost[], extraAbilities: YsAbility[],
+  grants: WeaponGrant[],
 ): { unit: YsUnit; warnings: string[] } {
   const warnings: string[] = []
   const name = cleanName(entry.customName || datasheet.name) || 'Unidad'
@@ -235,11 +251,18 @@ function buildUnit(
     const clean = cleanName(w.name)
     const clash = profiles.some(o => o !== w && cleanName(o.name) === clean && o.type !== w.type)
     const n = unique(weapons, clash ? `${clean} (${w.type.toLowerCase() === 'melee' ? 'melee' : 'ranged'})` : clean)
-    const keywords = weaponKeywords(w)
+    const keywords = weaponKeywords(w, grants)
+    const melee = w.type.toLowerCase() === 'melee'
+    const a = cleanName(w.A)
+    const bsws = cleanName(plus(w.bsWs))
     weapons[n] = {
       name: n,
-      range: cleanStat(/^\d+$/.test(w.range) ? `${w.range}"` : w.range),
-      a: cleanName(w.A), bsws: cleanName(plus(w.bsWs)), s: String(w.S), ap: String(w.AP), d: cleanName(w.D),
+      // Older copies of the mod don't know "11e": on the figure they write only range and type
+      // (just "Melee" if the range is exactly that), then S, AP and D. Like New Recruit, A and
+      // WS/BS travel in `type` and melee is lowercase. Those copies also crash without a type.
+      type: `A:${a} ${melee ? 'WS' : 'BS'}:${bsws}`,
+      range: melee ? 'melee' : cleanStat(/^\d+$/.test(w.range) ? `${w.range}"` : w.range),
+      a, bsws, s: String(w.S), ap: String(w.AP), d: cleanName(w.D),
       abilities: keywords, shortAbilities: keywords, number: 1,
     }
     const k = key(w.name)
@@ -263,8 +286,18 @@ function buildUnit(
       .sort((a, b) => a.name.localeCompare(b.name))
     const signature = JSON.stringify([profileName, carried])
     const card = cards.get(signature)
-    if (card) card.number++
-    else cards.set(signature, { name: profileName, number: 1, abilities: Object.keys(abilities), weapons: carried })
+    if (card) {
+      card.number++
+      continue
+    }
+    const next: YsModel = { name: profileName, number: 1, abilities: Object.keys(abilities), weapons: carried }
+    if (datasheet.tabletopNameWithWeapon) {
+      // Like New Recruit: "… w/ claws", with the stat line named apart in `profileID`.
+      const melee = carried.find(c => weapons[c.name].range === 'melee')?.name.split(' ').at(-1)?.toLowerCase()
+      if (melee) next.name = cleanName(`${profileName} w/ ${melee}`)
+      next.profileID = profileName
+    }
+    cards.set(signature, next)
   }
 
   return {
@@ -290,17 +323,21 @@ function buildUnit(
 export interface YsBuildData {
   datasheets: Datasheet[]
   enhancements: Enhancement[]
+  detachmentAbilities: DetachmentAbility[]
   wargearCostMap: Record<string, WargearCost[]>
 }
 
 export function buildYellowscribeArmy(
-  roster: RosterList, { datasheets, enhancements, wargearCostMap }: YsBuildData,
+  roster: RosterList, { datasheets, enhancements, detachmentAbilities, wargearCostMap }: YsBuildData,
 ): { army: YsArmy; warnings: string[] } {
   const byId = new Map(datasheets.map(d => [d.id, d]))
   const { warlordId } = resolveWarlord(roster.entries, byId, roster.factionId)
   const nameOf = (e: RosterEntry) => e.customName || byId.get(e.datasheetId)?.name || e.datasheetId
   const army: YsArmy = { edition: '11e', order: [], units: {} }
   const warnings: string[] = []
+  const grants = detachmentAbilities
+    .filter(a => roster.detachmentIds.includes(a.detachmentId))
+    .flatMap(a => a.weaponGrants ?? [])
 
   for (const entry of roster.entries) {
     const datasheet = byId.get(entry.datasheetId)
@@ -317,7 +354,7 @@ export function buildYellowscribeArmy(
       const role = attachmentKind(datasheet) === 'support' ? 'Apoyo' : 'Líder'
       extra.push({ name: 'Unidad adjunta', desc: `${role} de ${nameOf(target)}.` })
     }
-    const built = buildUnit(entry, datasheet, wargearCostMap[datasheet.id] ?? [], extra)
+    const built = buildUnit(entry, datasheet, wargearCostMap[datasheet.id] ?? [], extra, grantsFor(datasheet, grants))
     army.units[built.unit.uuid] = built.unit
     army.order.push(built.unit.uuid)
     warnings.push(...built.warnings)

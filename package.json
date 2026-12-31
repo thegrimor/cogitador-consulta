@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -27,8 +30,9 @@
     "fp-update": "node scripts/faction-pack-sync/fetch.mjs && node scripts/faction-pack-sync/extract.mjs && node scripts/faction-pack-sync/apply.mjs",
     "import-unit-images": "node scripts/import-unit-images.mjs",
     "roster-test": "node --test scripts/roster-view/view.test.mjs",
-    "ys-test": "node --test scripts/yellowscribe/yellowscribe.test.mjs",
-    "mh-test": "node --test \"scripts/mathhammer/*.test.mjs\""
+    "mh-test": "node --test \"scripts/mathhammer/*.test.mjs\"",
+    "chat-test": "node --test \"scripts/chat-tools/*.test.mjs\"",
+    "ys-test": "node --test scripts/yellowscribe/yellowscribe.test.mjs scripts/yellowscribe/mod.test.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.12.0",
@@ -50,6 +54,7 @@
     "eslint": "^10.3.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
+    "fengari": "^0.1.5",
     "globals": "^17.6.0",
     "pdfjs-dist": "^4.10.38",
     "puppeteer": "^25.3.0",

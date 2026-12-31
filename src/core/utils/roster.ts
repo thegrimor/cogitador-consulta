@@ -545,7 +545,7 @@ export function weaponKeyResolver(datasheet: Datasheet): (name: string) => strin
  * same weapon share the count; mixed-role units follow `defaultWeaponGroups`). 0 if not default. */
 export function defaultWeaponQuantity(datasheet: Datasheet, weaponName: string, modelCount: number): number {
   const entry = { modelCount, weaponOptionSelections: {} } as unknown as RosterEntry
-  return resolveWeaponQuantities(datasheet, entry).get(weaponBaseName(weaponName)) ?? 0
+  return resolveWeaponQuantities(datasheet, entry).get(weaponKeyResolver(datasheet)(weaponName)) ?? 0
 }
 
 /** Resolves the unit's actual weapon loadout as instance counts, decrementing replaced weapons

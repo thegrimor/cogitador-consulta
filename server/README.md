@@ -16,6 +16,9 @@ npm run dev             # recarga automática (node --watch), lee .env si existe
 `DATABASE_URL` es obligatoria — el servidor no arranca sin ella. Puedes apuntar a un Postgres
 local o directamente al de Railway (útil para probar contra los mismos datos que producción).
 
+El asistente de chat ejecuta el TypeScript del frontend (`src/`) para las unidades y la
+calculadora de daño: hace falta **Node 22.18 o posterior** (también en producción).
+
 ## Variables de entorno
 
 Ver `.env.example`. Resumen:

@@ -13,20 +13,12 @@ import { deriveModifierRules, deriveDebuffRules, isRuleApplicable } from '@/feat
 import { weaponKey, restoreUnitWeapons, cleanSavedQuantities, ownedWeapons, withoutCharacterKeys } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
 import { selectRosterById } from '@/store/rosterSlice'
-import { defaultWeaponQuantity, isCharacterDatasheet } from '@/core/utils/roster'
+import { isCharacterDatasheet } from '@/core/utils/roster'
+import { ownAbilityIds, hasAbilityNamed, defaultWeaponQuantity } from '@/features/mathhammer/utils/defaults'
 import type { Datasheet, Weapon, CombatType } from '@/types'
 import type { ModifierRule } from '@/features/mathhammer/types'
 
 type MobileTab = 'attacker' | 'result' | 'defender'
-
-/** Ids of a datasheet's own (non-`isOption`) ability rules — these are the "habilidades
- * propias" that should be active out of the box instead of requiring a manual toggle, unlike
- * stratagems/enhancements/army rules or a mutually-exclusive option variant (e.g. a Ka'tah
- * stance) that still needs the player to pick one. */
-function ownAbilityIds(rules: ModifierRule[], key: 'datasheetId' | 'leaderDatasheetId', id: string | null): string[] {
-  if (!id) return []
-  return rules.filter(r => r[key] === id && !r.isOption && !r.optIn).map(r => r.id)
-}
 
 interface SavedRules { activeModIds?: string[]; knownDefaults?: string[]; rulesVersion?: number }
 
@@ -85,10 +77,6 @@ function savedChoice(key: string): AllocationChoice {
   } catch {
     return { ...NO_CHOICE, key }
   }
-}
-
-function hasAbilityNamed(unit: Datasheet | null, name: string): boolean {
-  return unit?.abilities.some(a => a.name.trim().toLowerCase() === name.toLowerCase()) ?? false
 }
 
 function swapRefs<T>(a: { current: T }, b: { current: T }) {
@@ -308,7 +296,7 @@ export function MathhammerPage() {
         // Matches UnitPanel/DamageCalculator's wKey scheme — these are always unit weapons
         // (restoredWeapons is filtered from unit.weapons below), never the attached character's.
         const key = `unit:${w.line}:${w.name}`
-        if (!(key in result)) result[key] = defaultWeaponQuantity(unit, w.name, unit.modelCountMin) || 1
+        if (!(key in result)) result[key] = defaultWeaponQuantity(unit, w, unit.modelCountMin)
       }
       return result
     }
@@ -325,7 +313,7 @@ export function MathhammerPage() {
         setRapidFireActiveKeys(saved.rapidFireActiveKeys ?? [])
         setOverwatchActive(saved.overwatchActive ?? false)
         const quantities = cleanSavedQuantities(saved, unit.weapons,
-          w => defaultWeaponQuantity(unit, w.name, unit.modelCountMin))
+          w => defaultWeaponQuantity(unit, w, unit.modelCountMin))
         setWeaponQuantities(fillMissingQtys(quantities, restoredWeapons))
       } else {
         setSelectedWeapons([])

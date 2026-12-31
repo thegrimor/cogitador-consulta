@@ -41,12 +41,13 @@ function record(v, key, map) {
 const fields = (spec, v) => Object.fromEntries(Object.entries(spec).map(([k, clean]) => [k, clean(v[k])]))
 
 const PROFILE = { name, m: stat, t: name, sv: name, w: name, ld: name, oc: name, insv: name }
-const WEAPON = { name, range: stat, a: name, bsws: name, s: name, ap: name, d: name, abilities: name, shortAbilities: name, number: count }
+const WEAPON = { name, type: name, range: stat, a: name, bsws: name, s: name, ap: name, d: name, abilities: name, shortAbilities: name, number: count }
 
 function unit(v) {
   const weapons = record(v.weapons, name, w => fields(WEAPON, w))
   const models = record(object(v.models).models, id, m => ({
     name: name(m.name),
+    ...(m.profileID === undefined ? {} : { profileID: name(m.profileID) }),
     number: count(m.number),
     abilities: list(m.abilities, name),
     weapons: list(m.weapons, w => {
