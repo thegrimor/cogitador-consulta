@@ -22,7 +22,7 @@ type MobileTab = 'attacker' | 'result' | 'defender'
  * stance) that still needs the player to pick one. */
 function ownAbilityIds(rules: ModifierRule[], key: 'datasheetId' | 'leaderDatasheetId', id: string | null): string[] {
   if (!id) return []
-  return rules.filter(r => r[key] === id && !r.isOption).map(r => r.id)
+  return rules.filter(r => r[key] === id && !r.isOption && !r.optIn).map(r => r.id)
 }
 
 /** Saved toggles plus any own ability that did not exist as a default when they were saved. */
@@ -329,7 +329,7 @@ export function MathhammerPage() {
     const enhancementId = leftPanel.selection.enhancementId
     if (enhancementId === prevAttackerEnhancementId.current) return
     const prevRuleIds = leftRules.filter(r => r.enhancementId === prevAttackerEnhancementId.current).map(r => r.id)
-    const nextRuleIds = leftRules.filter(r => r.enhancementId === enhancementId).map(r => r.id)
+    const nextRuleIds = leftRules.filter(r => r.enhancementId === enhancementId && !r.optIn).map(r => r.id)
     prevAttackerEnhancementId.current = enhancementId
     setAttackerIdsArr(prev => {
       const withoutOld = prev.filter(id => !prevRuleIds.includes(id))
@@ -342,7 +342,7 @@ export function MathhammerPage() {
     const enhancementId = rightPanel.selection.enhancementId
     if (enhancementId === prevDefenderEnhancementId.current) return
     const prevRuleIds = rightRules.filter(r => r.enhancementId === prevDefenderEnhancementId.current).map(r => r.id)
-    const nextRuleIds = rightRules.filter(r => r.enhancementId === enhancementId).map(r => r.id)
+    const nextRuleIds = rightRules.filter(r => r.enhancementId === enhancementId && !r.optIn).map(r => r.id)
     prevDefenderEnhancementId.current = enhancementId
     setDefenderIdsArr(prev => {
       const withoutOld = prev.filter(id => !prevRuleIds.includes(id))

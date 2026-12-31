@@ -195,6 +195,8 @@ export interface CombatEffect {
    * unit's calculator when the bearer datasheet is present in the roster (or always, if no
    * roster is loaded), not just when the bearer itself is the selected unit. */
   appliesToNearby?: boolean
+  /** Conditional or optional-wargear rule: offered as a toggle but never turned on by itself. */
+  optIn?: boolean
   effects: Partial<CombatModifiers>
 }
 

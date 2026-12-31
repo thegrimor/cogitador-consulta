@@ -35,6 +35,7 @@ function effectToRule(
     excludesTargetKeywords: effect.excludesTargetKeywords,
     requiresAttackerKeyword: effect.requiresAttackerKeyword,
     bearerOnly: effect.bearerOnly,
+    optIn: effect.optIn,
     effects: effect.effects,
     ...extra,
   }

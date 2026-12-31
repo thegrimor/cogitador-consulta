@@ -24,6 +24,8 @@ export interface ModifierRule {
    * (e.g. the Ka'tah stances under Martial Ka'tah) — they all share the parent's
    * `description` text, so the panel needs another way to show what each one actually does. */
   isOption?: boolean
+  /** Never turned on automatically (see `CombatEffect.optIn`). */
+  optIn?: boolean
   combatType?: CombatType
   target?: 'attacker' | 'defender'
   isStratagem?: boolean
