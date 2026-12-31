@@ -175,6 +175,20 @@ export interface CombatModifiers {
   /** Feel No Pain that only applies to mortal wounds — in the calculator, the wounds Devastating
    * Wounds turns into mortal wounds. Combined with `feelNoPainThreshold` (best one wins) there. */
   feelNoPainMortalThreshold: number | null
+  /** Feel No Pain only against Psychic attacks. */
+  feelNoPainPsychicThreshold: number | null
+  /** Feel No Pain only against weapons whose printed Damage is 1. */
+  feelNoPainDamage1Threshold: number | null
+  /** "Halve the Damage characteristic" (rounding up), before other modifiers. */
+  halveDamage: boolean
+  /** "Change the Damage characteristic of that attack to 1", before other modifiers. */
+  setDamage: number | null
+  /** "Has a Save characteristic of X+": used when better than the model's; AP and save modifiers apply. */
+  setSave: number | null
+  /** "Change the Damage of one attack to 0", once. `firstSave`: the first failed save, no choice.
+   * `highestSave`: the player picks, on a failed save. `highestAny`: picked on allocation, so it may
+   * also be a mortal wound from Devastating Wounds. */
+  zeroOneDamage: 'firstSave' | 'highestSave' | 'highestAny' | null
   woundCritThreshold: number
   devastatingWoundsBonus: boolean
   /** [IGNORES COVER] granted by a rule: cancels the defender's cover (never a BS bonus). */
@@ -195,6 +209,13 @@ export interface CombatEffect {
   /** Rule does not apply when the target has ANY of these keywords ("excluding MONSTER/VEHICLE units"). */
   excludesTargetKeywords?: string[]
   requiresAttackerKeyword?: string
+  /** Rule does not apply when the unit on its own side has ANY of these keywords. */
+  excludesAttackerKeywords?: string[]
+  /** Protects only a Character: offered when the defender is a Character unit on its own. */
+  characterAlone?: boolean
+  /** A penalty this unit puts on an enemy: offered to the attacker when this side is the defender.
+   * `effects` are attacker-side modifiers; never set `target`. */
+  onMarkedEnemy?: boolean
   bearerOnly?: boolean
   /** The card speaks of models with `requiresAttackerKeyword`, not units: an attached character's
    * keyword does not give the rule to the unit it joins, nor the unit's to the character. */

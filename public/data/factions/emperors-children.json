@@ -1277,7 +1277,16 @@
       "cost": 35,
       "detachmentId": "rapid-evisceration",
       "detachmentName": "Rapid Evisceration",
-      "description": "Emperor’s Children Infantry model only. Once per battle round, when a saving throw is failed for a friendly Emperor’s Children Vehicle model within 6\" of the bearer, you can change the Damage characteristic of that attack to 0."
+      "description": "Emperor’s Children Infantry model only. Once per battle round, when a saving throw is failed for a friendly Emperor’s Children Vehicle model within 6\" of the bearer, you can change the Damage characteristic of that attack to 0.",
+      "effect": {
+        "target": "defender",
+        "appliesToNearby": true,
+        "requiresAttackerKeyword": "vehicle",
+        "optIn": true,
+        "effects": {
+          "zeroOneDamage": "highestSave"
+        }
+      }
     },
     {
       "id": "cacophonic-accompaniment",
@@ -5871,7 +5880,14 @@
           "id": "shining-aegis",
           "name": "Shining Aegis",
           "description": "The bearer has a Save characteristic of 3+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "setSave": 3
+            }
+          }
         }
       ],
       "keywords": [

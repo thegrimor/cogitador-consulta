@@ -2103,7 +2103,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -7835,7 +7836,31 @@
           "id": "hammer-blow",
           "name": "Hammer Blow",
           "description": "In the Fight phase, after this unit has fought, select one enemy <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit hit by one or more of those attacks. Until the end of the next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "MONSTER",
+              "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
+                "requiresAttackerKeyword": "monster",
+                "effects": {
+                  "hitMod": -1
+                }
+              }
+            },
+            {
+              "name": "VEHICLE",
+              "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
+                "requiresAttackerKeyword": "vehicle",
+                "effects": {
+                  "hitMod": -1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "death-totem",

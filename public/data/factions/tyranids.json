@@ -1189,7 +1189,8 @@
         "target": "defender",
         "requiresTargetKeyword": "endless multitude",
         "combatType": "ranged",
-        "optIn": true
+        "optIn": true,
+        "appliesToNearby": true
       }
     },
     {
@@ -2233,7 +2234,15 @@
           "id": "hypnotic-gaze-psychic",
           "name": "Hypnotic Gaze (Psychic)",
           "description": "At the start of the Fight phase, select one enemy unit within Engagement Range of this model. Until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "melee",
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
       ],
       "keywords": [
@@ -3280,7 +3289,16 @@
           "id": "guardian-organism",
           "name": "Guardian Organism",
           "description": "While a Character model is leading this unit, that <span class=\"kwb\">CHARACTER</span> has the Feel No Pain 5+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "feelNoPainThreshold": 5
+            }
+          }
         }
       ],
       "keywords": [
@@ -3776,11 +3794,11 @@
           "description": "While an enemy unit is within 6\" of this model, each time a model in that unit makes an attack, subtract 1 from the Hit roll, and, if that enemy unit is Below Half-strength, subtract 1 from the Wound roll as well.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
             "effects": {
               "hitMod": -1
-            },
-            "target": "defender",
-            "optIn": true
+            }
           }
         }
       ],
@@ -6723,7 +6741,14 @@
           "id": "resilient-organism",
           "name": "Resilient Organism",
           "description": "Once per battle, when an attack is allocated to this model, you can change the Damage characteristic of that attack to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestAny"
+            }
+          }
         }
       ],
       "keywords": [
@@ -7612,7 +7637,15 @@
           "id": "paroxysm-psychic",
           "name": "Paroxysm (Psychic)",
           "description": "At the start of the Fight phase, you can select one enemy unit within 12\" of and visible to this model and roll one D6: on a 1, this <span class=\"kwb\">PSYKER</span> suffers D3 mortal wounds; on a 2+, until the end of the phase, subtract 1 from the Attacks characteristic of weapons equipped by models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "melee",
+            "effects": {
+              "attacksMod": -1
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -9943,11 +9976,11 @@
             {
               "name": "Atacante enemigo acobardado a 12\": -1 a impactar",
               "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
                 "effects": {
                   "hitMod": -1
-                },
-                "target": "defender",
-                "optIn": true
+                }
               }
             }
           ],

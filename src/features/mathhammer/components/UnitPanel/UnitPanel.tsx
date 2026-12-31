@@ -8,7 +8,8 @@ import { StratList } from '../StratList'
 import { ModifierPanel } from '../ModifierPanel'
 import { deriveModifierRules, isRuleApplicable } from '../../utils/deriveRules'
 import { parseBcpList } from '../../utils/parseBcpList'
-import { defaultWeaponQuantity } from '@/core/utils/roster'
+import { defaultWeaponQuantity, isCharacterDatasheet } from '@/core/utils/roster'
+import type { ModifierRule } from '../../types'
 import type { GameData, Weapon, CombatType, Datasheet } from '@/types'
 import type { PanelState } from '../../hooks/usePanelState'
 import { datasheetBelongsToFaction, belongsToFaction } from '@/core/constants/factionFamily'
@@ -36,6 +37,8 @@ interface Props {
   weaponQuantities?: Record<string, number>
   onQuantityChange?: (key: string, qty: number) => void
   onClearWeapons?: () => void
+  /** Rules that come from the other side (penalties the defender can put on the attacker). */
+  extraRules?: ModifierRule[]
   combatType?: CombatType
   activeModifierIds?: Set<string>
   onModifierToggle?: (id: string) => void
@@ -55,7 +58,7 @@ export function UnitPanel({
   combatType = 'ranged', activeModifierIds, onModifierToggle,
   weaponAntiKeywords = [], defenderKeywords = [],
   meltaActiveKeys = [], onMeltaToggle,
-  rapidFireActiveKeys = [], onRapidFireToggle,
+  rapidFireActiveKeys = [], onRapidFireToggle, extraRules,
 }: Props) {
   const [ownModel, setOwnModel] = useState<{ id: string | null; idx: number }>({ id: null, idx: 0 })
   const [showImport, setShowImport] = useState(false)
@@ -179,8 +182,9 @@ export function UnitPanel({
       anySelectedHeavy, anySelectedLance, anySelectedTorrent, anySelectedIndirect, anySelectedPsychic,
       weaponAntiKeywords, defenderKeywords, attackerKeywords, hasCharacter: !!selectedCharacter,
     }
-    return baseRules.filter(rule => isRuleApplicable(rule, ctx))
-  }, [baseRules, isAttacker, selection, combatType, anySelectedHeavy, anySelectedLance, anySelectedTorrent, anySelectedIndirect, anySelectedPsychic, weaponAntiKeywords, defenderKeywords, attackerKeywords, selectedCharacter])
+    const own = { ...ctx, isCharacterUnit: !!selectedUnit && isCharacterDatasheet(selectedUnit) }
+    return [...baseRules, ...(extraRules ?? [])].filter(rule => isRuleApplicable(rule, own))
+  }, [baseRules, extraRules, selectedUnit, isAttacker, selection, combatType, anySelectedHeavy, anySelectedLance, anySelectedTorrent, anySelectedIndirect, anySelectedPsychic, weaponAntiKeywords, defenderKeywords, attackerKeywords, selectedCharacter])
 
   const halfRangeWeapons = useMemo(
     () => selectedWeapons.filter(w => w.isMelta || w.rapidFireValue !== ''),

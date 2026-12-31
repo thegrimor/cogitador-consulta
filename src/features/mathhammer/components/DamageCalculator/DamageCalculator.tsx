@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { calculateDamage, getBlastBonusAttacks, effectiveInvSv, DEFAULT_MODS } from '../../utils/mathhammer'
+import { calculateDamage, getBlastBonusAttacks, effectiveInvSv, effectiveSv, DEFAULT_MODS } from '../../utils/mathhammer'
 import type { Weapon, ModelProfile, CombatType } from '@/types'
 import type { CombatModifiers } from '../../types'
 import { damageDistribution } from '../../utils/distribution'
@@ -504,7 +504,7 @@ export function DamageCalculator({
             {weapons[0].isHeavy && ' [Heavy]'}
             {meltaBonusDamage(weapons[0], meltaActiveKeys, leaderWeapons) > 0 && ` [Melta ½ dist. +${weapons[0].meltaValue}D]`}
             {rapidFireDice(weapons[0], rapidFireActiveKeys, leaderWeapons) !== '' && ` [Rapid Fire ½ dist. +${weapons[0].rapidFireValue}A]`}
-            {displayMods.attacksMod !== 0 && ` [+${displayMods.attacksMod}A]`}
+            {displayMods.attacksMod !== 0 && ` [${displayMods.attacksMod > 0 ? '+' : ''}${displayMods.attacksMod}A]`}
             {(displayMods.rerollOneDamage || displayMods.rerollDamageOf1 || displayMods.rerollAllDamage) && ' [RR Daño]'}
             {overwatchActive && ' [Overwatch 6+]'}
           </p>
@@ -512,15 +512,23 @@ export function DamageCalculator({
         })()}
         <p>
           <span className="text-gold">Defensor</span> — T:{defenderModel.T}
-          {' '}Sv:{defenderModel.Sv}
+          {' '}Sv:{effectiveSv(defenderModel.Sv, mods.setSave)}
           {invSv && ` Inv:${invSv}`}
           {combatType === 'ranged' && mods.benefitOfCover && ' [Cobertura]'}
           {mods.stealth && ' [Stealth]'}
           {mods.feelNoPainThreshold !== null && ` FNP:${mods.feelNoPainThreshold}+`}
           {mods.feelNoPainMortalThreshold !== null && ` FNP mortales:${mods.feelNoPainMortalThreshold}+`}
+          {mods.feelNoPainPsychicThreshold !== null && ` FNP psíquico:${mods.feelNoPainPsychicThreshold}+`}
+          {mods.feelNoPainDamage1Threshold !== null && ` FNP daño 1:${mods.feelNoPainDamage1Threshold}+`}
+          {mods.halveDamage && ' [Daño a la mitad]'}
+          {mods.setDamage !== null && ` [Daño pasa a ${mods.setDamage}]`}
+          {mods.zeroOneDamage && ' [Un ataque a daño 0]'}
         </p>
         {invSv && (
           <p className="text-parchment-dim/60">* Se aplica la mejor salvación disponible.</p>
+        )}
+        {mods.zeroOneDamage && (
+          <p className="text-parchment-dim/60">* El daño 0 se descuenta en la distribución, no en la tabla por arma.</p>
         )}
       </div>
     </div>

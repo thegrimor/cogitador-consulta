@@ -18,8 +18,9 @@
         {
           "name": "Skullsquirm Blight — −1 impactar CaC recibido",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
             "combatType": "melee",
-            "target": "defender",
             "effects": {
               "hitMod": -1
             }
@@ -1009,7 +1010,9 @@
           "rerollWoundsOf1": true
         },
         "combatType": "ranged",
-        "requiresAttackerKeyword": "vehicle"
+        "requiresAttackerKeyword": "vehicle",
+        "appliesToNearby": true,
+        "optIn": true
       }
     },
     {
@@ -4705,7 +4708,16 @@
           "id": "silent-bodyguard",
           "name": "Silent Bodyguard",
           "description": "While a Character model is leading this unit, that <span class=\"kwb\">CHARACTER</span> model has the Feel No Pain 4+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         },
         {
           "id": "death-approaches",
@@ -5696,7 +5708,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -7185,7 +7198,8 @@
             "effects": {
               "feelNoPainThreshold": 6
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -7404,7 +7418,8 @@
             "effects": {
               "feelNoPainThreshold": 6
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -8004,12 +8019,15 @@
           "description": "Each time an enemy unit (excluding <span class=\"kwb\">TITAN</span> units) within Engagement Range of one or more units with this ability is selected to fight, until the end of the phase, each time a model in that enemy unit makes a melee attack, subtract 1 from the Hit roll.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "melee",
+            "excludesAttackerKeywords": [
+              "titanic"
+            ],
             "effects": {
               "hitMod": -1
-            },
-            "combatType": "melee",
-            "target": "defender",
-            "appliesToNearby": true
+            }
           }
         }
       ],

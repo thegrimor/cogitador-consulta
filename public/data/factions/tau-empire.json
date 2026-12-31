@@ -426,7 +426,18 @@
       "type": "Kroot Hunting Pack – Wargear Stratagem",
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy <span class=\"kwb\">VEHICLE</span> unit is selected to shoot or fight.<br><br><b>TARGET:</b> One Kroot Grenades unit from your army within 8\" of that enemy <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Until the end of the phase, worsen the Weapon Skill and Ballistic Skill characteristics of that enemy <span class=\"kwb\">VEHICLE</span> unit’s weapons by 1."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy <span class=\"kwb\">VEHICLE</span> unit is selected to shoot or fight.<br><br><b>TARGET:</b> One Kroot Grenades unit from your army within 8\" of that enemy <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Until the end of the phase, worsen the Weapon Skill and Ballistic Skill characteristics of that enemy <span class=\"kwb\">VEHICLE</span> unit’s weapons by 1.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "vehicle",
+        "effects": {
+          "wsMod": 1,
+          "bsMod": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "aggressive-mobility",
@@ -2252,7 +2263,15 @@
           "id": "suppression-volley",
           "name": "Suppression Volley",
           "description": "In your Shooting phase, after this unit has shot, select one enemy <span class=\"kwb\">INFANTRY</span> unit hit by one or more of those attacks. Until the start of your next turn, while this unit is on the battlefield, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "infantry",
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "ds8-support-turret",
@@ -3436,7 +3455,14 @@
           "id": "stealth-drones",
           "name": "Stealth Drones",
           "description": "Twice per battle, after an attack has been allocated to this model, you can change the Damage characteristic of that attack to 0. <br><br><b>Designer’s Note:</b> <i>Place two Stealth Drone tokens next to the unit, removing one each time this ability has been used.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestAny"
+            }
+          }
         }
       ],
       "keywords": [

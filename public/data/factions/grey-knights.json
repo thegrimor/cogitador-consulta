@@ -294,7 +294,15 @@
       "type": "Banishers – Epic Deed Stratagem",
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights Psyker unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have the Feel No Pain 5+ ability against attacks with an unmodified Damage characteristic of 1."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights Psyker unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have the Feel No Pain 5+ ability against attacks with an unmodified Damage characteristic of 1.",
+      "effect": {
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "feelNoPainDamage1Threshold": 5
+        }
+      }
     },
     {
       "id": "chaos-bane",
@@ -6578,7 +6586,13 @@
           "id": "sanctic-hood",
           "name": "Sanctic Hood",
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainPsychicThreshold": 4
+            }
+          }
         },
         {
           "id": "haloed-in-soulfire-psychic",

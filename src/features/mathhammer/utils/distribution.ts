@@ -57,9 +57,12 @@ function repeat(one: Packets, times: number): Packets {
 }
 
 /** Applies one failed save (or one mortal Devastating wound) to every defender state. States are
- * `[unused damage re-rolls][destroyed models * W + wounds lost on the current one]`. */
-function packetStep(a: WeaponAttack, fnp: number, models: number, wounds: number, budgets: number) {
+ * `[unused damage re-rolls][unused "damage to 0"][destroyed models * W + wounds lost on the current one]`,
+ * the middle one only when `tokens` is 2. `zeroFrom`: the least damage worth zeroing here, or null. */
+function packetStep(a: WeaponAttack, fnp: number, models: number, wounds: number, budgets: number,
+  tokens: number, zeroFrom: number | null) {
   const size = models * wounds + 1
+  const block = size * tokens
   // lost[v][l]: P(a damage result of `v` gets `l` wounds past Feel No Pain)
   const lost = new Map<number, number[]>()
   const pastFnp = (value: number) => {
@@ -87,14 +90,18 @@ function packetStep(a: WeaponAttack, fnp: number, models: number, wounds: number
     for (let i = 0; i < from.length; i++) {
       const p = from[i]
       if (p <= NEGLIGIBLE) continue
-      const budget = Math.floor(i / size), at = i % size
+      const budget = Math.floor(i / block), token = Math.floor(i / size) % tokens, at = i % size
       if (at === size - 1) { to[i] += p; continue } // unit destroyed: the rest is lost
       const current = at % wounds
       const left = wounds - current
       const inflict = (value: number, weight: number, toBudget: number) => {
+        if (token === 1 && zeroFrom !== null && a.dealt(value) >= zeroFrom) {
+          to[toBudget * block + at] += weight
+          return
+        }
         const row = pastFnp(value)
         for (let l = 0; l < row.length; l++) {
-          to[toBudget * size + at + Math.min(l, left)] += weight * row[l]
+          to[toBudget * block + token * size + at + Math.min(l, left)] += weight * row[l]
         }
       }
       for (const roll of a.damage.rolls) {
@@ -118,15 +125,27 @@ export function damageDistribution(
   const M = Math.max(1, models)
   const W = Math.max(1, Number(defender.W) || 1)
   const size = M * W + 1
-  let state: Float64Array = new Float64Array(size)
-  state[0] = 1
+  const attacks = groups.filter(g => g.qty >= 1).map(g => ({
+    g, a: weaponAttack(g.weapon, defender, g.mods, { ...options, targetModels: M, extraAttacks: g.extraAttacks }),
+  }))
+  // "Change the Damage of one attack to 0": kept until a failed save of the hardest-hitting weapon
+  // still to come. Exact for fixed Damage; with dice it goes on an average roll or better.
+  const tokens = attacks.some(x => x.a.zeroOneDamage) ? 2 : 1
+  const hardest = attacks.map(x => x.a.meanDealt(x.a.damage.base))
+  for (let i = hardest.length - 2; i >= 0; i--) hardest[i] = Math.max(hardest[i], hardest[i + 1])
+  let state: Float64Array = new Float64Array(size * tokens)
+  state[(tokens - 1) * size] = 1
 
   /** The defender's states after suffering `all` with `budgets` unused damage re-rolls. */
-  function resolve(a: WeaponAttack, from: Float64Array, all: Packets, budgets: number): Float64Array<ArrayBuffer> {
-    const start = new Float64Array(size * (budgets + 1))
-    start.set(from, size * budgets)
-    const normalStep = packetStep(a, a.fnp, M, W, budgets)
-    const mortalStep = packetStep(a, a.mortalFnp, M, W, budgets)
+  function resolve(a: WeaponAttack, from: Float64Array, all: Packets, budgets: number, hard: number): Float64Array<ArrayBuffer> {
+    const block = size * tokens
+    const start = new Float64Array(block * (budgets + 1))
+    start.set(from, block * budgets)
+    // A forced "first failed save" takes anything; mortal wounds have no save to fail.
+    const mode = a.zeroOneDamage
+    const onSave = mode === null ? null : mode === 'firstSave' ? 0 : hard - 1e-9
+    const normalStep = packetStep(a, a.fnp, M, W, budgets, tokens, onSave)
+    const mortalStep = packetStep(a, a.mortalFnp, M, W, budgets, tokens, mode === 'highestAny' ? onSave : null)
 
     // All normal damage first, then the mortal wounds: result = Σ P(n,m) · mortal^m(normal^n(start)).
     let maxNormal = 0, maxMortal = 0
@@ -149,29 +168,28 @@ export function damageDistribution(
       for (let i = 0; i < total.length; i++) total[i] += byMortal[m][i]
     }
 
-    const out = new Float64Array(size)
-    for (let i = 0; i < total.length; i++) out[i % size] += total[i]
+    const out = new Float64Array(block)
+    for (let i = 0; i < total.length; i++) out[i % block] += total[i]
     return out
   }
 
-  for (const g of groups) {
-    if (g.qty < 1) continue
-    const a = weaponAttack(g.weapon, defender, g.mods, { ...options, targetModels: M, extraAttacks: g.extraAttacks })
+  for (const [index, { g, a }] of attacks.entries()) {
     const one: Packets = new Map(copyOutcome(a).packets.map(([n, m, p]) => [n * 4096 + m, p]))
 
     // A single "re-roll one Damage roll" per copy. Copy by copy that is exact; with mortal wounds
     // (which wait for all the normal damage) the re-rolls stay pooled over the group.
     const hasMortals = [...one.keys()].some(k => k % 4096 > 0)
     if (a.rerollOneDamage && !hasMortals) {
-      for (let c = 0; c < g.qty; c++) state = resolve(a, state, one, 1)
+      for (let c = 0; c < g.qty; c++) state = resolve(a, state, one, 1, hardest[index])
     } else {
-      state = resolve(a, state, repeat(one, g.qty), a.rerollOneDamage ? g.qty : 0)
+      state = resolve(a, state, repeat(one, g.qty), a.rerollOneDamage ? g.qty : 0, hardest[index])
     }
   }
 
   // Pruned tails lose a negligible amount of probability; renormalise.
   const mass = state.reduce((s, p) => s + p, 0)
-  const damage = Array.from(state, p => p / mass)
+  const damage = new Array<number>(size).fill(0)
+  state.forEach((p, i) => { damage[i % size] += p / mass })
   const kills = new Array<number>(M + 1).fill(0)
   damage.forEach((p, i) => { kills[Math.floor(i / W)] += p })
   return {

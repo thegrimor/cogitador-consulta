@@ -1261,7 +1261,17 @@
       "cost": 15,
       "detachmentId": "hearthband",
       "detachmentName": "Hearthband",
-      "description": "Kâhl model only. In your Shooting phase, after the bearer has shot, select one enemy unit (excluding <span class=\"kwb\">TITANIC</span> units) hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll."
+      "description": "Kâhl model only. In your Shooting phase, after the bearer has shot, select one enemy unit (excluding <span class=\"kwb\">TITANIC</span> units) hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "excludesAttackerKeywords": [
+          "titanic"
+        ],
+        "effects": {
+          "hitMod": -1
+        }
+      }
     },
     {
       "id": "dead-reckoning",
@@ -1315,7 +1325,16 @@
       "cost": 20,
       "detachmentId": "delve-assault-shift",
       "detachmentName": "Dêlve Assault Shift",
-      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. While the bearer is within 3\" of one or more friendly Leagues of Votann Artillery units, the bearer has the Lone Operative ability, and each time one of those <span class=\"kwb\">ARTILLERY</span> units makes a ranged attack that targets an enemy unit visible to the bearer, add 1 to the Hit roll."
+      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. While the bearer is within 3\" of one or more friendly Leagues of Votann Artillery units, the bearer has the Lone Operative ability, and each time one of those <span class=\"kwb\">ARTILLERY</span> units makes a ranged attack that targets an enemy unit visible to the bearer, add 1 to the Hit roll.",
+      "effect": {
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "artillery",
+        "effects": {
+          "hitMod": 1
+        }
+      }
     },
     {
       "id": "surgical-saboteur",
@@ -1402,7 +1421,14 @@
       "cost": 10,
       "detachmentId": "hearthfyre-arsenal",
       "detachmentName": "Hearthfyre Arsenal",
-      "description": "<span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> model only. In any phase, when this unit has attacked, you can select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase:<ul><li>While a unit is suppressed, that unit has -1 to hit rolls.</li></ul>"
+      "description": "<span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> model only. In any phase, when this unit has attacked, you can select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase:<ul><li>While a unit is suppressed, that unit has -1 to hit rolls.</li></ul>",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "effects": {
+          "hitMod": -1
+        }
+      }
     },
     {
       "id": "ancestral-crest",
@@ -6425,7 +6451,18 @@
           "id": "scanner-uplinks",
           "name": "Scanner Uplinks",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "smoke-launcher",

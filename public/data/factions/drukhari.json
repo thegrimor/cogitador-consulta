@@ -1123,7 +1123,14 @@
       "cost": 5,
       "detachmentId": "kabalite-cartel",
       "detachmentName": "Kabalite Cartel",
-      "description": "Archon model only. The bearer has a Save characteristic of 3+. At the start of either player’s Command phase, you can spend 1 Pain token: if you do, the bearer regains all of its lost wounds."
+      "description": "Archon model only. The bearer has a Save characteristic of 3+. At the start of either player’s Command phase, you can spend 1 Pain token: if you do, the bearer regains all of its lost wounds.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "setSave": 3
+        }
+      }
     },
     {
       "id": "master-regenesist",
@@ -1234,7 +1241,15 @@
       "cost": 15,
       "detachmentId": "skysplinter-assault",
       "detachmentName": "Skysplinter Assault",
-      "description": "<span class=\"kwb\">DRUKHARI</span> model only. Each time you spend 1 Pain token to Empower the bearer’s unit in the Shooting phase, select one friendly Drukhari Transport within 6\" of the bearer’s unit; until the end of the phase, each time that <span class=\"kwb\">TRANSPORT</span> makes an attack, you can re-roll the Hit roll."
+      "description": "<span class=\"kwb\">DRUKHARI</span> model only. Each time you spend 1 Pain token to Empower the bearer’s unit in the Shooting phase, select one friendly Drukhari Transport within 6\" of the bearer’s unit; until the end of the phase, each time that <span class=\"kwb\">TRANSPORT</span> makes an attack, you can re-roll the Hit roll.",
+      "effect": {
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "transport",
+        "effects": {
+          "rerollAllHits": true
+        }
+      }
     },
     {
       "id": "informant-network",
@@ -5991,7 +6006,14 @@
           "id": "agonising-suppression-pain",
           "name": "Agonising Suppression (Pain)",
           "description": "In your Shooting phase, when you select this model to shoot, you can spend 1 Pain token to Empower this model. While Empowered, after this model has shot, select one enemy unit hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "eradicate-the-foe",
@@ -6583,7 +6605,14 @@
           "id": "stimm-needler",
           "name": "Stimm-needler",
           "description": "Once per turn, the first time a saving throw is failed for a model in the bearer’s unit, change the Damage characteristic of that attack to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "firstSave"
+            }
+          }
         },
         {
           "id": "archons-retinue",
@@ -9091,7 +9120,14 @@
           "id": "channeller-stones",
           "name": "Channeller Stones",
           "description": "Once per turn, the first time a saving throw is failed for the bearer’s unit, change the Damage characteristic of that attack to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "firstSave"
+            }
+          }
         },
         {
           "id": "faolchu",

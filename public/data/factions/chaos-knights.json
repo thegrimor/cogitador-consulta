@@ -814,7 +814,16 @@
       "type": "Bastions of Tyranny – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">KNIGHT TYRANT</span> unit has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">KNIGHT TYRANT</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase: While a unit is suppressed, that unit's attacks have -1 to hit rolls."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">KNIGHT TYRANT</span> unit has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">KNIGHT TYRANT</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase: While a unit is suppressed, that unit's attacks have -1 to hit rolls.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "effects": {
+          "hitMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "insensate-bloodthirst",
@@ -918,7 +927,9 @@
         "optIn": true,
         "effects": {
           "rerollWoundsOf1": true
-        }
+        },
+        "appliesToNearby": true,
+        "requiresAttackerKeyword": "war dog"
       }
     },
     {
@@ -948,7 +959,8 @@
         "effects": {
           "rerollWoundsOf1": true
         },
-        "requiresAttackerKeyword": "war dog"
+        "requiresAttackerKeyword": "war dog",
+        "appliesToNearby": true
       }
     },
     {
@@ -1101,7 +1113,14 @@
       "cost": 30,
       "detachmentId": "lords-of-dread",
       "detachmentName": "Lords of Dread",
-      "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. The bearer has a Save characteristic of 2+. In addition, once per battle, at the start of either player’s Command phase, the bearer can use this Enhancement. If it does, the bearer regains up to D6 lost wounds."
+      "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. The bearer has a Save characteristic of 2+. In addition, once per battle, at the start of either player’s Command phase, the bearer can use this Enhancement. If it does, the bearer regains up to D6 lost wounds.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "setSave": 2
+        }
+      }
     },
     {
       "id": "mirror-of-fates",
@@ -1125,7 +1144,20 @@
         "target": "defender",
         "bearerOnly": true,
         "combatType": "ranged"
-      }
+      },
+      "options": [
+        {
+          "name": "Daño a 0 (una vez por batalla)",
+          "effect": {
+            "target": "defender",
+            "bearerOnly": true,
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestSave"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "pterrorshade-rookery",
@@ -1690,7 +1722,18 @@
           "id": "storm-of-bolts",
           "name": "Storm of Bolts",
           "description": "In your Shooting phase, after this model has shot, select one unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) hit by one or more of those attacks. Until the start of your next turn, while this model is on the battlefield, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "offerings-for-the-dark-gods-aura",
@@ -6582,7 +6625,15 @@
           "id": "mutated-bodyguard",
           "name": "Mutated Bodyguard",
           "description": "While this unit contains a Traitor Ogryn model, <span class=\"kwb\">CHARACTER</span> models in this unit have the Feel No Pain 4+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         }
       ],
       "keywords": [

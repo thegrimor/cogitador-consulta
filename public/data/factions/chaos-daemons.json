@@ -211,7 +211,16 @@
       "type": "Blood Legion – Battle Tactic Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Legiones Daemonica Khorne unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a Save characteristic of 3+."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Legiones Daemonica Khorne unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have a Save characteristic of 3+.",
+      "effect": {
+        "target": "defender",
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "setSave": 3
+        }
+      }
     },
     {
       "id": "fools-flight",
@@ -823,7 +832,11 @@
           "woundMod": 1
         },
         "combatType": "melee",
-        "requiresAttackerKeyword": "slaanesh"
+        "requiresAttackerKeyword": "slaanesh",
+        "appliesToNearby": true,
+        "excludesAttackerKeywords": [
+          "monster"
+        ]
       }
     },
     {
@@ -847,7 +860,11 @@
         },
         "combatType": "melee",
         "requiresAttackerKeyword": "khorne",
-        "optIn": true
+        "optIn": true,
+        "appliesToNearby": true,
+        "excludesAttackerKeywords": [
+          "monster"
+        ]
       }
     },
     {
@@ -941,7 +958,11 @@
           "hitMod": 1
         },
         "combatType": "melee",
-        "requiresAttackerKeyword": "slaanesh"
+        "requiresAttackerKeyword": "slaanesh",
+        "appliesToNearby": true,
+        "excludesAttackerKeywords": [
+          "monster"
+        ]
       }
     },
     {
@@ -1056,7 +1077,8 @@
         "effects": {
           "apMod": 1
         },
-        "requiresAttackerKeyword": "nurgle"
+        "requiresAttackerKeyword": "nurgle",
+        "appliesToNearby": true
       }
     },
     {
@@ -1076,10 +1098,13 @@
       "description": "Legiones Daemonica Tzeentch model only. While a friendly Legiones Daemonica Tzeentch unit is within 6\" of the bearer, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks and mortal wounds.",
       "effect": {
         "effects": {
-          "feelNoPainMortalThreshold": 4
+          "feelNoPainMortalThreshold": 4,
+          "feelNoPainPsychicThreshold": 4
         },
         "target": "defender",
-        "requiresAttackerKeyword": "tzeentch"
+        "requiresAttackerKeyword": "tzeentch",
+        "appliesToNearby": true,
+        "optIn": true
       }
     },
     {
@@ -1246,7 +1271,15 @@
           "id": "brass-collar-of-bloody-vengeance",
           "name": "Brass Collar of Bloody Vengeance",
           "description": "The bearer has the Feel No Pain 3+ ability against Psychic Attacks and mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "effects": {
+              "feelNoPainPsychicThreshold": 3,
+              "feelNoPainMortalThreshold": 3
+            }
+          }
         }
       ],
       "keywords": [
@@ -2762,7 +2795,15 @@
           "id": "mischief-and-confusion",
           "name": "Mischief and Confusion",
           "description": "At the start of your opponent’s Shooting phase, select one enemy unit within 12\" of and visible to this model and roll one D6: on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, that enemy unit is not eligible to shoot this phase.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "ranged",
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
       ],
       "keywords": [
@@ -4103,7 +4144,8 @@
             "effects": {
               "feelNoPainThreshold": 6
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -4458,11 +4500,15 @@
           "description": "Each time an enemy unit (excluding <span class=\"kwb\">TITANIC</span> units) within Engagement Range of one or more units with this ability is selected to fight, until the end of the phase, each time a model in that enemy unit makes a melee attack, subtract 1 from the Hit roll.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "melee",
+            "excludesAttackerKeywords": [
+              "titanic"
+            ],
             "effects": {
               "hitMod": -1
-            },
-            "combatType": "melee",
-            "target": "defender"
+            }
           }
         }
       ],
@@ -4942,7 +4988,20 @@
             "requiresAttackerKeyword": "slaanesh",
             "appliesToNearby": true,
             "optIn": true
-          }
+          },
+          "options": [
+            {
+              "name": "Sobre la unidad enemiga marcada",
+              "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
+                "combatType": "melee",
+                "effects": {
+                  "woundMod": -1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "dazzling-acrobatics",
@@ -5146,7 +5205,14 @@
           "id": "shining-aegis",
           "name": "Shining Aegis",
           "description": "The bearer has a Save characteristic of 3+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "setSave": 3
+            }
+          }
         },
         {
           "id": "daemon-lord-of-slaanesh-aura",
@@ -7817,7 +7883,8 @@
             "effects": {
               "feelNoPainThreshold": 6
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -9030,7 +9097,8 @@
           "effect": {
             "target": "defender",
             "effects": {
-              "feelNoPainMortalThreshold": 4
+              "feelNoPainMortalThreshold": 4,
+              "feelNoPainPsychicThreshold": 4
             }
           }
         },
@@ -9038,7 +9106,15 @@
           "id": "horrible-fascination-psychic",
           "name": "Horrible Fascination(Psychic)",
           "description": "At the start of your opponent’s Shooting phase, one Psyker model from your army with this ability can use it. If it does, select one enemy unit within 12\" of and visible to that <span class=\"kwb\">PSYKER</span> model and roll one D6: on a 1, that <span class=\"kwb\">PSYKER</span> model suffers D3 mortal wounds; on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, that enemy unit is not eligible to shoot this phase.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "ranged",
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
       ],
       "keywords": [
@@ -10863,7 +10939,14 @@
           "id": "formidably-resilient",
           "name": "Formidably Resilient",
           "description": "Each time an attack is allocated to this model, halve the Damage characteristic of that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "effects": {
+              "halveDamage": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -12427,7 +12510,15 @@
           "id": "mutated-bodyguard",
           "name": "Mutated Bodyguard",
           "description": "While this unit contains a Traitor Ogryn model, <span class=\"kwb\">CHARACTER</span> models in this unit have the Feel No Pain 4+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -15745,7 +15836,15 @@
           "id": "chaos-familiar",
           "name": "Chaos Familiar",
           "description": "Once per battle, when an attack is allocated to the bearer, you can change the Damage characteristic to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestAny"
+            }
+          }
         },
         {
           "id": "warptime-psychic",

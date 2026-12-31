@@ -1954,7 +1954,14 @@
       "cost": 10,
       "detachmentId": "fellhammer-siege-host",
       "detachmentName": "Fellhammer Siege-host",
-      "description": "CHAOS LORD model only (excluding JUMP PACK models). Once per battle round, when a saving throw is failed for the bearer’s unit, you can change the Damage characteristic of that attack to 0."
+      "description": "CHAOS LORD model only (excluding JUMP PACK models). Once per battle round, when a saving throw is failed for the bearer’s unit, you can change the Damage characteristic of that attack to 0.",
+      "effect": {
+        "target": "defender",
+        "optIn": true,
+        "effects": {
+          "zeroOneDamage": "highestSave"
+        }
+      }
     },
     {
       "id": "eater-of-dread",
@@ -1994,7 +2001,16 @@
       "cost": 20,
       "detachmentId": "soulforged-warpack",
       "detachmentName": "Soulforged Warpack",
-      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Command phase, select one friendly HERETIC ASTARTES VEHICLE unit within 12\" of the bearer. Until the start of your next Command phase, that unit has the Feel No Pain 6+ ability."
+      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Command phase, select one friendly HERETIC ASTARTES VEHICLE unit within 12\" of the bearer. Until the start of your next Command phase, that unit has the Feel No Pain 6+ ability.",
+      "effect": {
+        "target": "defender",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "vehicle",
+        "effects": {
+          "feelNoPainThreshold": 6
+        }
+      }
     },
     {
       "id": "cursed-fang",
@@ -3457,7 +3473,14 @@
           "id": "surgeon-acolyte",
           "name": "Surgeon Acolyte",
           "description": "Once per turn, when an attack is allocated to a model in this unit, if this unit contains <span class=\"kwb\">FABIUS</span> <span class=\"kwb\">BILE</span>, you can change the Damage characteristic of that attack to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestAny"
+            }
+          }
         },
         {
           "id": "chirurgeon",
@@ -4094,7 +4117,14 @@
           "id": "formidably-resilient",
           "name": "Formidably Resilient",
           "description": "Each time an attack is allocated to this model, halve the Damage characteristic of that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "effects": {
+              "halveDamage": true
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -5303,7 +5333,15 @@
           "id": "chaos-familiar",
           "name": "Chaos Familiar",
           "description": "Once per battle, when an attack is allocated to the bearer, you can change the Damage characteristic to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestAny"
+            }
+          }
         },
         {
           "id": "warptime-psychic",
@@ -14590,7 +14628,15 @@
           "id": "mutated-bodyguard",
           "name": "Mutated Bodyguard",
           "description": "While this unit contains a Traitor Ogryn model, <span class=\"kwb\">CHARACTER</span> models in this unit have the Feel No Pain 4+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         }
       ],
       "keywords": [

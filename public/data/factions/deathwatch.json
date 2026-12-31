@@ -149,7 +149,15 @@
       "name": "Osseus Key (Aura)",
       "cost": 20,
       "description": "TECHMARINE or WATCH MASTER model only. While an enemy VEHICLE unit is within 6\" of the bearer, subtract 1 from the Attacks characteristic of that unit's weapons.",
-      "detachmentId": "black-spear-task-force"
+      "detachmentId": "black-spear-task-force",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "vehicle",
+        "effects": {
+          "attacksMod": -1
+        }
+      }
     },
     {
       "id": "the-thief-of-secrets",

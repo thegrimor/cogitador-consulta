@@ -142,6 +142,20 @@ export function saveFailProbability(svRaw: string, invSvRaw: string, AP: number)
   return Math.min(1, Math.max(1 / 6, (bestThreshold - 1) / 6))
 }
 
+/** The model's Save, or the one a rule sets when that is better. */
+export function effectiveSv(svRaw: string, set: number | null): string {
+  const own = parseStat(svRaw)
+  return set === null || (own !== null && own <= set) ? svRaw : `${set}+`
+}
+
+/** The Feel No Pain that works against this weapon: the general one and the narrower ones that fit. */
+export function applicableFnp(weapon: Weapon, mods: CombatModifiers): number | null {
+  let out = mods.feelNoPainThreshold
+  if (weapon.isPsychic) out = best(out, mods.feelNoPainPsychicThreshold)
+  if (weapon.D.trim() === '1') out = best(out, mods.feelNoPainDamage1Threshold)
+  return out
+}
+
 /** The better of the model's own invulnerable save and the one a rule grants; '' when neither. */
 export function effectiveInvSv(invSvRaw: string, granted: number | null): string {
   const own = invSvRaw ? parseStat(invSvRaw) : null
@@ -189,6 +203,12 @@ export const DEFAULT_MODS: CombatModifiers = {
   invulnerableSave: null,
   feelNoPainThreshold: null,
   feelNoPainMortalThreshold: null,
+  feelNoPainPsychicThreshold: null,
+  feelNoPainDamage1Threshold: null,
+  halveDamage: false,
+  setDamage: null,
+  setSave: null,
+  zeroOneDamage: null,
   woundCritThreshold: 7,
   devastatingWoundsBonus: false,
   ignoresCover: false,
@@ -251,6 +271,25 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
       ? e.feelNoPainMortalThreshold
       : Math.min(result.feelNoPainMortalThreshold, e.feelNoPainMortalThreshold)
   }
+  if (e.halveDamage) result.halveDamage = true
+  result.feelNoPainPsychicThreshold = best(result.feelNoPainPsychicThreshold, e.feelNoPainPsychicThreshold)
+  result.feelNoPainDamage1Threshold = best(result.feelNoPainDamage1Threshold, e.feelNoPainDamage1Threshold)
+  result.setDamage = best(result.setDamage, e.setDamage)
+  result.setSave = best(result.setSave, e.setSave)
+  result.zeroOneDamage = bestZero(result.zeroOneDamage, e.zeroOneDamage)
+}
+
+/** The lower of two thresholds or values, either of which may be absent. */
+function best(a: number | null, b: number | null | undefined): number | null {
+  if (b == null) return a
+  return a === null ? b : Math.min(a, b)
+}
+
+/** Only one attack is ever zeroed: the freest way of choosing it wins. */
+const ZERO_RANK = { firstSave: 1, highestSave: 2, highestAny: 3 } as const
+function bestZero(a: CombatModifiers['zeroOneDamage'], b: CombatModifiers['zeroOneDamage'] | undefined) {
+  if (!b) return a
+  return !a || ZERO_RANK[b] > ZERO_RANK[a] ? b : a
 }
 
 export function resolveModifiers(activeIds: string[], rules: ModifierRule[]): CombatModifiers {
@@ -274,10 +313,12 @@ export function mergeMods(
   base: CombatModifiers,
   attackerRuleMods: CombatModifiers,
   defenderRuleMods: CombatModifiers,
+  /** Penalties an enemy has put on the attacker ("suppressed": -1 to Hit). */
+  debuffMods: CombatModifiers = DEFAULT_MODS,
 ): CombatModifiers {
   // "Ignore modifiers" drops each source's penalty before adding, so a defender's -1 cannot
   // cancel the attacker's own +1.
-  const sources = [base, attackerRuleMods, defenderRuleMods]
+  const sources = [base, attackerRuleMods, defenderRuleMods, debuffMods]
   const flag = (k: 'ignoreBsWsPenalties' | 'ignoreHitPenalties' | 'ignoreWoundPenalties'
     | 'ignoreStrengthPenalties' | 'ignoreApPenalties' | 'ignoreDamagePenalties') => base[k] || attackerRuleMods[k]
   type Numeric = 'hitMod' | 'bsMod' | 'wsMod' | 'woundMod' | 'apMod' | 'strengthMod' | 'damageMod' | 'damageReduction'
@@ -297,7 +338,7 @@ export function mergeMods(
     apMod:              sum('apMod', flag('ignoreApPenalties'), -1),
     saveMod:            base.saveMod            + attackerRuleMods.saveMod            + defenderRuleMods.saveMod,
     strengthMod:        sum('strengthMod', flag('ignoreStrengthPenalties'), -1),
-    attacksMod:         base.attacksMod         + attackerRuleMods.attacksMod,
+    attacksMod:         base.attacksMod         + attackerRuleMods.attacksMod + debuffMods.attacksMod,
     damageMod:          sum('damageMod', flag('ignoreDamagePenalties'), -1),
     damageReduction:    sum('damageReduction', flag('ignoreDamagePenalties'), 1),
     ignoreStrengthPenalties: flag('ignoreStrengthPenalties'),
@@ -335,6 +376,13 @@ export function mergeMods(
       defenderRuleMods.feelNoPainMortalThreshold !== null
         ? defenderRuleMods.feelNoPainMortalThreshold
         : base.feelNoPainMortalThreshold,
+    feelNoPainPsychicThreshold: defenderRuleMods.feelNoPainPsychicThreshold ?? base.feelNoPainPsychicThreshold,
+    feelNoPainDamage1Threshold: defenderRuleMods.feelNoPainDamage1Threshold ?? base.feelNoPainDamage1Threshold,
+    setSave: defenderRuleMods.setSave ?? base.setSave,
+    // These lower the Damage, so "ignore penalties to Damage" drops them too.
+    halveDamage: !flag('ignoreDamagePenalties') && (base.halveDamage || defenderRuleMods.halveDamage),
+    setDamage: flag('ignoreDamagePenalties') ? null : defenderRuleMods.setDamage ?? base.setDamage,
+    zeroOneDamage: flag('ignoreDamagePenalties') ? null : defenderRuleMods.zeroOneDamage ?? base.zeroOneDamage,
   }
 }
 
@@ -428,7 +476,8 @@ export function weaponAttack(
   const attacks = new Map<number, number>()
   for (const [a, pa] of dicePmf(weapon.A)) {
     for (const [x, px] of extraAttacks ? dicePmf(extraAttacks) : [[0, 1]]) {
-      const n = Math.max(0, Math.round(a + x + flat))
+      // A penalty never takes the Attacks below 1.
+      const n = Math.max(mods.attacksMod < 0 ? 1 : 0, Math.round(a + x + flat))
       attacks.set(n, (attacks.get(n) ?? 0) + pa * px)
     }
   }
@@ -487,14 +536,17 @@ export function weaponAttack(
   )
 
   const effectiveAP = Math.min(0, weapon.AP - mods.apMod) + mods.saveMod
-  const pFailSave = saveFailProbability(defenderModel.Sv, effectiveInvSv(defenderModel.invSv, mods.invulnerableSave), effectiveAP)
+  const pFailSave = saveFailProbability(effectiveSv(defenderModel.Sv, mods.setSave), effectiveInvSv(defenderModel.invSv, mods.invulnerableSave), effectiveAP)
 
   const damage = damageRolls(weapon.D, mods.rerollAllDamage, mods.rerollDamageOf1)
   const dealt = (raw: number) => {
-    const d = raw + mods.damageMod
+    // Changing or halving the characteristic comes before adding to or taking from it.
+    const characteristic = mods.setDamage ?? (mods.halveDamage ? Math.ceil(raw / 2) : raw)
+    const d = characteristic + mods.damageMod
     return Math.max(0, mods.damageReduction > 0 ? Math.max(d - mods.damageReduction, 1) : d)
   }
-  const fnp = d6Threshold(mods.feelNoPainThreshold)
+  const fnpThreshold = applicableFnp(weapon, mods)
+  const fnp = d6Threshold(fnpThreshold)
   // Devastating Wounds inflict mortal wounds: the better of the two Feel No Pain covers them.
   const mortalFnp = Math.max(fnp, d6Threshold(mods.feelNoPainMortalThreshold))
   const meanDealt = (rolls: DamageRoll[]) => rolls.reduce((s, r) => s + dealt(r.value) * r.p, 0)
@@ -512,6 +564,8 @@ export function weaponAttack(
     rerollOneHit: mods.rerollOneHit && canRerollHits,
     rerollOneWound: mods.rerollOneWound,
     rerollOneDamage: mods.rerollOneDamage,
+    zeroOneDamage: mods.zeroOneDamage,
+    fnpThreshold,
   }
 }
 
@@ -675,7 +729,7 @@ export function calculateDamage(
     avgDamagePerWound,
     rerollExtraDamage: (failedSaves * (avgDamagePerWound - a.meanDealt(a.damage.base)) + gain) * (1 - a.fnp),
     damageBeforeFNP,
-    feelNoPainThreshold: mods.feelNoPainThreshold,
+    feelNoPainThreshold: a.fnpThreshold,
     fnpProbability: damageBeforeFNP > 0 ? 1 - expectedTotalDamage / damageBeforeFNP : a.fnp,
     expectedTotalDamage,
     effectiveAP: a.effectiveAP,

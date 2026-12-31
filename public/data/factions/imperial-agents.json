@@ -686,7 +686,20 @@
       "type": "Purgation Force – Wargear Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Start of any phase (excluding the Command phase).<br><br><b>TARGET:</b> One ADEpTUS ARbITES, INQUISITORIAl AGENTS or ORDO HERETICUS GRENADES unit from your army that is not within Engagement Range of one or more enemy units.<br><br><b>EFFECT:</b> Select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> or <span class=\"kwb\">VEHICLES</span>) within 8\" of and visible to your unit. That enemy unit must take a Battle-shock test and, until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll."
+      "description": "<b>WHEN:</b> Start of any phase (excluding the Command phase).<br><br><b>TARGET:</b> One ADEpTUS ARbITES, INQUISITORIAl AGENTS or ORDO HERETICUS GRENADES unit from your army that is not within Engagement Range of one or more enemy units.<br><br><b>EFFECT:</b> Select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> or <span class=\"kwb\">VEHICLES</span>) within 8\" of and visible to your unit. That enemy unit must take a Battle-shock test and, until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "excludesAttackerKeywords": [
+          "monster",
+          "vehicle"
+        ],
+        "effects": {
+          "hitMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "prime-target",
@@ -820,7 +833,19 @@
       "cost": 25,
       "detachmentId": "ordo-xenos-alien-hunters",
       "detachmentName": "Ordo Xenos Alien Hunters",
-      "description": "<span class=\"kwb\">WATCH</span> <span class=\"kwb\">MASTER</span> model only. At the start of your opponents Shooting phase, select one enemy <span class=\"kwb\">VEHICLE</span> unit (excluding <span class=\"kwb\">TITANIC</span> units) within 12\" of and visible to the bearer. That unit must take a Leadership test. If that test is passed, until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll; if that test is failed, that unit is not eligible to shoot this phase."
+      "description": "<span class=\"kwb\">WATCH</span> <span class=\"kwb\">MASTER</span> model only. At the start of your opponents Shooting phase, select one enemy <span class=\"kwb\">VEHICLE</span> unit (excluding <span class=\"kwb\">TITANIC</span> units) within 12\" of and visible to the bearer. That unit must take a Leadership test. If that test is passed, until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll; if that test is failed, that unit is not eligible to shoot this phase.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "vehicle",
+        "excludesAttackerKeywords": [
+          "titanic"
+        ],
+        "effects": {
+          "hitMod": -1
+        }
+      }
     },
     {
       "id": "ignis-judicium",
@@ -1012,12 +1037,13 @@
       "detachmentName": "Ordo Malleus Daemon Hunters",
       "description": "INqUISITOR model only. While an enemy unit is within 9\" of the bearer, worsen the Leadership characteristic of models in that unit by 1. In addition, while an enemy <span class=\"kwb\">DAEMON</span> unit is within 9\" of the bearer, each time a model in that <span class=\"kwb\">DAEMON</span> unit makes an attack, subtract 1 from the Hit roll and subtract 1 from the Wound roll.",
       "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "daemon",
         "effects": {
           "hitMod": -1,
           "woundMod": -1
-        },
-        "target": "defender",
-        "optIn": true
+        }
       }
     },
     {
@@ -1721,7 +1747,14 @@
           "id": "abomination",
           "name": "Abomination",
           "description": "This model has the Feel No Pain 2+ ability against Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "effects": {
+              "feelNoPainPsychicThreshold": 2
+            }
+          }
         },
         {
           "id": "soulless-horror",

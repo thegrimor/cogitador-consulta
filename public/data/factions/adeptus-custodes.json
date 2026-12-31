@@ -26,7 +26,27 @@
       "id": "daughters-of-the-abyss",
       "name": "Daughters of the Abyss",
       "type": "Faction",
-      "description": "Friendly ANATHEMA PSYKANA units with this ability have Feel No Pain 3+ against psychic attacks.<br><br>Friendly ANATHEMA PSYKANA units with this ability have the following ability:<br><b>Psychic Null (Aura):</b> Friendly ADEPTUS CUSTODES units within 6\" of this unit have Feel No Pain 5+ against psychic attacks."
+      "description": "Friendly ANATHEMA PSYKANA units with this ability have Feel No Pain 3+ against psychic attacks.<br><br>Friendly ANATHEMA PSYKANA units with this ability have the following ability:<br><b>Psychic Null (Aura):</b> Friendly ADEPTUS CUSTODES units within 6\" of this unit have Feel No Pain 5+ against psychic attacks.",
+      "effect": {
+        "target": "defender",
+        "requiresAttackerKeyword": "anathema psykana",
+        "effects": {
+          "feelNoPainPsychicThreshold": 3
+        }
+      },
+      "options": [
+        {
+          "name": "Psychic Null (a 6\" de Anathema Psykana): FNP 5+ Psychic",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes",
+            "optIn": true,
+            "effects": {
+              "feelNoPainPsychicThreshold": 5
+            }
+          }
+        }
+      ]
     },
     {
       "id": "katah-rendax",
@@ -1000,7 +1020,18 @@
       "type": "Guardians of the Throne Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Start of the Fight phase.<br><b>TARGET:</b> One friendly ADEPTUS CUSTODES INFANTRY/MOUNTED unit.<br><b>EFFECT:</b> When an enemy model engaged with your unit selects targets, if that enemy model does not select your unit as the target of all of its attacks, that enemy model’s attacks have -1 to Hit rolls and -1 to Wound rolls."
+      "description": "<b>WHEN:</b> Start of the Fight phase.<br><b>TARGET:</b> One friendly ADEPTUS CUSTODES INFANTRY/MOUNTED unit.<br><b>EFFECT:</b> When an enemy model engaged with your unit selects targets, if that enemy model does not select your unit as the target of all of its attacks, that enemy model’s attacks have -1 to Hit rolls and -1 to Wound rolls.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "combatType": "melee",
+        "effects": {
+          "hitMod": -1,
+          "woundMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "prime-target-adeptus-custodes",
@@ -1303,7 +1334,14 @@
       "cost": 20,
       "detachmentId": "emissaries-imperatus",
       "detachmentName": "Emissaries Imperatus",
-      "description": "ADEPTUS CUSTODES model only. This model has the following weapon: Auriferous Orb [ANTI-non-MONSTER/VEHICLE 2+, BLINDING LIGHT, DEVASTATING WOUNDS] 12\" A3 BS2+ S1 AP0 D1. In your Shooting phase, when this unit has shot, select one enemy unit hit by this unit’s Auriferous Orb weapon; that enemy unit’s attacks have -1 to Hit rolls until the start of your next turn."
+      "description": "ADEPTUS CUSTODES model only. This model has the following weapon: Auriferous Orb [ANTI-non-MONSTER/VEHICLE 2+, BLINDING LIGHT, DEVASTATING WOUNDS] 12\" A3 BS2+ S1 AP0 D1. In your Shooting phase, when this unit has shot, select one enemy unit hit by this unit’s Auriferous Orb weapon; that enemy unit’s attacks have -1 to Hit rolls until the start of your next turn.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "effects": {
+          "hitMod": -1
+        }
+      }
     },
     {
       "id": "edge-of-the-blade",
@@ -5276,7 +5314,14 @@
           "id": "daughters-of-the-abyss",
           "name": "Daughters of the Abyss",
           "description": "Friendly ANATHEMA PSYKANA units with this ability have Feel No Pain 3+ against psychic attacks.<br><br>Friendly ANATHEMA PSYKANA units with this ability have the following ability:<br><b>Psychic Null (Aura):</b> Friendly ADEPTUS CUSTODES units within 6\" of this unit have Feel No Pain 5+ against psychic attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "anathema psykana",
+            "effects": {
+              "feelNoPainPsychicThreshold": 3
+            }
+          }
         },
         {
           "id": "seekers-instincts",
@@ -5398,7 +5443,14 @@
           "id": "daughters-of-the-abyss",
           "name": "Daughters of the Abyss",
           "description": "Friendly ANATHEMA PSYKANA units with this ability have Feel No Pain 3+ against psychic attacks.<br><br>Friendly ANATHEMA PSYKANA units with this ability have the following ability:<br><b>Psychic Null (Aura):</b> Friendly ADEPTUS CUSTODES units within 6\" of this unit have Feel No Pain 5+ against psychic attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "anathema psykana",
+            "effects": {
+              "feelNoPainPsychicThreshold": 3
+            }
+          }
         },
         {
           "id": "purity-of-execution",
@@ -5517,7 +5569,14 @@
           "id": "daughters-of-the-abyss",
           "name": "Daughters of the Abyss",
           "description": "Friendly ANATHEMA PSYKANA units with this ability have Feel No Pain 3+ against psychic attacks.<br><br>Friendly ANATHEMA PSYKANA units with this ability have the following ability:<br><b>Psychic Null (Aura):</b> Friendly ADEPTUS CUSTODES units within 6\" of this unit have Feel No Pain 5+ against psychic attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "anathema psykana",
+            "effects": {
+              "feelNoPainPsychicThreshold": 3
+            }
+          }
         },
         {
           "id": "deft-parry",
@@ -5654,7 +5713,14 @@
           "id": "daughters-of-the-abyss",
           "name": "Daughters of the Abyss",
           "description": "Friendly ANATHEMA PSYKANA units with this ability have Feel No Pain 3+ against psychic attacks.<br><br>Friendly ANATHEMA PSYKANA units with this ability have the following ability:<br><b>Psychic Null (Aura):</b> Friendly ADEPTUS CUSTODES units within 6\" of this unit have Feel No Pain 5+ against psychic attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "anathema psykana",
+            "effects": {
+              "feelNoPainPsychicThreshold": 3
+            }
+          }
         },
         {
           "id": "sanctified-flames",
@@ -5801,7 +5867,14 @@
           "id": "daughters-of-the-abyss",
           "name": "Daughters of the Abyss",
           "description": "Friendly ANATHEMA PSYKANA units with this ability have Feel No Pain 3+ against psychic attacks.<br><br>Friendly ANATHEMA PSYKANA units with this ability have the following ability:<br><b>Psychic Null (Aura):</b> Friendly ADEPTUS CUSTODES units within 6\" of this unit have Feel No Pain 5+ against psychic attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "anathema psykana",
+            "effects": {
+              "feelNoPainPsychicThreshold": 3
+            }
+          }
         },
         {
           "id": "assault-vehicle",

@@ -1520,7 +1520,16 @@
       "cost": 25,
       "detachmentId": "armoured-warhost",
       "detachmentName": "Armoured Warhost",
-      "description": "<span class=\"kwb\">AELDARI PSYKER</span> model only. At the start of your Shooting phase, select one visible friendly <span class=\"kwb\">AELDARI VEHICLE</span> unit within 6\" of this model. That <span class=\"kwb\">VEHICLE</span> unit's ranged attacks have +1 to hit rolls."
+      "description": "<span class=\"kwb\">AELDARI PSYKER</span> model only. At the start of your Shooting phase, select one visible friendly <span class=\"kwb\">AELDARI VEHICLE</span> unit within 6\" of this model. That <span class=\"kwb\">VEHICLE</span> unit's ranged attacks have +1 to hit rolls.",
+      "effect": {
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "vehicle",
+        "effects": {
+          "hitMod": 1
+        }
+      }
     },
     {
       "id": "webway-pathstone",
@@ -1577,7 +1586,8 @@
       "description": "Asuryani Psyker model only. Models in the bearer’s unit have the Feel No Pain 4+ ability against mortal wounds, Psychic Attacks and Critical Wounds caused by attacks with the [devastating wounds] ability.",
       "effect": {
         "effects": {
-          "feelNoPainMortalThreshold": 4
+          "feelNoPainMortalThreshold": 4,
+          "feelNoPainPsychicThreshold": 4
         },
         "target": "defender"
       }
@@ -1732,7 +1742,17 @@
       "cost": 10,
       "detachmentId": "spirit-conclave",
       "detachmentName": "Spirit Conclave",
-      "description": "Spiritseer model only. In your Command phase, select one friendly Wraith Construct unit within 12\" of the bearer. Until the start of your next Command phase, each time a ranged attack targets that unit, unless the attacking model is within 18\", models in that unit have the Benefit of Cover against that attack."
+      "description": "Spiritseer model only. In your Command phase, select one friendly Wraith Construct unit within 12\" of the bearer. Until the start of your next Command phase, each time a ranged attack targets that unit, unless the attacking model is within 18\", models in that unit have the Benefit of Cover against that attack.",
+      "effect": {
+        "target": "defender",
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "wraith construct",
+        "effects": {
+          "benefitOfCover": true
+        }
+      }
     },
     {
       "id": "protector-of-the-paths",
@@ -3377,7 +3397,13 @@
           "id": "molten-form",
           "name": "Molten Form",
           "description": "Each time an attack is allocated to this model, halve the Damage characteristic of that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "halveDamage": true
+            }
+          }
         },
         {
           "id": "the-bloody-handed-aura",
@@ -3817,7 +3843,14 @@
           "id": "misfortune-psychic",
           "name": "Misfortune (Psychic)",
           "description": "At the end of your Movement phase, select one enemy unit within 18\" of and visible to this model. Until the start of your next Command phase, each time a model in that unit makes an attack, subtract 1 from the Wound roll. Each unit can only be selected for this ability once per turn.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "effects": {
+              "woundMod": -1
+            }
+          }
         }
       ],
       "keywords": [
@@ -8506,7 +8539,14 @@
           "id": "harassment-fire",
           "name": "Harassment Fire",
           "description": "In your Shooting phase, after this unit has shot, select one enemy unit hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
       ],
       "keywords": [
@@ -11394,7 +11434,14 @@
           "id": "channeller-stones",
           "name": "Channeller Stones",
           "description": "Once per turn, the first time a saving throw is failed for the bearer’s unit, change the Damage characteristic of that attack to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "firstSave"
+            }
+          }
         },
         {
           "id": "faolchu",
@@ -13780,7 +13827,19 @@
           "id": "yvraines-champion",
           "name": "Yvraine’s Champion",
           "description": "While this model is leading a unit, other Character models attached to that unit have the Feel No Pain 4+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "the visarch"
+            ],
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         },
         {
           "id": "servant-of-the-whispering-god",

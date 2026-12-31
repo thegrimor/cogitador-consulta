@@ -91,7 +91,8 @@ function profile(g, def, targetModels, keywords) {
   if (crit <= 6) crit = Math.max(2, crit)
 
   const ap = Math.min(0, w.AP - m.apMod) + m.saveMod
-  const sv = stat(def.Sv)
+  let sv = stat(def.Sv)
+  if (m.setSave != null && (sv === null || m.setSave < sv)) sv = m.setSave
   const invs = [def.invSv ? stat(def.invSv) : null, m.invulnerableSave ?? null].filter(x => x !== null)
   const inv = invs.length ? Math.min(...invs) : null
   const options = []
@@ -101,18 +102,21 @@ function profile(g, def, targetModels, keywords) {
 
   const D = parseDice(w.D)
   const dealt = raw => {
-    let d = raw + m.damageMod
+    let d = (m.setDamage ?? (m.halveDamage ? Math.ceil(raw / 2) : raw)) + m.damageMod
     if (m.damageReduction > 0) d = Math.max(1, d - m.damageReduction)
     return Math.max(0, d)
   }
   const meanDealt = values(D).reduce((s, [v, p]) => s + p * dealt(v), 0)
-  const fnp = m.feelNoPainThreshold ?? 7
+  let fnp = m.feelNoPainThreshold ?? 7
+  if (w.isPsychic) fnp = Math.min(fnp, m.feelNoPainPsychicThreshold ?? 7)
+  if (String(w.D).trim() === '1') fnp = Math.min(fnp, m.feelNoPainDamage1Threshold ?? 7)
   const mortalFnp = Math.min(fnp, m.feelNoPainMortalThreshold ?? 7)
   const five = Math.floor(targetModels / 5)
   const cleave = Math.max(w.cleaveValue, m.cleaveBonus)
   return {
     A: parseDice(w.A), extra: g.extraAttacks ? parseDice(g.extraAttacks) : null,
     flat: (w.isBlast ? five * (w.blastValue || 1) : 0) + cleave * five + m.attacksMod,
+    least: m.attacksMod < 0 ? 1 : 0,
     auto, bs, overwatch: m.overwatchHit ? m.overwatchThreshold : 0,
     critHit: m.overwatchHit ? Math.max(m.critThreshold, m.overwatchThreshold) : m.critThreshold,
     lethal: (w.isLethalHits && met(w.keywordConditions?.lethalHits)) || m.lethalHitsBonus,
@@ -139,7 +143,7 @@ export function simulate(groups, def, models, { keywords = [], targetModels = mo
   const cache = profiles.map(() => new Map())
 
   for (let t = 0; t < trials; t++) {
-    let dead = 0, current = 0, total = 0
+    let dead = 0, current = 0, total = 0, zeroLeft = true
     for (let gi = 0; gi < groups.length; gi++) {
       const p = profiles[gi], qty = groups[gi].qty, m = p.m
       const takeLethal = lethal[gi] ?? true
@@ -151,7 +155,7 @@ export function simulate(groups, def, models, { keywords = [], targetModels = mo
 
       for (let c = 0; c < qty; c++) {
         let oneHit = m.rerollOneHit, oneWound = m.rerollOneWound
-        const n = Math.max(0, roll(p.A) + (p.extra ? roll(p.extra) : 0) + p.flat)
+        const n = Math.max(p.least, roll(p.A) + (p.extra ? roll(p.extra) : 0) + p.flat)
         const save = () => { const r = d(6); if (r === 1 || r < p.save) normal++ }
         const ok = r => r !== 1 && (r >= p.crit || r >= p.need)
         const wound = () => {
@@ -194,7 +198,9 @@ export function simulate(groups, def, models, { keywords = [], targetModels = mo
         if (v === undefined) cache[gi].set(key, v = expectedLost(dmg, q, left))
         return v
       }
-      const resolve = (count, threshold) => {
+      // "Damage to 0" waits for a hit as hard as the hardest weapon still to come.
+      const hardest = Math.max(...profiles.slice(gi).map(x => x.meanDealt))
+      const resolve = (count, threshold, mortalWounds = false) => {
         const q = threshold <= 6 ? (threshold - 1) / 6 : 1
         for (let i = 0; i < count && dead < models; i++) {
           const left = W - current
@@ -217,6 +223,9 @@ export function simulate(groups, def, models, { keywords = [], targetModels = mo
             if (worth(p.dealt(raw), q, left) < avg - 1e-9) { damageTokens--; raw = roll(p.D) }
           }
           const dmg = p.dealt(raw)
+          const zero = m.zeroOneDamage
+          if (zero && zeroLeft && (!mortalWounds || zero === 'highestAny')
+            && (zero === 'firstSave' || dmg >= hardest - 1e-9)) { zeroLeft = false; continue }
           let lost = 0
           if (threshold > 6) lost = Math.min(dmg, left)
           else for (let k = 0; k < dmg && lost < left; k++) if (d(6) < threshold) lost++
@@ -229,7 +238,7 @@ export function simulate(groups, def, models, { keywords = [], targetModels = mo
         let previous = 0
         for (const end of copyEnds) { damageTokens = 1; resolve(end - previous, p.fnp); previous = end }
       } else resolve(normal, p.fnp)
-      resolve(mortal, p.mortalFnp)
+      resolve(mortal, p.mortalFnp, true)
     }
     if (damageHist) damageHist[total]++
     killHist[dead]++

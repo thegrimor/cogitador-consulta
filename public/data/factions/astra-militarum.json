@@ -1269,7 +1269,19 @@
       "cost": 35,
       "detachmentId": "armoured-infantry",
       "detachmentName": "Armoured Infantry",
-      "description": "Astra Militarum Tech-Priest Enginseer model only. While a friendly Armoured Skirmisher unit is within 3\" of the bearer, that unit has the Feel No Pain 5+ ability."
+      "description": "Astra Militarum Tech-Priest Enginseer model only. While a friendly Armoured Skirmisher unit is within 3\" of the bearer, that unit has the Feel No Pain 5+ ability.",
+      "effect": {
+        "target": "defender",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "squadron",
+        "excludesAttackerKeywords": [
+          "artillery"
+        ],
+        "effects": {
+          "feelNoPainThreshold": 5
+        }
+      }
     },
     {
       "id": "engine-speaker",
@@ -1403,7 +1415,14 @@
       "cost": 20,
       "detachmentId": "recon-element",
       "detachmentName": "Recon Element",
-      "description": "Astra Militarum Infantry model only. Each time an enemy <span class=\"kwb\">INFANTRY</span> or <span class=\"kwb\">MOUNTED</span> unit ends a Normal, Advance, Charge or Fall Back move within 8\" of the bearer’s unit, roll one D6: on a 4+, until the start of your next turn, that enemy unit is stunned. While a unit is stunned, each time a model in that unit makes an attack, subtract 1 from the Hit roll."
+      "description": "Astra Militarum Infantry model only. Each time an enemy <span class=\"kwb\">INFANTRY</span> or <span class=\"kwb\">MOUNTED</span> unit ends a Normal, Advance, Charge or Fall Back move within 8\" of the bearer’s unit, roll one D6: on a 4+, until the start of your next turn, that enemy unit is stunned. While a unit is stunned, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "effects": {
+          "hitMod": -1
+        }
+      }
     },
     {
       "id": "reactive-command",
@@ -4059,7 +4078,18 @@
           "id": "suppression-bombardment",
           "name": "Suppression Bombardment",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) that was hit by one or more of those attacks made with this model’s Wyvern quad stormshard mortar. Until the start of your next Shooting phase, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "one-shot",
@@ -8544,14 +8574,25 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
           "id": "ogryn-bodyguard",
           "name": "Ogryn Bodyguard",
           "description": "While one or more Officer models are in the same unit as this model, those <span class=\"kwb\">OFFICER</span> models have the Feel No Pain 4+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "officer",
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         },
         {
           "id": "thunderous-head-butt",
@@ -9207,7 +9248,13 @@
           "id": "malign-wardings-psychic",
           "name": "Malign Wardings(Psychic)",
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainPsychicThreshold": 4
+            }
+          }
         },
         {
           "id": "psychic-barrier-psychic",
@@ -9767,7 +9814,17 @@
           "id": "ogryn-bodyguard",
           "name": "Ogryn Bodyguard",
           "description": "While one or more Officer models are in the same unit as this model, those <span class=\"kwb\">OFFICER</span> models have the Feel No Pain 4+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "officer",
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         },
         {
           "id": "brute-shield",
@@ -13536,7 +13593,14 @@
           "id": "ablative-plating",
           "name": "Ablative Plating",
           "description": "Once per battle, when an attack is allocated to this model, you change the Damage characteristic of that attack to 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "zeroOneDamage": "highestAny"
+            }
+          }
         }
       ],
       "keywords": [

@@ -1,6 +1,7 @@
 import type { GameData, CombatEffect, CombatType, Datasheet, DetachmentAbility, Stratagem } from '@/types'
 import type { ModifierRule } from '../types'
 import type { PanelSelection } from '../types'
+import { describeEffects } from './describeEffects'
 import { belongsToFaction, forFactionFromMap, datasheetsForFaction } from '@/core/constants/factionFamily'
 
 /** The slice of PanelState this derivation actually needs — kept narrow (rather than importing
@@ -34,6 +35,9 @@ function effectToRule(
     requiresTargetKeyword: effect.requiresTargetKeyword,
     excludesTargetKeywords: effect.excludesTargetKeywords,
     requiresAttackerKeyword: effect.requiresAttackerKeyword,
+    excludesAttackerKeywords: effect.excludesAttackerKeywords,
+    characterAlone: effect.characterAlone,
+    onMarkedEnemy: effect.onMarkedEnemy,
     bearerOnly: effect.bearerOnly,
     perModel: effect.perModel,
     optIn: effect.optIn,
@@ -138,7 +142,65 @@ export function deriveModifierRules(gameData: GameData, panel: ModifierRuleScope
     }
   }
 
-  return withoutCopies(withDistinctIds(rules))
+  // Enhancement auras that reach OTHER units. Whoever carries it has the enhancement rule itself.
+  for (const e of gameData.enhancements) {
+    if (!belongsToFaction(e.factionId, factionId) || !panel.selection.detachmentIds.includes(e.detachmentId)) continue
+    for (const r of abilityRules(e, {})) {
+      const effect = r.id === e.id ? e.effect : e.options?.[Number(r.id.split('::')[1])]?.effect
+      if (!effect?.appliesToNearby) continue
+      rules.push({ ...r, id: `aura-enh:${r.id}`, auraEnhancementId: e.id, optIn: true, sourceDatasheetId: e.id, sourceUnitName: 'mejora' })
+    }
+  }
+
+  // Penalties this side puts on its enemy are not rules for itself (see deriveDebuffRules).
+  return withoutCopies(withDistinctIds(rules.filter(r => !r.onMarkedEnemy)))
+}
+
+/**
+ * What the unit on the other side can do to the attacker ("suppressed": -1 to Hit): every
+ * `onMarkedEnemy` effect of its army, detachments and units. Never on by itself.
+ */
+export function deriveDebuffRules(gameData: GameData, enemy: ModifierRuleScope): ModifierRule[] {
+  const { factionId, detachmentIds } = enemy.selection
+  if (!factionId) return []
+  const rules: ModifierRule[] = []
+  const add = (entity: EffectBearer, source: string, from: string) => {
+    const sources = [{ effect: entity.effect, key: entity.id },
+      ...(entity.options ?? []).map((o, i) => ({ effect: o.effect, key: `${entity.id}::${i}` }))]
+    for (const { effect, key } of sources) {
+      if (!effect?.onMarkedEnemy) continue
+      const what = describeEffects(effect.effects, effect.combatType)
+      rules.push({
+        ...effectToRule(`debuff:${source}:${key}`, `${what} — ${entity.name} (${from})`, entity.description, effect),
+        target: undefined, optIn: true,
+      })
+    }
+  }
+
+  for (const ar of forFactionFromMap(gameData.armyRulesByFaction, factionId)) add(ar, 'army', 'ejército')
+  for (const da of enemy.detachmentAbilities) add(da, 'detachment', 'destacamento')
+  const chosen = (x: { factionId: string; detachmentId: string }) =>
+    belongsToFaction(x.factionId, factionId) && detachmentIds.includes(x.detachmentId)
+  for (const s of gameData.stratagems.filter(chosen)) add(s, 'strat', 'estratagema')
+  for (const e of gameData.enhancements.filter(chosen)) add(e, 'enh', 'mejora')
+
+  const roster = enemy.rosterIds
+  const sheets = roster !== null
+    ? gameData.datasheets.filter(d => roster.includes(d.id))
+    : datasheetsForFaction(gameData.datasheets, factionId)
+  for (const ds of [...sheets, ...[enemy.selectedUnit, enemy.selectedCharacter].filter(d => d !== null)]) {
+    for (const ab of ds.abilities) add(ab, ds.id, ds.name)
+  }
+
+  // The same printed rule on several datasheets is one button.
+  const seen = new Set<string>()
+  return rules.filter(r => {
+    const key = JSON.stringify([r.label.replace(/ \([^()]*\)$/, ''), r.effects, r.combatType,
+      r.excludesAttackerKeywords, r.requiresAttackerKeyword])
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
 }
 
 /**
@@ -151,7 +213,8 @@ function withDistinctIds(rules: ModifierRule[]): ModifierRule[] {
   return rules.map(rule => {
     const what = JSON.stringify([rule.effects, rule.target, rule.combatType, rule.isStratagem, rule.optIn,
       rule.requiresAttackerKeyword, rule.requiresTargetKeyword, rule.excludesTargetKeywords,
-      rule.requiresAntiKeyword, rule.bearerOnly, rule.perModel])
+      rule.requiresAntiKeyword, rule.bearerOnly, rule.perModel, rule.excludesAttackerKeywords,
+      rule.characterAlone])
     const first = seen.get(rule.id)
     if (first === undefined) seen.set(rule.id, what)
     if (first === undefined || first === what) return rule
@@ -191,6 +254,8 @@ function withoutCopies(rules: ModifierRule[]): ModifierRule[] {
 export interface RuleVisibilityContext {
   /** A character is attached to the unit on this side. */
   hasCharacter?: boolean
+  /** The unit on this side is itself a Character. */
+  isCharacterUnit?: boolean
   isAttacker: boolean
   enhancementId: string | null
   combatType?: CombatType
@@ -222,6 +287,12 @@ export function isRuleApplicable(rule: ModifierRule, ctx: RuleVisibilityContext)
   // or the bearer of its enhancement cannot be applied while someone is attached.
   if (!ctx.isAttacker && ctx.hasCharacter && rule.bearerOnly && (rule.leaderDatasheetId || rule.enhancementId)) return false
   if (rule.enhancementId && rule.enhancementId !== ctx.enhancementId) return false
+  if (rule.auraEnhancementId && rule.auraEnhancementId === ctx.enhancementId) return false
+  if (rule.characterAlone && (ctx.isAttacker || ctx.hasCharacter || !ctx.isCharacterUnit)) return false
+  if (rule.excludesAttackerKeywords?.length) {
+    const own = ctx.attackerKeywords.map(k => k.toLowerCase())
+    if (rule.excludesAttackerKeywords.some(k => own.includes(k.toLowerCase()))) return false
+  }
   if (rule.combatType && rule.combatType !== ctx.combatType) return false
   if (rule.id === 'weapon-heavy'       && !ctx.anySelectedHeavy)      return false
   if (rule.id === 'weapon-lance'       && !ctx.anySelectedLance)      return false

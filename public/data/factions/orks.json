@@ -1219,7 +1219,13 @@
       "upgrade": true,
       "detachmentId": "green-tide",
       "detachmentName": "Green Tide",
-      "description": "<span class=\"kwb\">BOYZ</span> unit only. This unit has 4+ Sv. (Upgrade – can be taken more than once per army.)"
+      "description": "<span class=\"kwb\">BOYZ</span> unit only. This unit has 4+ Sv. (Upgrade – can be taken more than once per army.)",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "setSave": 4
+        }
+      }
     },
     {
       "id": "wimp-kickaz",
@@ -1406,7 +1412,18 @@
       "cost": 30,
       "detachmentId": "dread-mob",
       "detachmentName": "Dread Mob",
-      "description": "<span class=\"kwb\">BIG MEK</span> model only. While this model is within 3\" of a friendly <span class=\"kwb\">ORKS WALKER</span> unit (excluding <span class=\"kwb\">BIG MEK</span> units): this model has Lone Operative; in your Shooting phase, you can select one friendly <span class=\"kwb\">ORKS WALKER</span> unit within 3\" of this model – that unit's attacks can re-roll hit rolls of 1 until the end of the turn."
+      "description": "<span class=\"kwb\">BIG MEK</span> model only. While this model is within 3\" of a friendly <span class=\"kwb\">ORKS WALKER</span> unit (excluding <span class=\"kwb\">BIG MEK</span> units): this model has Lone Operative; in your Shooting phase, you can select one friendly <span class=\"kwb\">ORKS WALKER</span> unit within 3\" of this model – that unit's attacks can re-roll hit rolls of 1 until the end of the turn.",
+      "effect": {
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "walker",
+        "excludesAttackerKeywords": [
+          "big mek"
+        ],
+        "effects": {
+          "rerollHitsOf1": true
+        }
+      }
     },
     {
       "id": "targetin-gizmos",
@@ -4452,7 +4469,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -4702,7 +4720,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -9928,7 +9947,18 @@
           "id": "squig-barrage",
           "name": "Squig Barrage",
           "description": "In your Shooting phase, when this unit has shot, select one enemy unit (excluding <span class=\"kwb\">MONSTER</span> and <span class=\"kwb\">VEHICLE</span> units) hit by this unit's Squig Launchas weapons. That unit is covered in Squigs until the start of your next turn — while a unit is covered in Squigs, that unit's attacks have -1 to hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
       ],
       "keywords": [

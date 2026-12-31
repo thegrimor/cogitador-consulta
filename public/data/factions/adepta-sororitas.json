@@ -1040,7 +1040,14 @@
       "cost": 20,
       "detachmentId": "hallowed-martyrs",
       "detachmentName": "Hallowed Martyrs",
-      "description": "Canoness or Palatine model only. Each time an attack is allocated to the bearer, change the Damage characteristic of that attack to 1."
+      "description": "Canoness or Palatine model only. Each time an attack is allocated to the bearer, change the Damage characteristic of that attack to 1.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "setDamage": 1
+        }
+      }
     },
     {
       "id": "catechism-of-divine-penitence",
@@ -1059,7 +1066,8 @@
       "description": "CANONESS or PALATINE model only. The bearer has a Save characteristic of 2+ and the Feel No Pain 5+ ability.",
       "effect": {
         "effects": {
-          "feelNoPainThreshold": 5
+          "feelNoPainThreshold": 5,
+          "setSave": 2
         },
         "target": "defender",
         "bearerOnly": true,
@@ -1616,7 +1624,15 @@
           "id": "lifewards",
           "name": "Lifewards",
           "description": "While this unit contains one or more Geminae Superia models, Celestine has the Feel No Pain 4+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         },
         {
           "id": "miraculous-intervention",
@@ -1932,7 +1948,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainMortalThreshold": 4
+              "feelNoPainMortalThreshold": 4,
+              "feelNoPainPsychicThreshold": 4
             },
             "target": "defender",
             "optIn": true
@@ -2157,7 +2174,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "invulnerableSave": 4
+              "invulnerableSave": 4,
+              "setSave": 2
             },
             "target": "defender"
           }
@@ -5917,7 +5935,14 @@
           "id": "anchorite-sarcophagus",
           "name": "Anchorite Sarcophagus",
           "description": "The bearer has a Move characteristic of 7\" and a Save characteristic of 3+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "setSave": 3
+            }
+          }
         }
       ],
       "keywords": [
@@ -8970,7 +8995,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainMortalThreshold": 4
+              "feelNoPainMortalThreshold": 4,
+              "feelNoPainPsychicThreshold": 4
             },
             "target": "defender"
           }
@@ -9227,7 +9253,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {

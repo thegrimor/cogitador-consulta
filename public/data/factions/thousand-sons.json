@@ -377,7 +377,15 @@
       "type": "Grand Coven – Epic Deed Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Any phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Thousand Sons unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, Psychic weapons equipped by models in the attacking unit have the [hazardous] ability, and models in your unit have the Feel No Pain 4+ ability against Psychic Attacks."
+      "description": "<b>WHEN:</b> Any phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Thousand Sons unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, Psychic weapons equipped by models in the attacking unit have the [hazardous] ability, and models in your unit have the Feel No Pain 4+ ability against Psychic Attacks.",
+      "effect": {
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "feelNoPainPsychicThreshold": 4
+        }
+      }
     },
     {
       "id": "desecration-of-worlds",
@@ -397,7 +405,17 @@
       "type": "Grand Coven – Epic Deed Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Any phase, just after a saving throw is failed for a Thousand Sons Psyker model from your army. If you are using fast dice rolling, this Stratagem can still be used after rolling multiple saving throws at once.<br><br><b>TARGET:</b> That <span class=\"kwb\">PSYKER</span> model.<br><br><b>EFFECT:</b> Change the Damage characteristic of that attack to 0. If you are using fast dice rolling, select one of those attacks you failed a saving throw for."
+      "description": "<b>WHEN:</b> Any phase, just after a saving throw is failed for a Thousand Sons Psyker model from your army. If you are using fast dice rolling, this Stratagem can still be used after rolling multiple saving throws at once.<br><br><b>TARGET:</b> That <span class=\"kwb\">PSYKER</span> model.<br><br><b>EFFECT:</b> Change the Damage characteristic of that attack to 0. If you are using fast dice rolling, select one of those attacks you failed a saving throw for.",
+      "effect": {
+        "target": "defender",
+        "requiresAttackerKeyword": "psyker",
+        "isStratagem": true,
+        "cpCost": 1,
+        "optIn": true,
+        "effects": {
+          "zeroOneDamage": "highestSave"
+        }
+      }
     },
     {
       "id": "arcane-focus",
@@ -1138,7 +1156,16 @@
       "cost": 20,
       "detachmentId": "sekhetar-cohort",
       "detachmentName": "Sekhetar Cohort",
-      "description": "<span class=\"kwb\">SORCERER/EXALTED SORCERER</span> model only. In your Movement phase, at the start or end of this unit's move, you can select one friendly <span class=\"kwb\">SEKHETAR ROBOTS</span> unit within 6\" of this unit. That unit's ranged attacks have +1 BS until the start of your next turn."
+      "description": "<span class=\"kwb\">SORCERER/EXALTED SORCERER</span> model only. In your Movement phase, at the start or end of this unit's move, you can select one friendly <span class=\"kwb\">SEKHETAR ROBOTS</span> unit within 6\" of this unit. That unit's ranged attacks have +1 BS until the start of your next turn.",
+      "effect": {
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "sekhetar robots",
+        "effects": {
+          "bsMod": -1
+        }
+      }
     },
     {
       "id": "unravelled-fates",
@@ -3511,7 +3538,14 @@
           "id": "blazing-salvoes",
           "name": "Blazing Salvoes",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
       ],
       "keywords": [

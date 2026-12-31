@@ -762,7 +762,16 @@
       "type": "Tactical Brethren – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next turn:<ul><li>While a unit is suppressed, that unit's attacks have -1 to hit rolls.</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next turn:<ul><li>While a unit is suppressed, that unit's attacks have -1 to hit rolls.</li></ul>",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "effects": {
+          "hitMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "masterful-tactics",
@@ -2082,7 +2091,8 @@
         "bearerOnly": true,
         "optIn": true,
         "effects": {
-          "feelNoPainThreshold": 5
+          "feelNoPainThreshold": 5,
+          "setSave": 2
         }
       }
     },
@@ -2322,7 +2332,31 @@
       "cost": 30,
       "upgrade": true,
       "detachmentId": "ironclad-champions",
-      "description": "<span class=\"kwb\">DREADNOUGHT</span> unit only. While a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">INFANTRY</span>/<span class=\"kwb\">MOUNTED</span> unit is within 6\" of this unit, that unit's attacks can re-roll hit rolls of 1."
+      "description": "<span class=\"kwb\">DREADNOUGHT</span> unit only. While a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">INFANTRY</span>/<span class=\"kwb\">MOUNTED</span> unit is within 6\" of this unit, that unit's attacks can re-roll hit rolls of 1.",
+      "options": [
+        {
+          "name": "Repetir 1s para impactar (Infantry)",
+          "effect": {
+            "appliesToNearby": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "infantry",
+            "effects": {
+              "rerollHitsOf1": true
+            }
+          }
+        },
+        {
+          "name": "Repetir 1s para impactar (Mounted)",
+          "effect": {
+            "appliesToNearby": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "mounted",
+            "effects": {
+              "rerollHitsOf1": true
+            }
+          }
+        }
+      ]
     },
     {
       "id": "linebreaker-onslaught",
@@ -2372,7 +2406,16 @@
       "name": "Adept of the Omnissiah",
       "cost": 25,
       "detachmentId": "medusas-wrath",
-      "description": "TECHMARINE model only. Once per battle, in either player's turn, you can select one friendly VEHICLE unit within 6\" of the bearer that is the target of one or more enemy attacks. That unit has the Feel No Pain 5+ ability until the end of that phase."
+      "description": "TECHMARINE model only. Once per battle, in either player's turn, you can select one friendly VEHICLE unit within 6\" of the bearer that is the target of one or more enemy attacks. That unit has the Feel No Pain 5+ ability until the end of that phase.",
+      "effect": {
+        "target": "defender",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "vehicle",
+        "effects": {
+          "feelNoPainThreshold": 5
+        }
+      }
     },
     {
       "id": "master-of-the-machine-war",
@@ -2386,7 +2429,15 @@
       "name": "Target Augury Web",
       "cost": 30,
       "detachmentId": "medusas-wrath",
-      "description": "TECHMARINE model only. Once per battle, in your Command phase, select one friendly VEHICLE unit within 3\" of the bearer. That unit's attacks have the [LETHAL HITS] ability until the start of your next Command phase."
+      "description": "TECHMARINE model only. Once per battle, in your Command phase, select one friendly VEHICLE unit within 3\" of the bearer. That unit's attacks have the [LETHAL HITS] ability until the start of your next Command phase.",
+      "effect": {
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "vehicle",
+        "effects": {
+          "lethalHitsBonus": true
+        }
+      }
     },
     {
       "id": "the-flesh-is-weak-medusas-wrath",
@@ -2415,7 +2466,8 @@
         "bearerOnly": true,
         "optIn": true,
         "effects": {
-          "feelNoPainThreshold": 5
+          "feelNoPainThreshold": 5,
+          "setSave": 2
         }
       }
     },
@@ -3160,7 +3212,8 @@
           "effect": {
             "target": "defender",
             "effects": {
-              "feelNoPainMortalThreshold": 4
+              "feelNoPainMortalThreshold": 4,
+              "feelNoPainPsychicThreshold": 4
             }
           }
         },
@@ -4595,7 +4648,19 @@
           "id": "veteran-bodyguard",
           "name": "Veteran Bodyguard",
           "description": "While this model is attached to a unit, other <span class=\"kwb\">CHARACTER</span> models in this unit have Feel No Pain 4+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "kaius konorius"
+            ],
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         },
         {
           "id": "calgars-champion",
@@ -5694,7 +5759,15 @@
           "id": "seeker-of-the-unfound",
           "name": "Seeker of the Unfound",
           "description": "The first time this model is set up on the battlefield, select one objective on the battlefield. While this model is within range of that objective, this model has:<ul><li>10 OC.</li><li>5+ Ld.</li><li>Feel No Pain 4+.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         },
         {
           "id": "forgefather",
@@ -11444,7 +11517,13 @@
           "id": "psychic-hood-psychic",
           "name": "Psychic Hood (Psychic)",
           "description": "This unit has Feel No Pain 4+ against psychic attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainPsychicThreshold": 4
+            }
+          }
         },
         {
           "id": "veil-of-time-psychic-level-1",
@@ -11776,7 +11855,13 @@
           "id": "psychic-hood-psychic",
           "name": "Psychic Hood (Psychic)",
           "description": "This unit has Feel No Pain 4+ against psychic attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainPsychicThreshold": 4
+            }
+          }
         },
         {
           "id": "shrouding-psychic-level-1",
@@ -12104,7 +12189,13 @@
           "id": "psychic-hood-psychic",
           "name": "Psychic Hood (Psychic)",
           "description": "This unit has Feel No Pain 4+ against psychic attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainPsychicThreshold": 4
+            }
+          }
         },
         {
           "id": "might-of-heroes-psychic-level-1",

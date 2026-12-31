@@ -1299,7 +1299,7 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 - "Re-roll one Damage roll" is one per weapon copy (pooled over the group when there are mortal wounds), so a per-unit ability is still overstated.
 - Saved toggles store `knownDefaults` so a new own ability turns on; default weapon counts come from `defaultWeaponQuantity` (`roster.ts`); the defender's model profile and model count live in `MathhammerPage`.
 - **Known approximations**: the automatic [LETHAL HITS] choice with Devastating judges one critical on its own (up to ~2% off); re-rolls only re-roll failures (never fishing for criticals); "re-roll one Hit/Wound" is granted per weapon copy, overstating per-unit abilities.
-- **Not modelled**: Psychic, Indirect Fire, Conversion, per-weapon Heavy/Lance, mixed defender profiles, a defender's attached character, Precision, halved damage.
+- **Not modelled**: returning fire, Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, mixed defender profiles, a defender's attached character, Precision.
 - Tests: `npm run mh-test` (`scripts/mathhammer/`).
 
 - `types.ts` — `CombatModifiers` (every numeric/boolean modifier a rule can apply), `ModifierRule` (a single rule's targeting conditions + effects, keyed by faction/detachment/enhancement/datasheet/leader/keyword), `DamageBreakdown` (per-weapon calculation output).
@@ -1366,8 +1366,8 @@ value look plausible."
 
 - `effects` should only use `CombatModifiers` keys that represent what the rule text describes.
   If the text describes something this app doesn't model in `CombatModifiers` (Leadership,
-  healing wounds, Lone Operative, Objective Control, a SET/override of a named characteristic
-  rather than a relative modifier — "change the Damage characteristic of that attack to 0/1", a
+  healing wounds, Lone Operative, Objective Control, a SET/override of a characteristic
+  other than Save or Damage (those have `setSave`/`setDamage`/`zeroOneDamage`, see below), a
   condition tied to one specific dice-roll outcome like "on a Critical Wound", a per-attack
   numeric comparison like "if this attack's Strength is greater than the target's Toughness"),
   **do not** invent a loose substitute modifier — leave `effect` off entirely (or leave that one
@@ -1461,28 +1461,29 @@ value look plausible."
   self-restriction; the choice only matters once `appliesToNearby` puts the rule on *other* units'
   panels (see below), where `requiresAttackerKeyword` is what actually gates who the buffed unit
   must be.
-- **"Mark an enemy unit, then *that same marked unit's own future attacks* are debuffed"**
-  (worded as "that unit is suppressed/stunned/prosecuted/pinned...; while a unit is
-  suppressed/stunned/..., each time a model in that unit makes an attack, subtract 1 from the Hit
-  roll") is **not representable at all, under any `target` value** — leave `effect` off entirely.
-  This was traced through `deriveRules.ts`/`UnitPanel.tsx` directly: `target: "attacker"`
-  (default) only ever applies the modifier when *this ability's own bearer* is the unit loaded as
-  attacker; `target: "defender"` only ever applies it when the bearer is loaded as defender.
-  Neither one reaches a dynamically-marked *third-party* unit's own attacks — there is no keyword
-  or aura mechanism for "some other, arbitrarily-chosen unit's stats change," so every value tried
-  (including `target: "defender"`, which looks plausible but is backwards for this exact shape)
-  produces a real, wrong result rather than an incomplete one. Confirmed instances span at least
-  11 factions and several different marking verbs — don't assume this is a solved/rare case.
+- **"Mark an enemy unit, then that unit's own attacks are worse"** (suppressed, stunned, "-1 to Hit while...") →
+  `onMarkedEnemy: true` with attacker-type modifiers (`hitMod: -1`, `woundMod`, `bsMod`, `wsMod`, `attacksMod`) and
+  **never a `target`**. It is not a rule for its owner: when that army is loaded as *defender*, `deriveDebuffRules`
+  offers it on the attacker's panel under "Penalizadores que sufres", never on by itself. `excludesAttackerKeywords`
+  for "excluding MONSTER/VEHICLE"; an OR of keywords is two `options`. "Attacks that target your unit get -1" is an
+  ordinary `target: "defender"` rule, not this.
 - If the rule benefits a friendly unit **other than its own bearer** — a classic proximity aura
   ("while a friendly X unit is within 6\" of this model..."), a "mark an enemy unit, then units
   that attack it get +1" mechanic, or "pick one other friendly model within X\" and buff it" —
   set `appliesToNearby: true` so `deriveRules.ts`'s aura loop offers it on *other* units' panels,
   not just the bearer's own card. Leave it unset when the bearer is the only beneficiary.
-  `appliesToNearby` is **only consulted on datasheet Abilities** — the aura-scan loop never reads
-  Enhancement/Stratagem/DetachmentAbility entries, so setting it there is a silent no-op. (An
-  Enhancement that buffs a nearby *other* unit doesn't need the flag at all: its effect already
-  surfaces on whichever unit is loaded wherever that specific `enhancementId` is selected — just
-  set the right keyword restriction.)
+  `appliesToNearby` works on datasheet Abilities and on Enhancements (offered to other units of the selected
+  detachment as `aura-enh:<id>`, never on by itself, hidden on the bearer); on Stratagems and DetachmentAbilities it
+  is a no-op. An Enhancement that only buffs its own bearer's unit must not set it.
+- **Narrow defences** (all `target: "defender"`): `feelNoPainPsychicThreshold` (only against [PSYCHIC] weapons; keep
+  `feelNoPainMortalThreshold` too when the card covers both), `feelNoPainDamage1Threshold` (weapon's printed D is 1),
+  `halveDamage` (rounds up, before additions/reductions), `setDamage` ("change the Damage to 1"), `setSave` ("a Save
+  characteristic of X+", used when better than the model's), `zeroOneDamage` ("change the Damage to 0", once):
+  `firstSave` (the card forces the first failed save), `highestSave` (the player picks a failed save), `highestAny`
+  (the player picks an attack at allocation, mortals included). The zeroed attack is only in the distribution, not in
+  the per-weapon table, and with dice damage it is a heuristic. "Ignore Damage penalties" cancels halve/set/zero.
+- **`characterAlone: true`**: "this CHARACTER has Feel No Pain" is only offered when the defender is a Character with
+  nothing attached (a simplification: the app has no per-model allocation).
 - If the ability's own wording is "this model"/"the bearer" (not "models in this unit") **and**
   the bearer's datasheet has the Leader ability (can attach to and lead another unit), set
   `bearerOnly: true` — otherwise the Mathhammer calculator lets the bonus leak onto the whole
@@ -1500,8 +1501,8 @@ value look plausible."
   also Cover/Stealth for BS), and `mergeMods` drops them per source.
 - **Invulnerable saves → `invulnerableSave: X`** (the X of the card), `target: "defender"`, whether reactive or
   permanent. The calculator takes the best of it and the model's own InSv; AP and `saveMod` never touch it.
-  **`feelNoPainThreshold` is only a real Feel No Pain** and `saveMod` only a relative bonus to the Sv characteristic
-  ("+1 Sv"); a card that *sets* Sv ("a Save characteristic of 3+") is not representable. Two different saves by
+  **`feelNoPainThreshold` is only a general Feel No Pain** and `saveMod` only a relative bonus to the Sv characteristic
+  ("+1 Sv"); a card that *sets* Sv uses `setSave`. Two different saves by
   keyword or condition are `options[]`. A Feel No Pain the app cannot scope (only against Psychic attacks or Damage 1,
   or only for a CHARACTER model in the unit — the defender has no attached character) gets no `effect`: several of
   these auto-activated against every weapon (2026-12-31). `scripts/mathhammer/defence.test.mjs` checks the data.

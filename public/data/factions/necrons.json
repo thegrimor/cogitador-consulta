@@ -1272,7 +1272,12 @@
         "effects": {
           "rerollHitsOf1": true,
           "rerollWoundsOf1": true
-        }
+        },
+        "appliesToNearby": true,
+        "excludesAttackerKeywords": [
+          "monster",
+          "titanic"
+        ]
       }
     },
     {
@@ -1447,7 +1452,16 @@
       "cost": 35,
       "detachmentId": "pantheon-of-woe",
       "detachmentName": "Pantheon of Woe",
-      "description": "C’tan Shard of the Void Dragon model only. Once per turn, at the start of your opponent’s Shooting phase, select one enemy <span class=\"kwb\">VEHICLE</span> unit visible to the bearer. That unit must take a Leadership test. Until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll and, if that Leadership test was failed, subtract 1 from the Wound roll as well."
+      "description": "C’tan Shard of the Void Dragon model only. Once per turn, at the start of your opponent’s Shooting phase, select one enemy <span class=\"kwb\">VEHICLE</span> unit visible to the bearer. That unit must take a Leadership test. Until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll and, if that Leadership test was failed, subtract 1 from the Wound roll as well.",
+      "effect": {
+        "onMarkedEnemy": true,
+        "optIn": true,
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "vehicle",
+        "effects": {
+          "hitMod": -1
+        }
+      }
     },
     {
       "id": "warrior-noble",
@@ -1499,7 +1513,17 @@
       "cost": 35,
       "detachmentId": "awakened-dynasty",
       "detachmentName": "Awakened Dynasty",
-      "description": "<span class=\"kwb\">NECRONS</span> model only. While a friendly <span class=\"kwb\">NECRONS</span> unit (excluding CHARACTER units) is within 6\" of the bearer, each time a model in that unit makes an attack, add 1 to the Hit roll."
+      "description": "<span class=\"kwb\">NECRONS</span> model only. While a friendly <span class=\"kwb\">NECRONS</span> unit (excluding CHARACTER units) is within 6\" of the bearer, each time a model in that unit makes an attack, add 1 to the Hit roll.",
+      "effect": {
+        "appliesToNearby": true,
+        "optIn": true,
+        "excludesAttackerKeywords": [
+          "character"
+        ],
+        "effects": {
+          "hitMod": 1
+        }
+      }
     },
     {
       "id": "cursed-circlet",
@@ -1592,8 +1616,29 @@
         },
         "target": "defender",
         "requiresTargetKeyword": "vehicle",
-        "optIn": true
-      }
+        "optIn": true,
+        "appliesToNearby": true,
+        "excludesAttackerKeywords": [
+          "titanic"
+        ]
+      },
+      "options": [
+        {
+          "name": "Unidad Mounted",
+          "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "requiresTargetKeyword": "mounted",
+            "excludesAttackerKeywords": [
+              "titanic"
+            ],
+            "effects": {
+              "damageReduction": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "enlivened-sentinels-upgrade",
@@ -3895,7 +3940,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -4069,7 +4115,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -4567,7 +4614,19 @@
             "combatType": "ranged",
             "appliesToNearby": true,
             "optIn": true
-          }
+          },
+          "options": [
+            {
+              "name": "Se ponen a cubierto: -1 a impactar",
+              "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
+                "effects": {
+                  "hitMod": -1
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -4942,7 +5001,14 @@
           "id": "shieldvanes",
           "name": "Shieldvanes",
           "description": "The bearer has a 3+ Save characteristic and a Move characteristic of 8\".",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "setSave": 3
+            }
+          }
         },
         {
           "id": "evasion-engrams",
@@ -5133,7 +5199,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainMortalThreshold": 5
+              "feelNoPainMortalThreshold": 5,
+              "feelNoPainPsychicThreshold": 5
             },
             "appliesToNearby": true,
             "optIn": true,
@@ -5830,7 +5897,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -6539,7 +6607,8 @@
             "effects": {
               "feelNoPainThreshold": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -7281,7 +7350,17 @@
           "id": "bound-creation",
           "name": "Bound Creation",
           "description": "While this unit is in the same unit as a Cryptek model, that <span class=\"kwb\">CRYPTEK</span> model has the Feel No Pain 4+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "appliesToNearby": true,
+            "characterAlone": true,
+            "optIn": true,
+            "requiresAttackerKeyword": "cryptek",
+            "effects": {
+              "feelNoPainThreshold": 4
+            }
+          }
         },
         {
           "id": "systematic-vigour",
@@ -8247,7 +8326,15 @@
           "id": "nanoscarab-amulet",
           "name": "Nanoscarab Amulet",
           "description": "The bearer has the Feel No Pain 5+ ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "characterAlone": true,
+            "optIn": true,
+            "effects": {
+              "feelNoPainThreshold": 5
+            }
+          }
         },
         {
           "id": "resurrection-orb",
@@ -9262,7 +9349,8 @@
             "effects": {
               "feelNoPainThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "characterAlone": true
           }
         },
         {
@@ -10413,11 +10501,15 @@
           "description": "While an enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) is within 3\" of this unit, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
           "type": "Datasheet",
           "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
             "effects": {
               "hitMod": -1
-            },
-            "target": "defender",
-            "optIn": true
+            }
           }
         },
         {
@@ -11021,7 +11113,8 @@
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "feelNoPainMortalThreshold": 5
+              "feelNoPainMortalThreshold": 5,
+              "feelNoPainPsychicThreshold": 5
             },
             "appliesToNearby": true,
             "target": "defender"

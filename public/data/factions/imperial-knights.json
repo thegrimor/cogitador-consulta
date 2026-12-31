@@ -890,7 +890,16 @@
       "cost": 15,
       "detachmentId": "valourstrike-lance",
       "detachmentName": "Valourstrike Lance",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. At the end of your Movement phase, select one other <span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model from your army that is within 12\" of and visible to the bearer. Until the start of your next Movement phase, that selected model has the Stealth ability."
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. At the end of your Movement phase, select one other <span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model from your army that is within 12\" of and visible to the bearer. Until the start of your next Movement phase, that selected model has the Stealth ability.",
+      "effect": {
+        "target": "defender",
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "stealth": true
+        }
+      }
     },
     {
       "id": "fables-of-nightmare",
@@ -923,7 +932,17 @@
       "cost": 15,
       "detachmentId": "questor-forgepact",
       "detachmentName": "Questor Forgepact",
-      "description": "<span class=\"kwb\">IMPERIAL KNIGHTS</span> model only. While a friendly <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit is within 6\" of this model, that <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit's melee attacks have +1 WS and AP."
+      "description": "<span class=\"kwb\">IMPERIAL KNIGHTS</span> model only. While a friendly <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit is within 6\" of this model, that <span class=\"kwb\">ADEPTUS MECHANICUS</span> unit's melee attacks have +1 WS and AP.",
+      "effect": {
+        "combatType": "melee",
+        "appliesToNearby": true,
+        "optIn": true,
+        "requiresAttackerKeyword": "adeptus mechanicus",
+        "effects": {
+          "wsMod": -1,
+          "apMod": 1
+        }
+      }
     },
     {
       "id": "purgations-hand",
@@ -956,7 +975,15 @@
       "cost": 25,
       "detachmentId": "valourstrike-lance",
       "detachmentName": "Valourstrike Lance",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. At the start of your Shooting phase, select one other <span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model from your army that is within 12\" of and visible to the bearer. Until the end of the phase, ranged weapons equipped by that selected model have the [ignores cover] ability."
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. At the start of your Shooting phase, select one other <span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model from your army that is within 12\" of and visible to the bearer. Until the end of the phase, ranged weapons equipped by that selected model have the [ignores cover] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "tales-of-heroism",
@@ -3824,7 +3851,18 @@
           "id": "storm-of-bolts",
           "name": "Storm of Bolts",
           "description": "In your Shooting phase, after this model has shot, select one unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) hit by one or more of those attacks. Until the start of your next turn, while this model is on the battlefield, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -4837,7 +4875,18 @@
           "id": "suppression-protocols",
           "name": "Suppression Protocols",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) hit by one or more of those attacks made with an Armiger autocannon. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "excludesAttackerKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
       ],
       "keywords": [
@@ -7215,7 +7264,16 @@
           "id": "data-spike",
           "name": "Data-spike",
           "description": "At the start of the Fight phase, you can select one enemy <span class=\"kwb\">VEHICLE</span> unit within Engagement Range of this model’s unit and roll one D6: on a 4+, that enemy unit suffers D6 mortal wounds and, until the end of the phase, the Weapon Skill characteristic of melee weapons equipped by that enemy unit is worsened by 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "melee",
+            "requiresAttackerKeyword": "vehicle",
+            "effects": {
+              "wsMod": 1
+            }
+          }
         }
       ],
       "keywords": [

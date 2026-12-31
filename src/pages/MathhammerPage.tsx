@@ -7,11 +7,11 @@ import { usePanelState } from '@/features/mathhammer/hooks/usePanelState'
 import { UnitPanel } from '@/features/mathhammer/components/UnitPanel'
 import { DamageCalculator } from '@/features/mathhammer/components/DamageCalculator'
 import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS, getInnateFeelNoPain } from '@/features/mathhammer/utils/mathhammer'
-import { deriveModifierRules, isRuleApplicable } from '@/features/mathhammer/utils/deriveRules'
+import { deriveModifierRules, deriveDebuffRules, isRuleApplicable } from '@/features/mathhammer/utils/deriveRules'
 import { weaponKey, restoreUnitWeapons, cleanSavedQuantities, ownedWeapons, withoutCharacterKeys } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
 import { selectRosterById } from '@/store/rosterSlice'
-import { defaultWeaponQuantity } from '@/core/utils/roster'
+import { defaultWeaponQuantity, isCharacterDatasheet } from '@/core/utils/roster'
 import type { Datasheet, Weapon, CombatType } from '@/types'
 import type { CombatModifiers, ModifierRule } from '@/features/mathhammer/types'
 
@@ -87,7 +87,7 @@ export function MathhammerPage() {
     selection: rightSelection, detachmentAbilities: rightDetachmentAbilities, applicableStratagems: rightApplicableStratagems,
     selectedUnit: rightSelectedUnit, selectedCharacter: rightSelectedCharacter, rosterIds: rightRosterIds,
   } = rightPanel
-  const leftRules = useMemo(
+  const leftOwnRules = useMemo(
     () => deriveModifierRules(gameData, {
       selection: leftSelection, detachmentAbilities: leftDetachmentAbilities, applicableStratagems: leftApplicableStratagems,
       selectedUnit: leftSelectedUnit, selectedCharacter: leftSelectedCharacter, rosterIds: leftRosterIds,
@@ -101,6 +101,15 @@ export function MathhammerPage() {
     }),
     [gameData, rightSelection, rightDetachmentAbilities, rightApplicableStratagems, rightSelectedUnit, rightSelectedCharacter, rightRosterIds],
   )
+  // Penalties the defender's army can put on the attacker, offered on the attacker's side.
+  const debuffRules = useMemo(
+    () => deriveDebuffRules(gameData, {
+      selection: rightSelection, detachmentAbilities: rightDetachmentAbilities, applicableStratagems: rightApplicableStratagems,
+      selectedUnit: rightSelectedUnit, selectedCharacter: rightSelectedCharacter, rosterIds: rightRosterIds,
+    }),
+    [gameData, rightSelection, rightDetachmentAbilities, rightApplicableStratagems, rightSelectedUnit, rightSelectedCharacter, rightRosterIds],
+  )
+  const leftRules = useMemo(() => [...leftOwnRules, ...debuffRules], [leftOwnRules, debuffRules])
   const [searchParams, setSearchParams] = useSearchParams()
   const presetRosterId = searchParams.get('roster')
   const presetRoster = useAppSelector(state =>
@@ -198,6 +207,7 @@ export function MathhammerPage() {
   const rightRuleCtx = {
     isAttacker: false,
     hasCharacter: !!rightPanel.selectedCharacter,
+    isCharacterUnit: !!rightPanel.selectedUnit && isCharacterDatasheet(rightPanel.selectedUnit),
     enhancementId: rightPanel.selection.enhancementId,
     combatType,
     anySelectedHeavy: false,
@@ -532,11 +542,14 @@ export function MathhammerPage() {
   // enhancements phrased as "this model's melee attacks have +1 A") so a character's own
   // bonus doesn't leak onto the unit it's attached to when both share a weapon selection.
   const attackerIdsList = Array.from(attackerActiveIds)
+  // Penalties put on the attacker are a source of their own, so "ignore penalties" can tell them apart.
+  const ownRules = applicableLeftRules.filter(r => !r.onMarkedEnemy)
+  const debuffMods = resolveModifiers(attackerIdsList, applicableLeftRules.filter(r => r.onMarkedEnemy))
   const attackerUnitMods = resolveModifiers(attackerIdsList,
-    applicableLeftRules.filter(r => !r.bearerOnly && reachesModels(r, leftPanel.selectedUnit)))
+    ownRules.filter(r => !r.bearerOnly && reachesModels(r, leftPanel.selectedUnit)))
   const attackerCharacterMods = resolveModifiers(attackerIdsList,
-    applicableLeftRules.filter(r => !r.bearerOnly && reachesModels(r, leftPanel.selectedCharacter)))
-  const attackerBearerMods = resolveModifiers(attackerIdsList, applicableLeftRules.filter(r => r.bearerOnly))
+    ownRules.filter(r => !r.bearerOnly && reachesModels(r, leftPanel.selectedCharacter)))
+  const attackerBearerMods = resolveModifiers(attackerIdsList, ownRules.filter(r => r.bearerOnly))
   const defenderMods = resolveModifiers(Array.from(defenderActiveIds),
     applicableRightRules.filter(r => reachesModels(r, rightPanel.selectedUnit)))
 
@@ -556,8 +569,8 @@ export function MathhammerPage() {
   // mergeMods also folds in bsMod/wsMod/strengthMod/damageMod from the defender side
   // (e.g. Stealth, Cover, and similar defensive abilities), which the previous inline
   // merge here silently dropped.
-  const mergedUnit = mergeMods(DEFAULT_MODS, attackerEffectiveUnitMods, defenderMods)
-  const mergedLeader = mergeMods(DEFAULT_MODS, attackerLeaderMods, defenderMods)
+  const mergedUnit = mergeMods(DEFAULT_MODS, attackerEffectiveUnitMods, defenderMods, debuffMods)
+  const mergedLeader = mergeMods(DEFAULT_MODS, attackerLeaderMods, defenderMods, debuffMods)
   // A unit's own Stealth is a bare Core ability with no `effect`, so it is read by name.
   if (hasAbilityNamed(rightPanel.selectedUnit, 'Stealth')) {
     mergedUnit.stealth = true
@@ -638,6 +651,7 @@ export function MathhammerPage() {
             gameData={gameData}
             panel={leftPanel}
             side="left"
+              extraRules={debuffRules}
             onWeaponsChange={setSelectedWeapons}
             selectedWeapons={selectedWeapons}
             weaponQuantities={weaponQuantities}
@@ -702,6 +716,7 @@ export function MathhammerPage() {
             gameData={gameData}
             panel={leftPanel}
             side="left"
+              extraRules={debuffRules}
             onWeaponsChange={setSelectedWeapons}
             selectedWeapons={selectedWeapons}
             weaponQuantities={weaponQuantities}

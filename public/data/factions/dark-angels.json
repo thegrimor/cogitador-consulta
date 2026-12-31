@@ -1589,7 +1589,13 @@
           "id": "psychic-hood",
           "name": "Psychic Hood",
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainPsychicThreshold": 4
+            }
+          }
         },
         {
           "id": "engulfing-fear-psychic",
@@ -5157,7 +5163,8 @@
           "effect": {
             "target": "defender",
             "effects": {
-              "feelNoPainMortalThreshold": 3
+              "feelNoPainMortalThreshold": 3,
+              "feelNoPainPsychicThreshold": 3
             }
           }
         }
@@ -5607,7 +5614,8 @@
             "requiresAttackerKeyword": "adeptus astartes",
             "appliesToNearby": true,
             "effects": {
-              "feelNoPainMortalThreshold": 5
+              "feelNoPainMortalThreshold": 5,
+              "feelNoPainPsychicThreshold": 5
             }
           }
         },
