@@ -23,10 +23,12 @@ function Chart({ values, lo, hi }: { values: number[]; lo: number; hi: number })
     const label = more ? `${from}+` : from === to ? `${from}` : `${from}–${to}`
     bars.push({ label, p, on: from <= hi && to >= lo })
   }
-  const peak = Math.max(...bars.map(b => b.p), 1e-9)
+  // Totals the dice cannot produce (a single 3-damage shot never does 1) only add noise.
+  const shown = bars.filter(b => b.p > 1e-9)
+  const peak = Math.max(...shown.map(b => b.p), 1e-9)
   return (
     <div className="flex items-end gap-1.5">
-      {bars.map(b => (
+      {shown.map(b => (
         <div key={b.label} className={`flex-1 min-w-0 flex flex-col items-center gap-1 font-mono ${b.on ? 'text-parchment' : 'text-parchment-dim'}`}>
           <span className="text-[9px]">{pct(b.p)}</span>
           <div
@@ -78,8 +80,15 @@ export function ResultSummary({ result, groups, footnote }: {
   const { lo, hi, p } = likelyRange(values)
   const range = lo === hi ? `${lo}` : lo === 0 ? `hasta ${hi}` : `${lo}–${hi}`
   const plural = hi === 1 ? '' : 's'
+  // All or nothing: say the chance of the one thing that can happen.
+  const outcomes = values.flatMap((v, k) => v > 1e-9 ? [k] : [])
+  const only = outcomes.length === 2 && outcomes[0] === 0 ? outcomes[1] : null
   // "Lo normal", not "nunca": the chart still shows what can happen.
-  const headline = oneModel
+  const headline = only !== null
+    ? `${pct(values[only])} de ${oneModel
+      ? `quitarle ${only} herida${only === 1 ? '' : 's'}`
+      : `matar ${only} miniatura${only === 1 ? '' : 's'}`}`
+    : oneModel
     ? hi === 0 ? 'Lo normal: ningún daño' : `Quita ${range} herida${plural}`
     : hi === 0 ? 'Lo normal: no muere nadie' : `${hi === 1 ? 'Muere' : 'Mueren'} ${range} miniatura${plural}`
 
@@ -89,7 +98,8 @@ export function ResultSummary({ result, groups, footnote }: {
     if (oneModel || g.count !== 1 || !(g.character || g.leader)) continue
     notes.push(g.pWiped < 0.005 ? `${g.label}: sobrevive` : `${g.label}: muere ${pct(g.pWiped)}`)
   }
-  if (oneModel) {
+  if (only !== null) notes.push(`si no, ${oneModel ? 'no le hace nada' : 'no muere nadie'}`)
+  else if (oneModel) {
     notes.push(result.pNoDamage > 0.995 ? 'no puede dañarlo' : `${pct(1 - result.pNoDamage)} de hacer daño`)
     if (result.pWipe >= 0.005) notes.push(`lo destruye ${pct(result.pWipe)}`)
   } else {
