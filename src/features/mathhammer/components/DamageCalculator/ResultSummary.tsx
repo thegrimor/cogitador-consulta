@@ -84,12 +84,10 @@ export function ResultSummary({ result, groups, footnote }: {
   const outcomes = values.flatMap((v, k) => v > 1e-9 ? [k] : [])
   const only = outcomes.length === 2 && outcomes[0] === 0 ? outcomes[1] : null
   // "Lo normal", not "nunca": the chart still shows what can happen.
-  const headline = only !== null
-    ? `${pct(values[only])} de ${oneModel
-      ? `quitarle ${only} herida${only === 1 ? '' : 's'}`
-      : `matar ${only} miniatura${only === 1 ? '' : 's'}`}`
-    : oneModel
-    ? hi === 0 ? 'Lo normal: ningún daño' : `Quita ${range} herida${plural}`
+  // A lone model does not die in pieces: what matters is the wounds done to it.
+  const headline = oneModel
+    ? only !== null ? `${pct(values[only])} de ${only} herida${only === 1 ? ' hecha' : 's hechas'}` : `Heridas hechas: ${range}`
+    : only !== null ? `${pct(values[only])} de matar ${only} miniatura${only === 1 ? '' : 's'}`
     : hi === 0 ? 'Lo normal: no muere nadie' : `${hi === 1 ? 'Muere' : 'Mueren'} ${range} miniatura${plural}`
 
   const notes: string[] = []
@@ -98,11 +96,14 @@ export function ResultSummary({ result, groups, footnote }: {
     if (oneModel || g.count !== 1 || !(g.character || g.leader)) continue
     notes.push(g.pWiped < 0.005 ? `${g.label}: sobrevive` : `${g.label}: muere ${pct(g.pWiped)}`)
   }
-  if (only !== null) notes.push(`si no, ${oneModel ? 'no le hace nada' : 'no muere nadie'}`)
+  if (only !== null) notes.push(`si no, ${oneModel ? 'ninguna' : 'no muere nadie'}`)
   else if (oneModel) {
-    notes.push(result.pNoDamage > 0.995 ? 'no puede dañarlo' : `${pct(1 - result.pNoDamage)} de hacer daño`)
+    notes.push(result.pNoDamage > 0.995 ? 'no puede dañarlo' : `${pct(1 - result.pNoDamage)} de hacer alguna`)
+  }
+  if (oneModel) {
+    notes.push(`tiene ${result.wounds}`)
     if (result.pWipe >= 0.005) notes.push(`lo destruye ${pct(result.pWipe)}`)
-  } else {
+  } else if (only === null) {
     notes.push(values[0] > 0.995 ? 'prácticamente imposible matar a nadie' : `${pct(1 - values[0])} de matar al menos una`)
     if (result.pWipe >= 0.005) notes.push(`aniquila ${pct(result.pWipe)}`)
   }
@@ -116,7 +117,7 @@ export function ResultSummary({ result, groups, footnote }: {
       <div className="border border-rim-bright bg-surface-2 px-3 py-3">
         <Chart values={values} lo={lo} hi={hi} />
         <p className="text-[9px] font-mono text-parchment-dim text-center mt-2">
-          {oneModel ? 'Heridas' : 'Bajas'} · destacado, lo más probable ({pct(p)}) · media {dec(oneModel ? result.expectedDamage : result.expectedKills)}
+          {oneModel ? 'Heridas hechas' : 'Bajas'} · destacado, lo más probable ({pct(p)}) · media {dec(oneModel ? result.expectedDamage : result.expectedKills)}
           {!oneModel && ` (${dec(result.expectedDamage)} heridas)`}
         </p>
         {footnote && <p className="text-[9px] font-mono text-gold text-center uppercase tracking-wider mt-1">{footnote}</p>}
