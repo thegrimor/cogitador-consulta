@@ -244,7 +244,14 @@
         {
           "id": "driven-from-their-lairs",
           "name": "Driven from Their Lairs",
-          "description": "While a friendly <span class=\"kwb\">ARMIGER</span> unit is affected by a Bondsman ability, that unit's ranged attacks have [IGNORES COVER].<br><br>This detachment has the <span class=\"kwb\">ARMIGERS</span> tag and cannot be taken with another <span class=\"kwb\">ARMIGERS</span> detachment."
+          "description": "While a friendly <span class=\"kwb\">ARMIGER</span> unit is affected by a Bondsman ability, that unit's ranged attacks have [IGNORES COVER].<br><br>This detachment has the <span class=\"kwb\">ARMIGERS</span> tag and cannot be taken with another <span class=\"kwb\">ARMIGERS</span> detachment.",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "armiger"
+          }
         }
       ],
       "exclusivityTag": "UNIQUE ARMIGERS"
@@ -713,7 +720,15 @@
       "type": "Valourstrike Lance – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One Imperial Knights unit from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, melee weapons equipped by your models have the [LANCE] ability."
+      "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One Imperial Knights unit from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, melee weapons equipped by your models have the [LANCE] ability.",
+      "effect": {
+        "effects": {
+          "woundMod": 1
+        },
+        "combatType": "melee",
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "rotate-ion-shields",
@@ -860,7 +875,14 @@
       "cost": 25,
       "detachmentId": "freeblade-company",
       "detachmentName": "Freeblade Company",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. Ranged weapons equipped by the bearer have the [IGNORES COVER] ability."
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. Ranged weapons equipped by the bearer have the [IGNORES COVER] ability.",
+      "effect": {
+        "effects": {
+          "ignoresCover": true
+        },
+        "combatType": "ranged",
+        "bearerOnly": true
+      }
     },
     {
       "id": "bearer-of-the-evanescent-ion",
@@ -974,7 +996,15 @@
       "cost": 20,
       "detachmentId": "gate-warden-lance",
       "detachmentName": "Gate Warden Lance",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. Each time the bearer makes a ranged attack, while the bearer is on your defensive line, weapons equipped by the bearer have the [ignores cover] ability."
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. Each time the bearer makes a ranged attack, while the bearer is on your defensive line, weapons equipped by the bearer have the [ignores cover] ability.",
+      "effect": {
+        "effects": {
+          "ignoresCover": true
+        },
+        "combatType": "ranged",
+        "bearerOnly": true,
+        "optIn": true
+      }
     },
     {
       "id": "sanctuary",
@@ -1029,7 +1059,13 @@
       "cost": 30,
       "detachmentId": "dominus-foebreakers",
       "detachmentName": "Dominus Foebreakers",
-      "description": "<span class=\"kwb\">IMPERIAL KNIGHTS DOMINUS</span> model only. This model has +1 T."
+      "description": "<span class=\"kwb\">IMPERIAL KNIGHTS DOMINUS</span> model only. This model has +1 T.",
+      "effect": {
+        "effects": {
+          "toughnessMod": 1
+        },
+        "target": "defender"
+      }
     },
     {
       "id": "archeotech-autoloaders",
@@ -1263,7 +1299,21 @@
             },
             "appliesToNearby": true,
             "requiresAttackerKeyword": "armiger"
-          }
+          },
+          "options": [
+            {
+              "name": "[LANCE] (CaC, si cargó)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "combatType": "melee",
+                "appliesToNearby": true,
+                "requiresAttackerKeyword": "armiger",
+                "optIn": true
+              }
+            }
+          ]
         },
         {
           "id": "seasoned-noble",
@@ -1983,7 +2033,17 @@
           "id": "thin-their-ranks",
           "name": "Thin Their Ranks",
           "description": "Each time this model makes a ranged attack that targets an enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>), that attack has the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "devastatingWoundsBonus": true
+            },
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
+          }
         },
         {
           "id": "strategic-commander",
@@ -3197,7 +3257,15 @@
           "id": "searing-flames",
           "name": "Searing Flames",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks made with an Acheron flame cannon. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true
+          }
         },
         {
           "id": "strategic-commander",
@@ -3498,7 +3566,8 @@
                 "effects": {
                   "hitMod": 1
                 },
-                "requiresTargetKeyword": "monster"
+                "requiresTargetKeyword": "monster",
+                "always": true
               }
             },
             {
@@ -3507,7 +3576,8 @@
                 "effects": {
                   "hitMod": 1
                 },
-                "requiresTargetKeyword": "vehicle"
+                "requiresTargetKeyword": "vehicle",
+                "always": true
               }
             },
             {
@@ -3517,7 +3587,8 @@
                   "hitMod": 1,
                   "woundMod": 1
                 },
-                "requiresTargetKeyword": "titanic"
+                "requiresTargetKeyword": "titanic",
+                "always": true
               }
             },
             {
@@ -3527,7 +3598,8 @@
                   "hitMod": 1,
                   "woundMod": 1
                 },
-                "requiresTargetKeyword": "towering"
+                "requiresTargetKeyword": "towering",
+                "always": true
               }
             }
           ]
@@ -4232,7 +4304,17 @@
           "id": "magaeras-duty-bondsman",
           "name": "Magaera’s Duty (Bondsman)",
           "description": "While a model is affected by this ability, each time that model makes a ranged attack that targets the closest eligible target, improve the Strength and Armour Penetration characteristics of that attack by 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "strengthMod": 1,
+              "apMod": 1
+            },
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "armiger",
+            "optIn": true
+          }
         },
         {
           "id": "repair-auto-simulacra",
@@ -5826,7 +5908,15 @@
           "id": "ion-aegis-aura",
           "name": "Ion Aegis (Aura)",
           "description": "Friendly <span class=\"kwb\">ARMIGER</span> units within 6\" of this unit have Feel No Pain 6+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "feelNoPainThreshold": 6
+            },
+            "target": "defender",
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "armiger"
+          }
         },
         {
           "id": "titan-hunter",
@@ -5841,7 +5931,8 @@
                   "rerollAllDamage": true
                 },
                 "combatType": "ranged",
-                "requiresTargetKeyword": "monster"
+                "requiresTargetKeyword": "monster",
+                "always": true
               }
             },
             {
@@ -5851,7 +5942,8 @@
                   "rerollAllDamage": true
                 },
                 "combatType": "ranged",
-                "requiresTargetKeyword": "vehicle"
+                "requiresTargetKeyword": "vehicle",
+                "always": true
               }
             }
           ]
@@ -6142,7 +6234,15 @@
           "id": "ion-aegis-aura",
           "name": "Ion Aegis (Aura)",
           "description": "Friendly <span class=\"kwb\">ARMIGER</span> units within 6\" of this unit have Feel No Pain 6+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "feelNoPainThreshold": 6
+            },
+            "target": "defender",
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "armiger"
+          }
         },
         {
           "id": "thundershock",
@@ -6414,7 +6514,11 @@
                   "strengthMod": 1,
                   "damageMod": 1
                 },
-                "requiresTargetKeyword": "vehicle"
+                "requiresTargetKeyword": "vehicle",
+                "always": true,
+                "excludesTargetKeywords": [
+                  "fortification"
+                ]
               }
             },
             {
@@ -6424,7 +6528,8 @@
                   "strengthMod": 2,
                   "damageMod": 2
                 },
-                "requiresTargetKeyword": "fortification"
+                "requiresTargetKeyword": "fortification",
+                "always": true
               }
             }
           ]
@@ -7031,7 +7136,46 @@
           "id": "doctrina-imperatives",
           "name": "Doctrina Imperatives",
           "description": "At the start of the battle round, you can select one of the Doctrina Imperatives below. Until the end of the battle round, that Doctrina Imperative is active for your army, and all units from your army that have the Doctrina Imperatives ability gain the relevant abilities shown below.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Protector Imperative</p><p><ul><li>Ranged weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00031\" data-tooltip-content=\"#tooltip_content00031\"><span class=\"tt kwbu\">[HEAVY]</span></span></span> ability.</li><li>Improve the Ballistic Skill characteristic of ranged weapons equipped by models in this unit by 1.</li><li>Each time a melee attack targets this unit, if this unit has the <span class=\"kwb\">BATTLELINE</span> keyword and/or it is within 6\" of one or more friendly <span class=\"tooltip00032\" data-tooltip-content=\"#tooltip_content00032\" data-tooltip-anchor=\"#tooltip_content00032\"><span class=\"kwb kwbu\">ADEPTUS</span> <span class=\"kwb kwbu\">MECHANICUS</span> <span class=\"kwb kwbu\">BATTLELINE</span></span> units, subtract 1 from the <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span>.</li></ul></p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Conqueror Imperative</p><p><ul><li>Ranged weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00033\" data-tooltip-content=\"#tooltip_content00033\"><span class=\"tt kwbu\">[ASSAULT]</span></span></span> ability.</li><li>Improve the Weapon Skill characteristic of melee weapons equipped by models in this unit by 1.</li><li>Each time a model in this unit makes an attack, if this unit has the <span class=\"kwb\">BATTLELINE</span> keyword and/or it is within 6\" of one or more friendly <span class=\"tooltip00032\" data-tooltip-content=\"#tooltip_content00032\" data-tooltip-anchor=\"#tooltip_content00032\"><span class=\"kwb kwbu\">ADEPTUS</span> <span class=\"kwb kwbu\">MECHANICUS</span> <span class=\"kwb kwbu\">BATTLELINE</span></span> units, improve the Armour Penetration characteristic of that attack by 1.</li></ul></p></td></tr></tbody></tbody></table></div>",
-          "type": "Faction"
+          "type": "Faction",
+          "options": [
+            {
+              "name": "Protector Imperative — +1 BS, [HEAVY] (disparo)",
+              "effect": {
+                "effects": {
+                  "bsMod": -1,
+                  "hitMod": 1
+                },
+                "combatType": "ranged"
+              }
+            },
+            {
+              "name": "Protector Imperative — −1 impactar recibido en CaC (si Battleline o a 6\" de Battleline)",
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "combatType": "melee",
+                "target": "defender"
+              }
+            },
+            {
+              "name": "Conqueror Imperative — +1 WS (CaC)",
+              "effect": {
+                "effects": {
+                  "wsMod": -1
+                },
+                "combatType": "melee"
+              }
+            },
+            {
+              "name": "Conqueror Imperative — +1 PA (si Battleline o a 6\" de Battleline)",
+              "effect": {
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "leader",
@@ -7051,7 +7195,8 @@
                 "target": "defender",
                 "effects": {
                   "feelNoPainThreshold": 5
-                }
+                },
+                "always": true
               }
             },
             {
@@ -7122,7 +7267,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "omnissiahs-grace",
-        "in-the-shadow-of-giants"
+        "in-the-shadow-of-giants",
+        "vengeance-of-the-machine-cult"
       ],
       "enhancementIds": [
         "magos-questoris"
@@ -7206,7 +7352,46 @@
           "id": "doctrina-imperatives",
           "name": "Doctrina Imperatives",
           "description": "At the start of the battle round, you can select one of the Doctrina Imperatives below. Until the end of the battle round, that Doctrina Imperative is active for your army, and all units from your army that have the Doctrina Imperatives ability gain the relevant abilities shown below.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Protector Imperative</p><p><ul><li>Ranged weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00031\" data-tooltip-content=\"#tooltip_content00031\"><span class=\"tt kwbu\">[HEAVY]</span></span></span> ability.</li><li>Improve the Ballistic Skill characteristic of ranged weapons equipped by models in this unit by 1.</li><li>Each time a melee attack targets this unit, if this unit has the <span class=\"kwb\">BATTLELINE</span> keyword and/or it is within 6\" of one or more friendly <span class=\"tooltip00032\" data-tooltip-content=\"#tooltip_content00032\" data-tooltip-anchor=\"#tooltip_content00032\"><span class=\"kwb kwbu\">ADEPTUS</span> <span class=\"kwb kwbu\">MECHANICUS</span> <span class=\"kwb kwbu\">BATTLELINE</span></span> units, subtract 1 from the <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span>.</li></ul></p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Conqueror Imperative</p><p><ul><li>Ranged weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00033\" data-tooltip-content=\"#tooltip_content00033\"><span class=\"tt kwbu\">[ASSAULT]</span></span></span> ability.</li><li>Improve the Weapon Skill characteristic of melee weapons equipped by models in this unit by 1.</li><li>Each time a model in this unit makes an attack, if this unit has the <span class=\"kwb\">BATTLELINE</span> keyword and/or it is within 6\" of one or more friendly <span class=\"tooltip00032\" data-tooltip-content=\"#tooltip_content00032\" data-tooltip-anchor=\"#tooltip_content00032\"><span class=\"kwb kwbu\">ADEPTUS</span> <span class=\"kwb kwbu\">MECHANICUS</span> <span class=\"kwb kwbu\">BATTLELINE</span></span> units, improve the Armour Penetration characteristic of that attack by 1.</li></ul></p></td></tr></tbody></tbody></table></div>",
-          "type": "Faction"
+          "type": "Faction",
+          "options": [
+            {
+              "name": "Protector Imperative — +1 BS, [HEAVY] (disparo)",
+              "effect": {
+                "effects": {
+                  "bsMod": -1,
+                  "hitMod": 1
+                },
+                "combatType": "ranged"
+              }
+            },
+            {
+              "name": "Protector Imperative — −1 impactar recibido en CaC (si Battleline o a 6\" de Battleline)",
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "combatType": "melee",
+                "target": "defender"
+              }
+            },
+            {
+              "name": "Conqueror Imperative — +1 WS (CaC)",
+              "effect": {
+                "effects": {
+                  "wsMod": -1
+                },
+                "combatType": "melee"
+              }
+            },
+            {
+              "name": "Conqueror Imperative — +1 PA (si Battleline o a 6\" de Battleline)",
+              "effect": {
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "leader",
@@ -7229,7 +7414,14 @@
           "id": "defend-the-divine-work",
           "name": "Defend the Divine Work",
           "description": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, all models in this model’s unit have a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "target": "defender",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -7274,7 +7466,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "omnissiahs-grace",
-        "in-the-shadow-of-giants"
+        "in-the-shadow-of-giants",
+        "vengeance-of-the-machine-cult"
       ],
       "enhancementIds": [
         "magos-questoris"
@@ -7349,7 +7542,46 @@
           "id": "doctrina-imperatives",
           "name": "Doctrina Imperatives",
           "description": "At the start of the battle round, you can select one of the Doctrina Imperatives below. Until the end of the battle round, that Doctrina Imperative is active for your army, and all units from your army that have the Doctrina Imperatives ability gain the relevant abilities shown below.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Protector Imperative</p><p><ul><li>Ranged weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00031\" data-tooltip-content=\"#tooltip_content00031\"><span class=\"tt kwbu\">[HEAVY]</span></span></span> ability.</li><li>Improve the Ballistic Skill characteristic of ranged weapons equipped by models in this unit by 1.</li><li>Each time a melee attack targets this unit, if this unit has the <span class=\"kwb\">BATTLELINE</span> keyword and/or it is within 6\" of one or more friendly <span class=\"tooltip00032\" data-tooltip-content=\"#tooltip_content00032\" data-tooltip-anchor=\"#tooltip_content00032\"><span class=\"kwb kwbu\">ADEPTUS</span> <span class=\"kwb kwbu\">MECHANICUS</span> <span class=\"kwb kwbu\">BATTLELINE</span></span> units, subtract 1 from the <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span>.</li></ul></p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Conqueror Imperative</p><p><ul><li>Ranged weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00033\" data-tooltip-content=\"#tooltip_content00033\"><span class=\"tt kwbu\">[ASSAULT]</span></span></span> ability.</li><li>Improve the Weapon Skill characteristic of melee weapons equipped by models in this unit by 1.</li><li>Each time a model in this unit makes an attack, if this unit has the <span class=\"kwb\">BATTLELINE</span> keyword and/or it is within 6\" of one or more friendly <span class=\"tooltip00032\" data-tooltip-content=\"#tooltip_content00032\" data-tooltip-anchor=\"#tooltip_content00032\"><span class=\"kwb kwbu\">ADEPTUS</span> <span class=\"kwb kwbu\">MECHANICUS</span> <span class=\"kwb kwbu\">BATTLELINE</span></span> units, improve the Armour Penetration characteristic of that attack by 1.</li></ul></p></td></tr></tbody></tbody></table></div>",
-          "type": "Faction"
+          "type": "Faction",
+          "options": [
+            {
+              "name": "Protector Imperative — +1 BS, [HEAVY] (disparo)",
+              "effect": {
+                "effects": {
+                  "bsMod": -1,
+                  "hitMod": 1
+                },
+                "combatType": "ranged"
+              }
+            },
+            {
+              "name": "Protector Imperative — −1 impactar recibido en CaC (si Battleline o a 6\" de Battleline)",
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "combatType": "melee",
+                "target": "defender"
+              }
+            },
+            {
+              "name": "Conqueror Imperative — +1 WS (CaC)",
+              "effect": {
+                "effects": {
+                  "wsMod": -1
+                },
+                "combatType": "melee"
+              }
+            },
+            {
+              "name": "Conqueror Imperative — +1 PA (si Battleline o a 6\" de Battleline)",
+              "effect": {
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "control-edict",
@@ -7405,7 +7637,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "omnissiahs-grace",
-        "in-the-shadow-of-giants"
+        "in-the-shadow-of-giants",
+        "vengeance-of-the-machine-cult"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7570,7 +7803,46 @@
           "id": "doctrina-imperatives",
           "name": "Doctrina Imperatives",
           "description": "At the start of the battle round, you can select one of the Doctrina Imperatives below. Until the end of the battle round, that Doctrina Imperative is active for your army, and all units from your army that have the Doctrina Imperatives ability gain the relevant abilities shown below.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Protector Imperative</p><p><ul><li>Ranged weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00031\" data-tooltip-content=\"#tooltip_content00031\"><span class=\"tt kwbu\">[HEAVY]</span></span></span> ability.</li><li>Improve the Ballistic Skill characteristic of ranged weapons equipped by models in this unit by 1.</li><li>Each time a melee attack targets this unit, if this unit has the <span class=\"kwb\">BATTLELINE</span> keyword and/or it is within 6\" of one or more friendly <span class=\"tooltip00032\" data-tooltip-content=\"#tooltip_content00032\" data-tooltip-anchor=\"#tooltip_content00032\"><span class=\"kwb kwbu\">ADEPTUS</span> <span class=\"kwb kwbu\">MECHANICUS</span> <span class=\"kwb kwbu\">BATTLELINE</span></span> units, subtract 1 from the <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span>.</li></ul></p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Conqueror Imperative</p><p><ul><li>Ranged weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00033\" data-tooltip-content=\"#tooltip_content00033\"><span class=\"tt kwbu\">[ASSAULT]</span></span></span> ability.</li><li>Improve the Weapon Skill characteristic of melee weapons equipped by models in this unit by 1.</li><li>Each time a model in this unit makes an attack, if this unit has the <span class=\"kwb\">BATTLELINE</span> keyword and/or it is within 6\" of one or more friendly <span class=\"tooltip00032\" data-tooltip-content=\"#tooltip_content00032\" data-tooltip-anchor=\"#tooltip_content00032\"><span class=\"kwb kwbu\">ADEPTUS</span> <span class=\"kwb kwbu\">MECHANICUS</span> <span class=\"kwb kwbu\">BATTLELINE</span></span> units, improve the Armour Penetration characteristic of that attack by 1.</li></ul></p></td></tr></tbody></tbody></table></div>",
-          "type": "Faction"
+          "type": "Faction",
+          "options": [
+            {
+              "name": "Protector Imperative — +1 BS, [HEAVY] (disparo)",
+              "effect": {
+                "effects": {
+                  "bsMod": -1,
+                  "hitMod": 1
+                },
+                "combatType": "ranged"
+              }
+            },
+            {
+              "name": "Protector Imperative — −1 impactar recibido en CaC (si Battleline o a 6\" de Battleline)",
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "combatType": "melee",
+                "target": "defender"
+              }
+            },
+            {
+              "name": "Conqueror Imperative — +1 WS (CaC)",
+              "effect": {
+                "effects": {
+                  "wsMod": -1
+                },
+                "combatType": "melee"
+              }
+            },
+            {
+              "name": "Conqueror Imperative — +1 PA (si Battleline o a 6\" de Battleline)",
+              "effect": {
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "enhanced-data-tether",
@@ -7582,7 +7854,14 @@
           "id": "omnispex",
           "name": "Omnispex",
           "description": "Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true
+          }
         },
         {
           "id": "objective-scouted",
@@ -7657,7 +7936,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "omnissiahs-grace",
-        "in-the-shadow-of-giants"
+        "in-the-shadow-of-giants",
+        "vengeance-of-the-machine-cult"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7831,7 +8111,46 @@
           "id": "doctrina-imperatives",
           "name": "Doctrina Imperatives",
           "description": "At the start of the battle round, you can select one of the Doctrina Imperatives below. Until the end of the battle round, that Doctrina Imperative is active for your army, and all units from your army that have the Doctrina Imperatives ability gain the relevant abilities shown below.<div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Protector Imperative</p><p><ul><li>Ranged weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00031\" data-tooltip-content=\"#tooltip_content00031\"><span class=\"tt kwbu\">[HEAVY]</span></span></span> ability.</li><li>Improve the Ballistic Skill characteristic of ranged weapons equipped by models in this unit by 1.</li><li>Each time a melee attack targets this unit, if this unit has the <span class=\"kwb\">BATTLELINE</span> keyword and/or it is within 6\" of one or more friendly <span class=\"tooltip00032\" data-tooltip-content=\"#tooltip_content00032\" data-tooltip-anchor=\"#tooltip_content00032\"><span class=\"kwb kwbu\">ADEPTUS</span> <span class=\"kwb kwbu\">MECHANICUS</span> <span class=\"kwb kwbu\">BATTLELINE</span></span> units, subtract 1 from the <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span>.</li></ul></p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">Conqueror Imperative</p><p><ul><li>Ranged weapons equipped by models in this unit have the <span class=\"kwb2 bluefont\"><span class=\"tooltip00033\" data-tooltip-content=\"#tooltip_content00033\"><span class=\"tt kwbu\">[ASSAULT]</span></span></span> ability.</li><li>Improve the Weapon Skill characteristic of melee weapons equipped by models in this unit by 1.</li><li>Each time a model in this unit makes an attack, if this unit has the <span class=\"kwb\">BATTLELINE</span> keyword and/or it is within 6\" of one or more friendly <span class=\"tooltip00032\" data-tooltip-content=\"#tooltip_content00032\" data-tooltip-anchor=\"#tooltip_content00032\"><span class=\"kwb kwbu\">ADEPTUS</span> <span class=\"kwb kwbu\">MECHANICUS</span> <span class=\"kwb kwbu\">BATTLELINE</span></span> units, improve the Armour Penetration characteristic of that attack by 1.</li></ul></p></td></tr></tbody></tbody></table></div>",
-          "type": "Faction"
+          "type": "Faction",
+          "options": [
+            {
+              "name": "Protector Imperative — +1 BS, [HEAVY] (disparo)",
+              "effect": {
+                "effects": {
+                  "bsMod": -1,
+                  "hitMod": 1
+                },
+                "combatType": "ranged"
+              }
+            },
+            {
+              "name": "Protector Imperative — −1 impactar recibido en CaC (si Battleline o a 6\" de Battleline)",
+              "effect": {
+                "effects": {
+                  "hitMod": -1
+                },
+                "combatType": "melee",
+                "target": "defender"
+              }
+            },
+            {
+              "name": "Conqueror Imperative — +1 WS (CaC)",
+              "effect": {
+                "effects": {
+                  "wsMod": -1
+                },
+                "combatType": "melee"
+              }
+            },
+            {
+              "name": "Conqueror Imperative — +1 PA (si Battleline o a 6\" de Battleline)",
+              "effect": {
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "enhanced-data-tether",
@@ -7843,7 +8162,14 @@
           "id": "omnispex",
           "name": "Omnispex",
           "description": "Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true
+          }
         },
         {
           "id": "rad-saturation-aura",
@@ -7918,7 +8244,8 @@
       "wargearCosts": [],
       "stratagemIds": [
         "omnissiahs-grace",
-        "in-the-shadow-of-giants"
+        "in-the-shadow-of-giants",
+        "vengeance-of-the-machine-cult"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8075,7 +8402,15 @@
           "id": "defenders-duty-bondsman",
           "name": "Defender’s Duty (Bondsman)",
           "description": "While a model is affected by this ability, each time an attack is allocated to that model, subtract 1 from the Damage characteristic of that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "damageReduction": 1
+            },
+            "target": "defender",
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "armiger"
+          }
         },
         {
           "id": "selfless-protector",
@@ -8417,7 +8752,14 @@
           "id": "saturation-fire",
           "name": "Saturation Fire",
           "description": "Each time this model makes a ranged attack that targets a unit within range of one or more objective markers, that attack has the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true
+          }
         }
       ],
       "keywords": [

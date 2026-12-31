@@ -214,7 +214,13 @@
         {
           "id": "vanguard-ambushers",
           "name": "Vanguard Ambushers",
-          "description": "At the end of your Movement phase, if a friendly <b>PHOBOS</b> unit is hidden, that unit's attacks can re-roll wound rolls of 1 until the end of the turn."
+          "description": "At the end of your Movement phase, if a friendly <b>PHOBOS</b> unit is hidden, that unit's attacks can re-roll wound rolls of 1 until the end of the turn.",
+          "effect": {
+            "requiresAttackerKeyword": "phobos",
+            "effects": {
+              "rerollWoundsOf1": true
+            }
+          }
         }
       ],
       "exclusivityTag": "UNIQUE PHOBOS"
@@ -236,7 +242,14 @@
         {
           "id": "walking-fortress",
           "name": "Walking Fortress",
-          "description": "In a turn a friendly <b>GRAVIS</b> unit made a normal move, that unit's ranged attacks:<ul><li>Do not have [HEAVY].</li><li>Have +1 to hit rolls.</li></ul>"
+          "description": "In a turn a friendly <b>GRAVIS</b> unit made a normal move, that unit's ranged attacks:<ul><li>Do not have [HEAVY].</li><li>Have +1 to hit rolls.</li></ul>",
+          "effect": {
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "gravis",
+            "effects": {
+              "hitMod": 1
+            }
+          }
         }
       ],
       "exclusivityTag": "UNIQUE GRAVIS"
@@ -308,7 +321,13 @@
         {
           "id": "enduring-vengeance",
           "name": "Enduring Vengeance",
-          "description": "Friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">DREADNOUGHT</span> units can re-roll hit rolls of 1."
+          "description": "Friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">DREADNOUGHT</span> units can re-roll hit rolls of 1.",
+          "effect": {
+            "requiresAttackerKeyword": "dreadnought",
+            "effects": {
+              "rerollHitsOf1": true
+            }
+          }
         }
       ]
     },
@@ -329,7 +348,12 @@
         {
           "id": "combined-deployment",
           "name": "Combined Deployment",
-          "description": "In your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TRANSPORT</span> unit has shot, you can select one enemy unit hit by those attacks. That enemy unit is assailed until the end of the turn:<ul><li>While a unit is assailed, when an <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit that disembarked this turn targets that unit, those attacks have [SUSTAINED HITS 1].</li></ul>"
+          "description": "In your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TRANSPORT</span> unit has shot, you can select one enemy unit hit by those attacks. That enemy unit is assailed until the end of the turn:<ul><li>While a unit is assailed, when an <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit that disembarked this turn targets that unit, those attacks have [SUSTAINED HITS 1].</li></ul>",
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1
+            }
+          }
         }
       ]
     },
@@ -350,7 +374,29 @@
         {
           "id": "ironstorm-auto-targeters",
           "name": "Ironstorm Auto-Targeters",
-          "description": "Friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> units' (excluding <span class=\"kwb\">WALKER</span> units) ranged attacks can:<ul><li>Re-roll one hit roll.</li><li>Re-roll one wound roll.</li></ul>"
+          "description": "Friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> units' (excluding <span class=\"kwb\">WALKER</span> units) ranged attacks can:<ul><li>Re-roll one hit roll.</li><li>Re-roll one wound roll.</li></ul>",
+          "options": [
+            {
+              "name": "Hit roll",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "vehicle",
+                "effects": {
+                  "rerollOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Wound roll",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "vehicle",
+                "effects": {
+                  "rerollOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "exclusivityTag": "UNIQUE IRONSTORM"
@@ -367,7 +413,33 @@
         {
           "id": "armoured-wrath",
           "name": "Armoured Wrath",
-          "description": "Each time a friendly unit from your army is selected to shoot or fight, you can re-roll one Hit roll, one Wound roll or one Damage roll made for that unit. If your army includes CAANOK VAR or IRON FATHER FEIRROS, each of those models has a 6\" aura: while a friendly ADEPTUS ASTARTES unit is within range of one or more of those models, each time that unit is selected to shoot or fight, you can re-roll one Hit roll, one Wound roll AND one Damage roll made for that unit (instead of just one of the three)."
+          "description": "Each time a friendly unit from your army is selected to shoot or fight, you can re-roll one Hit roll, one Wound roll or one Damage roll made for that unit. If your army includes CAANOK VAR or IRON FATHER FEIRROS, each of those models has a 6\" aura: while a friendly ADEPTUS ASTARTES unit is within range of one or more of those models, each time that unit is selected to shoot or fight, you can re-roll one Hit roll, one Wound roll AND one Damage roll made for that unit (instead of just one of the three).",
+          "options": [
+            {
+              "name": "Hit roll",
+              "effect": {
+                "effects": {
+                  "rerollOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Wound roll",
+              "effect": {
+                "effects": {
+                  "rerollOneWound": true
+                }
+              }
+            },
+            {
+              "name": "Damage roll",
+              "effect": {
+                "effects": {
+                  "rerollOneDamage": true
+                }
+              }
+            }
+          ]
         }
       ],
       "exclusivityTag": "UNIQUE IRONSTORM"
@@ -403,7 +475,14 @@
         {
           "id": "masters-of-shadow",
           "name": "Masters of Shadow",
-          "description": "All friendly ADEPTUS ASTARTES units have the Stealth ability. All friendly PHOBOS and SCOUT SQUAD units have -3\" Detection Range. If your army includes AETHON SHAAN, friendly AETHON SHAAN units have the following ability — <b>Unparalleled Tactician (Once per battle round, once per army):</b> When you use the Into Darkness stratagem, that use costs 1CP less (to a minimum of 0CP)."
+          "description": "All friendly ADEPTUS ASTARTES units have the Stealth ability. All friendly PHOBOS and SCOUT SQUAD units have -3\" Detection Range. If your army includes AETHON SHAAN, friendly AETHON SHAAN units have the following ability — <b>Unparalleled Tactician (Once per battle round, once per army):</b> When you use the Into Darkness stratagem, that use costs 1CP less (to a minimum of 0CP).",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "effects": {
+              "stealth": true
+            }
+          }
         }
       ],
       "exclusivityTag": "UNIQUE PHOBOS"
@@ -420,7 +499,13 @@
         {
           "id": "vulkans-quest",
           "name": "Vulkan's Quest",
-          "description": "You can select the Devastator Doctrine an additional time per battle (subject to the normal once-per-battle-round restriction). Each time a friendly ADEPTUS ASTARTES unit makes a ranged attack that targets a unit within 12\", add 1 to that attack's Strength characteristic. If your army includes VULKAN HE'STAN, friendly INFERNUS SQUAD units can Advance or Fall Back and still perform an Action that phase, and if an INFERNUS SQUAD unit performs an Action, it can still be selected to shoot in that phase."
+          "description": "You can select the Devastator Doctrine an additional time per battle (subject to the normal once-per-battle-round restriction). Each time a friendly ADEPTUS ASTARTES unit makes a ranged attack that targets a unit within 12\", add 1 to that attack's Strength characteristic. If your army includes VULKAN HE'STAN, friendly INFERNUS SQUAD units can Advance or Fall Back and still perform an Action that phase, and if an INFERNUS SQUAD unit performs an Action, it can still be selected to shoot in that phase.",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "strengthMod": 1
+            }
+          }
         }
       ]
     },
@@ -436,7 +521,12 @@
         {
           "id": "adaptive-defence",
           "name": "Adaptive Defence",
-          "description": "While a friendly ADEPTUS ASTARTES unit is within a terrain feature, re-roll Wound rolls of 1 for that unit's attacks. A friendly unit is Entrenched while it is within a terrain feature and it was not set up on the battlefield this phase and has not moved more than 3\" this phase. If your army includes DARNATH LYSANDER or TOR GARADON, that model's unit is treated as being Entrenched at all times, regardless of the above conditions."
+          "description": "While a friendly ADEPTUS ASTARTES unit is within a terrain feature, re-roll Wound rolls of 1 for that unit's attacks. A friendly unit is Entrenched while it is within a terrain feature and it was not set up on the battlefield this phase and has not moved more than 3\" this phase. If your army includes DARNATH LYSANDER or TOR GARADON, that model's unit is treated as being Entrenched at all times, regardless of the above conditions.",
+          "effect": {
+            "effects": {
+              "rerollWoundsOf1": true
+            }
+          }
         }
       ]
     },
@@ -511,7 +601,15 @@
       "type": "Gladius Task Force – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Your opponent’s Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "apMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "a-worthy-death",
@@ -531,7 +629,15 @@
       "type": "Gladius Task Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit is selected to fight.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Your unit's melee attacks have [LANCE]."
+      "description": "<b>WHEN:</b> Fight phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit is selected to fight.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Your unit's melee attacks have [LANCE].",
+      "effect": {
+        "combatType": "melee",
+        "effects": {
+          "woundMod": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "adaptive-strategy",
@@ -551,7 +657,15 @@
       "type": "Gladius Task Force – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [IGNORES COVER]."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [IGNORES COVER].",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "responsive-tactics",
@@ -571,7 +685,15 @@
       "type": "Assault Brethren – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Your opponent’s Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "apMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "gene-wrought-might",
@@ -581,7 +703,28 @@
       "type": "Assault Brethren – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit is selected to fight.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Your unit's melee attacks have:<ul><li>[LANCE].</li><li><u>Or:</u> If the assault doctrine is active for your unit, [LANCE] and +1 AP.</li></ul>"
+      "description": "<b>WHEN:</b> Fight phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit is selected to fight.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Your unit's melee attacks have:<ul><li>[LANCE].</li><li><u>Or:</u> If the assault doctrine is active for your unit, [LANCE] and +1 AP.</li></ul>",
+      "effect": {
+        "combatType": "melee",
+        "effects": {
+          "woundMod": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      },
+      "options": [
+        {
+          "name": "Doctrina de Asalto (+1 PA)",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "apMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "duty-in-death",
@@ -601,7 +744,15 @@
       "type": "Tactical Brethren – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Your opponent’s Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "apMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "domination-fire",
@@ -631,7 +782,15 @@
       "type": "Devastator Brethren – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Your opponent’s Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "apMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "storm-of-fire",
@@ -641,7 +800,28 @@
       "type": "Devastator Brethren – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have:<ul><li>[IGNORES COVER].</li><li><u>Or:</u> If the devastator doctrine is active for your unit, [IGNORES COVER] and +1 AP.</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have:<ul><li>[IGNORES COVER].</li><li><u>Or:</u> If the devastator doctrine is active for your unit, [IGNORES COVER] and +1 AP.</li></ul>",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      },
+      "options": [
+        {
+          "name": "Doctrina Devastadora (+1 PA)",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "apMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "hail-of-vengeance",
@@ -661,7 +841,15 @@
       "type": "Terminator Storm Force – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Your opponent’s Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 D until that enemy unit has attacked."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> unit.<br><br><b>EFFECT:</b> Attacks that target your unit have -1 D until that enemy unit has attacked.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "damageReduction": 1
+        },
+        "isStratagem": true,
+        "cpCost": 2
+      }
     },
     {
       "id": "merciless-veterans",
@@ -671,7 +859,16 @@
       "type": "Terminator Storm Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have:<ul><li>[LETHAL HITS].</li><li>[SUSTAINED HITS 1].</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have:<ul><li>[LETHAL HITS].</li><li>[SUSTAINED HITS 1].</li></ul>",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "lethalHitsBonus": true,
+          "sustainedHitsBonus": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "gunship-extraction",
@@ -691,7 +888,45 @@
       "type": "Tacticus Attack Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Your Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <b>TACTICUS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>TACTICUS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have:<ul><li>[SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li><u>Or:</u> [LETHAL HITS: MONSTER/VEHICLE].</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <b>TACTICUS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>TACTICUS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have:<ul><li>[SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li><u>Or:</u> [LETHAL HITS: MONSTER/VEHICLE].</li></ul>",
+      "options": [
+        {
+          "name": "Sustained Hits 1 (no MONSTER/VEHICLE)",
+          "effect": {
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Lethal Hits (MONSTER)",
+          "effect": {
+            "requiresTargetKeyword": "monster",
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Lethal Hits (VEHICLE)",
+          "effect": {
+            "requiresTargetKeyword": "vehicle",
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "transhuman-swiftness",
@@ -731,7 +966,45 @@
       "type": "Tacticus Firestorm Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Your Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <b>TACTICUS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>TACTICUS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have:<ul><li>[SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li><u>Or:</u> [LETHAL HITS: MONSTER/VEHICLE].</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <b>TACTICUS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>TACTICUS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have:<ul><li>[SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li><u>Or:</u> [LETHAL HITS: MONSTER/VEHICLE].</li></ul>",
+      "options": [
+        {
+          "name": "Sustained Hits 1 (no MONSTER/VEHICLE)",
+          "effect": {
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Lethal Hits (MONSTER)",
+          "effect": {
+            "requiresTargetKeyword": "monster",
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Lethal Hits (VEHICLE)",
+          "effect": {
+            "requiresTargetKeyword": "vehicle",
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "point-blank-brutality",
@@ -751,7 +1024,15 @@
       "type": "Phobos Shadow Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Your Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly hidden <b>PHOBOS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>PHOBOS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have:<ul><li>+1 S.</li><li>[LETHAL HITS].</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly hidden <b>PHOBOS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>PHOBOS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have:<ul><li>+1 S.</li><li>[LETHAL HITS].</li></ul>",
+      "effect": {
+        "effects": {
+          "strengthMod": 1,
+          "lethalHitsBonus": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "mortis-snares",
@@ -781,7 +1062,15 @@
       "type": "Phobos Shock Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Your Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly hidden <b>PHOBOS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>PHOBOS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have:<ul><li>+1 S.</li><li>[LETHAL HITS].</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly hidden <b>PHOBOS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>PHOBOS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have:<ul><li>+1 S.</li><li>[LETHAL HITS].</li></ul>",
+      "effect": {
+        "effects": {
+          "strengthMod": 1,
+          "lethalHitsBonus": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "transhuman-reactions",
@@ -801,7 +1090,16 @@
       "type": "Phobos Shock Force – Battle Tactic Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Your opponent’s Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <b>PHOBOS</b> unit.<br><br><b>TARGET:</b> That <b>PHOBOS</b> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit have -1 to hit rolls."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <b>PHOBOS</b> unit.<br><br><b>TARGET:</b> That <b>PHOBOS</b> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit have -1 to hit rolls.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "effects": {
+          "hitMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "annihilating-force-gravis-linebreaker-force",
@@ -811,7 +1109,14 @@
       "type": "Gravis Linebreaker Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Your Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <b>GRAVIS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>GRAVIS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have [LETHAL HITS]."
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <b>GRAVIS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>GRAVIS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have [LETHAL HITS].",
+      "effect": {
+        "effects": {
+          "lethalHitsBonus": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "purgation-push",
@@ -841,7 +1146,14 @@
       "type": "Gravis Siege Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Your Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <b>GRAVIS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>GRAVIS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have [LETHAL HITS]."
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <b>GRAVIS</b> unit is selected to attack.<br><br><b>TARGET:</b> That <b>GRAVIS</b> unit.<br><br><b>EFFECT:</b> Your unit's attacks have [LETHAL HITS].",
+      "effect": {
+        "effects": {
+          "lethalHitsBonus": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "stand-unyielding",
@@ -891,7 +1203,16 @@
       "type": "Stormlance Task Force – Battle Tactic Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Your opponent’s Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">MOUNTED</span>/<b>SPEEDER</b> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">MOUNTED</span>/<b>SPEEDER</b> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit have -1 to hit rolls."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">MOUNTED</span>/<b>SPEEDER</b> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">MOUNTED</span>/<b>SPEEDER</b> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit have -1 to hit rolls.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "effects": {
+          "hitMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "adamantine-terror",
@@ -911,7 +1232,29 @@
       "type": "Ironclad Champions – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Your Shooting phase or the Fight phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">DREADNOUGHT</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">DREADNOUGHT</span> unit.<br><br><b>EFFECT:</b> Your unit's attacks have:<ul><li>[LETHAL HITS].</li><li><u>Or:</u> [SUSTAINED HITS 1].</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">DREADNOUGHT</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">DREADNOUGHT</span> unit.<br><br><b>EFFECT:</b> Your unit's attacks have:<ul><li>[LETHAL HITS].</li><li><u>Or:</u> [SUSTAINED HITS 1].</li></ul>",
+      "options": [
+        {
+          "name": "Lethal Hits",
+          "effect": {
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Sustained Hits 1",
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "unstoppable-advance-space-marines",
@@ -961,7 +1304,15 @@
       "type": "Ironstorm Spearhead – Wargear Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Any phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit suffers a mortal wound.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Your unit has Feel No Pain 5+ against mortal wounds."
+      "description": "<b>WHEN:</b> Any phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit suffers a mortal wound.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Your unit has Feel No Pain 5+ against mortal wounds.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "feelNoPainMortalThreshold": 5
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "might-of-the-machine-spirit",
@@ -971,7 +1322,31 @@
       "type": "Ironstorm Spearhead – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Command phase",
-      "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit (excluding <span class=\"kwb\">DEDICATED TRANSPORT</span>/<span class=\"kwb\">FLY</span>/<span class=\"kwb\">WALKER</span> units).<br><br><b>EFFECT:</b> Until the start of your next Command phase, your unit can ignore modifiers to your unit's:<ul><li>M.</li><li>BS.</li><li>Hit rolls and wound rolls.</li></ul>"
+      "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit (excluding <span class=\"kwb\">DEDICATED TRANSPORT</span>/<span class=\"kwb\">FLY</span>/<span class=\"kwb\">WALKER</span> units).<br><br><b>EFFECT:</b> Until the start of your next Command phase, your unit can ignore modifiers to your unit's:<ul><li>M.</li><li>BS.</li><li>Hit rolls and wound rolls.</li></ul>",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      },
+      "options": [
+        {
+          "name": "Cuerpo a cuerpo (ignorar modificadores Hit/Wound)",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "ignoreHitPenalties": true,
+              "ignoreWoundPenalties": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "headhunter-doctrine",
@@ -981,7 +1356,33 @@
       "type": "Ironstorm Spearhead – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit (excluding <span class=\"kwb\">DEDICATED TRANSPORT</span>/<span class=\"kwb\">FLY</span>/<span class=\"kwb\">WALKER</span> units) is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [LETHAL HITS: MONSTER/VEHICLE]."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit (excluding <span class=\"kwb\">DEDICATED TRANSPORT</span>/<span class=\"kwb\">FLY</span>/<span class=\"kwb\">WALKER</span> units) is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [LETHAL HITS: MONSTER/VEHICLE].",
+      "options": [
+        {
+          "name": "vs MONSTER",
+          "effect": {
+            "combatType": "ranged",
+            "requiresTargetKeyword": "monster",
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "vs VEHICLE",
+          "effect": {
+            "combatType": "ranged",
+            "requiresTargetKeyword": "vehicle",
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "ancient-fury",
@@ -991,7 +1392,27 @@
       "type": "Medusa's Wrath – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Command phase",
-      "description": "WHEN: Your Command phase. TARGET: One friendly DREADNOUGHT unit. EFFECT: Until the start of your next Command phase, add 1 to that unit's Move, Toughness, Leadership and Objective Control characteristics, and add 1 to Hit rolls for attacks made by that unit."
+      "description": "WHEN: Your Command phase. TARGET: One friendly DREADNOUGHT unit. EFFECT: Until the start of your next Command phase, add 1 to that unit's Move, Toughness, Leadership and Objective Control characteristics, and add 1 to Hit rolls for attacks made by that unit.",
+      "effect": {
+        "effects": {
+          "hitMod": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      },
+      "options": [
+        {
+          "name": "+1 T (defensa)",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "toughnessMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "spirits-of-iron",
@@ -1001,7 +1422,15 @@
       "type": "Medusa's Wrath – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Any phase",
-      "description": "TARGET: One friendly unit. EFFECT: Until the end of the phase, that unit has the Feel No Pain 5+ ability against mortal wounds."
+      "description": "TARGET: One friendly unit. EFFECT: Until the end of the phase, that unit has the Feel No Pain 5+ ability against mortal wounds.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "feelNoPainMortalThreshold": 5
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "mercy-is-weakness-medusas-wrath",
@@ -1011,7 +1440,27 @@
       "type": "Medusa's Wrath – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase or Fight phase",
-      "description": "TARGET: One friendly unit that has been selected to shoot or fight. EFFECT: Until the end of the phase, that unit's attacks have the [SUSTAINED HITS 1] ability; if that unit is a VEHICLE, also add 1 to Wound rolls for its attacks."
+      "description": "TARGET: One friendly unit that has been selected to shoot or fight. EFFECT: Until the end of the phase, that unit's attacks have the [SUSTAINED HITS 1] ability; if that unit is a VEHICLE, also add 1 to Wound rolls for its attacks.",
+      "effect": {
+        "effects": {
+          "sustainedHitsBonus": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      },
+      "options": [
+        {
+          "name": "VEHICLE: +1 Wound",
+          "effect": {
+            "requiresAttackerKeyword": "vehicle",
+            "effects": {
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "unbowed-conviction",
@@ -1021,7 +1470,16 @@
       "type": "Medusa's Wrath – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Command phase",
-      "description": "TARGET: One friendly unit that is below its Starting Strength. EFFECT: Until the end of the round, that unit's models can ignore any or all modifiers to their Ballistic Skill and Weapon Skill characteristics, and to Hit rolls and Wound rolls made for them."
+      "description": "TARGET: One friendly unit that is below its Starting Strength. EFFECT: Until the end of the round, that unit's models can ignore any or all modifiers to their Ballistic Skill and Weapon Skill characteristics, and to Hit rolls and Wound rolls made for them.",
+      "effect": {
+        "effects": {
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "power-of-the-machine-spirit",
@@ -1051,7 +1509,15 @@
       "type": "Blade of Ultramar – Battle Tactic Stratagem",
       "turn": "Either player's turn",
       "phase": "Opponent's Shooting phase or the Fight phase",
-      "description": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly unit. TARGET: That unit. EFFECT: Attacks that target your unit have -1 AP until that enemy unit has attacked."
+      "description": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly unit. TARGET: That unit. EFFECT: Attacks that target your unit have -1 AP until that enemy unit has attacked.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "apMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "practical-tactics",
@@ -1071,7 +1537,15 @@
       "type": "Blade of Ultramar – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Fight phase",
-      "description": "TARGET: One friendly unit. EFFECT: That unit's melee attacks have the [LANCE] ability until the end of the phase."
+      "description": "TARGET: One friendly unit. EFFECT: That unit's melee attacks have the [LANCE] ability until the end of the phase.",
+      "effect": {
+        "combatType": "melee",
+        "effects": {
+          "woundMod": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "tactical-foresight",
@@ -1099,7 +1573,15 @@
       "type": "Blade of Ultramar – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "TARGET: One friendly unit selected to shoot. EFFECT: That unit's ranged attacks ignore the Benefit of Cover this phase."
+      "description": "TARGET: One friendly unit selected to shoot. EFFECT: That unit's ranged attacks ignore the Benefit of Cover this phase.",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "ultramarian-adaptivity",
@@ -1129,7 +1611,16 @@
       "type": "Shadowmark Talon – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "TARGET: One friendly unit that made an Ingress move this turn. EFFECT: Add 1 to that unit's Ballistic Skill characteristic and 1 to the AP characteristic of its ranged weapons' attacks until the end of the phase."
+      "description": "TARGET: One friendly unit that made an Ingress move this turn. EFFECT: Add 1 to that unit's Ballistic Skill characteristic and 1 to the AP characteristic of its ranged weapons' attacks until the end of the phase.",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "bsMod": -1,
+          "apMod": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "into-darkness",
@@ -1209,7 +1700,15 @@
       "type": "Forgefather's Seekers – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase or Fight phase",
-      "description": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to attack an enemy unit within 6\". TARGET: That unit. EFFECT: That unit can re-roll Hit rolls of 1 and Wound rolls of 1 this phase."
+      "description": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to attack an enemy unit within 6\". TARGET: That unit. EFFECT: That unit can re-roll Hit rolls of 1 and Wound rolls of 1 this phase.",
+      "effect": {
+        "effects": {
+          "rerollHitsOf1": true,
+          "rerollWoundsOf1": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "wrath-and-ruin",
@@ -1229,7 +1728,29 @@
       "type": "Ceramite Sentinels – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase or Fight phase",
-      "description": "TARGET: One friendly unit selected to shoot or fight. EFFECT: That unit's attacks gain the [LETHAL HITS] or [SUSTAINED HITS 1] ability (your choice) until the end of the phase; if that unit is Entrenched, it gains both."
+      "description": "TARGET: One friendly unit selected to shoot or fight. EFFECT: That unit's attacks gain the [LETHAL HITS] or [SUSTAINED HITS 1] ability (your choice) until the end of the phase; if that unit is Entrenched, it gains both.",
+      "options": [
+        {
+          "name": "Lethal Hits",
+          "effect": {
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Sustained Hits 1",
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "priority-strike",
@@ -1239,7 +1760,31 @@
       "type": "Ceramite Sentinels – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase or Fight phase",
-      "description": "TARGET: One friendly INFANTRY or MOUNTED unit selected to shoot or fight, targeting a MONSTER or VEHICLE unit. EFFECT: Add 1 to Wound rolls for that unit's attacks against that target this phase."
+      "description": "TARGET: One friendly INFANTRY or MOUNTED unit selected to shoot or fight, targeting a MONSTER or VEHICLE unit. EFFECT: Add 1 to Wound rolls for that unit's attacks against that target this phase.",
+      "options": [
+        {
+          "name": "vs MONSTER",
+          "effect": {
+            "requiresTargetKeyword": "monster",
+            "effects": {
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "vs VEHICLE",
+          "effect": {
+            "requiresTargetKeyword": "vehicle",
+            "effects": {
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "establish-supremacy",
@@ -1321,7 +1866,16 @@
       "type": "Spearpoint Task Force – Battle Tactic Stratagem",
       "turn": "Opponent's turn",
       "phase": "Opponent's Shooting phase",
-      "description": "WHEN: Your opponent's Shooting phase, when a friendly MOUNTED or SPEEDER unit is targeted by a ranged attack. TARGET: That unit. EFFECT: Subtract 1 from Wound rolls for ranged attacks that target that unit for the rest of the phase."
+      "description": "WHEN: Your opponent's Shooting phase, when a friendly MOUNTED or SPEEDER unit is targeted by a ranged attack. TARGET: That unit. EFFECT: Subtract 1 from Wound rolls for ranged attacks that target that unit for the rest of the phase.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "effects": {
+          "woundMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "flawless-riders",
@@ -1361,7 +1915,31 @@
       "type": "Spearpoint Task Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Fight phase",
-      "description": "WHEN: A friendly unit is selected to fight. TARGET: That unit. EFFECT: That unit gains the [LETHAL HITS] or [LANCE] ability (your choice) until the end of the phase; if that unit is MOUNTED, it gains both instead."
+      "description": "WHEN: A friendly unit is selected to fight. TARGET: That unit. EFFECT: That unit gains the [LETHAL HITS] or [LANCE] ability (your choice) until the end of the phase; if that unit is MOUNTED, it gains both instead.",
+      "options": [
+        {
+          "name": "Lethal Hits",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "lethalHitsBonus": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Lance (+1 Wound)",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "withdraw-and-regroup",
@@ -1437,14 +2015,54 @@
       "name": "Standard of the Emperor Ascendant",
       "cost": 25,
       "detachmentId": "gladius-task-force",
-      "description": "<span class=\"kwb\">ANCIENT</span> model only. This model has:<ul><li>+1 OC and Ld.</li><li>Feel No Pain 5+.</li><li>The following ability:<br><b>Ancient Exhortation (Once per battle, per army):</b> When this unit is selected to fight, you can use this ability. If you do, this unit's melee attacks have +1 A until the end of the phase.</li></ul>"
+      "description": "<span class=\"kwb\">ANCIENT</span> model only. This model has:<ul><li>+1 OC and Ld.</li><li>Feel No Pain 5+.</li><li>The following ability:<br><b>Ancient Exhortation (Once per battle, per army):</b> When this unit is selected to fight, you can use this ability. If you do, this unit's melee attacks have +1 A until the end of the phase.</li></ul>",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "optIn": true,
+        "effects": {
+          "feelNoPainThreshold": 5
+        }
+      },
+      "options": [
+        {
+          "name": "Ancient Exhortation (+1 A CaC)",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "attacksMod": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "laurels-of-triumph",
       "name": "Laurels of Triumph",
       "cost": 20,
       "detachmentId": "gladius-task-force",
-      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> model only. This model's melee attacks have:<ul><li>+1 S and AP.</li><li><u>Or:</u> If the assault doctrine is active for this unit, +2 S and AP.</li></ul>"
+      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> model only. This model's melee attacks have:<ul><li>+1 S and AP.</li><li><u>Or:</u> If the assault doctrine is active for this unit, +2 S and AP.</li></ul>",
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "strengthMod": 1,
+          "apMod": 1
+        }
+      },
+      "options": [
+        {
+          "name": "Doctrina de Asalto (+1 F, +1 PA adicionales)",
+          "effect": {
+            "combatType": "melee",
+            "bearerOnly": true,
+            "effects": {
+              "strengthMod": 1,
+              "apMod": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "adept-of-the-codex",
@@ -1458,7 +2076,15 @@
       "name": "Artificer Armour",
       "cost": 15,
       "detachmentId": "gladius-task-force",
-      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> model only. This model has:<ul><li>2+ Sv.</li><li>Feel No Pain 5+.</li></ul>"
+      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> model only. This model has:<ul><li>2+ Sv.</li><li>Feel No Pain 5+.</li></ul>",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "optIn": true,
+        "effects": {
+          "feelNoPainThreshold": 5
+        }
+      }
     },
     {
       "id": "imperiums-sword",
@@ -1473,7 +2099,17 @@
       "cost": 15,
       "upgrade": true,
       "detachmentId": "assault-brethren",
-      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">INFANTRY</span> unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-MONSTER/VEHICLE]."
+      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">INFANTRY</span> unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-MONSTER/VEHICLE].",
+      "effect": {
+        "combatType": "melee",
+        "excludesTargetKeywords": [
+          "monster",
+          "vehicle"
+        ],
+        "effects": {
+          "sustainedHitsBonus": 1
+        }
+      }
     },
     {
       "id": "laurels-of-vigilance",
@@ -1501,14 +2137,26 @@
       "name": "Honour of Vigilance",
       "cost": 20,
       "detachmentId": "devastator-brethren",
-      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> model only.<ul><li>This unit's ranged attacks have [LETHAL HITS].</li><li>If the devastator doctrine is active for this unit, this unit can re-roll advance rolls.</li></ul>"
+      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> model only.<ul><li>This unit's ranged attacks have [LETHAL HITS].</li><li>If the devastator doctrine is active for this unit, this unit can re-roll advance rolls.</li></ul>",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "lethalHitsBonus": true
+        }
+      }
     },
     {
       "id": "champion-of-the-first-company",
       "name": "Champion of the First Company",
       "cost": 20,
       "detachmentId": "terminator-storm-force",
-      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> model only. This unit's melee attacks have [LETHAL HITS]."
+      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">TERMINATOR</span> model only. This unit's melee attacks have [LETHAL HITS].",
+      "effect": {
+        "combatType": "melee",
+        "effects": {
+          "lethalHitsBonus": true
+        }
+      }
     },
     {
       "id": "corporeum-reliquary",
@@ -1522,7 +2170,25 @@
       "name": "Martial Paragon",
       "cost": 10,
       "detachmentId": "tacticus-attack-force",
-      "description": "<b>TACTICUS</b> model only. This unit's attacks can:<ul><li>Re-roll one hit roll.</li><li>Re-roll one wound roll.</li></ul>"
+      "description": "<b>TACTICUS</b> model only. This unit's attacks can:<ul><li>Re-roll one hit roll.</li><li>Re-roll one wound roll.</li></ul>",
+      "options": [
+        {
+          "name": "Hit roll",
+          "effect": {
+            "effects": {
+              "rerollOneHit": true
+            }
+          }
+        },
+        {
+          "name": "Wound roll",
+          "effect": {
+            "effects": {
+              "rerollOneWound": true
+            }
+          }
+        }
+      ]
     },
     {
       "id": "spearpoint-war-leader",
@@ -1550,7 +2216,13 @@
       "name": "Venator Omni-Auspex",
       "cost": 15,
       "detachmentId": "phobos-shadow-force",
-      "description": "<b>PHOBOS</b> model only. This unit's attacks that target a hidden unit can:<ul><li>Re-roll wound rolls of 1.</li><li><u>Or:</u> If the assault doctrine is active for this unit, re-roll wound rolls of 1 and 2.</li></ul>"
+      "description": "<b>PHOBOS</b> model only. This unit's attacks that target a hidden unit can:<ul><li>Re-roll wound rolls of 1.</li><li><u>Or:</u> If the assault doctrine is active for this unit, re-roll wound rolls of 1 and 2.</li></ul>",
+      "effect": {
+        "optIn": true,
+        "effects": {
+          "rerollWoundsOf1": true
+        }
+      }
     },
     {
       "id": "execute-and-redeploy",
@@ -1571,7 +2243,13 @@
       "name": "Venator Omni-Auspex",
       "cost": 15,
       "detachmentId": "phobos-shock-force",
-      "description": "<b>PHOBOS</b> model only. This unit's attacks that target a hidden unit can:<ul><li>Re-roll wound rolls of 1.</li><li><u>Or:</u> If the assault doctrine is active for this unit, re-roll wound rolls of 1 and 2.</li></ul>"
+      "description": "<b>PHOBOS</b> model only. This unit's attacks that target a hidden unit can:<ul><li>Re-roll wound rolls of 1.</li><li><u>Or:</u> If the assault doctrine is active for this unit, re-roll wound rolls of 1 and 2.</li></ul>",
+      "effect": {
+        "optIn": true,
+        "effects": {
+          "rerollWoundsOf1": true
+        }
+      }
     },
     {
       "id": "indefatigable-fortitude",
@@ -1630,7 +2308,13 @@
       "cost": 40,
       "upgrade": true,
       "detachmentId": "ironclad-champions",
-      "description": "<span class=\"kwb\">DREADNOUGHT</span> unit only. Attacks that target this unit have -1 D."
+      "description": "<span class=\"kwb\">DREADNOUGHT</span> unit only. Attacks that target this unit have -1 D.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "damageReduction": 1
+        }
+      }
     },
     {
       "id": "venerable-champion",
@@ -1660,7 +2344,13 @@
       "cost": 25,
       "upgrade": true,
       "detachmentId": "ironstorm-spearhead",
-      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit only (excluding <span class=\"kwb\">DEDICATED TRANSPORT</span>/<span class=\"kwb\">FLY</span>/<span class=\"kwb\">WALKER</span> units). This unit:<ul><li>Has 5+ InSv.</li><li>At the end of your Command phase, heals 1 wound.</li></ul>"
+      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit only (excluding <span class=\"kwb\">DEDICATED TRANSPORT</span>/<span class=\"kwb\">FLY</span>/<span class=\"kwb\">WALKER</span> units). This unit:<ul><li>Has 5+ InSv.</li><li>At the end of your Command phase, heals 1 wound.</li></ul>",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "invulnerableSave": 5
+        }
+      }
     },
     {
       "id": "gunnery-honours",
@@ -1668,7 +2358,14 @@
       "cost": 15,
       "upgrade": true,
       "detachmentId": "ironstorm-spearhead",
-      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit only (excluding <span class=\"kwb\">DEDICATED TRANSPORT</span>/<span class=\"kwb\">FLY</span>/<span class=\"kwb\">WALKER</span> units). This unit's ranged attacks have [HEAVY]."
+      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">VEHICLE</span> unit only (excluding <span class=\"kwb\">DEDICATED TRANSPORT</span>/<span class=\"kwb\">FLY</span>/<span class=\"kwb\">WALKER</span> units). This unit's ranged attacks have [HEAVY].",
+      "effect": {
+        "combatType": "ranged",
+        "optIn": true,
+        "effects": {
+          "hitMod": 1
+        }
+      }
     },
     {
       "id": "adept-of-the-omnissiah-medusas-wrath",
@@ -1696,21 +2393,59 @@
       "name": "The Flesh is Weak",
       "cost": 15,
       "detachmentId": "medusas-wrath",
-      "description": "CHARACTER model only. This model has +1 to its Toughness characteristic and the Feel No Pain 5+ ability."
+      "description": "CHARACTER model only. This model has +1 to its Toughness characteristic and the Feel No Pain 5+ ability.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "optIn": true,
+        "effects": {
+          "feelNoPainThreshold": 5,
+          "toughnessMod": 1
+        }
+      }
     },
     {
       "id": "armour-of-antoninus",
       "name": "Armour of Antoninus",
       "cost": 15,
       "detachmentId": "blade-of-ultramar",
-      "description": "The bearer has a 2+ Save characteristic and the Feel No Pain 5+ ability."
+      "description": "The bearer has a 2+ Save characteristic and the Feel No Pain 5+ ability.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "optIn": true,
+        "effects": {
+          "feelNoPainThreshold": 5
+        }
+      }
     },
     {
       "id": "oath-of-macragge",
       "name": "Oath of Macragge",
       "cost": 20,
       "detachmentId": "blade-of-ultramar",
-      "description": "Add 1 to the Strength and Attacks characteristics of the bearer's melee weapons; while the Assault Doctrine is active, add 2 instead."
+      "description": "Add 1 to the Strength and Attacks characteristics of the bearer's melee weapons; while the Assault Doctrine is active, add 2 instead.",
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "strengthMod": 1,
+          "attacksMod": 1
+        }
+      },
+      "options": [
+        {
+          "name": "Doctrina de Asalto (+1 F, +1 A adicionales)",
+          "effect": {
+            "combatType": "melee",
+            "bearerOnly": true,
+            "effects": {
+              "strengthMod": 1,
+              "attacksMod": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "student-of-the-codex",
@@ -1724,7 +2459,13 @@
       "name": "Veteran of Behemoth",
       "cost": 20,
       "detachmentId": "blade-of-ultramar",
-      "description": "The bearer's unit's ranged weapons have the [SUSTAINED HITS 1] ability."
+      "description": "The bearer's unit's ranged weapons have the [SUSTAINED HITS 1] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "sustainedHitsBonus": 1
+        }
+      }
     },
     {
       "id": "blackwing-shroud",
@@ -1759,14 +2500,28 @@
       "name": "Adamantine Mantle",
       "cost": 20,
       "detachmentId": "forgefathers-seekers",
-      "description": "ADEPTUS ASTARTES model only. Attacks that are allocated to the bearer have -1 to their Damage characteristic (to a minimum of 1)."
+      "description": "ADEPTUS ASTARTES model only. Attacks that are allocated to the bearer have -1 to their Damage characteristic (to a minimum of 1).",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "optIn": true,
+        "effects": {
+          "damageReduction": 1
+        }
+      }
     },
     {
       "id": "forged-in-battle",
       "name": "Forged in Battle",
       "cost": 25,
       "detachmentId": "forgefathers-seekers",
-      "description": "ADEPTUS ASTARTES model only. The bearer's unit's attacks can ignore any or all modifiers to Ballistic Skill, Weapon Skill and Hit rolls."
+      "description": "ADEPTUS ASTARTES model only. The bearer's unit's attacks can ignore any or all modifiers to Ballistic Skill, Weapon Skill and Hit rolls.",
+      "effect": {
+        "effects": {
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true
+        }
+      }
     },
     {
       "id": "immolator-forgefathers-seekers",
@@ -1780,7 +2535,15 @@
       "name": "War Tempered Artifice",
       "cost": 25,
       "detachmentId": "forgefathers-seekers",
-      "description": "ADEPTUS ASTARTES model only. Add 1 to the Strength and Damage characteristics of the bearer's melee weapons."
+      "description": "ADEPTUS ASTARTES model only. Add 1 to the Strength and Damage characteristics of the bearer's melee weapons.",
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "strengthMod": 1,
+          "damageMod": 1
+        }
+      }
     },
     {
       "id": "castellum-omnivox",
@@ -1808,7 +2571,13 @@
       "name": "Spy-skull Data Link",
       "cost": 10,
       "detachmentId": "ceramite-sentinels",
-      "description": "The bearer's unit's ranged weapons have the [IGNORES COVER] ability."
+      "description": "The bearer's unit's ranged weapons have the [IGNORES COVER] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "chogorian-huntmaster",
@@ -1823,14 +2592,42 @@
       "name": "Hunter's Eye",
       "cost": 25,
       "detachmentId": "spearpoint-task-force",
-      "description": "The bearer's unit's ranged weapons have the [IGNORES COVER] and [SUSTAINED HITS 1] abilities."
+      "description": "The bearer's unit's ranged weapons have the [IGNORES COVER] and [SUSTAINED HITS 1] abilities.",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true,
+          "sustainedHitsBonus": 1
+        }
+      }
     },
     {
       "id": "spearpoint-paragon",
       "name": "Spearpoint Paragon",
       "cost": 25,
       "detachmentId": "spearpoint-task-force",
-      "description": "Add 1 to the Strength and Armour Penetration characteristics of the bearer's melee weapons; if the bearer's unit made a Charge move this turn, add 2 instead."
+      "description": "Add 1 to the Strength and Armour Penetration characteristics of the bearer's melee weapons; if the bearer's unit made a Charge move this turn, add 2 instead.",
+      "effect": {
+        "combatType": "melee",
+        "bearerOnly": true,
+        "effects": {
+          "strengthMod": 1,
+          "apMod": 1
+        }
+      },
+      "options": [
+        {
+          "name": "Cargó este turno (+1 F, +1 PA adicionales)",
+          "effect": {
+            "combatType": "melee",
+            "bearerOnly": true,
+            "effects": {
+              "strengthMod": 1,
+              "apMod": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "stormseers-wisdom",
@@ -1948,7 +2745,14 @@
         {
           "id": "primarch-of-ultramar",
           "name": "Primarch of Ultramar (Aura)",
-          "description": "Friendly ADEPTUS ASTARTES units within 6\" of this model can re-roll Hit rolls of 1 and Wound rolls of 1."
+          "description": "Friendly ADEPTUS ASTARTES units within 6\" of this model can re-roll Hit rolls of 1 and Wound rolls of 1.",
+          "effect": {
+            "appliesToNearby": true,
+            "effects": {
+              "rerollHitsOf1": true,
+              "rerollWoundsOf1": true
+            }
+          }
         },
         {
           "id": "lord-commander-of-the-imperium",
@@ -2229,7 +3033,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -2351,13 +3156,26 @@
           "id": "hood-of-hellfire-psychic",
           "name": "Hood of Hellfire (Psychic)",
           "description": "This unit has Feel No Pain 4+ against psychic attacks and mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainMortalThreshold": 4
+            }
+          }
         },
         {
           "id": "prescience-psychic-level-2",
           "name": "Prescience (psychic level 2)",
           "description": "In your Movement phase, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do:<ul><li>On a 1, this unit is battle-shocked.</li><li>This unit has +1 Sv until the start of your next turn.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "saveMod": 1
+            }
+          }
         },
         {
           "id": "telepathic-assault-psychic-level-1",
@@ -2456,7 +3274,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -2690,7 +3509,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -2814,13 +3634,41 @@
           "id": "press-the-attack",
           "name": "Press the Attack",
           "description": "This unit's melee attacks have:<ul><li>[SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li><u>Or:</u> If the assault doctrine is active for this unit, [SUSTAINED HITS 1].</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "sustainedHitsBonus": 1
+            }
+          },
+          "options": [
+            {
+              "name": "Doctrina de Asalto (Sustained Hits 1 contra todo)",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "righteous-fury-once-per-battle-per-army",
           "name": "Righteous Fury (Once per battle, per army)",
           "description": "In the Fight phase, you can use this ability. If you do, this unit's melee attacks have +1 S, and when this unit has fought:<ul><li>This unit heals D3 wounds.</li><li><u>Or:</u> If this unit destroyed an enemy model this phase, this unit heals 2D3 wounds.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 1
+            }
+          }
         },
         {
           "id": "honour-of-ultramar",
@@ -2920,7 +3768,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -3280,7 +4129,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -3591,7 +4441,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "standard-of-the-emperor-ascendant",
@@ -3750,7 +4601,15 @@
           "id": "calgars-champion",
           "name": "Calgar's Champion",
           "description": "This model's attacks that target a <span class=\"kwb\">CHARACTER</span> unit can:<ul><li>Re-roll hit rolls of 1.</li><li>Re-roll wound rolls of 1.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresTargetKeyword": "character",
+            "effects": {
+              "rerollHitsOf1": true,
+              "rerollWoundsOf1": true
+            },
+            "bearerOnly": true
+          }
         }
       ],
       "keywords": [
@@ -3838,7 +4697,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -3926,13 +4786,26 @@
           "id": "rampart-once-per-battle-per-army",
           "name": "Rampart (Once per battle, per army)",
           "description": "At the start of any phase, you can use this ability. If you do, this model has 2+ InSv until the end of the phase.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 2
+            }
+          }
         },
         {
           "id": "icon-of-obstinacy",
           "name": "Icon of Obstinacy",
           "description": "Attacks that target this unit have -1 to hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "hitMod": -1
+            }
+          }
         }
       ],
       "keywords": [
@@ -4014,7 +4887,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -4113,13 +4987,64 @@
           "id": "siege-captain",
           "name": "Siege Captain",
           "description": "This model's attacks that target a <span class=\"kwb\">FORTIFICATION</span>/<span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit have +2 S, AP and D.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresTargetKeyword": "monster",
+            "bearerOnly": true,
+            "effects": {
+              "strengthMod": 2,
+              "apMod": 2,
+              "damageMod": 2
+            }
+          },
+          "options": [
+            {
+              "name": "vs VEHICLE",
+              "effect": {
+                "requiresTargetKeyword": "vehicle",
+                "bearerOnly": true,
+                "effects": {
+                  "strengthMod": 2,
+                  "apMod": 2,
+                  "damageMod": 2
+                },
+                "excludesTargetKeywords": [
+                  "monster"
+                ]
+              },
+              "always": true
+            },
+            {
+              "name": "vs FORTIFICATION",
+              "effect": {
+                "requiresTargetKeyword": "fortification",
+                "bearerOnly": true,
+                "effects": {
+                  "strengthMod": 2,
+                  "apMod": 2,
+                  "damageMod": 2
+                },
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              },
+              "always": true
+            }
+          ]
         },
         {
           "id": "signum-array",
           "name": "Signum Array",
           "description": "In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. That enemy unit cannot have the benefit of cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "optIn": true,
+            "appliesToNearby": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -4208,7 +5133,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -4385,8 +5311,6 @@
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
         "duty-is-never-done",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "armour-of-contempt-gladius-task-force",
         "a-worthy-death",
         "might-of-angels",
@@ -4428,7 +5352,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -4540,7 +5465,14 @@
           "id": "trifold-path-of-shadow",
           "name": "Trifold Path of Shadow",
           "description": "This unit has:<ul><li>Stealth.</li><li>-3\" detection range.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "effects": {
+              "stealth": true
+            }
+          }
         },
         {
           "id": "echo-of-the-ravenspire",
@@ -4596,8 +5528,6 @@
         "transhuman-reactions",
         "umbral-evasion",
         "duty-is-never-done",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "armour-of-contempt-gladius-task-force",
         "a-worthy-death",
         "might-of-angels",
@@ -4639,7 +5569,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -4861,7 +5792,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -4964,7 +5896,24 @@
           "id": "unto-the-anvil",
           "name": "Unto the Anvil",
           "description": "This unit's melee attacks can:<ul><li>Re-roll wound rolls of 1.</li><li><u>Or:</u> If the assault doctrine is active for this unit, re-roll wound rolls.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "rerollWoundsOf1": true
+            }
+          },
+          "options": [
+            {
+              "name": "Doctrina de Asalto (repetir Wound)",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "rerollAllWounds": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -5054,7 +6003,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -5164,7 +6114,39 @@
           "id": "cold-and-calculating",
           "name": "Cold and Calculating",
           "description": "In your Shooting phase or the Fight phase, when this unit is selected to attack, you can select one of the following for this unit's attacks to have:<ul><li>[LETHAL HITS: MONSTER/VEHICLE].</li><li><u>Or:</u> [SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li><u>Or:</u> If the tactical doctrine is active for this unit, [LETHAL HITS: MONSTER/VEHICLE] and [SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Lethal Hits (MONSTER)",
+              "effect": {
+                "requiresTargetKeyword": "monster",
+                "effects": {
+                  "lethalHitsBonus": true
+                }
+              }
+            },
+            {
+              "name": "Lethal Hits (VEHICLE)",
+              "effect": {
+                "requiresTargetKeyword": "vehicle",
+                "effects": {
+                  "lethalHitsBonus": true
+                }
+              }
+            },
+            {
+              "name": "Sustained Hits 1 (no MONSTER/VEHICLE)",
+              "effect": {
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ],
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "cerebrex-logic-engine",
@@ -5256,7 +6238,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -5387,7 +6370,17 @@
           "id": "master-of-the-forge",
           "name": "Master of the Forge",
           "description": "In your Movement phase, at the start or end of this unit's move, you can select one friendly <span class=\"kwb\">ADEPTUS ASTARTES VEHICLE</span> model within 3\" of this model:<ul><li>That <span class=\"kwb\">VEHICLE</span> model heals 3 wounds.</li><li>That <span class=\"kwb\">VEHICLE</span> model's attacks can ignore modifiers to the following until the start of your next Movement phase:<ul><li>BS.</li><li>Hit rolls and wound rolls.</li></ul></li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresAttackerKeyword": "vehicle",
+            "optIn": true,
+            "appliesToNearby": true,
+            "effects": {
+              "ignoreBsWsPenalties": true,
+              "ignoreHitPenalties": true,
+              "ignoreWoundPenalties": true
+            }
+          }
         },
         {
           "id": "rites-of-tempering",
@@ -5501,7 +6494,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -5633,13 +6627,27 @@
           "id": "trophy-taker",
           "name": "Trophy Taker",
           "description": "This unit's attacks that target a <span class=\"kwb\">CHARACTER</span> unit can:<ul><li>Re-roll hit rolls of 1.</li><li>Re-roll wound rolls of 1.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresTargetKeyword": "character",
+            "effects": {
+              "rerollHitsOf1": true,
+              "rerollWoundsOf1": true
+            }
+          }
         },
         {
           "id": "for-the-khan",
           "name": "For the Khan!",
           "description": "<ul><li>This unit's ranged attacks have [ASSAULT].</li><li>This unit's melee attacks have [LANCE].</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "woundMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -5733,7 +6741,8 @@
         "unyielding-might",
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
-        "spear-thrust-and-sabre-swing"
+        "spear-thrust-and-sabre-swing",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -6153,7 +7162,15 @@
           "id": "finest-hour-once-per-battle-per-unit",
           "name": "Finest Hour (Once per battle, per unit)",
           "description": "In the Fight phase, when this unit is selected to fight, you can use this ability. If you do, this unit's melee attacks have:<ul><li>+3 A.</li><li>[DEVASTATING WOUNDS].</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "attacksMod": 3,
+              "devastatingWoundsBonus": true
+            }
+          }
         },
         {
           "id": "relic-shield",
@@ -6285,7 +7302,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -6594,8 +7612,6 @@
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
         "duty-is-never-done",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "eye-of-the-pack",
         "wolf-totems-saga-of-the-great-wolf",
         "fangs-of-the-pack-saga-of-the-great-wolf",
@@ -6659,7 +7675,9 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines",
+        "unto-the-burning-skies"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -6966,7 +7984,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -7292,7 +8311,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -7511,7 +8531,15 @@
           "id": "refuse-to-yield",
           "name": "Refuse to Yield",
           "description": "Attacks allocated to this model have -1 D.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "bearerOnly": true,
+            "optIn": true,
+            "effects": {
+              "damageReduction": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -7626,7 +8654,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "adept-of-the-codex",
@@ -7835,7 +8864,14 @@
           "id": "into-the-fray",
           "name": "Into the Fray",
           "description": "If this unit made a charge move this turn, this unit's melee attacks have [CLEAVE 1].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "cleaveBonus": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -8176,13 +9212,29 @@
           "id": "tactical-precision",
           "name": "Tactical Precision",
           "description": "This unit's attacks have [LETHAL HITS: non-MONSTER/VEHICLE].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "lethalHitsBonus": true
+            }
+          }
         },
         {
           "id": "storm-shield",
           "name": "Storm Shield",
           "description": "This model has 4+ InSv.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -8316,7 +9368,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -8488,7 +9541,16 @@
           "id": "tactical-precision",
           "name": "Tactical Precision",
           "description": "This unit's attacks have [LETHAL HITS: non-MONSTER/VEHICLE].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "lethalHitsBonus": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -8603,7 +9665,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -8887,7 +9950,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -9019,7 +10083,14 @@
           "id": "litany-of-hate",
           "name": "Litany of Hate",
           "description": "This unit's melee attacks have [LANCE].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "woundMod": 1
+            }
+          }
         },
         {
           "id": "spiritual-leader-once-per-battle-round-per-unit",
@@ -9135,7 +10206,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -9272,13 +10344,27 @@
           "id": "litany-of-hate",
           "name": "Litany of Hate",
           "description": "This unit's melee attacks have [LANCE].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "woundMod": 1
+            }
+          }
         },
         {
           "id": "exhortation-of-rage",
           "name": "Exhortation of Rage",
           "description": "While this unit is at or below half-strength, this unit's melee attacks can re-roll wound rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "rerollAllWounds": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -9327,8 +10413,6 @@
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
         "duty-is-never-done",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "eye-of-the-pack",
         "wolf-totems-saga-of-the-great-wolf",
         "fangs-of-the-pack-saga-of-the-great-wolf",
@@ -9393,7 +10477,9 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines",
+        "unto-the-burning-skies"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -9534,13 +10620,26 @@
           "id": "litany-of-hate",
           "name": "Litany of Hate",
           "description": "This unit's melee attacks have [LANCE].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "woundMod": 1
+            }
+          }
         },
         {
           "id": "zealous-fortitude",
           "name": "Recitation of Faith",
           "description": "This unit has Feel No Pain 4+ against mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainMortalThreshold": 4
+            }
+          }
         },
         {
           "id": "relic-shield",
@@ -9658,7 +10757,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -9803,13 +10903,27 @@
           "id": "litany-of-hate",
           "name": "Litany of Hate",
           "description": "This unit's melee attacks have [LANCE].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "woundMod": 1
+            }
+          }
         },
         {
           "id": "catechism-of-fire",
           "name": "Catechism of Fire",
           "description": "In your Shooting phase, when this unit is selected to shoot, you can select one visible enemy unit. This unit's ranged attacks that target that unit have [DEVASTATING WOUNDS].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "devastatingWoundsBonus": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -10152,7 +11266,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -10339,7 +11454,14 @@
           "id": "force-dome-psychic-level-1",
           "name": "Force Dome (psychic level 1)",
           "description": "In your Movement phase, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do:<ul><li>On a 1, this unit is battle-shocked.</li><li>This unit has 4+ InSv until the start of your next turn.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -10453,7 +11575,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -10657,13 +11780,28 @@
           "id": "shrouding-psychic-level-1",
           "name": "Shrouding (psychic level 1)",
           "description": "When an enemy unit targets this unit, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do:<ul><li>On a 1, this unit is battle-shocked.</li><li>Attacks that target this unit have -1 to hit rolls until the end of the phase.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "soul-sight-psychic-level-1",
           "name": "Soul Sight (psychic level 1)",
           "description": "In your Shooting phase, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do:<ul><li>On a 1, this unit is battle-shocked.</li><li>Select one visible enemy unit. Ranged attacks that target that enemy unit have [IGNORES COVER].</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -10781,7 +11919,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -10969,7 +12108,14 @@
           "id": "might-of-heroes-psychic-level-1",
           "name": "Might of Heroes (psychic level 1)",
           "description": "In the Fight phase, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do:<ul><li>On a 1, this unit is battle-shocked.</li><li>This unit's melee attacks have +2 S.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 2
+            }
+          }
         },
         {
           "id": "thunderous-force-psychic-level-1",
@@ -11084,7 +12230,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -11341,7 +12488,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "standard-of-the-emperor-ascendant",
@@ -11476,7 +12624,14 @@
           "id": "deeds-of-legend",
           "name": "Deeds of Legend",
           "description": "While this unit is within range of an objective, this unit's melee attacks have +1 A.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "attacksMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -11586,7 +12741,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "standard-of-the-emperor-ascendant",
@@ -11840,7 +12996,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "standard-of-the-emperor-ascendant",
@@ -11995,7 +13152,16 @@
           "id": "blessings-of-the-omnissiah",
           "name": "Blessings of the Omnissiah",
           "description": "In your Movement phase, at the start or end of this unit's move, you can select one friendly <span class=\"kwb\">ADEPTUS ASTARTES VEHICLE</span> model within 3\" of this model:<ul><li>That <span class=\"kwb\">VEHICLE</span> model heals D3 wounds.</li><li>That <span class=\"kwb\">VEHICLE</span> model's attacks can ignore modifiers to hit rolls and wound rolls until the start of your next Movement phase.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresAttackerKeyword": "vehicle",
+            "optIn": true,
+            "appliesToNearby": true,
+            "effects": {
+              "ignoreHitPenalties": true,
+              "ignoreWoundPenalties": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -12108,7 +13274,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -12366,7 +13533,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -12494,7 +13662,15 @@
           "id": "vivispectral-analysis-targeting",
           "name": "Vivispectral Targeting Analysis",
           "description": "This unit's attacks have [LETHAL HITS: non-VEHICLE].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "excludesTargetKeywords": [
+              "vehicle"
+            ],
+            "effects": {
+              "lethalHitsBonus": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -12603,7 +13779,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -12782,7 +13959,13 @@
           "id": "command-squad",
           "name": "Command Squad",
           "description": "Attacks that target this unit have -1 to wound rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "woundMod": -1
+            }
+          }
         }
       ],
       "keywords": [
@@ -12911,7 +14094,8 @@
         "spear-thrust-and-sabre-swing",
         "birth-of-a-saga-champions-of-fenris",
         "champions-guidance-champions-of-fenris",
-        "heroic-resolve-champions-of-fenris"
+        "heroic-resolve-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "standard-of-the-emperor-ascendant",
@@ -13235,7 +14419,14 @@
           "id": "bolter-discipline",
           "name": "Bolter Discipline",
           "description": "In your Shooting phase, if any of the following apply, this unit's ranged attacks have +1 to hit rolls:<ul><li>This unit is within range of an objective.</li><li>The target of that attack is within range of an objective.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         },
         {
           "id": "tactical-mainstay",
@@ -13369,7 +14560,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -13570,7 +14762,15 @@
           "id": "targeted-intercession",
           "name": "Targeted Intercession",
           "description": "If this unit made a charge move this turn, this unit's melee attacks have +1 S and AP.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 1,
+              "apMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -13690,7 +14890,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -13957,8 +15158,6 @@
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
         "duty-is-never-done",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "eye-of-the-pack",
         "wolf-totems-saga-of-the-great-wolf",
         "fangs-of-the-pack-saga-of-the-great-wolf",
@@ -14018,7 +15217,9 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines",
+        "unto-the-burning-skies"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -14140,7 +15341,14 @@
           "id": "unyielding-in-the-face-of-the-foe",
           "name": "Unyielding in the Face of the Foe",
           "description": "While this unit is controlling an objective, this unit has +1 to save rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "saveMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -14260,7 +15468,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -14543,7 +15752,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -14700,7 +15910,13 @@
           "id": "targeter-optics",
           "name": "Targeter Optics",
           "description": "This unit's ranged attacks that target a visible enemy unit have [IGNORES COVER].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -14835,7 +16051,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -14942,7 +16159,15 @@
           "id": "driven-from-cover",
           "name": "Driven from Cover",
           "description": "In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. Friendly <span class=\"kwb\">ADEPTUS ASTARTES</span> units' ranged attacks that target that enemy unit have [IGNORES COVER].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -15063,7 +16288,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -15314,7 +16540,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -15448,7 +16675,27 @@
           "id": "bladeguard-once-per-turn-per-unit",
           "name": "Bladeguard (Once per turn, per unit)",
           "description": "In the Fight phase, when this unit is selected to fight or when an enemy unit targets this unit, you can select one of the following:<ul><li>This unit's melee attacks have +1 to hit rolls.</li><li><u>Or:</u> Attacks that target this unit have -1 to hit rolls.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "+1 a impactar CaC",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "-1 a impactar al atacante",
+              "effect": {
+                "target": "defender",
+                "effects": {
+                  "hitMod": -1
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -15570,7 +16817,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -15793,7 +17041,13 @@
           "id": "veteran-marksmen",
           "name": "Veteran Marksmen",
           "description": "This unit's ranged attacks can re-roll hit rolls of 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "rerollHitsOf1": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -15927,7 +17181,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -16159,13 +17414,27 @@
           "id": "vanguard-assault",
           "name": "Vanguard Assault",
           "description": "If this unit made a charge move this turn, this unit's melee attacks have +1 A.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "attacksMod": 1
+            }
+          }
         },
         {
           "id": "combat-shield",
           "name": "Combat Shield",
           "description": "This model has 5+ InSv.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         }
       ],
       "keywords": [
@@ -16246,8 +17515,6 @@
         "relentless-assault-tacticus-firestorm-force",
         "point-blank-brutality",
         "duty-is-never-done",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "eye-of-the-pack",
         "wolf-totems-saga-of-the-great-wolf",
         "fangs-of-the-pack-saga-of-the-great-wolf",
@@ -16307,7 +17574,9 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines",
+        "unto-the-burning-skies"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -16448,7 +17717,15 @@
           "id": "divinator-class-auspexes-once-per-phase-per-unit",
           "name": "Divinator-class Auspexes (Once per phase, per unit)",
           "description": "In your Shooting phase, when a friendly <span class=\"kwb\">ADEPTUS ASTARTES</span> unit is selected to shoot, you can use this ability. If you do, select one visible enemy unit within 18\" of this unit. That unit is scanned:<ul><li>While a unit is scanned, ranged attacks that target that unit can re-roll hit rolls of 1.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true,
+            "effects": {
+              "rerollHitsOf1": true
+            }
+          }
         },
         {
           "id": "haywire-mine-once-per-battle-per-unit",
@@ -16576,7 +17853,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -16829,7 +18107,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -17164,7 +18443,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -17319,7 +18599,14 @@
           "id": "special-issue-optics-and-ammunition",
           "name": "Special-issue Optics and Ammunition",
           "description": "In your Shooting phase, when this unit is selected to shoot, you can select one of the following:<ul><li>This unit's ranged attacks have [IGNORES COVER].</li><li><u>Or:</u> Select one enemy unit within 24\" of this unit. That enemy unit has +6\" detection range until this unit has shot.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -17447,7 +18734,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -17610,7 +18898,14 @@
           "id": "full-throttle-assault",
           "name": "Full-throttle Assault",
           "description": "If this unit made a charge move this turn, this unit's:<ul><li>Thunder Hammer weapons have +1 to hit rolls and [SUSTAINED HITS 1].</li><li>Other melee weapons have +1 D and [SUSTAINED HITS 1].</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "sustainedHitsBonus": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -17939,7 +19234,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -18091,7 +19387,13 @@
           "id": "total-obliteration",
           "name": "Total Obliteration",
           "description": "This unit's ranged attacks can re-roll damage rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "rerollAllDamage": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -18217,7 +19519,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -18358,7 +19661,13 @@
           "id": "close-quarters-firestorm",
           "name": "Close-quarters Firestorm",
           "description": "This unit's attacks that target an enemy unit within 9\" of this unit have +1 S.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "optIn": true,
+            "effects": {
+              "strengthMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -18471,7 +19780,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -18603,7 +19913,14 @@
           "id": "meteoric-descent",
           "name": "Meteoric Descent",
           "description": "If this unit made an ingress move this turn, this unit's ranged attacks have +1 to hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         },
         {
           "id": "parabolic-jetleap",
@@ -18673,8 +19990,6 @@
         "stand-unyielding",
         "suppression-volleys",
         "duty-is-never-done",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "eye-of-the-pack",
         "wolf-totems-saga-of-the-great-wolf",
         "fangs-of-the-pack-saga-of-the-great-wolf",
@@ -18734,7 +20049,9 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines",
+        "unto-the-burning-skies"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -18928,7 +20245,13 @@
           "id": "fury-of-the-first",
           "name": "Fury of the First",
           "description": "This unit's attacks that target a unit within 9\" of this unit have +1 AP.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "optIn": true,
+            "effects": {
+              "apMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -19063,7 +20386,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -19291,7 +20615,8 @@
         "hunters-instincts-spearpoint-task-force",
         "mobile-lethality",
         "spear-thrust-and-sabre-swing",
-        "birth-of-a-saga-champions-of-fenris"
+        "birth-of-a-saga-champions-of-fenris",
+        "aggressive-disembarkation-space-marines"
       ],
       "enhancementIds": [
         "furious-assault",
@@ -19436,7 +20761,14 @@
           "id": "aggressive-reconnaissance",
           "name": "Aggressive Reconnaissance",
           "description": "In your Shooting phase, this unit's ranged attacks that target an enemy unit that is not within 6\" of any other enemy units have +1 to wound rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "woundMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -19724,8 +21056,6 @@
         "duty-is-never-done",
         "storm-and-secure",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
         "strike-now-for-glory-angelic-inheritors",
@@ -19959,7 +21289,14 @@
           "id": "shield-dome",
           "name": "Shield Dome",
           "description": "This unit has 5+ InSv.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         },
         {
           "id": "transport",
@@ -20038,8 +21375,6 @@
         "duty-is-never-done",
         "storm-and-secure",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
         "strike-now-for-glory-angelic-inheritors",
@@ -20188,8 +21523,6 @@
         "duty-is-never-done",
         "storm-and-secure",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
         "strike-now-for-glory-angelic-inheritors",
@@ -20867,7 +22200,14 @@
           "id": "executioner",
           "name": "Executioner",
           "description": "This unit's ranged attacks that target a unit not below half-strength have +1 to hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         },
         {
           "id": "transport",
@@ -21132,7 +22472,27 @@
           "id": "power-of-the-machine-spirit",
           "name": "Power of the Machine Spirit",
           "description": "This unit's ranged attacks can:<ul><li>Re-roll one hit roll.</li><li>Re-roll one wound roll.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Hit roll",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "rerollOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Wound roll",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "rerollOneWound": true
+                }
+              }
+            }
+          ]
         },
         {
           "id": "transport",
@@ -21394,7 +22754,14 @@
           "id": "fury-of-the-machine-spirit",
           "name": "Fury of the Machine Spirit",
           "description": "This unit's ranged attacks that target a unit within 12\" of this unit have [LETHAL HITS].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "lethalHitsBonus": true
+            }
+          }
         },
         {
           "id": "transport",
@@ -21657,7 +23024,18 @@
           "id": "wrath-of-the-machine-spirit",
           "name": "Wrath of the Machine Spirit",
           "description": "This unit's ranged attacks that target a unit within 12\" of this unit have [DEVASTATING WOUNDS: non-MONSTER/VEHICLE].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "optIn": true,
+            "effects": {
+              "devastatingWoundsBonus": true
+            }
+          }
         },
         {
           "id": "transport",
@@ -22066,8 +23444,6 @@
         "mercy-is-weakness",
         "unstoppable-advance-space-marines",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "fenrisian-ferocity",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
@@ -22234,7 +23610,14 @@
           "id": "ballistus-strike",
           "name": "Ballistus Strike",
           "description": "This unit's ranged attacks that target an enemy unit within 24\" of this unit have [SUSTAINED HITS 1].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "sustainedHitsBonus": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -22286,8 +23669,6 @@
         "mercy-is-weakness",
         "unstoppable-advance-space-marines",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "fenrisian-ferocity",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
@@ -22557,8 +23938,6 @@
         "mercy-is-weakness",
         "unstoppable-advance-space-marines",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "fenrisian-ferocity",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
@@ -22752,7 +24131,13 @@
           "id": "forward-assault-warsuit",
           "name": "Forward Assault Warsuit",
           "description": "At the start of the first battle round, you can select one enemy unit to be this unit's mark:<ul><li>This unit's attacks that target this unit's mark can re-roll wound rolls of 1.</li><li>Each time this unit's mark is destroyed, select one enemy unit to be this unit's mark.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "optIn": true,
+            "effects": {
+              "rerollWoundsOf1": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -22816,8 +24201,6 @@
         "transhuman-reactions",
         "umbral-evasion",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "fenrisian-ferocity",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
@@ -22992,7 +24375,15 @@
           "id": "hailstrike",
           "name": "Hailstrike",
           "description": "In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. Friendly <span class=\"kwb\">ADEPTUS ASTARTES</span> units' ranged attacks that target that enemy unit have [IGNORES COVER].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -23044,8 +24435,6 @@
         "sudden-onslaught",
         "hurtling-targets",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
         "strike-now-for-glory-angelic-inheritors",
@@ -23204,7 +24593,14 @@
           "id": "hammerstrike",
           "name": "Hammerstrike",
           "description": "This unit's ranged attacks that target an enemy unit within a terrain area have [SUSTAINED HITS 1].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "sustainedHitsBonus": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -23256,8 +24652,6 @@
         "sudden-onslaught",
         "hurtling-targets",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
         "strike-now-for-glory-angelic-inheritors",
@@ -23420,13 +24814,59 @@
           "id": "thunderstrike",
           "name": "Thunderstrike",
           "description": "This unit's ranged attacks that target a <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit have +1 to wound rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "requiresTargetKeyword": "monster",
+            "effects": {
+              "woundMod": 1
+            }
+          },
+          "options": [
+            {
+              "name": "vs VEHICLE",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "effects": {
+                  "woundMod": 1
+                }
+              },
+              "always": true
+            }
+          ]
         },
         {
           "id": "shattered-defences",
           "name": "Shattered Defences",
           "description": "In your Shooting phase, when this unit has shot, select one enemy <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit hit by those attacks. Friendly <span class=\"kwb\">ADEPTUS ASTARTES</span> units' ranged attacks that target that enemy unit have +1 AP.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "vs MONSTER",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "optIn": true,
+                "appliesToNearby": true,
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            },
+            {
+              "name": "vs VEHICLE",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "optIn": true,
+                "appliesToNearby": true,
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -23478,8 +24918,6 @@
         "sudden-onslaught",
         "hurtling-targets",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
         "strike-now-for-glory-angelic-inheritors",
@@ -23715,8 +25153,6 @@
         "sudden-onslaught",
         "hurtling-targets",
         "layered-ceramite",
-        "might-of-the-machine-spirit",
-        "headhunter-doctrine",
         "spoor-of-the-unholy-vow-sworn-crusaders",
         "focused-fury-angelic-inheritors",
         "strike-now-for-glory-angelic-inheritors",
@@ -23857,7 +25293,69 @@
           "id": "aquilon-optics",
           "name": "Aquilon Optics",
           "description": "This unit's ranged attacks that target a <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit can:<ul><li>Re-roll one hit roll.</li><li>Re-roll one wound roll.</li><li>Re-roll one damage roll.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Hit vs MONSTER",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "effects": {
+                  "rerollOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Wound vs MONSTER",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "effects": {
+                  "rerollOneWound": true
+                }
+              }
+            },
+            {
+              "name": "Damage vs MONSTER",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "effects": {
+                  "rerollOneDamage": true
+                }
+              }
+            },
+            {
+              "name": "Hit vs VEHICLE",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "effects": {
+                  "rerollOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Wound vs VEHICLE",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "effects": {
+                  "rerollOneWound": true
+                }
+              }
+            },
+            {
+              "name": "Damage vs VEHICLE",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "effects": {
+                  "rerollOneDamage": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -24055,7 +25553,17 @@
           "id": "reaping-tally",
           "name": "Reaping Tally",
           "description": "This unit's ranged attacks that target a unit (excluding MONSTER/VEHICLE units) have +1 AP.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "apMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -24253,7 +25761,14 @@
           "id": "priority-target-acquisition",
           "name": "Priority Target Acquisition",
           "description": "This unit's ranged attacks that target a unit within 12\" of this unit have +1 S.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 1
+            }
+          }
         }
       ],
       "keywords": [

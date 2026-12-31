@@ -104,7 +104,29 @@
         {
           "id": "skirmish-fighters",
           "name": "Skirmish Fighters",
-          "description": "Kroot models from your army have a 6+ invulnerable save against melee attacks and a 5+ invulnerable save against ranged attacks."
+          "description": "Kroot models from your army have a 6+ invulnerable save against melee attacks and a 5+ invulnerable save against ranged attacks.",
+          "effect": {
+            "target": "defender",
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "kroot",
+            "effects": {
+              "invulnerableSave": 5
+            }
+          },
+          "options": [
+            {
+              "name": "Cuerpo a cuerpo 6++",
+              "effect": {
+                "target": "defender",
+                "combatType": "melee",
+                "requiresAttackerKeyword": "kroot",
+                "effects": {
+                  "invulnerableSave": 6
+                }
+              },
+              "always": true
+            }
+          ]
         },
         {
           "id": "keywords-tau-empire",
@@ -221,7 +243,8 @@
         },
         "combatType": "ranged",
         "isStratagem": true,
-        "cpCost": 1
+        "cpCost": 1,
+        "requiresAttackerKeyword": "character"
       },
       "options": [
         {
@@ -233,7 +256,8 @@
             },
             "combatType": "ranged",
             "isStratagem": true,
-            "cpCost": 1
+            "cpCost": 1,
+            "requiresAttackerKeyword": "character"
           }
         }
       ]
@@ -274,7 +298,29 @@
       "type": "Kauyon – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> unit from your army that has just been selected as an Observer unit (see For the Greater Good).<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes an attack that targets their Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if your unit has the Markerlight keyword, that attack has the [IGNORES COVER] ability."
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> unit from your army that has just been selected as an Observer unit (see For the Greater Good).<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes an attack that targets their Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if your unit has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "bsMod": -1
+        }
+      },
+      "options": [
+        {
+          "name": "Markerlight: [IGNORES COVER]",
+          "effect": {
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "markerlight",
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
+        }
+      ]
     },
     {
       "id": "point-blank-ambush",
@@ -1174,11 +1220,9 @@
         "counterfire-defence-systems",
         "aggressive-mobility",
         "guided-by-unity",
-        "pulse-onslaught",
         "stimm-injectors",
         "coordinate-to-engage",
         "grav-inhibitor-field",
-        "alien-expertise",
         "pinpoint-counter-offensive",
         "fail-safe-detonator",
         "point-blank-ambush"
@@ -1324,7 +1368,6 @@
       "wargearCosts": [],
       "stratagemIds": [
         "pinpoint-counter-offensive",
-        "experimental-ammunition",
         "a-tempting-trap",
         "aggressive-mobility",
         "point-blank-ambush",
@@ -1334,8 +1377,7 @@
         "guided-by-unity",
         "coordinate-to-engage",
         "counterfire-defence-systems",
-        "pulse-onslaught",
-        "alien-expertise"
+        "pulse-onslaught"
       ],
       "enhancementIds": [
         "strike-swiftly",
@@ -1484,13 +1526,11 @@
       "stratagemIds": [
         "counterfire-defence-systems",
         "aggressive-mobility",
-        "experimental-ammunition",
         "combat-debarkation",
         "combat-embarkation",
         "point-blank-ambush",
         "coordinate-to-engage",
         "guided-by-unity",
-        "alien-expertise",
         "pulse-onslaught",
         "a-tempting-trap",
         "focused-fire",
@@ -1674,12 +1714,10 @@
         "focused-fire",
         "counterfire-defence-systems",
         "stimm-injectors",
-        "pulse-onslaught",
         "coordinate-to-engage",
         "the-torchstar-gambit",
         "grav-inhibitor-field",
         "the-arrokon-protocol",
-        "alien-expertise",
         "the-shortened-blade",
         "experimental-ammunition",
         "aggressive-mobility",
@@ -1821,7 +1859,14 @@
           "id": "advanced-guardian-drone",
           "name": "Advanced Guardian Drone",
           "description": "Each time a ranged attack targets the bearer, subtract 1 from the Wound roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "effects": {
+              "woundMod": -1
+            }
+          }
         },
         {
           "id": "agile-combatant",
@@ -1920,7 +1965,6 @@
         "combat-embarkation",
         "point-blank-ambush",
         "stimm-injectors",
-        "alien-expertise",
         "aggressive-mobility",
         "wall-of-mirrors",
         "counterfire-defence-systems",
@@ -2083,8 +2127,6 @@
         "combat-debarkation",
         "coordinate-to-engage",
         "pulse-onslaught",
-        "alien-expertise",
-        "experimental-ammunition",
         "pinpoint-counter-offensive",
         "a-tempting-trap",
         "focused-fire",
@@ -2271,12 +2313,10 @@
         "guided-by-unity",
         "point-blank-ambush",
         "combat-embarkation",
-        "experimental-ammunition",
         "aggressive-mobility",
         "combat-debarkation",
         "coordinate-to-engage",
         "pinpoint-counter-offensive",
-        "alien-expertise",
         "focused-fire",
         "a-tempting-trap",
         "photon-grenades"
@@ -2453,7 +2493,6 @@
         "coordinate-to-engage",
         "pulse-onslaught",
         "aggressive-mobility",
-        "experimental-ammunition",
         "counterfire-defence-systems",
         "a-tempting-trap",
         "pinpoint-counter-offensive",
@@ -2461,8 +2500,7 @@
         "combat-embarkation",
         "point-blank-ambush",
         "focused-fire",
-        "combat-debarkation",
-        "alien-expertise"
+        "combat-debarkation"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2656,7 +2694,6 @@
         "emp-grenades",
         "photon-grenades",
         "hidden-hunters",
-        "experimental-ammunition",
         "counterfire-defence-systems",
         "coordinate-to-engage",
         "a-tempting-trap",
@@ -2864,7 +2901,6 @@
       "stratagemIds": [
         "experimental-modifications",
         "a-tempting-trap",
-        "experimental-ammunition",
         "alien-expertise",
         "coordinate-to-engage",
         "aggressive-mobility",
@@ -2987,7 +3023,6 @@
       "stratagemIds": [
         "a-tempting-trap",
         "experimental-modifications",
-        "experimental-ammunition",
         "coordinate-to-engage",
         "a-trap-well-laid",
         "counterfire-defence-systems",
@@ -3206,14 +3241,12 @@
         "photon-grenades",
         "the-arrokon-protocol",
         "aggressive-mobility",
-        "experimental-ammunition",
         "grav-inhibitor-field",
         "a-tempting-trap",
         "stimm-injectors",
         "combat-embarkation",
         "point-blank-ambush",
         "the-torchstar-gambit",
-        "alien-expertise",
         "pulse-onslaught",
         "marker-beacon",
         "microdrone-support",
@@ -3465,11 +3498,9 @@
         }
       ],
       "stratagemIds": [
-        "experimental-ammunition",
         "point-blank-ambush",
         "grav-inhibitor-field",
         "focused-fire",
-        "alien-expertise",
         "pinpoint-counter-offensive",
         "guided-by-unity",
         "the-torchstar-gambit",
@@ -3481,8 +3512,7 @@
         "the-arrokon-protocol",
         "fail-safe-detonator",
         "wall-of-mirrors",
-        "coordinate-to-engage",
-        "pulse-onslaught"
+        "coordinate-to-engage"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3730,7 +3760,6 @@
         "fail-safe-detonator",
         "coordinate-to-engage",
         "guided-by-unity",
-        "experimental-ammunition",
         "counterfire-defence-systems",
         "aggressive-mobility",
         "a-tempting-trap",
@@ -3741,9 +3770,7 @@
         "the-torchstar-gambit",
         "the-shortened-blade",
         "pinpoint-counter-offensive",
-        "stimm-injectors",
-        "pulse-onslaught",
-        "alien-expertise"
+        "stimm-injectors"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3932,7 +3959,15 @@
           "id": "target-uploaded",
           "name": "Target Uploaded",
           "description": "Each time a model in this unit makes an attack that targets their Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and that attack has the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "bsMod": -1,
+              "ignoresCover": true
+            }
+          }
         },
         {
           "id": "grav-inhibitor-drone",
@@ -4020,10 +4055,8 @@
         "pulse-onslaught",
         "point-blank-ambush",
         "aggressive-mobility",
-        "experimental-ammunition",
         "a-tempting-trap",
         "photon-grenades",
-        "alien-expertise",
         "guided-by-unity",
         "pinpoint-counter-offensive",
         "combat-embarkation",
@@ -4244,12 +4277,9 @@
       "stratagemIds": [
         "coordinate-to-engage",
         "a-tempting-trap",
-        "alien-expertise",
         "pinpoint-counter-offensive",
-        "experimental-ammunition",
         "counterfire-defence-systems",
         "point-blank-ambush",
-        "pulse-onslaught",
         "aggressive-mobility",
         "focused-fire",
         "guided-by-unity"
@@ -4445,16 +4475,13 @@
       "wargearCosts": [],
       "stratagemIds": [
         "coordinate-to-engage",
-        "pulse-onslaught",
         "counterfire-defence-systems",
         "pinpoint-counter-offensive",
         "aggressive-mobility",
         "guided-by-unity",
         "a-tempting-trap",
         "point-blank-ambush",
-        "experimental-ammunition",
-        "focused-fire",
-        "alien-expertise"
+        "focused-fire"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4658,16 +4685,13 @@
       "wargearCosts": [],
       "stratagemIds": [
         "aggressive-mobility",
-        "alien-expertise",
-        "experimental-ammunition",
         "coordinate-to-engage",
         "focused-fire",
         "a-tempting-trap",
         "pinpoint-counter-offensive",
         "guided-by-unity",
         "counterfire-defence-systems",
-        "point-blank-ambush",
-        "pulse-onslaught"
+        "point-blank-ambush"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4867,12 +4891,9 @@
         "point-blank-ambush",
         "coordinate-to-engage",
         "pinpoint-counter-offensive",
-        "alien-expertise",
         "a-tempting-trap",
-        "pulse-onslaught",
         "guided-by-unity",
         "counterfire-defence-systems",
-        "experimental-ammunition",
         "aggressive-mobility"
       ],
       "enhancementIds": [],
@@ -5006,7 +5027,14 @@
           "id": "oversight-drone",
           "name": "Oversight Drone",
           "description": "Once per battle, when the bearer’s unit is selected to shoot, until the end of the phase, ranged weapons equipped by models in this unit have the [IGNORES COVER] ability. <br><br><b>Designer’s Note:</b> <i>Place an Oversight Drone token next to the bearer, removing it once this ability has been used.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -5059,7 +5087,6 @@
         "focused-fire",
         "counterfire-defence-systems",
         "point-blank-ambush",
-        "experimental-ammunition",
         "pulse-onslaught",
         "coordinate-to-engage",
         "alien-expertise"
@@ -5221,7 +5248,6 @@
         "pinpoint-counter-offensive",
         "aggressive-mobility",
         "guided-by-unity",
-        "experimental-ammunition",
         "focused-fire",
         "combat-debarkation",
         "pulse-onslaught",
@@ -5229,7 +5255,6 @@
         "point-blank-ambush",
         "a-tempting-trap",
         "counterfire-defence-systems",
-        "alien-expertise",
         "combat-embarkation"
       ],
       "enhancementIds": [
@@ -5381,7 +5406,27 @@
           "id": "targeting-array",
           "name": "Targeting Array",
           "description": "Each time this unit is selected to shoot, you can re-roll one Hit roll or you can re-roll one Wound roll when resolving those attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Repetir 1 tirada para impactar",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "rerollOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Repetir 1 tirada para herir",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "rerollOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -5428,13 +5473,10 @@
       "wargearCosts": [],
       "stratagemIds": [
         "focused-fire",
-        "alien-expertise",
         "counterfire-defence-systems",
         "coordinate-to-engage",
         "point-blank-ambush",
         "a-tempting-trap",
-        "experimental-ammunition",
-        "pulse-onslaught",
         "pinpoint-counter-offensive",
         "guided-by-unity",
         "aggressive-mobility"
@@ -5632,7 +5674,27 @@
           "id": "targeting-array",
           "name": "Targeting Array",
           "description": "Each time this model is selected to shoot, you can re-roll one Hit roll or you can re-roll one Wound roll when resolving those attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Repetir 1 tirada para impactar",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "rerollOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Repetir 1 tirada para herir",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "rerollOneWound": true
+                }
+              }
+            }
+          ]
         },
         {
           "id": "one-shot",
@@ -5701,9 +5763,6 @@
         "counterfire-defence-systems",
         "a-tempting-trap",
         "focused-fire",
-        "alien-expertise",
-        "experimental-ammunition",
-        "pulse-onslaught",
         "pinpoint-counter-offensive",
         "coordinate-to-engage"
       ],
@@ -5947,18 +6006,15 @@
         }
       ],
       "stratagemIds": [
-        "alien-expertise",
         "stimm-injectors",
         "the-shortened-blade",
         "aggressive-mobility",
-        "experimental-ammunition",
         "guided-by-unity",
         "fail-safe-detonator",
         "counterfire-defence-systems",
         "coordinate-to-engage",
         "point-blank-ambush",
         "the-arrokon-protocol",
-        "pulse-onslaught",
         "focused-fire",
         "grav-inhibitor-field",
         "pinpoint-counter-offensive",
@@ -6281,13 +6337,10 @@
         "focused-fire",
         "aggressive-mobility",
         "point-blank-ambush",
-        "pulse-onslaught",
         "coordinate-to-engage",
         "a-tempting-trap",
         "pinpoint-counter-offensive",
         "counterfire-defence-systems",
-        "alien-expertise",
-        "experimental-ammunition",
         "guided-by-unity"
       ],
       "enhancementIds": [],
@@ -6410,10 +6463,7 @@
       "wargearCosts": [],
       "stratagemIds": [
         "point-blank-ambush",
-        "pulse-onslaught",
         "a-tempting-trap",
-        "alien-expertise",
-        "experimental-ammunition",
         "guided-by-unity",
         "counterfire-defence-systems",
         "coordinate-to-engage",
@@ -6530,12 +6580,9 @@
       "stratagemIds": [
         "guided-by-unity",
         "a-tempting-trap",
-        "alien-expertise",
-        "pulse-onslaught",
         "pinpoint-counter-offensive",
         "coordinate-to-engage",
         "focused-fire",
-        "experimental-ammunition",
         "point-blank-ambush",
         "counterfire-defence-systems",
         "aggressive-mobility"
@@ -6653,10 +6700,7 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "pulse-onslaught",
         "focused-fire",
-        "alien-expertise",
-        "experimental-ammunition",
         "guided-by-unity",
         "pinpoint-counter-offensive",
         "a-tempting-trap",
@@ -6956,9 +7000,6 @@
         "focused-fire",
         "guided-by-unity",
         "aggressive-mobility",
-        "experimental-ammunition",
-        "alien-expertise",
-        "pulse-onslaught",
         "point-blank-ambush",
         "counterfire-defence-systems",
         "coordinate-to-engage"
@@ -7263,10 +7304,7 @@
         "coordinate-to-engage",
         "point-blank-ambush",
         "pinpoint-counter-offensive",
-        "experimental-ammunition",
         "aggressive-mobility",
-        "alien-expertise",
-        "pulse-onslaught",
         "focused-fire"
       ],
       "enhancementIds": [],
@@ -7483,14 +7521,11 @@
       "stratagemIds": [
         "a-tempting-trap",
         "pinpoint-counter-offensive",
-        "experimental-ammunition",
         "aggressive-mobility",
         "point-blank-ambush",
         "coordinate-to-engage",
         "focused-fire",
         "counterfire-defence-systems",
-        "alien-expertise",
-        "pulse-onslaught",
         "guided-by-unity"
       ],
       "enhancementIds": [],
@@ -7732,12 +7767,9 @@
       "wargearCosts": [],
       "stratagemIds": [
         "pinpoint-counter-offensive",
-        "experimental-ammunition",
         "a-tempting-trap",
         "coordinate-to-engage",
         "focused-fire",
-        "alien-expertise",
-        "pulse-onslaught",
         "aggressive-mobility",
         "guided-by-unity",
         "point-blank-ambush",
@@ -7947,7 +7979,14 @@
           "id": "shield-generator",
           "name": "Shield Generator",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         },
         {
           "id": "weapon-support-system",
@@ -8027,7 +8066,6 @@
         "experimental-ammunition",
         "the-shortened-blade",
         "coordinate-to-engage",
-        "alien-expertise",
         "grav-inhibitor-field",
         "pinpoint-counter-offensive",
         "the-torchstar-gambit",
@@ -8036,7 +8074,6 @@
         "a-tempting-trap",
         "the-arrokon-protocol",
         "stimm-injectors",
-        "pulse-onslaught",
         "point-blank-ambush",
         "focused-fire"
       ],
@@ -8243,7 +8280,14 @@
           "id": "pechra",
           "name": "Pech’ra",
           "description": "Ranged weapons equipped by the bearer’s unit have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         },
         {
           "id": "bounty-hunters",
@@ -8337,7 +8381,6 @@
         "counterfire-defence-systems",
         "guerrilla-warriors",
         "join-the-hunt",
-        "experimental-ammunition",
         "point-blank-ambush"
       ],
       "enhancementIds": [],
@@ -8548,14 +8591,12 @@
         "counterfire-defence-systems",
         "experimental-ammunition",
         "the-arrokon-protocol",
-        "alien-expertise",
         "stimm-injectors",
         "pinpoint-counter-offensive",
         "aggressive-mobility",
         "coordinate-to-engage",
         "focused-fire",
         "the-shortened-blade",
-        "pulse-onslaught",
         "grav-inhibitor-field",
         "the-torchstar-gambit"
       ],
@@ -8663,7 +8704,8 @@
                 "effects": {
                   "rerollHitsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Hit completo (objetivo a Starting Strength)",
@@ -8753,12 +8795,10 @@
       "stratagemIds": [
         "grav-inhibitor-field",
         "stimm-injectors",
-        "alien-expertise",
         "the-shortened-blade",
         "focused-fire",
         "fail-safe-detonator",
         "the-arrokon-protocol",
-        "pulse-onslaught",
         "point-blank-ambush",
         "aggressive-mobility",
         "experimental-ammunition",
@@ -8949,7 +8989,6 @@
       ],
       "stratagemIds": [
         "coordinate-to-engage",
-        "alien-expertise",
         "a-tempting-trap",
         "guided-by-unity",
         "the-torchstar-gambit",
@@ -8962,7 +9001,6 @@
         "experimental-ammunition",
         "the-arrokon-protocol",
         "grav-inhibitor-field",
-        "pulse-onslaught",
         "the-shortened-blade",
         "focused-fire"
       ],
@@ -9111,7 +9149,6 @@
         "aggressive-mobility",
         "focused-fire",
         "point-blank-ambush",
-        "experimental-ammunition",
         "guerrilla-warriors",
         "join-the-hunt",
         "the-grisly-feast",
@@ -9324,7 +9361,6 @@
         "point-blank-ambush",
         "experimental-modifications",
         "join-the-hunt",
-        "experimental-ammunition",
         "alien-expertise",
         "hidden-hunters",
         "focused-fire",
@@ -9457,7 +9493,8 @@
                 "effects": {
                   "feelNoPainThreshold": 6
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "FNP 5+ (tras destruir enemigo en Fight phase)",
@@ -9513,7 +9550,6 @@
         "point-blank-ambush",
         "combat-embarkation",
         "hidden-hunters",
-        "experimental-ammunition",
         "join-the-hunt",
         "coordinate-to-engage",
         "alien-expertise",
@@ -9727,7 +9763,6 @@
       "stratagemIds": [
         "alien-expertise",
         "coordinate-to-engage",
-        "experimental-ammunition",
         "the-grisly-feast",
         "focused-fire",
         "point-blank-ambush",
@@ -9911,8 +9946,7 @@
         "focused-fire",
         "hidden-hunters",
         "alien-expertise",
-        "emp-grenades",
-        "experimental-ammunition"
+        "emp-grenades"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10204,11 +10238,9 @@
         "the-arrokon-protocol",
         "counterfire-defence-systems",
         "the-torchstar-gambit",
-        "pulse-onslaught",
         "experimental-ammunition",
         "point-blank-ambush",
-        "pinpoint-counter-offensive",
-        "alien-expertise"
+        "pinpoint-counter-offensive"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

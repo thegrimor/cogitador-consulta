@@ -74,7 +74,31 @@
         {
           "id": "wrath-of-khorne",
           "name": "Wrath of Khorne",
-          "description": "When a friendly <span class=\"kwb\">WORLD EATERS CHARACTER</span> unit (excluding Epic Heroes) is selected to fight, that unit's <span class=\"kwb\">CHARACTER</span> models' melee attacks can have:<br><ul><li>[CLEAVE 1].</li><li>Or: +1 AP.</li></ul>"
+          "description": "When a friendly <span class=\"kwb\">WORLD EATERS CHARACTER</span> unit (excluding Epic Heroes) is selected to fight, that unit's <span class=\"kwb\">CHARACTER</span> models' melee attacks can have:<br><ul><li>[CLEAVE 1].</li><li>Or: +1 AP.</li></ul>",
+          "options": [
+            {
+              "name": "Cleave 1",
+              "effect": {
+                "combatType": "melee",
+                "requiresAttackerKeyword": "character",
+                "bearerOnly": true,
+                "effects": {
+                  "cleaveBonus": 1
+                }
+              }
+            },
+            {
+              "name": "+1 AP",
+              "effect": {
+                "combatType": "melee",
+                "requiresAttackerKeyword": "character",
+                "bearerOnly": true,
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -164,6 +188,15 @@
                 },
                 "target": "defender",
                 "requiresTargetKeyword": "blood legions"
+              }
+            },
+            {
+              "name": "Enraged Abjuration (FNP 5+ heridas mortales)",
+              "effect": {
+                "target": "defender",
+                "effects": {
+                  "feelNoPainMortalThreshold": 5
+                }
               }
             }
           ]
@@ -563,7 +596,33 @@
       "type": "Khorne Daemonkin – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Start of your Fight phase.<br><br><b>TARGET:</b> One Blood Legions unit from your army.<br><br><b>EFFECT:</b> Select one friendly World Eaters unit within 6\" of your unit. Until the end of the turn, melee weapons equipped by models in your <span class=\"kwb\">WORLD</span> <span class=\"kwb\">EATERS</span> unit have the [LANCE] ability. If the Daemonic Rage ability is active for your army, then until the end of the phase those melee weapons also have the [TWIN-LINKED] ability."
+      "description": "<b>WHEN:</b> Start of your Fight phase.<br><br><b>TARGET:</b> One Blood Legions unit from your army.<br><br><b>EFFECT:</b> Select one friendly World Eaters unit within 6\" of your unit. Until the end of the turn, melee weapons equipped by models in your <span class=\"kwb\">WORLD</span> <span class=\"kwb\">EATERS</span> unit have the [LANCE] ability. If the Daemonic Rage ability is active for your army, then until the end of the phase those melee weapons also have the [TWIN-LINKED] ability.",
+      "options": [
+        {
+          "name": "Lance (si cargó)",
+          "effect": {
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresAttackerKeyword": "world eaters",
+            "effects": {
+              "woundMod": 1
+            }
+          }
+        },
+        {
+          "name": "Twin-linked (Daemonic Rage activo)",
+          "effect": {
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresAttackerKeyword": "world eaters",
+            "effects": {
+              "rerollAllWounds": true
+            }
+          }
+        }
+      ]
     },
     {
       "id": "blessing-of-burning-blood",
@@ -583,7 +642,8 @@
             },
             "target": "defender",
             "isStratagem": true,
-            "cpCost": 1
+            "cpCost": 1,
+            "requiresTargetKeyword": "world eaters"
           }
         },
         {
@@ -594,7 +654,8 @@
             },
             "target": "defender",
             "isStratagem": true,
-            "cpCost": 1
+            "cpCost": 1,
+            "requiresTargetKeyword": "world eaters"
           }
         }
       ]
@@ -762,14 +823,15 @@
       "phase": "Fight phase",
       "description": "<b>WHEN:</b> Fight phase, when a friendly <span class=\"kwb\">WORLD EATERS CHARACTER</span> unit (excluding Epic Heroes) is selected to fight.<br><br><b>TARGET:</b> That <span class=\"kwb\">WORLD EATERS CHARACTER</span> unit.<br><br><b>EFFECT:</b> Until the end of the phase, that unit's <span class=\"kwb\">CHARACTER</span> models' melee attacks have:<br><ul><li>+1 A.</li><li>+2 S.</li></ul>",
       "effect": {
+        "combatType": "melee",
+        "isStratagem": true,
+        "cpCost": 1,
+        "requiresAttackerKeyword": "character",
+        "bearerOnly": true,
         "effects": {
           "attacksMod": 1,
           "strengthMod": 2
-        },
-        "combatType": "melee",
-        "requiresAttackerKeyword": "character",
-        "isStratagem": true,
-        "cpCost": 1
+        }
       }
     },
     {
@@ -790,7 +852,16 @@
       "type": "Brazen Engines – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">DAEMON VEHICLE</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">DAEMON VEHICLE</span> unit.<br><br><b>EFFECT:</b> Your unit's attacks can ignore modifiers to:<br><ul><li>BS.</li><li>WS.</li><li>Hit rolls and wound rolls.</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">DAEMON VEHICLE</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">DAEMON VEHICLE</span> unit.<br><br><b>EFFECT:</b> Your unit's attacks can ignore modifiers to:<br><ul><li>BS.</li><li>WS.</li><li>Hit rolls and wound rolls.</li></ul>",
+      "effect": {
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "ignoreBsWsPenalties": true,
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
+        }
+      }
     },
     {
       "id": "trail-of-destruction",
@@ -897,7 +968,16 @@
       "type": "Vessels of Wrath – Epic Deed Stratagem",
       "turn": "Either player's turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Any phase, when a friendly <span class=\"kwb\">WORLD EATERS CHARACTER</span> unit (excluding Epic Heroes) suffers a mortal wound.<br><br><b>TARGET:</b> That <span class=\"kwb\">WORLD EATERS CHARACTER</span> unit.<br><br><b>EFFECT:</b> Your unit has the Feel No Pain 4+ ability against mortal wounds."
+      "description": "<b>WHEN:</b> Any phase, when a friendly <span class=\"kwb\">WORLD EATERS CHARACTER</span> unit (excluding Epic Heroes) suffers a mortal wound.<br><br><b>TARGET:</b> That <span class=\"kwb\">WORLD EATERS CHARACTER</span> unit.<br><br><b>EFFECT:</b> Your unit has the Feel No Pain 4+ ability against mortal wounds.",
+      "effect": {
+        "target": "defender",
+        "requiresTargetKeyword": "character",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "feelNoPainMortalThreshold": 4
+        }
+      }
     }
   ],
   "enhancements": [
@@ -1050,12 +1130,13 @@
       "detachmentName": "Cult of Blood",
       "description": "World Eaters Monster model only. Add 1 to the bearer’s Toughness characteristic and the bearer has the Feel No Pain 5+ ability.",
       "effect": {
-        "effects": {
-          "feelNoPainThreshold": 5
-        },
         "target": "defender",
         "requiresTargetKeyword": "monster",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "effects": {
+          "feelNoPainThreshold": 5,
+          "toughnessMod": 1
+        }
       }
     },
     {
@@ -1277,13 +1358,14 @@
           "description": "While a friendly <span class=\"kwb\">WORLD</span> <span class=\"kwb\">EATERS</span> unit is within 6\" of this unit, that unit’s melee attacks can:<ul><li>Re-roll hit rolls of 1.</li><li>Re-roll wound rolls of 1.</li></ul>",
           "type": "Datasheet",
           "effect": {
+            "combatType": "melee",
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "world eaters",
+            "optIn": true,
             "effects": {
               "rerollHitsOf1": true,
               "rerollWoundsOf1": true
-            },
-            "combatType": "melee",
-            "appliesToNearby": true,
-            "requiresAttackerKeyword": "world eaters"
+            }
           }
         },
         {
@@ -1336,7 +1418,8 @@
         "brazen-idol",
         "frenzied-resilience",
         "hack-and-slash",
-        "scorn-the-witch"
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1500,7 +1583,8 @@
         "frenzied-resilience",
         "daemontide",
         "blood-offering",
-        "scorn-the-witch"
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1667,7 +1751,8 @@
         "daemontide",
         "skulls-for-the-skull-throne",
         "blood-offering",
-        "scorn-the-witch"
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1833,7 +1918,10 @@
         "a-worthy-skull",
         "frenzied-resilience",
         "daemontide",
-        "scorn-the-witch"
+        "scorn-the-witch",
+        "aspire-to-infamy",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [
         "chosen-of-the-blood-god",
@@ -2025,7 +2113,10 @@
         "blood-offering",
         "hack-and-slash",
         "frenzied-resilience",
-        "scorn-the-witch"
+        "scorn-the-witch",
+        "aspire-to-infamy",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [
         "infernal-infusion",
@@ -2184,7 +2275,10 @@
         "hack-and-slash",
         "punish-the-craven",
         "skulls-for-the-skull-throne",
-        "scorn-the-witch"
+        "scorn-the-witch",
+        "aspire-to-infamy",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [
         "blood-forged-armour",
@@ -2330,7 +2424,14 @@
           "id": "murderous-charge",
           "name": "Murderous Charge",
           "type": "Datasheet",
-          "description": "If this unit made a charge move this turn, this unit’s melee attacks have +1 S."
+          "description": "If this unit made a charge move this turn, this unit’s melee attacks have +1 S.",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -2401,7 +2502,10 @@
         "a-worthy-skull",
         "endless-pursuit-of-violence",
         "aspire-to-infamy",
-        "punish-the-craven"
+        "punish-the-craven",
+        "scorn-the-witch",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2599,7 +2703,10 @@
         "blood-offering",
         "punish-the-craven",
         "frenzied-resilience",
-        "hack-and-slash"
+        "hack-and-slash",
+        "bloody-vengeance",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2908,7 +3015,9 @@
         "hack-and-slash",
         "focused-ferocity",
         "a-trophy-for-the-throne",
-        "wrath-beyond-reason"
+        "wrath-beyond-reason",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [
         "gore-stained-veterans-upgrade"
@@ -3048,7 +3157,11 @@
         "a-worthy-skull",
         "warp-stalkers",
         "immortal-fury",
-        "horrifying-violence"
+        "horrifying-violence",
+        "aspire-to-infamy",
+        "scorn-the-witch",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3140,7 +3253,8 @@
                 },
                 "combatType": "melee",
                 "requiresTargetKeyword": "monster"
-              }
+              },
+              "always": true
             },
             {
               "name": "vs Vehicle",
@@ -3150,7 +3264,8 @@
                 },
                 "combatType": "melee",
                 "requiresTargetKeyword": "vehicle"
-              }
+              },
+              "always": true
             }
           ]
         }
@@ -3213,7 +3328,11 @@
         "skulls-for-the-skull-throne",
         "daemontide",
         "blood-offering",
-        "immortal-fury"
+        "immortal-fury",
+        "aspire-to-infamy",
+        "scorn-the-witch",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3543,7 +3662,9 @@
         "frenzied-resilience",
         "a-worthy-skull",
         "daemontide",
-        "smash-through"
+        "smash-through",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3658,7 +3779,9 @@
         "hack-and-slash",
         "frenzied-resilience",
         "a-worthy-skull",
-        "daemontide"
+        "daemontide",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3877,7 +4000,9 @@
         "blood-offering",
         "a-worthy-skull",
         "skulls-for-the-skull-throne",
-        "frenzied-resilience"
+        "frenzied-resilience",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4101,7 +4226,9 @@
         "blood-offering",
         "a-worthy-skull",
         "frenzied-resilience",
-        "skulls-for-the-skull-throne"
+        "skulls-for-the-skull-throne",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4350,7 +4477,9 @@
         "hack-and-slash",
         "smash-through",
         "skulls-for-the-skull-throne",
-        "unrelenting-advance"
+        "unrelenting-advance",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4533,7 +4662,9 @@
         "unrelenting-advance",
         "apoplectic-clarity",
         "trail-of-destruction",
-        "goaded-to-fury"
+        "goaded-to-fury",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4701,7 +4832,9 @@
         "blood-offering",
         "apoplectic-clarity",
         "trail-of-destruction",
-        "goaded-to-fury"
+        "goaded-to-fury",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [
         "talons-of-butchery-upgrade"
@@ -4896,7 +5029,9 @@
         "fury-unleashed",
         "daemontide",
         "a-worthy-skull",
-        "frenzied-resilience"
+        "frenzied-resilience",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5066,7 +5201,9 @@
         "skulls-for-the-skull-throne",
         "apoplectic-clarity",
         "trail-of-destruction",
-        "goaded-to-fury"
+        "goaded-to-fury",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5299,7 +5436,9 @@
         "smash-through",
         "apoplectic-clarity",
         "trail-of-destruction",
-        "goaded-to-fury"
+        "goaded-to-fury",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5460,7 +5599,10 @@
         "frenzied-resilience",
         "hack-and-slash",
         "a-worthy-skull",
-        "scorn-the-witch"
+        "scorn-the-witch",
+        "aspire-to-infamy",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [
         "berzerker-glaive",
@@ -5653,7 +5795,10 @@
         "endless-pursuit-of-violence",
         "a-worthy-skull",
         "skulls-for-the-skull-throne",
-        "hack-and-slash"
+        "hack-and-slash",
+        "bloody-vengeance",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5794,7 +5939,10 @@
         "endless-pursuit-of-violence",
         "blood-offering",
         "a-worthy-skull",
-        "scorn-the-witch"
+        "scorn-the-witch",
+        "aspire-to-infamy",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [
         "helm-of-brazen-ire",
@@ -6979,7 +7127,9 @@
         "smash-through",
         "apoplectic-clarity",
         "trail-of-destruction",
-        "goaded-to-fury"
+        "goaded-to-fury",
+        "blessing-of-burning-blood",
+        "daemonic-fury"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

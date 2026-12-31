@@ -260,7 +260,129 @@
         {
           "id": "unpredictable-genius",
           "name": "Unpredictable Genius",
-          "description": "Meks haul all manner of weird bullets, unstable power cells and kustomised extras to battle. In your Shooting phase, when all of a friendly <span class=\"kwb\">BIG MEK/MEK GUNZ/MORKANAUT/WAZBOM BLASTAJET</span> unit's ranged attacks target a single enemy unit, roll one D6: on a 1 (\"Dat's Weird\"), the target unit has 4+ InSv until your unit has shot; on a 2-3 (\"Hop Splat\"), select one other enemy unit within 3\" of the target – that unit suffers D3 mortal wounds; on a 4 (\"Seekerz\"), those attacks have +1 to hit rolls; on a 5 (\"Lifted\"), the target unit has FLY and cannot have the benefit of cover until your unit has shot; on a 6 (\"Runtified\"), the target unit has -1 T until your unit has shot."
+          "description": "Meks haul all manner of weird bullets, unstable power cells and kustomised extras to battle. In your Shooting phase, when all of a friendly <span class=\"kwb\">BIG MEK/MEK GUNZ/MORKANAUT/WAZBOM BLASTAJET</span> unit's ranged attacks target a single enemy unit, roll one D6: on a 1 (\"Dat's Weird\"), the target unit has 4+ InSv until your unit has shot; on a 2-3 (\"Hop Splat\"), select one other enemy unit within 3\" of the target – that unit suffers D3 mortal wounds; on a 4 (\"Seekerz\"), those attacks have +1 to hit rolls; on a 5 (\"Lifted\"), the target unit has FLY and cannot have the benefit of cover until your unit has shot; on a 6 (\"Runtified\"), the target unit has -1 T until your unit has shot.",
+          "options": [
+            {
+              "name": "4 Seekerz: +1 impactar (Big Mek)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "big mek",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "4 Seekerz: +1 impactar (Mek Gunz)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "mek gunz",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "4 Seekerz: +1 impactar (Morkanaut)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "morkanaut",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "4 Seekerz: +1 impactar (Wazbom Blastajet)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "wazbom blastajet",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "5 Lifted: sin cobertura (Big Mek)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "big mek",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "5 Lifted: sin cobertura (Mek Gunz)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "mek gunz",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "5 Lifted: sin cobertura (Morkanaut)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "morkanaut",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "5 Lifted: sin cobertura (Wazbom Blastajet)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "wazbom blastajet",
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "6 Runtified: -1 R del objetivo (Big Mek)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "big mek",
+                "effects": {
+                  "toughnessMod": -1
+                }
+              }
+            },
+            {
+              "name": "6 Runtified: -1 R del objetivo (Mek Gunz)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "mek gunz",
+                "effects": {
+                  "toughnessMod": -1
+                }
+              }
+            },
+            {
+              "name": "6 Runtified: -1 R del objetivo (Morkanaut)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "morkanaut",
+                "effects": {
+                  "toughnessMod": -1
+                }
+              }
+            },
+            {
+              "name": "6 Runtified: -1 R del objetivo (Wazbom Blastajet)",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "wazbom blastajet",
+                "effects": {
+                  "toughnessMod": -1
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -274,7 +396,90 @@
         {
           "id": "try-dat-button",
           "name": "Try Dat Button!",
-          "description": "Inviting Mek-wired buttons offer varied and erratic lethality. In your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">ORKS WALKER</span> unit (excluding <span class=\"kwb\">TITANIC</span> units) is selected to attack, you can roll either one D6 or two D6 (keep re-rolling duplicate results). This unit's attacks have the relevant rule(s): 1-2, +1 A; 3-4, +2 S; 5-6, +1 AP. If you rolled two D6, when this unit has attacked, this unit makes one hazard roll."
+          "description": "Inviting Mek-wired buttons offer varied and erratic lethality. In your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">ORKS WALKER</span> unit (excluding <span class=\"kwb\">TITANIC</span> units) is selected to attack, you can roll either one D6 or two D6 (keep re-rolling duplicate results). This unit's attacks have the relevant rule(s): 1-2, +1 A; 3-4, +2 S; 5-6, +1 AP. If you rolled two D6, when this unit has attacked, this unit makes one hazard roll.",
+          "options": [
+            {
+              "name": "1-2: +1 A (Deff Dread)",
+              "effect": {
+                "requiresAttackerKeyword": "deff dread",
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "1-2: +1 A (Killa Kans)",
+              "effect": {
+                "requiresAttackerKeyword": "killa kans",
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "1-2: +1 A (Big Mek Dakkarig)",
+              "effect": {
+                "requiresAttackerKeyword": "big mek dakkarig",
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "3-4: +2 F (Deff Dread)",
+              "effect": {
+                "requiresAttackerKeyword": "deff dread",
+                "effects": {
+                  "strengthMod": 2
+                }
+              }
+            },
+            {
+              "name": "3-4: +2 F (Killa Kans)",
+              "effect": {
+                "requiresAttackerKeyword": "killa kans",
+                "effects": {
+                  "strengthMod": 2
+                }
+              }
+            },
+            {
+              "name": "3-4: +2 F (Big Mek Dakkarig)",
+              "effect": {
+                "requiresAttackerKeyword": "big mek dakkarig",
+                "effects": {
+                  "strengthMod": 2
+                }
+              }
+            },
+            {
+              "name": "5-6: +1 FP (Deff Dread)",
+              "effect": {
+                "requiresAttackerKeyword": "deff dread",
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            },
+            {
+              "name": "5-6: +1 FP (Killa Kans)",
+              "effect": {
+                "requiresAttackerKeyword": "killa kans",
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            },
+            {
+              "name": "5-6: +1 FP (Big Mek Dakkarig)",
+              "effect": {
+                "requiresAttackerKeyword": "big mek dakkarig",
+                "effects": {
+                  "apMod": 1
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -915,7 +1120,16 @@
       "type": "Flyboyz – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS AIRCRAFT/DEFFKOPTAS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS AIRCRAFT/DEFFKOPTAS</span> unit.<br><br><b>EFFECT:</b> When your unit's ranged attacks target a <span class=\"kwb\">FLY</span> unit, those attacks can re-roll hit rolls."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS AIRCRAFT/DEFFKOPTAS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS AIRCRAFT/DEFFKOPTAS</span> unit.<br><br><b>EFFECT:</b> When your unit's ranged attacks target a <span class=\"kwb\">FLY</span> unit, those attacks can re-roll hit rolls.",
+      "effect": {
+        "combatType": "ranged",
+        "requiresTargetKeyword": "fly",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "rerollAllHits": true
+        }
+      }
     },
     {
       "id": "whirligig-evasion",
@@ -1136,7 +1350,13 @@
       "cost": 20,
       "detachmentId": "da-big-hunt",
       "detachmentName": "Da Big Hunt",
-      "description": "<span class=\"kwb\">BEASTBOSS ON SQUIGOSAUR</span> model only. This model has +1 T."
+      "description": "<span class=\"kwb\">BEASTBOSS ON SQUIGOSAUR</span> model only. This model has +1 T.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "toughnessMod": 1
+        }
+      }
     },
     {
       "id": "mekwaaagh-mastermind",
@@ -1144,7 +1364,13 @@
       "cost": 30,
       "detachmentId": "madcap-meks",
       "detachmentName": "Madcap Meks",
-      "description": "<span class=\"kwb\">BIG MEK</span> model only. This unit is riled up."
+      "description": "<span class=\"kwb\">BIG MEK</span> model only. This unit is riled up.",
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "invulnerableSave": 5
+        }
+      }
     },
     {
       "id": "temperamental-shokka",
@@ -1187,7 +1413,14 @@
       "upgrade": true,
       "detachmentId": "blitz-brigade",
       "detachmentName": "Blitz Brigade",
-      "description": "<span class=\"kwb\">WAGON</span> unit only. While a <span class=\"kwb\">BIG MEK</span> model is embarked within this unit: this unit's ranged attacks have <span class=\"kwb\">[IGNORES COVER]</span>; if this unit is riled up, this unit's ranged attacks have <span class=\"kwb\">[SUSTAINED HITS 1]</span>. (Upgrade.)"
+      "description": "<span class=\"kwb\">WAGON</span> unit only. While a <span class=\"kwb\">BIG MEK</span> model is embarked within this unit: this unit's ranged attacks have <span class=\"kwb\">[IGNORES COVER]</span>; if this unit is riled up, this unit's ranged attacks have <span class=\"kwb\">[SUSTAINED HITS 1]</span>. (Upgrade.)",
+      "effect": {
+        "combatType": "ranged",
+        "optIn": true,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "boss-boomer",
@@ -1516,8 +1749,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -1707,7 +1939,13 @@
           "id": "nazdregs-know-wotz",
           "name": "Nazdreg's Know-wotz",
           "description": "This unit has Deep Strike. This unit's ranged attacks have <span class=\"kwb\">[IGNORES COVER]</span>.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         },
         {
           "id": "supreme-kunnin",
@@ -1753,8 +1991,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -2051,8 +2288,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -2227,8 +2463,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -2439,8 +2674,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -2752,8 +2986,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -2918,8 +3151,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -3107,19 +3339,14 @@
       ],
       "options": [],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "crazed-rampage",
         "dread-power",
-        "stomping-juggernaut",
-        "flyin-headbutt"
+        "stomping-juggernaut"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -3284,8 +3511,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -3504,9 +3730,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -3653,7 +3877,13 @@
           "id": "dodge-dis",
           "name": "Dodge Dis!",
           "description": "This model's attacks have +1 to hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "bearerOnly": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -3693,7 +3923,9 @@
         "never-enough-dakka",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt"
+        "where-dya-fink-youre-going",
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -3821,7 +4053,13 @@
           "id": "super-runts",
           "name": "Super Runts",
           "description": "This unit is riled up. Friendly <span class=\"kwb\">GRETCHIN</span> units' Scavenged Shivs weapons have +1 A, +1 to WS rolls and +1 S while this model is leading them.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         }
       ],
       "keywords": [
@@ -3860,8 +4098,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -4083,11 +4320,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -4258,7 +4491,8 @@
                 "combatType": "melee",
                 "requiresTargetKeyword": "monster",
                 "bearerOnly": true
-              }
+              },
+              "always": true
             },
             {
               "name": "vs Vehicle",
@@ -4269,7 +4503,8 @@
                 "combatType": "melee",
                 "requiresTargetKeyword": "vehicle",
                 "bearerOnly": true
-              }
+              },
+              "always": true
             }
           ]
         },
@@ -4313,11 +4548,10 @@
         "hit-em-harder",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "where-dya-fink-youre-going",
-        "flyin-headbutt"
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -4549,11 +4783,10 @@
         "hit-em-harder",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "where-dya-fink-youre-going",
-        "flyin-headbutt"
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -4683,7 +4916,14 @@
           "id": "waaagh-energy",
           "name": "Waaagh! Energy",
           "description": "(Psyker level 1): This model has the following psychic abilities.<br><br><b>Da Jump</b> (psychic level 1, once per army, per battle round): In your Movement phase, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do, on a 1 this unit is battle-shocked; otherwise, select one other friendly <span class=\"kwb\">ORKS</span> unit and place it into strategic reserves, and it can then be set up on the battlefield using Deep Strike.<br><br><b>Warpath</b> (psychic level 1): In the Fight phase, when this unit is selected to fight, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do, on a 1 this unit is battle-shocked; otherwise this unit's melee attacks can re-roll wound rolls of 1 and have <span class=\"kwb\">[PSYCHIC]</span>.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "rerollWoundsOf1": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -4721,8 +4961,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -4914,8 +5153,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5067,8 +5305,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5229,8 +5466,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5394,8 +5630,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5546,7 +5781,9 @@
         "never-enough-dakka",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt"
+        "where-dya-fink-youre-going",
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5695,8 +5932,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -5858,8 +6094,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -6314,7 +6549,7 @@
         "while-their-backs-are-turned",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt"
+        "ere-we-go"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -6602,8 +6837,7 @@
         "goaded-into-action",
         "instinctive-hunters",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -6933,8 +7167,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -7273,8 +7506,7 @@
         "glowin-dakka",
         "never-enough-dakka",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -7630,8 +7862,7 @@
         "mind-mostly-on-the-mission",
         "while-their-backs-are-turned",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -7823,7 +8054,6 @@
         "gun-crazy-show-offs",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt",
         "grab-it"
       ],
       "enhancementIds": [
@@ -8055,9 +8285,7 @@
         "mind-mostly-on-the-mission",
         "while-their-backs-are-turned",
         "keep-it-runnin",
-        "delicious-eating-squigs",
-        "flyin-headbutt",
-        "long-uncontrolled-bursts"
+        "delicious-eating-squigs"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -8332,7 +8560,6 @@
         "while-their-backs-are-turned",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt",
         "grab-it"
       ],
       "enhancementIds": [
@@ -8562,12 +8789,9 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
         "kustom-dakka",
-        "where-dya-fink-youre-going",
-        "vindictive-artillerists",
-        "flyin-headbutt"
+        "vindictive-artillerists"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -8858,7 +9082,6 @@
         "never-enough-dakka",
         "keep-it-runnin",
         "delicious-eating-squigs",
-        "flyin-headbutt",
         "grab-it"
       ],
       "enhancementIds": [
@@ -9118,9 +9341,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -9280,7 +9501,15 @@
           "id": "bust-em",
           "name": "Bust 'Em",
           "description": "In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. That unit is busted until the end of the turn — friendly <span class=\"kwb\">SPEED FREEKS</span> units' attacks that target a busted unit have <span class=\"kwb\">[LETHAL HITS]</span>.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "speed freeks",
+            "optIn": true,
+            "effects": {
+              "lethalHitsBonus": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -9315,9 +9544,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -9554,9 +9781,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "flyin-headbutt",
         "long-uncontrolled-bursts",
         "whirligig-evasion",
         "dakkastorm",
@@ -9738,12 +9963,8 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "delicious-eating-squigs",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -10006,11 +10227,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -10272,12 +10489,13 @@
         "orks-is-never-beaten",
         "close-range-dakka",
         "unbridled-carnage",
-        "mob-mentality",
         "grot-shields",
         "dubious-restraint",
         "mind-mostly-on-the-mission",
         "while-their-backs-are-turned",
-        "flyin-headbutt"
+        "where-dya-fink-youre-going",
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -10557,13 +10775,9 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
         "keep-it-runnin",
-        "flyin-headbutt",
         "dakkastorm",
         "speediest-freeks"
       ],
@@ -10777,15 +10991,11 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
         "keep-it-runnin",
         "readied-brawlers",
-        "impending-krunch",
-        "flyin-headbutt"
+        "impending-krunch"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -11105,15 +11315,11 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
         "keep-it-runnin",
         "readied-brawlers",
-        "impending-krunch",
-        "flyin-headbutt"
+        "impending-krunch"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -11363,15 +11569,14 @@
         "hit-em-harder",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
         "where-dya-fink-youre-going",
         "keep-it-runnin",
         "readied-brawlers",
         "impending-krunch",
-        "flyin-headbutt"
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -11577,7 +11782,14 @@
           "id": "wurrboy",
           "name": "Wurrboy",
           "description": "(Psyker level 1): This model has the following psychic abilities.<br><br><b>Beastscent</b> (psychic level 1): In your Movement phase, when a unit embarked within this unit is selected to make a disembark move, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do, on a 1 this unit is battle-shocked; otherwise, that disembarking unit's attacks that target a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit have +1 to wound rolls until the end of the turn.<br><br><b>Warpath</b> (psychic level 1): In the Fight phase, when this unit is selected to fight, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do, on a 1 this unit is battle-shocked; otherwise this unit's melee attacks have <span class=\"kwb\">[LETHAL HITS]</span> and <span class=\"kwb\">[PSYCHIC]</span>.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "lethalHitsBonus": true
+            }
+          }
         },
         {
           "id": "transport",
@@ -11632,15 +11844,14 @@
         "hit-em-harder",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
         "where-dya-fink-youre-going",
         "keep-it-runnin",
         "readied-brawlers",
         "impending-krunch",
-        "flyin-headbutt"
+        "goaded-into-action",
+        "instinctive-hunters"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -11813,19 +12024,14 @@
       ],
       "options": [],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "crazed-rampage",
         "dread-power",
-        "stomping-juggernaut",
-        "flyin-headbutt"
+        "stomping-juggernaut"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -12074,19 +12280,14 @@
         }
       ],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "crazed-rampage",
         "dread-power",
-        "stomping-juggernaut",
-        "flyin-headbutt"
+        "stomping-juggernaut"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -12355,21 +12556,14 @@
       ],
       "options": [],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
-        "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
-        "crazed-rampage",
         "dread-power",
         "stomping-juggernaut",
-        "keep-it-runnin",
-        "flyin-headbutt"
+        "keep-it-runnin"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -12615,21 +12809,14 @@
       ],
       "options": [],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
-        "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
-        "crazed-rampage",
         "dread-power",
         "stomping-juggernaut",
-        "keep-it-runnin",
-        "flyin-headbutt"
+        "keep-it-runnin"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -12881,21 +13068,14 @@
       ],
       "options": [],
       "stratagemIds": [
-        "mow-em-down",
         "hit-em-harder",
         "fungus-fuel-injection",
-        "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
-        "crazed-rampage",
         "dread-power",
         "stomping-juggernaut",
-        "keep-it-runnin",
-        "flyin-headbutt"
+        "keep-it-runnin"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -13092,13 +13272,9 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
         "drive-by-bustin",
-        "where-dya-fink-youre-going",
-        "keep-it-runnin",
-        "flyin-headbutt"
+        "keep-it-runnin"
       ],
       "enhancementIds": [
         "headwoppas-killchoppa",
@@ -13273,10 +13449,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "flyin-headbutt",
         "long-uncontrolled-bursts",
         "dakkastorm",
@@ -13444,10 +13617,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "flyin-headbutt",
         "long-uncontrolled-bursts",
         "dakkastorm",
@@ -13608,7 +13778,19 @@
           "id": "burna-bomb",
           "name": "Burna Bomb",
           "description": "At the end of your opponent's Fight phase, select one visible enemy unit (excluding Lone Operative, <span class=\"kwb\">MONSTER</span> and <span class=\"kwb\">VEHICLE</span> units) within 36\" of this unit and roll one D6 for that unit: on a 2+, that unit suffers D3 mortal wounds, cannot be hidden until the end of your next turn, and ranged attacks that target it have <span class=\"kwb\">[IGNORES COVER]</span> until the end of your next turn.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            },
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
+          }
         }
       ],
       "keywords": [
@@ -13651,10 +13833,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "flyin-headbutt",
         "long-uncontrolled-bursts",
         "dakkastorm",
@@ -13833,7 +14012,8 @@
                 },
                 "combatType": "ranged",
                 "requiresTargetKeyword": "monster"
-              }
+              },
+              "always": true
             },
             {
               "name": "vs Vehicle",
@@ -13843,7 +14023,8 @@
                 },
                 "combatType": "ranged",
                 "requiresTargetKeyword": "vehicle"
-              }
+              },
+              "always": true
             }
           ]
         },
@@ -13910,10 +14091,7 @@
         "fungus-fuel-injection",
         "orks-is-never-beaten",
         "close-range-dakka",
-        "mob-mentality",
         "grot-shields",
-        "kustom-dakka",
-        "where-dya-fink-youre-going",
         "flyin-headbutt",
         "long-uncontrolled-bursts",
         "dakkastorm",

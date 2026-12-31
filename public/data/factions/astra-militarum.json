@@ -145,7 +145,30 @@
         {
           "id": "artillery-support",
           "name": "Artillery Support",
-          "description": "At the start of the battle round, select one of the following types of artillery support.<br><ul><li><b>Creeping Barrage:</b> Roll one D6 for each enemy unit that is more than 12\" from every model from your army that is on the battlefield: On a 5+, until the end of the battle round, that unit is shaken. While a unit is shaken, subtract 2\" from its Move characteristic and subtract 2 from Charge rolls made for it. The maximum number of units that can be shaken by this rule in each battle round depends on the battle size, as shown below.</li><li><b>Incendiary Bombardment:</b> Select a number of enemy units more than 12\" from every model from your army that is on the battlefield. Until the end of the battle round, those enemy units are scattered. While a unit is scattered, it cannot have the Benefit of Cover. The maximum number of units you can select in this way depends on the battle size, as shown below.</li><li><b>Smoke Shells:</b> Select a number of units from your army. Until the end of the battle round, those units have the Stealth ability.<br><br><div class=\"BreakInsideAvoid\"  style=\"\"\"><table width=\"0\" border=\"0\" bordercolor=\"#888\" cellpadding=\"4\" cellspacing=\"0\" style=\"border-collapse:collapse;border-width:0px\"><tbody><tr><td><table class=\" customTable tablefont\" border=\"1\" bordercolor=\"#888\" cellpadding=\"4\" style=\"border-collapse:collapse;border-color:#888888;border-width:0px\"><tbody><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none solid none;background-color:rgb(50,73,53);color:rgb(254,254,254);text-align:center;vertical-align:middle;font-size:20px;width:160px;height:0px;\"><b>BATTLE SIZE</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none solid none;background-color:rgb(50,73,53);color:rgb(254,254,254);text-align:center;vertical-align:middle;font-size:20px;width:320px;height:0px;\"><b>MAXIMUM NUMBER OF UNITS</b></td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Incursion</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">2</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;background-color:var(--row-bg);text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Strike Force</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;background-color:var(--row-bg);text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">3</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Onslaught</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">4</td></tr></tbody></table></td></tr></tbody></table></div>"
+          "description": "At the start of the battle round, select one of the following types of artillery support.<br><ul><li><b>Creeping Barrage:</b> Roll one D6 for each enemy unit that is more than 12\" from every model from your army that is on the battlefield: On a 5+, until the end of the battle round, that unit is shaken. While a unit is shaken, subtract 2\" from its Move characteristic and subtract 2 from Charge rolls made for it. The maximum number of units that can be shaken by this rule in each battle round depends on the battle size, as shown below.</li><li><b>Incendiary Bombardment:</b> Select a number of enemy units more than 12\" from every model from your army that is on the battlefield. Until the end of the battle round, those enemy units are scattered. While a unit is scattered, it cannot have the Benefit of Cover. The maximum number of units you can select in this way depends on the battle size, as shown below.</li><li><b>Smoke Shells:</b> Select a number of units from your army. Until the end of the battle round, those units have the Stealth ability.<br><br><div class=\"BreakInsideAvoid\"  style=\"\"\"><table width=\"0\" border=\"0\" bordercolor=\"#888\" cellpadding=\"4\" cellspacing=\"0\" style=\"border-collapse:collapse;border-width:0px\"><tbody><tr><td><table class=\" customTable tablefont\" border=\"1\" bordercolor=\"#888\" cellpadding=\"4\" style=\"border-collapse:collapse;border-color:#888888;border-width:0px\"><tbody><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none solid none;background-color:rgb(50,73,53);color:rgb(254,254,254);text-align:center;vertical-align:middle;font-size:20px;width:160px;height:0px;\"><b>BATTLE SIZE</b></td><td style=\"border-width:1px 1px 1px 1px;border-style:none none solid none;background-color:rgb(50,73,53);color:rgb(254,254,254);text-align:center;vertical-align:middle;font-size:20px;width:320px;height:0px;\"><b>MAXIMUM NUMBER OF UNITS</b></td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Incursion</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">2</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;background-color:var(--row-bg);text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Strike Force</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;background-color:var(--row-bg);text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">3</td></tr><tr><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:160px;height:0px;\">Onslaught</td><td style=\"border-width:1px 1px 1px 1px;border-style:none none dotted none;text-align:center;vertical-align:middle;font-size:18px;width:320px;height:0px;\">4</td></tr></tbody></table></td></tr></tbody></table></div>",
+          "options": [
+            {
+              "name": "Smoke Shells: Stealth",
+              "effect": {
+                "combatType": "ranged",
+                "target": "defender",
+                "effects": {
+                  "stealth": true
+                },
+                "optIn": true
+              }
+            },
+            {
+              "name": "Incendiary Bombardment: el objetivo sin cobertura",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "ignoresCover": true
+                },
+                "optIn": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -193,7 +216,18 @@
         {
           "id": "masters-of-camouflage",
           "name": "Masters of Camouflage",
-          "description": "In your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> units (excluding <span class=\"kwb\">TITANIC</span> units) more than 12\" from that enemy unit have Stealth until that unit has shot."
+          "description": "In your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> units (excluding <span class=\"kwb\">TITANIC</span> units) more than 12\" from that enemy unit have Stealth until that unit has shot.",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "effects": {
+              "stealth": true
+            },
+            "excludesTargetKeywords": [
+              "titanic"
+            ],
+            "optIn": true
+          }
         }
       ],
       "exclusivityTag": "UNIQUE RECON"
@@ -532,7 +566,15 @@
       "type": "Grizzled Company – Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability."
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "no-retreat",
@@ -1043,7 +1085,16 @@
       "type": "Designation Force – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Start of your opponent’s Shooting phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">ASTRA MILITARUM INFANTRY SMOKE</span> unit.<br><br><b>EFFECT:</b> When an attack targets either your unit, or a unit that is not fully visible to the attacking model because of one or more models in your unit, the target has the benefit of cover against that attack."
+      "description": "<b>WHEN:</b> Start of your opponent’s Shooting phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">ASTRA MILITARUM INFANTRY SMOKE</span> unit.<br><br><b>EFFECT:</b> When an attack targets either your unit, or a unit that is not fully visible to the attacking model because of one or more models in your unit, the target has the benefit of cover against that attack.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "effects": {
+          "benefitOfCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     }
   ],
   "enhancements": [
@@ -1393,7 +1444,14 @@
       "detachmentId": "abhuman-auxiliaries",
       "detachmentName": "Abhuman Auxiliaries",
       "description": "<span class=\"kwb\">COMMISSAR</span> model only. This model has Feel No Pain 4+.",
-      "upgrade": true
+      "upgrade": true,
+      "effect": {
+        "target": "defender",
+        "effects": {
+          "feelNoPainThreshold": 4
+        },
+        "optIn": true
+      }
     },
     {
       "id": "long-range-scout",
@@ -3370,7 +3428,15 @@
           "id": "flush-them-out",
           "name": "Flush Them Out",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit that was hit by one or more of those attacks. Until the start of your next Shooting phase, that unit is scattered. While a unit is scattered, it cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "appliesToNearby": true,
+            "optIn": true
+          }
         },
         {
           "id": "one-shot",
@@ -4707,7 +4773,8 @@
                 "effects": {
                   "rerollHitsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Armoured Spearhead (objetivo no controlado)",
@@ -9144,7 +9211,15 @@
           "id": "psychic-barrier-psychic",
           "name": "Psychic Barrier (Psychic)",
           "description": "At the start of your opponent’s Shooting phase, you can roll one D6: on a 1, this <span class=\"kwb\">PSYKER</span>’s unit suffers D3 mortal wounds; on a 2+, until the end of the phase, models in this <span class=\"kwb\">PSYKER</span>’s unit have a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "optIn": true,
+            "combatType": "ranged"
+          }
         }
       ],
       "keywords": [
@@ -9321,7 +9396,14 @@
           "id": "holy-piety",
           "name": "Holy Piety",
           "description": "Each time this model makes a melee attack, unless this model’s unit is Battle-shocked, you can re-roll the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "rerollAllHits": true
+            },
+            "bearerOnly": true
+          }
         }
       ],
       "keywords": [
@@ -9689,7 +9771,14 @@
           "id": "brute-shield",
           "name": "Brute Shield",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "optIn": true
+          }
         },
         {
           "id": "slabshield",
@@ -10167,7 +10256,14 @@
           "id": "tanith-camo-cloaks",
           "name": "Tanith Camo-cloaks",
           "description": "Models in this unit have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "covert-stealth-team",
@@ -15542,7 +15638,8 @@
                 "effects": {
                   "rerollWoundsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Storm Troopers (objetivo cerca de objetivo)",

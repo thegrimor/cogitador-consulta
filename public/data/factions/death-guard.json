@@ -29,7 +29,7 @@
           "name": "Rattlejoint Ague — −1 salvación enemiga",
           "effect": {
             "effects": {
-              "apMod": 1
+              "saveMod": -1
             }
           }
         },
@@ -191,7 +191,15 @@
       "type": "Champions of Contagion – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Death Guard Attached unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, add 2 to the Toughness characteristic of models in your unit."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Death Guard Attached unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, add 2 to the Toughness characteristic of models in your unit.",
+      "effect": {
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "toughnessMod": 2
+        }
+      }
     },
     {
       "id": "blessings-of-filth",
@@ -972,7 +980,14 @@
       "cost": 25,
       "detachmentId": "shamblerot-vectorium",
       "detachmentName": "Shamblerot Vectorium",
-      "description": "<span class=\"kwb\">DEATH</span> <span class=\"kwb\">GUARD</span> model only. While the bearer is leading a unit, add 1 to the Toughness characteristic of Poxwalkers models in that unit."
+      "description": "<span class=\"kwb\">DEATH</span> <span class=\"kwb\">GUARD</span> model only. While the bearer is leading a unit, add 1 to the Toughness characteristic of Poxwalkers models in that unit.",
+      "effect": {
+        "target": "defender",
+        "requiresTargetKeyword": "poxwalkers",
+        "effects": {
+          "toughnessMod": 1
+        }
+      }
     },
     {
       "id": "tome-of-bounteous-blessings",
@@ -2695,7 +2710,16 @@
           "id": "miasma-of-pestilence-aura",
           "name": "Miasma of Pestilence (Aura)",
           "description": "While a friendly Death Guard unit is within 6\" of this model, each time a ranged attack targets that unit, models in that unit have the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "requiresAttackerKeyword": "death guard",
+            "appliesToNearby": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -5224,7 +5248,8 @@
                 },
                 "combatType": "ranged",
                 "requiresTargetKeyword": "monster"
-              }
+              },
+              "always": true
             },
             {
               "name": "vs Vehicle",
@@ -5235,7 +5260,8 @@
                 },
                 "combatType": "ranged",
                 "requiresTargetKeyword": "vehicle"
-              }
+              },
+              "always": true
             }
           ]
         }
@@ -5894,7 +5920,16 @@
           "id": "blight-bombardment",
           "name": "Blight Bombardment",
           "description": "At the start of your Shooting phase, select one enemy unit within 30\" of and visible to this model. Until the end of the phase, each time a friendly Death Guard model makes a ranged attack that targets that unit, re-roll a Hit roll of 1 (if that attack is made with a Blast weapon, you can re-roll the Hit roll instead).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "death guard",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "rerollHitsOf1": true
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -7382,13 +7417,28 @@
           "id": "daemon-lord-of-nurgle-aura",
           "name": "Daemon Lord of Nurgle (Aura)",
           "description": "While a friendly Plague Legions unit is within 6\" of this model, add 1 to the Toughness characteristic of models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "plague legions",
+            "appliesToNearby": true,
+            "effects": {
+              "toughnessMod": 1
+            }
+          }
         },
         {
           "id": "nurgles-rot-psychic",
           "name": "Nurgle’s Rot (Psychic)",
           "description": "At the end of your Movement phase, you can select one enemy unit within 12\" of this model. Until the start of your next Movement phase, that unit is rotted. While a unit is rotted, subtract 1 from the Toughness characteristic of models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "toughnessMod": -1
+            }
+          }
         },
         {
           "id": "reverberating-summons",
@@ -8248,7 +8298,15 @@
           "id": "barrage-of-filth",
           "name": "Barrage of Filth",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [

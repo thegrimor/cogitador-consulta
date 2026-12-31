@@ -88,7 +88,42 @@
         {
           "id": "hypermorphic-fury",
           "name": "Hypermorphic Fury",
-          "description": "Add 1 to Charge rolls made for Aberrants, Biophagus and Purestrain Genestealers units from your army. In addition, each time such a unit is selected to fight, if it made a Charge move this turn, until the end of the phase, that unit’s melee attacks have [SUSTAINED HITS 1]."
+          "description": "Add 1 to Charge rolls made for Aberrants, Biophagus and Purestrain Genestealers units from your army. In addition, each time such a unit is selected to fight, if it made a Charge move this turn, until the end of the phase, that unit’s melee attacks have [SUSTAINED HITS 1].",
+          "options": [
+            {
+              "name": "Aberrants",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "aberrants",
+                "optIn": true
+              }
+            },
+            {
+              "name": "Biophagus",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "biophagus",
+                "optIn": true
+              }
+            },
+            {
+              "name": "Purestrain Genestealers",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "purestrain genestealers",
+                "optIn": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -176,7 +211,53 @@
         {
           "id": "killer-reputation",
           "name": "Killer Reputation",
-          "description": "Friendly <span class=\"kwb\">KELERMORPH</span>/<span class=\"kwb\">LOCUS</span>/<span class=\"kwb\">REDUCTUS SABOTEUR</span>/<span class=\"kwb\">SANCTUS</span> models have <span class=\"kwb\">KILLER</span>. Friendly <span class=\"kwb\">KILLER</span> models' attacks can re-roll hit rolls of 1 and re-roll wound rolls of 1."
+          "description": "Friendly <span class=\"kwb\">KELERMORPH</span>/<span class=\"kwb\">LOCUS</span>/<span class=\"kwb\">REDUCTUS SABOTEUR</span>/<span class=\"kwb\">SANCTUS</span> models have <span class=\"kwb\">KILLER</span>. Friendly <span class=\"kwb\">KILLER</span> models' attacks can re-roll hit rolls of 1 and re-roll wound rolls of 1.",
+          "options": [
+            {
+              "name": "Kelermorph",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true,
+                  "rerollWoundsOf1": true
+                },
+                "requiresAttackerKeyword": "kelermorph",
+                "bearerOnly": true
+              }
+            },
+            {
+              "name": "Locus",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true,
+                  "rerollWoundsOf1": true
+                },
+                "requiresAttackerKeyword": "locus",
+                "bearerOnly": true
+              }
+            },
+            {
+              "name": "Reductus Saboteur",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true,
+                  "rerollWoundsOf1": true
+                },
+                "requiresAttackerKeyword": "reductus saboteur",
+                "bearerOnly": true
+              }
+            },
+            {
+              "name": "Sanctus",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true,
+                  "rerollWoundsOf1": true
+                },
+                "requiresAttackerKeyword": "sanctus",
+                "bearerOnly": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -495,7 +576,7 @@
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, when a friendly <span class=\"kwb\">GENESTEALER CULTS</span> unit is selected to attack.<br><br><b>TARGET:</b> That <span class=\"kwb\">GENESTEALER CULTS</span> unit.<br><br><b>EFFECT:</b> Your unit’s attacks have +1 S.",
       "effect": {
         "isStratagem": true,
-        "cpCost": 2,
+        "cpCost": 1,
         "effects": {
           "strengthMod": 1
         }
@@ -634,7 +715,16 @@
       "type": "Xenocreed Congregation – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One Acolyte Hybrids, Hybrid Metamorphs or Neophyte Hybrids unit from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, improve the Attacks and Weapon Skill characteristics of melee weapons equipped by models (excluding Characters) in your unit by 1 and those weapons have the [HAZARDOUS] ability."
+      "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One Acolyte Hybrids, Hybrid Metamorphs or Neophyte Hybrids unit from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, improve the Attacks and Weapon Skill characteristics of melee weapons equipped by models (excluding Characters) in your unit by 1 and those weapons have the [HAZARDOUS] ability.",
+      "effect": {
+        "combatType": "melee",
+        "effects": {
+          "attacksMod": 1,
+          "wsMod": -1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "vengeance-for-the-martyr",
@@ -1162,13 +1252,15 @@
       },
       "options": [
         {
-          "name": "Salvación mejorada (4+)",
+          "name": "+1 Resistencia y Salvación 4+",
           "effect": {
+            "target": "defender",
             "effects": {
-              "saveMod": 1
-            },
-            "target": "defender"
-          }
+              "saveMod": 1,
+              "toughnessMod": 1
+            }
+          },
+          "always": true
         }
       ],
       "upgrade": true
@@ -1351,7 +1443,8 @@
         "resistance-tunnels",
         "vengeance-for-the-martyr",
         "a-dark-network",
-        "symbiotic-destruction"
+        "symbiotic-destruction",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "alien-majesty",
@@ -1512,7 +1605,8 @@
         "along-shadowed-trails",
         "saintly-paroxysm",
         "divine-imperative",
-        "resistance-tunnels"
+        "resistance-tunnels",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "prowling-agitant",
@@ -1708,7 +1802,8 @@
         "a-deadly-snare",
         "primed-and-readied",
         "coordinated-trap",
-        "hyperferocity"
+        "hyperferocity",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "a-chink-in-their-armour",
@@ -1889,7 +1984,8 @@
         "resistance-tunnels",
         "evasive-vanguard",
         "saintly-paroxysm",
-        "coordinated-trap"
+        "coordinated-trap",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "firepoint-commander",
@@ -2113,7 +2209,9 @@
         "primed-and-readied",
         "a-deadly-snare",
         "symbiotic-destruction",
-        "tunnel-crawlers"
+        "tunnel-crawlers",
+        "vengeance-for-the-martyr",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2458,7 +2556,9 @@
         "divine-imperative",
         "eyes-of-the-cult",
         "fanatical-hail",
-        "slunk-from-the-underbelly"
+        "slunk-from-the-underbelly",
+        "vengeance-for-the-martyr",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2686,7 +2786,9 @@
         "return-to-the-shadows",
         "coordinated-trap",
         "tunnel-crawlers",
-        "divine-imperative"
+        "divine-imperative",
+        "vengeance-for-the-martyr",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2863,7 +2965,8 @@
         "along-shadowed-trails",
         "hyper-metabolic-vigour",
         "a-deadly-snare",
-        "primed-and-readied"
+        "primed-and-readied",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2999,7 +3102,8 @@
         "a-deadly-snare",
         "lurk-and-strike",
         "crawling-horror",
-        "inhuman-reactions"
+        "inhuman-reactions",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "mark-of-the-star-children"
@@ -3190,7 +3294,8 @@
         "devoted-crew",
         "primed-and-readied",
         "close-range-shoot-out",
-        "divine-imperative"
+        "divine-imperative",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3405,7 +3510,8 @@
         "tunnel-crawlers",
         "divine-imperative",
         "primed-and-readied",
-        "encircling-the-prey"
+        "encircling-the-prey",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3534,7 +3640,8 @@
         "a-deadly-snare",
         "return-to-the-shadows",
         "saintly-paroxysm",
-        "a-dark-network"
+        "a-dark-network",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "inhuman-integration",
@@ -3722,7 +3829,8 @@
         "a-dark-network",
         "evasive-vanguard",
         "hyperferocity",
-        "coordinated-trap"
+        "coordinated-trap",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "a-chink-in-their-armour",
@@ -3869,7 +3977,8 @@
         "tunnel-crawlers",
         "along-shadowed-trails",
         "vengeance-for-the-martyr",
-        "resistance-tunnels"
+        "resistance-tunnels",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "a-chink-in-their-armour",
@@ -4007,7 +4116,8 @@
         "symbiotic-destruction",
         "living-up-to-legend",
         "surging-broodworship",
-        "loyal-to-the-end"
+        "loyal-to-the-end",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "prowling-agitant",
@@ -4213,7 +4323,8 @@
         "hyperferocity",
         "living-up-to-legend",
         "surging-broodworship",
-        "loyal-to-the-end"
+        "loyal-to-the-end",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "inhuman-integration",
@@ -4366,7 +4477,8 @@
         "saintly-paroxysm",
         "living-up-to-legend",
         "surging-broodworship",
-        "loyal-to-the-end"
+        "loyal-to-the-end",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "the-hero-returned",
@@ -4515,7 +4627,8 @@
         "a-deadly-snare",
         "primed-and-readied",
         "return-to-the-shadows",
-        "divine-imperative"
+        "divine-imperative",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "adaptive-reprisal",
@@ -4647,13 +4760,30 @@
           "id": "biological-warfare",
           "name": "Biological Warfare",
           "description": "Once per battle, when this model's unit is selected to fight, this model can use this ability. If it does, until the end of the phase, improve the Attacks and Damage characteristics of its injector goad by 3.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "attacksMod": 3,
+              "damageMod": 3
+            },
+            "bearerOnly": true,
+            "optIn": true
+          }
         },
         {
           "id": "alchemicus-familiar",
           "name": "Alchemicus Familiar",
           "description": "Once per battle, when the bearer’s unit is selected to fight, the bearer can use its alchemicus familiar. If it does, until the end of the phase, each time a model in the bearer’s unit makes an attack that targets an <span class=\"kwb\">INFANTRY</span> unit, add 1 to the Wound roll.<br><br><b>Designer’s Note:</b> <i>Place an Alchemicus Familiar token next to the bearer, removing it once this ability has been used.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "requiresTargetKeyword": "infantry",
+            "optIn": true,
+            "combatType": "melee"
+          }
         }
       ],
       "keywords": [
@@ -4714,7 +4844,8 @@
         "bio-horror-revelation",
         "divine-imperative",
         "gene-twisted-muscle",
-        "hyper-metabolic-vigour"
+        "hyper-metabolic-vigour",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "predatory-instincts",
@@ -4882,7 +5013,16 @@
           "id": "survey-augur",
           "name": "Survey Augur",
           "description": "In your Shooting phase, after this unit has shot, select one enemy unit targeted by one or more ranged weapons this model has. Until the end of the phase, each time a friendly <span class=\"kwb\">GENESTEALER</span> <span class=\"kwb\">CULTS</span> model makes an attack against that unit, that attack has the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "requiresAttackerKeyword": "genestealer cults",
+            "appliesToNearby": true,
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -4963,7 +5103,8 @@
         "evasive-vanguard",
         "encircling-the-prey",
         "hyperferocity",
-        "rapid-feint"
+        "rapid-feint",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5233,7 +5374,8 @@
         "primed-and-readied",
         "deft-manoeuvring",
         "divine-imperative",
-        "close-range-shoot-out"
+        "close-range-shoot-out",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5470,7 +5612,8 @@
         "divine-imperative",
         "living-up-to-legend",
         "surging-broodworship",
-        "loyal-to-the-end"
+        "loyal-to-the-end",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "cartographic-data-leech",
@@ -5594,7 +5737,14 @@
           "id": "psionic-shield-psychic",
           "name": "Psionic Shield (Psychic)",
           "description": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, this model has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -5644,7 +5794,8 @@
         "primed-and-readied",
         "tunnel-crawlers",
         "along-shadowed-trails",
-        "a-dark-network"
+        "a-dark-network",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [
         "assault-commando",
@@ -5778,7 +5929,8 @@
                 "effects": {
                   "rerollWoundsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Wound completo (cerca de objetivo)",
@@ -5873,7 +6025,9 @@
         "primed-and-readied",
         "divine-imperative",
         "hyperferocity",
-        "along-shadowed-trails"
+        "along-shadowed-trails",
+        "vengeance-for-the-martyr",
+        "avenge-the-star-children"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9763,7 +9917,15 @@
           "id": "psychic-barrier-psychic",
           "name": "Psychic Barrier (Psychic)",
           "description": "At the start of your opponent’s Shooting phase, you can roll one D6: on a 1, this <span class=\"kwb\">PSYKER</span>’s unit suffers D3 mortal wounds; on a 2+, until the end of the phase, models in this <span class=\"kwb\">PSYKER</span>’s unit have a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 4
+            },
+            "optIn": true,
+            "combatType": "ranged"
+          }
         }
       ],
       "keywords": [
@@ -12039,24 +12201,22 @@
           "type": "Datasheet",
           "options": [
             {
-              "name": "vs Vehicle",
-              "effect": {
-                "effects": {
-                  "rerollAllWounds": true
-                },
-                "requiresTargetKeyword": "vehicle"
-              }
-            },
-            {
               "name": "vs Monster",
               "effect": {
                 "effects": {
                   "rerollAllWounds": true
                 },
                 "requiresTargetKeyword": "monster"
-              }
+              },
+              "always": true
             }
-          ]
+          ],
+          "effect": {
+            "effects": {
+              "rerollAllWounds": true
+            },
+            "requiresTargetKeyword": "vehicle"
+          }
         },
         {
           "id": "one-shot",
@@ -13740,17 +13900,6 @@
           "type": "Datasheet",
           "options": [
             {
-              "name": "vs Vehicle",
-              "effect": {
-                "effects": {
-                  "rerollHitsOf1": true,
-                  "rerollWoundsOf1": true
-                },
-                "combatType": "ranged",
-                "requiresTargetKeyword": "vehicle"
-              }
-            },
-            {
               "name": "vs Monster",
               "effect": {
                 "effects": {
@@ -13759,9 +13908,18 @@
                 },
                 "combatType": "ranged",
                 "requiresTargetKeyword": "monster"
-              }
+              },
+              "always": true
             }
-          ]
+          ],
+          "effect": {
+            "effects": {
+              "rerollHitsOf1": true,
+              "rerollWoundsOf1": true
+            },
+            "combatType": "ranged",
+            "requiresTargetKeyword": "vehicle"
+          }
         },
         {
           "id": "embarking",
@@ -14976,7 +15134,15 @@
           "id": "flush-them-out",
           "name": "Flush Them Out",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit that was hit by one or more of those attacks. Until the start of your next Shooting phase, that unit is scattered. While a unit is scattered, it cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "appliesToNearby": true,
+            "optIn": true
+          }
         },
         {
           "id": "one-shot",
@@ -16370,7 +16536,8 @@
                 "effects": {
                   "rerollHitsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Hit completo (objetivo cerca de marcador no controlado)",
@@ -20568,49 +20735,7 @@
           "id": "swallow-whole",
           "name": "Swallow Whole",
           "description": "Each time an attack with this model’s gaping maw targets an <span class=\"kwb\">INFANTRY</span>, <span class=\"kwb\">MOUNTED</span> or <span class=\"kwb\">BEASTS</span> unit, each successful unmodified Wound roll is a Critical Wound. Each time an <span class=\"kwb\">INFANTRY</span>, <span class=\"kwb\">MOUNTED</span> or <span class=\"kwb\">BEASTS</span> model is destroyed as a result of an attack made by this model’s gaping maw, this model regains up to D3+2 lost wounds.",
-          "type": "Datasheet",
-          "options": [
-            {
-              "name": "vs Infantry",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "infantry"
-              }
-            },
-            {
-              "name": "vs Mounted",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "mounted"
-              }
-            },
-            {
-              "name": "vs Beasts",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "beast"
-              }
-            },
-            {
-              "name": "vs Beasts (keyword BEASTS)",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "beasts"
-              }
-            }
-          ]
+          "type": "Datasheet"
         },
         {
           "id": "subterranean-hunter",

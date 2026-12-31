@@ -59,12 +59,94 @@
           "id": "root-out-heresy",
           "name": "Root out Heresy",
           "description": "Ranged weapons equipped by ADEPTUS ARbITES, INqUISITOR, INqUISITORIAl AGENTS and ORDO HERETICUS models from your army have the [IGNORES COvER] ability.<br><br>Each time an <span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ARBITES</span>, <span class=\"kwb\">INQUISITOR</span>, <span class=\"kwb\">INQUISITORIAL</span> <span class=\"kwb\">AGENTS</span> or <span class=\"kwb\">ORDO</span> <span class=\"kwb\">HERETICUS</span> model from your army makes an attack that targets a <span class=\"kwb\">CHAOS</span> unit containing 5 or more models, that attack has the [SUSTAINED HITS 1] ability.",
-          "effect": {
-            "effects": {
-              "ignoresCover": true
+          "options": [
+            {
+              "name": "[IGNORES COVER] - Adeptus Arbites",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "ignoresCover": true
+                },
+                "requiresAttackerKeyword": "adeptus arbites"
+              }
             },
-            "combatType": "ranged"
-          }
+            {
+              "name": "[IGNORES COVER] - Inquisitor",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "ignoresCover": true
+                },
+                "requiresAttackerKeyword": "inquisitor",
+                "bearerOnly": true
+              }
+            },
+            {
+              "name": "[IGNORES COVER] - Inquisitorial Agents",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "ignoresCover": true
+                },
+                "requiresAttackerKeyword": "inquisitorial agents"
+              }
+            },
+            {
+              "name": "[IGNORES COVER] - Ordo Hereticus",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
+                  "ignoresCover": true
+                },
+                "requiresAttackerKeyword": "ordo hereticus"
+              }
+            },
+            {
+              "name": "Sustained Hits 1 vs CHAOS (5+) - Adeptus Arbites",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "adeptus arbites",
+                "requiresTargetKeyword": "chaos",
+                "optIn": true
+              }
+            },
+            {
+              "name": "Sustained Hits 1 vs CHAOS (5+) - Inquisitor",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "inquisitor",
+                "requiresTargetKeyword": "chaos",
+                "optIn": true,
+                "bearerOnly": true
+              }
+            },
+            {
+              "name": "Sustained Hits 1 vs CHAOS (5+) - Inquisitorial Agents",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "inquisitorial agents",
+                "requiresTargetKeyword": "chaos",
+                "optIn": true
+              }
+            },
+            {
+              "name": "Sustained Hits 1 vs CHAOS (5+) - Ordo Hereticus",
+              "effect": {
+                "effects": {
+                  "sustainedHitsBonus": 1
+                },
+                "requiresAttackerKeyword": "ordo hereticus",
+                "requiresTargetKeyword": "chaos",
+                "optIn": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -79,11 +161,67 @@
           "id": "destroy-the-daemonic",
           "name": "Destroy the Daemonic",
           "description": "Each time an INqUISITOR, INqUISITORIAl AGENTS or ORDO MAllEUS model from your army makes an attack, re-roll a Hit roll of 1 and, if the target of that attack is a <span class=\"kwb\">DAEMON</span> unit, re-roll a Wound roll of 1 as well.",
-          "effect": {
-            "effects": {
-              "rerollHitsOf1": true
+          "options": [
+            {
+              "name": "Impactar: repetir 1 - Inquisitor",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "requiresAttackerKeyword": "inquisitor",
+                "bearerOnly": true
+              }
+            },
+            {
+              "name": "Impactar: repetir 1 - Inquisitorial Agents",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "requiresAttackerKeyword": "inquisitorial agents"
+              }
+            },
+            {
+              "name": "Impactar: repetir 1 - Ordo Malleus",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                },
+                "requiresAttackerKeyword": "ordo malleus"
+              }
+            },
+            {
+              "name": "Herir: repetir 1 vs DAEMON - Inquisitor",
+              "effect": {
+                "effects": {
+                  "rerollWoundsOf1": true
+                },
+                "requiresAttackerKeyword": "inquisitor",
+                "requiresTargetKeyword": "daemon",
+                "bearerOnly": true
+              }
+            },
+            {
+              "name": "Herir: repetir 1 vs DAEMON - Inquisitorial Agents",
+              "effect": {
+                "effects": {
+                  "rerollWoundsOf1": true
+                },
+                "requiresAttackerKeyword": "inquisitorial agents",
+                "requiresTargetKeyword": "daemon"
+              }
+            },
+            {
+              "name": "Herir: repetir 1 vs DAEMON - Ordo Malleus",
+              "effect": {
+                "effects": {
+                  "rerollWoundsOf1": true
+                },
+                "requiresAttackerKeyword": "ordo malleus",
+                "requiresTargetKeyword": "daemon"
+              }
             }
-          }
+          ]
         }
       ]
     },
@@ -221,7 +359,15 @@
       "type": "Alien Hunters – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One DEATHwATCH INFANTRy unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [ASSAULT] and [IGNORES COVER] abilities.<br><br><b>RESTRICTIONS:</b> You cannot select any units that have already been targeted with either the Kraken Rounds or Hellfire Rounds Stratagems this phase."
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One DEATHwATCH INFANTRy unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [ASSAULT] and [IGNORES COVER] abilities.<br><br><b>RESTRICTIONS:</b> You cannot select any units that have already been targeted with either the Kraken Rounds or Hellfire Rounds Stratagems this phase.",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "kraken-rounds-imperial-agents",
@@ -394,7 +540,20 @@
         },
         "isStratagem": true,
         "cpCost": 2
-      }
+      },
+      "options": [
+        {
+          "name": "[LANCE] (ha cargado)",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 2
+          }
+        }
+      ]
     },
     {
       "id": "displacer-field",
@@ -536,14 +695,27 @@
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your opponent’s Shooting phase or the Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Agents of the Imperium Character unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, add 1 to the Toughness characteristic of models in your unit. In addition, if it is an Eversor Assassin unit, until the end of the phase, it has the Feel No Pain 4+ ability.",
       "effect": {
-        "effects": {
-          "feelNoPainThreshold": 4
-        },
         "target": "defender",
-        "requiresTargetKeyword": "eversor assassin",
+        "effects": {
+          "toughnessMod": 1
+        },
         "isStratagem": true,
         "cpCost": 2
-      }
+      },
+      "options": [
+        {
+          "name": "Eversor Assassin: FNP 4+",
+          "effect": {
+            "effects": {
+              "feelNoPainThreshold": 4
+            },
+            "target": "defender",
+            "requiresTargetKeyword": "eversor assassin",
+            "isStratagem": true,
+            "cpCost": 2
+          }
+        }
+      ]
     },
     {
       "id": "orbital-oversight",
@@ -591,7 +763,16 @@
       "type": "Veiled Blade Elimination Force – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> End of your opponent’s Charge phase.<br><br><b>TARGET:</b> One Agents of the Imperium Infantry unit from your army that is within 6\" of one or more enemy units and would be eligible to declare a charge against one or more of those enemy units.<br><br><b>EFFECT:</b> Your unit can declare a charge. When doing so, you must select one or more of those enemy units as the targets of that charge, and your unit does not receive a Charge bonus this turn. In addition, if it is a Callidus Assassin unit and it makes a Charge move as a result of this Stratagem, until the end of the turn, each time a model in your unit makes a melee attack, add 1 to the Wound roll."
+      "description": "<b>WHEN:</b> End of your opponent’s Charge phase.<br><br><b>TARGET:</b> One Agents of the Imperium Infantry unit from your army that is within 6\" of one or more enemy units and would be eligible to declare a charge against one or more of those enemy units.<br><br><b>EFFECT:</b> Your unit can declare a charge. When doing so, you must select one or more of those enemy units as the targets of that charge, and your unit does not receive a Charge bonus this turn. In addition, if it is a Callidus Assassin unit and it makes a Charge move as a result of this Stratagem, until the end of the turn, each time a model in your unit makes a melee attack, add 1 to the Wound roll.",
+      "effect": {
+        "combatType": "melee",
+        "effects": {
+          "woundMod": 1
+        },
+        "requiresAttackerKeyword": "callidus assassin",
+        "isStratagem": true,
+        "cpCost": 1
+      }
     }
   ],
   "enhancements": [
@@ -840,7 +1021,8 @@
             "combatType": "melee",
             "requiresTargetKeyword": "infantry",
             "bearerOnly": true
-          }
+          },
+          "always": true
         },
         {
           "name": "Anti-monster 4+",
@@ -851,7 +1033,8 @@
             "combatType": "melee",
             "requiresTargetKeyword": "monster",
             "bearerOnly": true
-          }
+          },
+          "always": true
         }
       ]
     }
@@ -966,7 +1149,15 @@
           "id": "shieldbreaker",
           "name": "Shieldbreaker",
           "description": "Once per battle, when selecting targets for this model’s exitus rifle, it can fire a shieldbreaker round. If it does, until the end of the phase, each time this model makes an attack with that weapon, add 1 to the Wound roll and any successful Wound roll scores a Critical Wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "woundMod": 1
+            },
+            "bearerOnly": true,
+            "optIn": true
+          }
         },
         {
           "id": "shadow-assignment",
@@ -1027,7 +1218,8 @@
         "orbital-oversight",
         "hyperstimms",
         "prime-target",
-        "ensnaring-trap"
+        "ensnaring-trap",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [
         "micromelta-rounds"
@@ -1193,7 +1385,8 @@
         "orbital-oversight",
         "will-sapping-salvo",
         "violent-acquisition",
-        "emperors-will"
+        "emperors-will",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [
         "decoy-targets"
@@ -1373,7 +1566,8 @@
         "violent-acquisition",
         "ensnaring-trap",
         "hyperstimms",
-        "emperors-will"
+        "emperors-will",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [
         "intraneural-biotech"
@@ -1554,7 +1748,8 @@
         "hyperstimms",
         "emperors-will",
         "ensnaring-trap",
-        "prime-target"
+        "prime-target",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [
         "esoteric-explosives"
@@ -1672,7 +1867,14 @@
           "id": "psyoculum",
           "name": "Psyoculum",
           "description": "While this model is leading a unit, ranged weapons equipped by models in that unit have the [ANTI-PSYKER 4+] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "woundCritThreshold": 4
+            },
+            "requiresTargetKeyword": "psyker"
+          }
         },
         {
           "id": "no-mercy",
@@ -1898,7 +2100,15 @@
           "id": "glovodan-psyber-eagle",
           "name": "Glovodan Psyber-eagle",
           "description": "In your Command phase, you can select one enemy unit within 18\" of the bearer. Until the start of your next Command phase, that unit cannot have the Benefit of Cover.<br><br><b>Designer’s Note:</b> <i>Place a Glovodan Psyber-eagle token next to the selected unit to remind you.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "appliesToNearby": true,
+            "optIn": true
+          }
         },
         {
           "id": "strategic-commander",
@@ -2620,7 +2830,8 @@
         "ensnaring-trap",
         "orbital-oversight",
         "exact-punishment",
-        "blind-grenades"
+        "blind-grenades",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [
         "combat-landers"
@@ -2936,7 +3147,8 @@
                 "effects": {
                   "rerollWoundsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Wound completo (cerca de objetivo)",
@@ -2958,7 +3170,14 @@
           "id": "cat-unit",
           "name": "CAT Unit",
           "description": "Once per battle, when this unit is selected to shoot, until the end of the phase, ranged weapons equipped by models in this unit gain the [IGNORES COVER] ability.<br><br><b>Designer’s Note:</b> <i>Place one Gheistskull and one CAT Unit token next to this unit, removing each token once the relevant ability has been used.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "optIn": true
+          }
         },
         {
           "id": "endurant-shield",
@@ -3052,7 +3271,8 @@
         "violent-acquisition",
         "emperors-will",
         "will-sapping-salvo",
-        "orbital-oversight"
+        "orbital-oversight",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [
         "combat-landers"
@@ -3383,7 +3603,8 @@
         "execution-order",
         "stun-grenades",
         "ensnaring-trap",
-        "prime-target"
+        "prime-target",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3595,7 +3816,8 @@
         "exact-punishment",
         "inviolate-jurisdiction",
         "blind-grenades",
-        "orbital-oversight"
+        "orbital-oversight",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3852,7 +4074,14 @@
           "id": "soulguilt-scanner",
           "name": "Soulguilt Scanner",
           "description": "Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -3941,7 +4170,8 @@
         "prime-target",
         "exact-punishment",
         "line-of-fire",
-        "blind-grenades"
+        "blind-grenades",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4257,7 +4487,8 @@
         "emperors-will",
         "masters-of-the-void",
         "orbital-oversight",
-        "exact-punishment"
+        "exact-punishment",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [
         "clandestine-operation",
@@ -4460,7 +4691,8 @@
         "will-sapping-salvo",
         "exact-punishment",
         "ensnaring-trap",
-        "orbital-oversight"
+        "orbital-oversight",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [
         "combat-landers",
@@ -4939,7 +5171,16 @@
           "id": "zealot",
           "name": "Zealot",
           "description": "Once per battle, in the Fight phase, this model can use this ability. If it does, until the end of the phase, improve the Strength and Attacks characteristics of melee weapons equipped by this model by 3.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "strengthMod": 3,
+              "attacksMod": 3
+            },
+            "bearerOnly": true,
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -4989,7 +5230,8 @@
         "displacer-field",
         "orbital-oversight",
         "violent-acquisition",
-        "inviolate-jurisdiction"
+        "inviolate-jurisdiction",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [
         "liber-heresius",
@@ -5399,7 +5641,8 @@
         "blind-grenades",
         "displacer-field",
         "prime-target",
-        "exact-punishment"
+        "exact-punishment",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5541,7 +5784,8 @@
         "displacer-field",
         "prime-target",
         "hyperstimms",
-        "rapid-tactical-relocation"
+        "rapid-tactical-relocation",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [
         "universal-anathema",
@@ -5787,14 +6031,19 @@
                 "effects": {
                   "rerollHitsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Hit completo (objetivo sin Imperium/Chaos)",
               "effect": {
                 "effects": {
                   "rerollAllHits": true
-                }
+                },
+                "excludesTargetKeywords": [
+                  "imperium",
+                  "chaos"
+                ]
               }
             }
           ]
@@ -5898,7 +6147,8 @@
         "orbital-oversight",
         "rapid-tactical-relocation",
         "ensnaring-trap",
-        "exact-punishment"
+        "exact-punishment",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6060,7 +6310,14 @@
           "id": "auspex-array",
           "name": "Auspex Array",
           "description": "Ranged weapons equipped by the bearer have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "optIn": true
+          }
         },
         {
           "id": "infernum-halo-launcher",
@@ -6138,7 +6395,8 @@
         "armour-of-contempt",
         "prime-target",
         "violent-acquisition",
-        "exact-punishment"
+        "exact-punishment",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6550,7 +6808,8 @@
         "line-of-fire",
         "exact-punishment",
         "emperors-will",
-        "ensnaring-trap"
+        "ensnaring-trap",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6697,7 +6956,15 @@
           "id": "purge-and-cleanse",
           "name": "Purge and Cleanse",
           "description": "Each time this model has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            },
+            "appliesToNearby": true,
+            "optIn": true
+          }
         },
         {
           "id": "one-shot",
@@ -6784,7 +7051,8 @@
         "line-of-fire",
         "exact-punishment",
         "emperors-will",
-        "dispense-justice"
+        "dispense-justice",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7045,7 +7313,8 @@
         "prime-target",
         "exact-punishment",
         "emperors-will",
-        "violent-acquisition"
+        "violent-acquisition",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7207,7 +7476,8 @@
         "emperors-will",
         "exact-punishment",
         "prime-target",
-        "violent-acquisition"
+        "violent-acquisition",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7539,7 +7809,8 @@
         "emperors-will",
         "will-sapping-salvo",
         "exact-punishment",
-        "ensnaring-trap"
+        "ensnaring-trap",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7980,14 +8251,19 @@
                 "effects": {
                   "rerollHitsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Hit completo (objetivo sin Imperium/Chaos)",
               "effect": {
                 "effects": {
                   "rerollAllHits": true
-                }
+                },
+                "excludesTargetKeywords": [
+                  "imperium",
+                  "chaos"
+                ]
               }
             }
           ]
@@ -8122,7 +8398,8 @@
         "dragonfire-rounds",
         "exact-punishment",
         "rapid-tactical-relocation",
-        "armour-of-contempt"
+        "armour-of-contempt",
+        "rites-of-exorcism"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

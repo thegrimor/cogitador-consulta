@@ -21,7 +21,10 @@
             "effects": {
               "woundModIfStronger": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "excludesTargetKeywords": [
+              "vehicle"
+            ]
           }
         }
       ]
@@ -95,7 +98,13 @@
         {
           "id": "assailed-from-every-angle",
           "name": "Assailed From Every Angle",
-          "description": "Friendly <span class=\"kwb\">HERNKYN</span> units have the following ability:<br><br><b>Guerrilla Adepts:</b> In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed:<ul><li>Friendly <span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> units’ ranged attacks that target an assailed enemy unit have [IGNORES COVER].</li></ul>"
+          "description": "Friendly <span class=\"kwb\">HERNKYN</span> units have the following ability:<br><br><b>Guerrilla Adepts:</b> In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed:<ul><li>Friendly <span class=\"kwb\">LEAGUES</span> OF <span class=\"kwb\">VOTANN</span> units’ ranged attacks that target an assailed enemy unit have [IGNORES COVER].</li></ul>",
+          "effect": {
+            "combatType": "ranged",
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ]
     },
@@ -342,7 +351,16 @@
       "type": "Brandfast Oathband – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, just after a Leagues of Votann Vehicle unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the phase, each time a Leagues of Votann Infantry model from your army makes an attack that targets that enemy unit, re-roll a Hit roll of 1."
+      "description": "<b>WHEN:</b> Your Shooting phase, just after a Leagues of Votann Vehicle unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> <span class=\"kwb\">VEHICLE</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the phase, each time a Leagues of Votann Infantry model from your army makes an attack that targets that enemy unit, re-roll a Hit roll of 1.",
+      "effect": {
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "infantry",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "rerollHitsOf1": true
+        }
+      }
     },
     {
       "id": "cyberstimm-infusion",
@@ -564,7 +582,7 @@
       "effect": {
         "combatType": "ranged",
         "isStratagem": true,
-        "cpCost": 2,
+        "cpCost": 1,
         "effects": {
           "ignoreBsWsPenalties": true,
           "ignoreHitPenalties": true
@@ -576,7 +594,7 @@
           "effect": {
             "combatType": "ranged",
             "isStratagem": true,
-            "cpCost": 2,
+            "cpCost": 1,
             "effects": {
               "ignoreWoundPenalties": true
             }
@@ -1259,7 +1277,13 @@
       "cost": 15,
       "detachmentId": "hearthfyre-arsenal",
       "detachmentName": "Hearthfyre Arsenal",
-      "description": "<span class=\"kwb\">IRON-MASTER</span>/<span class=\"kwb\">MEMNYR</span> <span class=\"kwb\">STRATEGIST</span> model only. This unit’s ranged attacks have [IGNORES COVER]."
+      "description": "<span class=\"kwb\">IRON-MASTER</span>/<span class=\"kwb\">MEMNYR</span> <span class=\"kwb\">STRATEGIST</span> model only. This unit’s ranged attacks have [IGNORES COVER].",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "etacarn-sb9-targeting-implant",
@@ -1548,7 +1572,13 @@
           "id": "rampart-crest",
           "name": "Rampart Crest",
           "description": "While the bearer is leading a unit, models in that unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -1618,7 +1648,9 @@
         "honour-of-the-hold",
         "sure-of-purpose",
         "privateer-arsenal",
-        "brekkeknots"
+        "brekkeknots",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "quake-multigenerator",
@@ -1747,7 +1779,14 @@
           "id": "rampart-crest",
           "name": "Rampart Crest",
           "description": "While this model is leading a unit, models in that unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         },
         {
           "id": "teleport-crest",
@@ -1834,7 +1873,9 @@
         "unyielding-aggression",
         "inexorable-efficiency",
         "reactive-reprisal",
-        "dispersed-formation"
+        "dispersed-formation",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "ironskein",
@@ -1968,7 +2009,14 @@
           "id": "weavefield-crest",
           "name": "Weavefield Crest",
           "description": "The bearer has a 4+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         }
       ],
       "keywords": [
@@ -2039,7 +2087,9 @@
         "grand-artifice",
         "vengeance-flare",
         "ordered-retreat",
-        "dispersed-formation"
+        "dispersed-formation",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "ironskein",
@@ -2274,7 +2324,9 @@
         "reactive-reprisal",
         "ancestral-sentence",
         "sure-of-purpose",
-        "auxiliary-contract"
+        "auxiliary-contract",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "ironskein",
@@ -2611,7 +2663,10 @@
         "inexorable-efficiency",
         "delayed-fire-rounds",
         "claimstaker-reflex",
-        "adaptable-avarice"
+        "adaptable-avarice",
+        "unwavering-accuracy",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "piledriver",
@@ -2957,7 +3012,13 @@
           "id": "weavefield-crest",
           "name": "Weavefield Crest",
           "description": "Models in the bearer’s unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         }
       ],
       "keywords": [
@@ -3045,7 +3106,9 @@
         "inexorable-efficiency",
         "vengeance-flare",
         "unstoppable-force",
-        "sure-of-purpose"
+        "sure-of-purpose",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3252,7 +3315,14 @@
           "id": "weavefield-crest",
           "name": "Weavefield Crest",
           "description": "Models in the bearer’s unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         }
       ],
       "keywords": [
@@ -3351,7 +3421,9 @@
         "auxiliary-contract",
         "brekkeknots-leagues-of-votann",
         "fury-of-the-hearth-leagues-of-votann",
-        "materialisation-matrices-leagues-of-votann"
+        "materialisation-matrices-leagues-of-votann",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3559,7 +3631,9 @@
         "superior-craftsmanship",
         "grand-artifice",
         "ancestral-sentence",
-        "unyielding-aggression"
+        "unyielding-aggression",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4059,7 +4133,8 @@
         "void-hardened",
         "coordinated-crossfire",
         "outflanking-armour",
-        "built-to-last"
+        "built-to-last",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "saturation-rounds-upgrade"
@@ -4280,7 +4355,9 @@
         "auxiliary-contract",
         "preventative-purge",
         "honour-of-the-hold",
-        "void-hardened"
+        "void-hardened",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4587,7 +4664,8 @@
         "reactive-reprisal",
         "ancestral-sentence",
         "unstoppable-force",
-        "ranger-tactics"
+        "ranger-tactics",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4814,7 +4892,8 @@
         "dispersed-formation",
         "hidden-accessways",
         "scornful-analysis",
-        "no-shot-wasted"
+        "no-shot-wasted",
+        "illuminated-priority"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4987,7 +5066,9 @@
         "grand-artifice",
         "privateer-arsenal",
         "new-horizons",
-        "ordered-retreat"
+        "ordered-retreat",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5132,7 +5213,9 @@
         "ranger-tactics",
         "huntrs-mark",
         "ordered-retreat",
-        "vengeance-flare"
+        "vengeance-flare",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "ironskein",
@@ -5348,7 +5431,9 @@
         "auxiliary-contract",
         "reactive-reprisal",
         "ranger-tactics",
-        "ancestral-sentence"
+        "ancestral-sentence",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [
         "quake-supervisor",
@@ -5582,7 +5667,10 @@
         "wall-of-steel",
         "vengeance-flare",
         "delayed-fire-rounds",
-        "materialisation-matrices"
+        "materialisation-matrices",
+        "unwavering-accuracy",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5799,7 +5887,10 @@
         "grand-artifice",
         "optimal-expenditure",
         "cogitated-need",
-        "ranger-tactics"
+        "ranger-tactics",
+        "unwavering-accuracy",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6019,7 +6110,9 @@
         "honour-of-the-hold",
         "huntrs-mark",
         "vengeance-flare",
-        "ordered-retreat"
+        "ordered-retreat",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6605,7 +6698,9 @@
         "dispersed-formation",
         "new-horizons",
         "vengeance-flare",
-        "ordered-retreat"
+        "ordered-retreat",
+        "illuminated-priority",
+        "scornful-analysis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

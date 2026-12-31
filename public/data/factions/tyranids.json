@@ -181,7 +181,49 @@
         {
           "id": "leader-beasts",
           "name": "Leader-beasts",
-          "description": "<ul><li>Friendly <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">RANGED</span> <span class=\"kwb\">BIO-WEAPONS</span>/<span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">MELEE</span> <span class=\"kwb\">BIO-WEAPONS</span> units gain the <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> and <span class=\"kwb\">BATTLELINE</span> keywords.</li><li><span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span>/<span class=\"kwb\">TYRANID</span> <span class=\"kwb\">PRIME</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">LASH</span> <span class=\"kwb\">WHIP</span>/<span class=\"kwb\">WINGED</span> <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">PRIME</span> models from your army have a 5+ invulnerable save.</li></ul>"
+          "description": "<ul><li>Friendly <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">RANGED</span> <span class=\"kwb\">BIO-WEAPONS</span>/<span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">MELEE</span> <span class=\"kwb\">BIO-WEAPONS</span> units gain the <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> and <span class=\"kwb\">BATTLELINE</span> keywords.</li><li><span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span>/<span class=\"kwb\">TYRANID</span> <span class=\"kwb\">PRIME</span> <span class=\"kwb\">WITH</span> <span class=\"kwb\">LASH</span> <span class=\"kwb\">WHIP</span>/<span class=\"kwb\">WINGED</span> <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">PRIME</span> models from your army have a 5+ invulnerable save.</li></ul>",
+          "options": [
+            {
+              "name": "5++ Warriors (CaC)",
+              "effect": {
+                "effects": {
+                  "invulnerableSave": 5
+                },
+                "requiresAttackerKeyword": "tyranid warriors with melee bio-weapons",
+                "target": "defender"
+              }
+            },
+            {
+              "name": "5++ Warriors (disparo)",
+              "effect": {
+                "effects": {
+                  "invulnerableSave": 5
+                },
+                "requiresAttackerKeyword": "tyranid warriors with ranged bio-weapons",
+                "target": "defender"
+              }
+            },
+            {
+              "name": "5++ Prime with Lash Whip",
+              "effect": {
+                "effects": {
+                  "invulnerableSave": 5
+                },
+                "requiresAttackerKeyword": "tyranid prime with lash whip",
+                "target": "defender"
+              }
+            },
+            {
+              "name": "5++ Winged Prime",
+              "effect": {
+                "effects": {
+                  "invulnerableSave": 5
+                },
+                "requiresAttackerKeyword": "winged tyranid prime",
+                "target": "defender"
+              }
+            }
+          ]
         }
       ]
     },
@@ -889,7 +931,15 @@
       "type": "Warrior Bioform Onslaught – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [IGNORES COVER]."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">TYRANID</span> <span class=\"kwb\">WARRIORS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have [IGNORES COVER].",
+      "effect": {
+        "effects": {
+          "ignoresCover": true
+        },
+        "isStratagem": true,
+        "cpCost": 1,
+        "combatType": "ranged"
+      }
     },
     {
       "id": "synaptic-micronodes",
@@ -1202,7 +1252,13 @@
           }
         },
         {
-          "name": "Damage roll"
+          "name": "Damage roll",
+          "effect": {
+            "effects": {
+              "rerollOneDamage": true
+            },
+            "bearerOnly": true
+          }
         },
         {
           "name": "Advance roll"
@@ -1720,7 +1776,8 @@
         "tunnel-network",
         "imperative-dominance",
         "secure-biomass",
-        "subdermal-cysts"
+        "subdermal-cysts",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "vanguard-intellect",
@@ -1925,7 +1982,8 @@
         "adrenal-surge",
         "enfilading-emergence",
         "swarming-assault",
-        "rapacious-hunger"
+        "rapacious-hunger",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1993,14 +2051,7 @@
           "id": "feel-no-pain-5",
           "name": "Feel No Pain 5+",
           "description": "<div class=\"Corner33 abWrap BreakInsideAvoid\"><div class=\"abFlex\"><div class=\"abDiamondWrap\"><div class=\"abDiamond\"><div class=\"abIcon\"></div></div></div><div class=\"abLine\"></div><div class=\"abNameWrap\"><div class=\"abName\">FEEL NO PAIN</div></div></div>Some models have ‘Feel No Pain x+’ listed in their abilities. Each time a model with this ability suffers damage and so would lose a wound (including wounds lost due to <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>), roll one D6: if the result is greater than or equal to the number denoted by ‘x’, that wound is ignored and is not lost. If a model has more than one Feel No Pain ability, you can only use one of those abilities each time that model suffers damage and so would lose a wound.<br><br><div class=\"BreakInsideAvoid frameLight Corner14\" style=\"\"><ul class=\"redSquare\"><li><b>Feel No Pain x+:</b> Each time this model would lose a wound, roll one D6: if the result equals or exceeds ‘x’, that wound is not lost.</li></ul></div></div>",
-          "type": "Core",
-          "effect": {
-            "effects": {
-              "feelNoPainThreshold": 5
-            },
-            "target": "defender",
-            "optIn": true
-          }
+          "type": "Core"
         },
         {
           "id": "leader",
@@ -2082,7 +2133,9 @@
         "seeded-broods",
         "override-instincts",
         "rampaging-monstrosities",
-        "secure-biomass"
+        "secure-biomass",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2164,7 +2217,12 @@
           "id": "vicious-insight",
           "name": "Vicious Insight",
           "description": "While this model is leading a unit, weapons equipped by models in that unit have the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "devastatingWoundsBonus": true
+            }
+          }
         },
         {
           "id": "hypnotic-gaze-psychic",
@@ -2227,7 +2285,8 @@
         "predatory-imperative",
         "seeded-broods",
         "synaptic-channelling",
-        "invisible-hunter"
+        "invisible-hunter",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "tremor-senses",
@@ -2450,7 +2509,8 @@
         "rapacious-hunger",
         "untrammelled-ferocity",
         "replenishing-swarms",
-        "corrosive-viscera"
+        "corrosive-viscera",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "piercing-talons",
@@ -2610,7 +2670,9 @@
         "override-instincts",
         "assassin-beasts",
         "imperative-dominance",
-        "adrenal-surge"
+        "adrenal-surge",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2849,7 +2911,9 @@
         "adrenal-surge",
         "hypersensory-scillia",
         "retreat-below",
-        "synaptic-goading"
+        "synaptic-goading",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2971,7 +3035,9 @@
         "unending-waves",
         "rapid-regeneration",
         "preservation-imperative",
-        "predatory-imperative"
+        "predatory-imperative",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3119,7 +3185,8 @@
         "rapid-regeneration",
         "ablative-carapace",
         "tyrannoformed",
-        "broodguard-impulse"
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3263,7 +3330,9 @@
         "rapid-regeneration",
         "predatory-imperative",
         "rapacious-hunger",
-        "retreat-below"
+        "retreat-below",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3450,7 +3519,9 @@
         "invisible-hunter",
         "predatory-imperative",
         "hypersensory-scillia",
-        "overrun"
+        "overrun",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3595,7 +3666,9 @@
         "rapacious-hunger",
         "counterpredation",
         "hypersensory-adaptations",
-        "scanner-gheist"
+        "scanner-gheist",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3768,7 +3841,8 @@
         "synaptic-channelling",
         "adrenal-surge",
         "enfilading-emergence",
-        "tunnel-network"
+        "tunnel-network",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3942,7 +4016,8 @@
         "override-instincts",
         "invisible-hunter",
         "retreat-below",
-        "predatory-imperative"
+        "predatory-imperative",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4017,7 +4092,16 @@
           "id": "foul-spores",
           "name": "Foul Spores",
           "description": "While a friendly <span class=\"kwb\">TYRANIDS</span> unit is within 6\" of this unit, that unit is shrouded:<ul><li>While a unit is shrouded, when an enemy unit is selected to shoot, friendly shrouded units more than 12\" from that enemy unit have Stealth until that unit has shot.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "stealth": true
+            },
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true,
+            "target": "defender"
+          }
         }
       ],
       "keywords": [
@@ -4068,7 +4152,9 @@
         "override-instincts",
         "predatory-imperative",
         "rapacious-hunger",
-        "overrun"
+        "overrun",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4151,7 +4237,15 @@
           "id": "burning-spray",
           "name": "Burning Spray",
           "description": "In your Shooting phase, after this unit has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true
+          }
         }
       ],
       "keywords": [
@@ -4226,7 +4320,8 @@
         "secure-biomass",
         "invisible-hunter",
         "enfilading-emergence",
-        "imperative-dominance"
+        "imperative-dominance",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4391,7 +4486,8 @@
         "rapid-regeneration",
         "subdermal-cysts",
         "enfilading-emergence",
-        "rampaging-monstrosities"
+        "rampaging-monstrosities",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4546,7 +4642,9 @@
         "unseen-lurkers",
         "counterpredation",
         "hypersensory-adaptations",
-        "scanner-gheist"
+        "scanner-gheist",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4669,7 +4767,9 @@
         "death-frenzy",
         "rapacious-hunger",
         "retreat-below",
-        "seeded-broods"
+        "seeded-broods",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -4820,7 +4920,9 @@
         "predatory-imperative",
         "unending-waves",
         "overrun",
-        "assassin-beasts"
+        "assassin-beasts",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5005,7 +5107,9 @@
         "replenishing-swarms",
         "surprise-assault",
         "retreat-below",
-        "seeded-broods"
+        "seeded-broods",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5223,7 +5327,9 @@
         "enfilading-emergence",
         "rapacious-hunger",
         "hypersensory-scillia",
-        "swarm-guided-salvoes"
+        "swarm-guided-salvoes",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5331,7 +5437,9 @@
         "secure-biomass",
         "rapid-regeneration",
         "death-frenzy",
-        "overrun"
+        "overrun",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5438,7 +5546,9 @@
         "death-frenzy",
         "secure-biomass",
         "replenishing-swarms",
-        "rapid-regeneration"
+        "rapid-regeneration",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5596,7 +5706,9 @@
         "savage-roar",
         "enfilading-emergence",
         "rapid-regeneration",
-        "overrun"
+        "overrun",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -5876,7 +5988,9 @@
         "retreat-below",
         "death-frenzy",
         "swarm-guided-salvoes",
-        "secure-biomass"
+        "secure-biomass",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [
         "enhanced-senses"
@@ -6023,7 +6137,9 @@
         "replenishing-swarms",
         "predatory-imperative",
         "retreat-below",
-        "seeded-broods"
+        "seeded-broods",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6166,7 +6282,9 @@
         "rampaging-monstrosities",
         "surprise-assault",
         "subdermal-cysts",
-        "swarm-guided-salvoes"
+        "swarm-guided-salvoes",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [
         "trygon-prime"
@@ -6319,7 +6437,9 @@
         "death-frenzy",
         "unseen-lurkers",
         "predatory-imperative",
-        "invisible-hunter"
+        "invisible-hunter",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6469,7 +6589,9 @@
         "predatory-imperative",
         "untrammelled-ferocity",
         "swarming-assault",
-        "swarm-guided-salvoes"
+        "swarm-guided-salvoes",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6673,7 +6795,9 @@
         "rapid-regeneration",
         "tunnel-network",
         "rapacious-hunger",
-        "swarm-guided-salvoes"
+        "swarm-guided-salvoes",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6824,7 +6948,9 @@
         "adrenal-surge",
         "rampaging-monstrosities",
         "untrammelled-ferocity",
-        "enfilading-emergence"
+        "enfilading-emergence",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -6965,7 +7091,9 @@
         "enfilading-emergence",
         "override-instincts",
         "predatory-imperative",
-        "death-frenzy"
+        "death-frenzy",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7129,7 +7257,9 @@
         "override-instincts",
         "rapid-regeneration",
         "imperative-dominance",
-        "savage-roar"
+        "savage-roar",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7330,7 +7460,9 @@
         "tunnel-network",
         "untrammelled-ferocity",
         "override-instincts",
-        "death-frenzy"
+        "death-frenzy",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -7555,7 +7687,8 @@
         "the-smothering-shadow",
         "enfilading-emergence",
         "overrun",
-        "rapacious-hunger"
+        "rapacious-hunger",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "regenerating-monstrosity",
@@ -7756,7 +7889,8 @@
         "enfilading-emergence",
         "irresistible-will",
         "predatory-imperative",
-        "hypersensory-scillia"
+        "hypersensory-scillia",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "psychostatic-disruption",
@@ -7910,7 +8044,9 @@
         "rapid-regeneration",
         "retreat-below",
         "imperative-dominance",
-        "replenishing-swarms"
+        "replenishing-swarms",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8029,7 +8165,9 @@
         "adrenal-surge",
         "imperative-dominance",
         "secure-biomass",
-        "rapacious-hunger"
+        "rapacious-hunger",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8201,7 +8339,8 @@
         "seeded-broods",
         "overrun",
         "rampaging-monstrosities",
-        "swarm-guided-salvoes"
+        "swarm-guided-salvoes",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "tremor-senses",
@@ -8413,7 +8552,8 @@
         "rampaging-monstrosities",
         "tyrannoformed",
         "corrosive-viscera",
-        "death-frenzy"
+        "death-frenzy",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8556,7 +8696,9 @@
         "adrenal-surge",
         "enfilading-emergence",
         "rapid-regeneration",
-        "subdermal-cysts"
+        "subdermal-cysts",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8635,6 +8777,16 @@
                 },
                 "combatType": "melee"
               }
+            },
+            {
+              "name": "+1 Resistencia",
+              "effect": {
+                "effects": {
+                  "toughnessMod": 1
+                },
+                "target": "defender",
+                "combatType": "melee"
+              }
             }
           ]
         }
@@ -8694,7 +8846,8 @@
         "secure-biomass",
         "tunnel-network",
         "replenishing-swarms",
-        "rapid-regeneration"
+        "rapid-regeneration",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -8913,7 +9066,8 @@
         "alien-physiology",
         "the-smothering-shadow",
         "secure-biomass",
-        "reinforced-hive-node"
+        "reinforced-hive-node",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9051,7 +9205,9 @@
         "tunnel-network",
         "hypersensory-scillia",
         "counterpredation",
-        "hypersensory-adaptations"
+        "hypersensory-adaptations",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -9197,7 +9353,8 @@
         "retreat-below",
         "predatory-imperative",
         "tunnel-network",
-        "seeded-broods"
+        "seeded-broods",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "the-dirgeheart-of-kharis-aura",
@@ -9387,7 +9544,13 @@
           "id": "unnatural-resilience",
           "name": "Unnatural Resilience",
           "description": "This model has the Feel No Pain 4+ ability against mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "feelNoPainMortalThreshold": 4
+            },
+            "target": "defender"
+          }
         }
       ],
       "keywords": [
@@ -9457,7 +9620,8 @@
         "death-frenzy",
         "seeded-broods",
         "adrenal-surge",
-        "lesser-prey"
+        "lesser-prey",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "destabilising-predation-upgrade"
@@ -9849,7 +10013,8 @@
         "override-instincts",
         "counterpredation",
         "hypersensory-adaptations",
-        "scanner-gheist"
+        "scanner-gheist",
+        "broodguard-impulse"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10074,7 +10239,8 @@
         "death-frenzy",
         "overrun",
         "replenishing-swarms",
-        "surprise-assault"
+        "surprise-assault",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "elevated-might",
@@ -10307,7 +10473,8 @@
         "rapacious-hunger",
         "enfilading-emergence",
         "the-smothering-shadow",
-        "predatory-imperative"
+        "predatory-imperative",
+        "broodguard-impulse"
       ],
       "enhancementIds": [
         "parasitic-biomorphology",
@@ -10445,6 +10612,16 @@
                 "combatType": "melee",
                 "requiresTargetKeyword": "beast"
               }
+            },
+            {
+              "name": "vs Beasts (keyword \"Beasts\")",
+              "effect": {
+                "effects": {
+                  "woundCritThreshold": 2
+                },
+                "combatType": "melee",
+                "requiresTargetKeyword": "beasts"
+              }
             }
           ]
         },
@@ -10517,7 +10694,9 @@
         "corrosive-viscera",
         "replenishing-swarms",
         "unseen-lurkers",
-        "retreat-below"
+        "retreat-below",
+        "broodguard-impulse",
+        "irresistible-will"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [

@@ -18,7 +18,8 @@
         "effects": {
           "feelNoPainMortalThreshold": 5
         },
-        "target": "defender"
+        "target": "defender",
+        "requiresAttackerKeyword": "adeptus custodes"
       }
     },
     {
@@ -40,7 +41,8 @@
               "lethalHitsBonus": true
             },
             "combatType": "melee",
-            "requiresTargetKeyword": "monster"
+            "requiresTargetKeyword": "monster",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -50,7 +52,8 @@
               "lethalHitsBonus": true
             },
             "combatType": "melee",
-            "requiresTargetKeyword": "vehicle"
+            "requiresTargetKeyword": "vehicle",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         }
       ],
@@ -66,7 +69,8 @@
           "hitMod": -1
         },
         "target": "defender",
-        "combatType": "melee"
+        "combatType": "melee",
+        "requiresAttackerKeyword": "adeptus custodes"
       },
       "group": "Ka’tah"
     },
@@ -83,7 +87,8 @@
         "excludesTargetKeywords": [
           "monster",
           "vehicle"
-        ]
+        ],
+        "requiresAttackerKeyword": "adeptus custodes"
       },
       "group": "Ka’tah"
     },
@@ -105,7 +110,8 @@
           "ignoreHitPenalties": true,
           "ignoreWoundPenalties": true
         },
-        "combatType": "ranged"
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "adeptus custodes"
       },
       "group": "Ka’tah"
     },
@@ -222,7 +228,8 @@
                 "effects": {
                   "sustainedHitsBonus": 1
                 },
-                "combatType": "melee"
+                "combatType": "melee",
+                "requiresAttackerKeyword": "adeptus custodes"
               }
             },
             {
@@ -231,7 +238,8 @@
                 "effects": {
                   "lethalHitsBonus": true
                 },
-                "combatType": "melee"
+                "combatType": "melee",
+                "requiresAttackerKeyword": "adeptus custodes"
               }
             }
           ]
@@ -280,7 +288,8 @@
               "monster",
               "vehicle"
             ],
-            "optIn": true
+            "optIn": true,
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -309,7 +318,8 @@
               "effect": {
                 "effects": {
                   "rerollOneHit": true
-                }
+                },
+                "requiresAttackerKeyword": "adeptus custodes"
               }
             },
             {
@@ -317,7 +327,8 @@
               "effect": {
                 "effects": {
                   "rerollOneWound": true
-                }
+                },
+                "requiresAttackerKeyword": "adeptus custodes"
               }
             }
           ]
@@ -394,7 +405,8 @@
               "monster",
               "vehicle"
             ],
-            "optIn": true
+            "optIn": true,
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -492,7 +504,14 @@
       "type": "Null Maiden Vigil Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly PROSECUTOR SQUAD unit has shot.<br><b>TARGET:</b> That PROSECUTOR SQUAD unit.<br><b>EFFECT:</b> Select one enemy unit hit by those attacks. That unit is prosecuted until the end of the turn: attacks that target a prosecuted unit have +1 AP."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly PROSECUTOR SQUAD unit has shot.<br><b>TARGET:</b> That PROSECUTOR SQUAD unit.<br><b>EFFECT:</b> Select one enemy unit hit by those attacks. That unit is prosecuted until the end of the turn: attacks that target a prosecuted unit have +1 AP.",
+      "effect": {
+        "effects": {
+          "apMod": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "purgation-sweep-adeptus-custodes-2026",
@@ -502,7 +521,31 @@
       "type": "Null Maiden Vigil Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly WITCHSEEKER SQUAD unit is selected to shoot.<br><b>TARGET:</b> That WITCHSEEKER SQUAD unit.<br><b>EFFECT:</b> Your unit’s [TORRENT] attacks have +1 A, or +2 A if those attacks target a PSYKER/Battle-shocked unit."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly WITCHSEEKER SQUAD unit is selected to shoot.<br><b>TARGET:</b> That WITCHSEEKER SQUAD unit.<br><b>EFFECT:</b> Your unit’s [TORRENT] attacks have +1 A, or +2 A if those attacks target a PSYKER/Battle-shocked unit.",
+      "options": [
+        {
+          "name": "+1 A",
+          "effect": {
+            "effects": {
+              "attacksMod": 1
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "+2 A (objetivo PSYKER o Battle-shocked)",
+          "effect": {
+            "effects": {
+              "attacksMod": 2
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "victory-before-death",
@@ -560,7 +603,7 @@
         "isStratagem": true,
         "cpCost": 1,
         "appliesToNearby": true,
-        "requiresAttackerKeyword": "dreadnought"
+        "requiresAttackerKeyword": "adeptus custodes"
       }
     },
     {
@@ -1156,7 +1199,16 @@
       "cost": 20,
       "detachmentId": "auric-champions",
       "detachmentName": "Auric Champions",
-      "description": "ADEPTUS CUSTODES model only. This model has Stealth and Lone Operative."
+      "description": "ADEPTUS CUSTODES model only. This model has Stealth and Lone Operative.",
+      "effect": {
+        "effects": {
+          "stealth": true
+        },
+        "combatType": "ranged",
+        "target": "defender",
+        "optIn": true,
+        "bearerOnly": true
+      }
     },
     {
       "id": "inspirational-exemplar-adeptus-custodes-2026",
@@ -1383,7 +1435,15 @@
       "cost": 30,
       "detachmentId": "guardians-of-the-throne",
       "detachmentName": "Guardians of the Throne",
-      "description": "ADEPTUS CUSTODES model only. This model has +1 W. (Once per battle, per army) When attacks are allocated to this model, you can use this ability. If you do, this model has 3+ InSv."
+      "description": "ADEPTUS CUSTODES model only. This model has +1 W. (Once per battle, per army) When attacks are allocated to this model, you can use this ability. If you do, this model has 3+ InSv.",
+      "effect": {
+        "effects": {
+          "invulnerableSave": 3
+        },
+        "target": "defender",
+        "optIn": true,
+        "bearerOnly": true
+      }
     }
   ],
   "datasheets": [
@@ -1457,7 +1517,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -1562,7 +1623,9 @@
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
         "in-auramite-clad-guardians-of-the-throne",
-        "swift-as-the-eagle-guardians-of-the-throne-2"
+        "swift-as-the-eagle-guardians-of-the-throne-2",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -1660,7 +1723,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -1679,7 +1743,8 @@
               "rerollHitsOf1": true,
               "rerollWoundsOf1": true
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -1774,7 +1839,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -1934,7 +2001,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -2045,7 +2113,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -2174,7 +2244,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -2266,7 +2337,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [
         "lightning-descent",
@@ -2366,7 +2439,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -2452,7 +2526,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -2557,7 +2633,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -2653,7 +2730,6 @@
         "no-escape",
         "indomitable-guardians",
         "superhuman-focus-emperors-chosen",
-        "in-auramite-clad-emperors-chosen",
         "impenetrable-bastion",
         "bearers-of-his-light",
         "slayers-of-nightmares",
@@ -2668,8 +2744,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne",
-        "swift-as-the-eagle-guardians-of-the-throne-2"
+        "swift-as-the-eagle-guardians-of-the-throne-2",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -2794,7 +2871,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -2910,7 +2988,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -3004,7 +3084,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -3097,7 +3178,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -3208,7 +3291,13 @@
           "id": "damaged-4",
           "name": "Damaged",
           "description": "While this model has 4 or fewer wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll. In addition, each time a Hit roll of 6 is made for this model, after all other modifiers, that attack scores a Critical Hit, regardless of its unmodified Hit roll.",
-          "type": "Core"
+          "type": "Core",
+          "effect": {
+            "effects": {
+              "hitMod": -1
+            },
+            "optIn": true
+          }
         },
         {
           "id": "deadly-demise-d3",
@@ -3225,7 +3314,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -3310,7 +3400,8 @@
         "superhuman-focus-guardians-of-the-throne",
         "unlimited-endurance",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -3450,7 +3541,13 @@
           "id": "damaged-5",
           "name": "Damaged",
           "description": "While this model has 5 or fewer wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll. In addition, each time a Hit roll of 6 is made for this model, after all other modifiers, that attack scores a Critical Hit, regardless of its unmodified Hit roll.",
-          "type": "Core"
+          "type": "Core",
+          "effect": {
+            "effects": {
+              "hitMod": -1
+            },
+            "optIn": true
+          }
         },
         {
           "id": "deadly-demise-d3",
@@ -3467,7 +3564,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -3557,7 +3655,8 @@
         "superhuman-focus-guardians-of-the-throne",
         "unlimited-endurance",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -3634,7 +3733,13 @@
           "id": "damaged-4",
           "name": "Damaged",
           "description": "While this model has 4 or fewer wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll. In addition, each time a Hit roll of 6 is made for this model, after all other modifiers, that attack scores a Critical Hit, regardless of its unmodified Hit roll.",
-          "type": "Core"
+          "type": "Core",
+          "effect": {
+            "effects": {
+              "hitMod": -1
+            },
+            "optIn": true
+          }
         },
         {
           "id": "deadly-demise-d3",
@@ -3651,7 +3756,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -3727,7 +3833,8 @@
         "superhuman-focus-guardians-of-the-throne",
         "unlimited-endurance",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -3826,7 +3933,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -3911,7 +4019,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -4032,7 +4142,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -4116,7 +4227,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -4197,7 +4310,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -4293,7 +4407,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -4371,7 +4487,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -4456,7 +4573,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -4529,7 +4648,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -4617,7 +4737,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -4713,7 +4835,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -4803,7 +4926,9 @@
         "unlimited-endurance",
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -4882,7 +5007,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -5003,7 +5129,9 @@
         "shield-of-honour-adeptus-custodes",
         "prime-target-adeptus-custodes",
         "in-auramite-clad-guardians-of-the-throne",
-        "swift-as-the-eagle-guardians-of-the-throne-2"
+        "swift-as-the-eagle-guardians-of-the-throne-2",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -5194,7 +5322,9 @@
         }
       ],
       "wargearCosts": [],
-      "stratagemIds": [],
+      "stratagemIds": [
+        "psy-chaff-volley-adeptus-custodes"
+      ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
         "assemblage-of-might"
@@ -5441,7 +5571,8 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "anathema-blademastery-adeptus-custodes-2026"
+        "anathema-blademastery-adeptus-custodes-2026",
+        "psy-chaff-volley-adeptus-custodes"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -5574,7 +5705,8 @@
       ],
       "wargearCosts": [],
       "stratagemIds": [
-        "purgation-sweep-adeptus-custodes-2026"
+        "purgation-sweep-adeptus-custodes-2026",
+        "psy-chaff-volley-adeptus-custodes"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -5726,7 +5858,9 @@
         }
       ],
       "wargearCosts": [],
-      "stratagemIds": [],
+      "stratagemIds": [
+        "psy-chaff-volley-adeptus-custodes"
+      ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
       "canBeLedBy": []
@@ -5831,7 +5965,13 @@
           "id": "damaged-5",
           "name": "Damaged",
           "description": "While this model has 5 or fewer wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll. In addition, each time a Hit roll of 6 is made for this model, after all other modifiers, that attack scores a Critical Hit, regardless of its unmodified Hit roll.",
-          "type": "Core"
+          "type": "Core",
+          "effect": {
+            "effects": {
+              "hitMod": -1
+            },
+            "optIn": true
+          }
         },
         {
           "id": "deadly-demise-d3",
@@ -5854,7 +5994,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -5942,7 +6083,9 @@
         "superhuman-focus-guardians-of-the-throne",
         "unlimited-endurance",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -6047,7 +6190,13 @@
           "id": "damaged-5",
           "name": "Damaged",
           "description": "While this model has 5 or fewer wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll. In addition, each time a Hit roll of 6 is made for this model, after all other modifiers, that attack scores a Critical Hit, regardless of its unmodified Hit roll.",
-          "type": "Core"
+          "type": "Core",
+          "effect": {
+            "effects": {
+              "hitMod": -1
+            },
+            "optIn": true
+          }
         },
         {
           "id": "deadly-demise-d3",
@@ -6070,7 +6219,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -6210,7 +6360,9 @@
         "superhuman-focus-guardians-of-the-throne",
         "unlimited-endurance",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -6307,7 +6459,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -6380,7 +6533,9 @@
         "superhuman-focus-guardians-of-the-throne",
         "unlimited-endurance",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],
@@ -6477,7 +6632,13 @@
           "id": "damaged-6",
           "name": "Damaged",
           "description": "While this model has 6 or fewer wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll. In addition, each time a Hit roll of 6 is made for this model, after all other modifiers, that attack scores a Critical Hit, regardless of its unmodified Hit roll.",
-          "type": "Core"
+          "type": "Core",
+          "effect": {
+            "effects": {
+              "hitMod": -1
+            },
+            "optIn": true
+          }
         },
         {
           "id": "deadly-demise-d6",
@@ -6500,7 +6661,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 5
             },
-            "target": "defender"
+            "target": "defender",
+            "requiresAttackerKeyword": "adeptus custodes"
           }
         },
         {
@@ -6590,7 +6752,9 @@
         "superhuman-focus-guardians-of-the-throne",
         "unlimited-endurance",
         "prime-target-adeptus-custodes",
-        "in-auramite-clad-guardians-of-the-throne"
+        "in-auramite-clad-guardians-of-the-throne",
+        "psy-chaff-volley-adeptus-custodes",
+        "honoured-interred"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [],

@@ -372,7 +372,16 @@
       "type": "Brotherhood Strike – Battle Tactic Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights unit that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, your unit has the Stealth ability."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Grey Knights unit that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, your unit has the Stealth ability.",
+      "effect": {
+        "effects": {
+          "stealth": true
+        },
+        "combatType": "ranged",
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "combat-manifestation",
@@ -924,7 +933,14 @@
       "cost": 20,
       "detachmentId": "augurium-task-force",
       "detachmentName": "Augurium Task Force",
-      "description": "<span class=\"kwb\">GREY</span> <span class=\"kwb\">KNIGHTS</span> model only. Once per battle, at the start of the battle round, the bearer can use this Enhancement. If it does, until the end of the battle round, add 2 to the Toughness characteristic of models in the bearer’s unit."
+      "description": "<span class=\"kwb\">GREY</span> <span class=\"kwb\">KNIGHTS</span> model only. Once per battle, at the start of the battle round, the bearer can use this Enhancement. If it does, until the end of the battle round, add 2 to the Toughness characteristic of models in the bearer’s unit.",
+      "effect": {
+        "effects": {
+          "toughnessMod": 2
+        },
+        "target": "defender",
+        "optIn": true
+      }
     },
     {
       "id": "purity-of-purpose",
@@ -1730,7 +1746,13 @@
           "id": "eye-of-judgement-psychic",
           "name": "Eye of Judgement (Psychic)",
           "description": "Each time this model makes an attack, you can re-roll the Wound roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "rerollAllWounds": true
+            },
+            "bearerOnly": true
+          }
         }
       ],
       "keywords": [
@@ -2895,7 +2917,8 @@
               "effect": {
                 "effects": {
                   "rerollWoundsOf1": true
-                }
+                },
+                "always": true
               }
             },
             {
@@ -4933,7 +4956,14 @@
           "id": "truesilver-aegis-aura",
           "name": "Truesilver Aegis (Aura)",
           "description": "While a friendly Grey Knights unit is wholly within 6\" of this unit, models in that unit have the Feel No Pain 6+ ability against mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "feelNoPainMortalThreshold": 6
+            },
+            "target": "defender",
+            "appliesToNearby": true
+          }
         },
         {
           "id": "one-shot",
@@ -6292,7 +6322,8 @@
                   "rerollAllDamage": true
                 },
                 "combatType": "melee",
-                "requiresTargetKeyword": "monster"
+                "requiresTargetKeyword": "monster",
+                "always": true
               }
             },
             {
@@ -6304,7 +6335,8 @@
                   "rerollAllDamage": true
                 },
                 "combatType": "melee",
-                "requiresTargetKeyword": "vehicle"
+                "requiresTargetKeyword": "vehicle",
+                "always": true
               }
             }
           ]

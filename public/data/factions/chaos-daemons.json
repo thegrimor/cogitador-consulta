@@ -136,6 +136,24 @@
                 "target": "defender",
                 "requiresAttackerKeyword": "nurgle"
               }
+            },
+            {
+              "name": "Dark Pacts: Lethal Hits (Undivided)",
+              "effect": {
+                "requiresAttackerKeyword": "undivided",
+                "effects": {
+                  "lethalHitsBonus": true
+                }
+              }
+            },
+            {
+              "name": "Dark Pacts: Sustained Hits 1 (Undivided)",
+              "effect": {
+                "requiresAttackerKeyword": "undivided",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
             }
           ]
         }
@@ -567,7 +585,15 @@
       "type": "Shadow Legion – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> Up to one Shadow Legion Heretic Astartes unit from your army and up to one Shadow Legion Legiones Daemonica unit from your army. You can only select units that arrived from Reserves this turn.<br><br><b>EFFECT:</b> Until the end of the phase, weapons equipped by models in your selected units have the [IGNORES COVER] ability."
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> Up to one Shadow Legion Heretic Astartes unit from your army and up to one Shadow Legion Legiones Daemonica unit from your army. You can only select units that arrived from Reserves this turn.<br><br><b>EFFECT:</b> Until the end of the phase, weapons equipped by models in your selected units have the [IGNORES COVER] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "shade-path",
@@ -1443,8 +1469,7 @@
         "fools-flight",
         "the-realm-of-chaos",
         "wrath-undeniable",
-        "denizens-of-the-warp",
-        "call-to-murder"
+        "denizens-of-the-warp"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1518,7 +1543,13 @@
           "id": "lord-of-decapitations",
           "name": "Lord of Decapitations",
           "description": "While this model is leading a unit, melee weapons equipped by models in that unit have the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "devastatingWoundsBonus": true
+            }
+          }
         },
         {
           "id": "skulls-for-khorne",
@@ -2613,8 +2644,7 @@
         "the-realm-of-chaos",
         "impossible-eclipse",
         "warp-surge",
-        "pyrogenesis",
-        "skirling-magicks"
+        "pyrogenesis"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -3134,8 +3164,7 @@
         "flickering-reality",
         "impossible-eclipse",
         "pyrogenesis",
-        "the-realm-of-chaos",
-        "skirling-magicks"
+        "the-realm-of-chaos"
       ],
       "enhancementIds": [
         "inescapable-eye",
@@ -3726,7 +3755,15 @@
           "id": "eldritch-flames-psychic",
           "name": "Eldritch Flames (Psychic)",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit that was hit by one or more of those attacks. Until the end of the phase, that unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "ignoresCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -4085,13 +4122,28 @@
           "id": "daemon-lord-of-nurgle-aura",
           "name": "Daemon Lord of Nurgle (Aura)",
           "description": "While a friendly Nurgle Legiones Daemonica unit is within 6\" of this model, add 1 to the Toughness characteristic of models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "requiresAttackerKeyword": "nurgle",
+            "appliesToNearby": true,
+            "effects": {
+              "toughnessMod": 1
+            }
+          }
         },
         {
           "id": "nurgles-rot-psychic",
           "name": "Nurgle’s Rot (Psychic)",
           "description": "At the end of your Movement phase, you can select one enemy unit within 12\" of this model. Until the start of your next Movement phase, subtract 1 from the Toughness characteristic of models in that unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "toughnessMod": -1
+            }
+          }
         },
         {
           "id": "reverberating-summons",
@@ -5114,7 +5166,13 @@
           "id": "mesmerising-form",
           "name": "Mesmerising Form",
           "description": "Each time an attack targets this model, subtract 1 from the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "greater-daemon-of-slaanesh-aura",
@@ -5287,7 +5345,8 @@
                 "effects": {
                   "rerollHitsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Hit completo (cerca de objetivo)",
@@ -5303,7 +5362,16 @@
           "id": "symphony-of-pain-psychic",
           "name": "Symphony of Pain (Psychic)",
           "description": "At the end of your Movement phase, you can select one enemy unit that is Battle-shocked and within 12\" of this model. Until the end of the turn, each time a Slaanesh Legiones Daemonica model from your army makes an attack that targets that enemy unit, you can re-roll the Hit roll and you can re-roll the Wound roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresAttackerKeyword": "slaanesh",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "rerollAllHits": true,
+              "rerollAllWounds": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -5783,7 +5851,15 @@
           "id": "cutting-down-the-foe",
           "name": "Cutting Down the Foe",
           "description": "Each time a model in this unit makes a melee attack, if this unit made a Charge move this turn, improve the Strength and Damage characteristics of that attack by 1.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 1,
+              "damageMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -6349,13 +6425,30 @@
           "id": "prince-of-darkness-aura",
           "name": "Prince of Darkness (Aura)",
           "description": "While a friendly Legiones Daemonica unit is within 6\" of this model, models in that unit have the Stealth ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "requiresAttackerKeyword": "legiones daemonica",
+            "appliesToNearby": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         },
         {
           "id": "unholy-vigour",
           "name": "Unholy Vigour",
           "description": "Once per battle, at the start of any phase, this model can use this ability. If it does, until the end of the phase, this model has a 3+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerOnly": true,
+            "effects": {
+              "invulnerableSave": 3
+            }
+          }
         },
         {
           "id": "daemonic-allegiance",
@@ -6367,19 +6460,40 @@
           "id": "daemon-prince-of-khorne",
           "name": "Daemon Prince of Khorne",
           "description": "If this model has the <span class=\"kwb\">KHORNE</span> keyword, add 2 to the Strength characteristic of this model’s hellforged weapons.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 2
+            }
+          }
         },
         {
           "id": "daemon-prince-of-tzeentch",
           "name": "Daemon Prince of Tzeentch",
           "description": "If this model has the <span class=\"kwb\">TZEENTCH</span> keyword, add 3 to the Attacks characteristic of this model’s infernal cannon.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "attacksMod": 3
+            }
+          }
         },
         {
           "id": "daemon-prince-of-nurgle",
           "name": "Daemon Prince of Nurgle",
           "description": "If this model has the <span class=\"kwb\">NURGLE</span> keyword, add 1 to this model’s Toughness characteristic.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "toughnessMod": 1
+            }
+          }
         },
         {
           "id": "daemon-prince-of-slaanesh",
@@ -8447,7 +8561,16 @@
           "id": "shroud-of-flies-aura",
           "name": "Shroud of Flies (Aura)",
           "description": "While a friendly Nurgle Legiones Daemonica unit is within 6\" of this <span class=\"kwb\">FORTIFICATION</span>, models in that unit have the Stealth ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "requiresAttackerKeyword": "nurgle",
+            "appliesToNearby": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         },
         {
           "id": "diseased-cover",
@@ -8459,14 +8582,7 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is only within Engagement Range of one or more Fortifications from your army: <br><ul><li>That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll. </li><li>Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.</li></ul>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -8580,14 +8696,7 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is only within Engagement Range of one or more Fortifications from your army: <br><ul><li>That unit can still be selected as the target of ranged attacks, but each time such an attack is made, unless it is made with a Pistol, subtract 1 from the Hit roll. </li><li>Models in that unit do not need to take Desperate Escape tests due to Falling Back while Battle-shocked, except for those that will move over enemy models when doing so.</li></ul>",
-          "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": -1
-            },
-            "combatType": "ranged",
-            "target": "defender"
-          }
+          "type": "Datasheet"
         }
       ],
       "keywords": [
@@ -8915,7 +9024,13 @@
           "id": "swallow-energy-psychic",
           "name": "Swallow Energy (Psychic)",
           "description": "While this model is leading a unit, models in that unit have the Feel No Pain 4+ ability against mortal wounds and Psychic Attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "feelNoPainMortalThreshold": 4
+            }
+          }
         },
         {
           "id": "horrible-fascination-psychic",
@@ -9347,7 +9462,13 @@
           "id": "prince-of-slaanesh",
           "name": "Prince of Slaanesh",
           "description": "While this model is leading a unit, each time a model in that unit makes a melee attack, a successful unmodified Wound roll of 5+ scores a Critical Wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "woundCritThreshold": 5
+            }
+          }
         },
         {
           "id": "delightful-agonies",
@@ -9647,8 +9768,7 @@
         "wrath-undeniable",
         "death-denied",
         "channelled-wrath",
-        "binding-shadow",
-        "call-to-murder"
+        "binding-shadow"
       ],
       "enhancementIds": [
         "malice-made-manifest",
@@ -10258,19 +10378,40 @@
           "id": "daemon-prince-of-khorne",
           "name": "Daemon Prince of Khorne",
           "description": "If this model has the <span class=\"kwb\">KHORNE</span> keyword, add 2 to the Strength characteristic of this model’s hellforged weapons.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 2
+            }
+          }
         },
         {
           "id": "daemon-prince-of-tzeentch",
           "name": "Daemon Prince of Tzeentch",
           "description": "If this model has the <span class=\"kwb\">TZEENTCH</span> keyword, add 3 to the Attacks characteristic of this model’s infernal cannon.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "attacksMod": 3
+            }
+          }
         },
         {
           "id": "daemon-prince-of-nurgle",
           "name": "Daemon Prince of Nurgle",
           "description": "If this model has the <span class=\"kwb\">NURGLE</span> keyword, add 1 to this model’s Toughness characteristic.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "toughnessMod": 1
+            }
+          }
         },
         {
           "id": "daemon-prince-of-slaanesh",
@@ -11954,7 +12095,13 @@
           "id": "faithful-flock",
           "name": "Faithful Flock",
           "description": "While this unit is leading a unit and contains a <span class=\"kwb\">CULT</span> <span class=\"kwb\">DEMAGOGUE</span> model, models in that unit have a 5+ invulnerable save.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "invulnerableSave": 5
+            }
+          }
         },
         {
           "id": "dark-ritual",
@@ -13297,7 +13444,15 @@
           "id": "twisted-defence-force",
           "name": "Twisted Defence Force",
           "description": "While this unit is within range of an objective, this unit has +1 Sv against ranged attacks.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "saveMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -14379,7 +14534,8 @@
                 "effects": {
                   "rerollWoundsOf1": true
                 }
-              }
+              },
+              "always": true
             },
             {
               "name": "Reroll Wound completo (cerca de objetivo)",

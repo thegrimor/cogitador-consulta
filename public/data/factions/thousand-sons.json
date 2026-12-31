@@ -196,7 +196,36 @@
         {
           "id": "warpfire-infusion",
           "name": "Warpfire Infusion",
-          "description": "Each time a Thousand Sons Vehicle unit from your army is selected to shoot or fight, apply one of the following when resolving those attacks:<br><ul><li>If that <span class=\"kwb\">VEHICLE</span> unit is within 6\" of one or more friendly Thousand Sons Psyker models, you can re-roll one Hit roll, one Wound roll and one Damage roll.</li><li>Otherwise, you can re-roll one Hit roll, one Wound roll or one Damage roll.</li></ul>Each time a <span class=\"kwb\">THOUSAND</span> <span class=\"kwb\">SONS</span> <span class=\"kwb\">VEHICLE</span> model from your army with the Deadly Demise ability is destroyed while it is within 6\" of one or more friendly <span class=\"kwb\">THOUSAND</span> <span class=\"kwb\">SONS</span> <span class=\"kwb\">PSYKER</span> models, that model’s Deadly Demise ability inflicts mortal wounds on a D6 roll of 5+ instead of only a 6."
+          "description": "Each time a Thousand Sons Vehicle unit from your army is selected to shoot or fight, apply one of the following when resolving those attacks:<br><ul><li>If that <span class=\"kwb\">VEHICLE</span> unit is within 6\" of one or more friendly Thousand Sons Psyker models, you can re-roll one Hit roll, one Wound roll and one Damage roll.</li><li>Otherwise, you can re-roll one Hit roll, one Wound roll or one Damage roll.</li></ul>Each time a <span class=\"kwb\">THOUSAND</span> <span class=\"kwb\">SONS</span> <span class=\"kwb\">VEHICLE</span> model from your army with the Deadly Demise ability is destroyed while it is within 6\" of one or more friendly <span class=\"kwb\">THOUSAND</span> <span class=\"kwb\">SONS</span> <span class=\"kwb\">PSYKER</span> models, that model’s Deadly Demise ability inflicts mortal wounds on a D6 roll of 5+ instead of only a 6.",
+          "options": [
+            {
+              "name": "Repetir 1 tirada de impactar",
+              "effect": {
+                "effects": {
+                  "rerollOneHit": true
+                },
+                "requiresAttackerKeyword": "vehicle"
+              }
+            },
+            {
+              "name": "Repetir 1 tirada de herir",
+              "effect": {
+                "effects": {
+                  "rerollOneWound": true
+                },
+                "requiresAttackerKeyword": "vehicle"
+              }
+            },
+            {
+              "name": "Repetir 1 tirada de daño",
+              "effect": {
+                "effects": {
+                  "rerollOneDamage": true
+                },
+                "requiresAttackerKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ]
     },
@@ -398,7 +427,16 @@
       "type": "Hexwarp Thrallband – Battle Tactic Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Thousand Sons Psyker unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Your unit has Stealth. If your unit is wholly within your army’s Flow of Magic, your unit has -3 detection range."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Thousand Sons Psyker unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Your unit has Stealth. If your unit is wholly within your army’s Flow of Magic, your unit has -3 detection range.",
+      "effect": {
+        "effects": {
+          "stealth": true
+        },
+        "combatType": "ranged",
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "through-the-veil",
@@ -428,7 +466,15 @@
       "type": "Hexwarp Thrallband – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Thousand Sons Psyker unit from your army that has not been selected to shoot this phase and is wholly within your army’s Flow of Magic.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability. After your unit has shot this phase, select one enemy unit hit by one or more of those attacks. Until the end of the phase, models in that unit cannot have the Benefit of Cover."
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Thousand Sons Psyker unit from your army that has not been selected to shoot this phase and is wholly within your army’s Flow of Magic.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability. After your unit has shot this phase, select one enemy unit hit by one or more of those attacks. Until the end of the phase, models in that unit cannot have the Benefit of Cover.",
+      "effect": {
+        "effects": {
+          "ignoresCover": true
+        },
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "strands-of-time",
@@ -1475,7 +1521,14 @@
           "id": "marked-by-fate-psychic",
           "name": "Marked by Fate (Psychic)",
           "description": "At the start of your Shooting phase, select one enemy unit that is visible to this <span class=\"kwb\">PSYKER</span> model. Until the end of the phase, each time a model in this unit makes an attack that targets that enemy unit, add 1 to the Hit roll.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "hitMod": 1
+            },
+            "combatType": "ranged",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -1762,7 +1815,8 @@
                 "combatType": "ranged",
                 "effects": {
                   "rerollWoundsOf1": true
-                }
+                },
+                "always": true
               }
             },
             {
@@ -1780,7 +1834,14 @@
           "id": "icon-of-flame",
           "name": "Icon of Flame",
           "description": "Ranged weapons equipped by models in the bearer’s unit (excluding <span class=\"kwb\">CHARACTERS</span>) have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -2365,7 +2426,8 @@
             },
             "appliesToNearby": true,
             "requiresAttackerKeyword": "infantry",
-            "optIn": true
+            "optIn": true,
+            "combatType": "ranged"
           }
         },
         {
@@ -2647,7 +2709,15 @@
           "id": "flame-wreathed",
           "name": "Flame-wreathed",
           "description": "Each time this model ends a Normal move, select one enemy unit it moved over during that move. Until the end of the turn, models in that unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "appliesToNearby": true,
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -6613,7 +6683,8 @@
                 "effects": {
                   "rerollHitsOf1": true,
                   "rerollWoundsOf1": true
-                }
+                },
+                "always": true
               }
             },
             {
@@ -6637,7 +6708,8 @@
             "effects": {
               "sustainedHitsBonus": 2
             },
-            "optIn": true
+            "optIn": true,
+            "combatType": "ranged"
           }
         },
         {

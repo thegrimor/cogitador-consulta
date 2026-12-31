@@ -18,7 +18,14 @@
         {
           "id": "legacy-of-the-angel",
           "name": "Legacy of the Angel",
-          "description": "Friendly CHARACTER units from your army can re-roll Hit rolls of 1 and Wound rolls of 1."
+          "description": "Friendly CHARACTER units from your army can re-roll Hit rolls of 1 and Wound rolls of 1.",
+          "effect": {
+            "requiresAttackerKeyword": "character",
+            "effects": {
+              "rerollHitsOf1": true,
+              "rerollWoundsOf1": true
+            }
+          }
         }
       ]
     },
@@ -142,7 +149,29 @@
       "turn": "Your turn",
       "phase": "Fight phase",
       "description": "WHEN: Your Fight phase, when a unit is selected to fight. EFFECT: That unit's melee attacks have the [LETHAL HITS] ability; if that unit is a CHARACTER unit, it also has the [LANCE] ability.",
-      "detachmentId": "angelic-inheritors"
+      "detachmentId": "angelic-inheritors",
+      "effect": {
+        "combatType": "melee",
+        "effects": {
+          "lethalHitsBonus": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      },
+      "options": [
+        {
+          "name": "CHARACTER: Lance (+1 Wound)",
+          "effect": {
+            "combatType": "melee",
+            "requiresAttackerKeyword": "character",
+            "effects": {
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "in-the-shadow-of-great-wings-angelic-inheritors",
@@ -152,7 +181,17 @@
       "turn": "Opponent's turn",
       "phase": "Opponent's Shooting phase",
       "description": "WHEN: Your opponent's Shooting phase, when an enemy unit targets a friendly CHARACTER unit. EFFECT: That unit has the Stealth ability and -3\" Detection Range until the end of the phase.",
-      "detachmentId": "angelic-inheritors"
+      "detachmentId": "angelic-inheritors",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "requiresAttackerKeyword": "character",
+        "effects": {
+          "stealth": true
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "instant-of-grace-angelic-inheritors",
@@ -182,7 +221,15 @@
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "WHEN: Your Shooting phase, when a unit is selected to shoot. EFFECT: That unit's ranged attacks have the [SUSTAINED HITS 1] ability.",
-      "detachmentId": "angelic-inheritors"
+      "detachmentId": "angelic-inheritors",
+      "effect": {
+        "combatType": "ranged",
+        "effects": {
+          "sustainedHitsBonus": 1
+        },
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "unto-the-burning-skies",
@@ -568,7 +615,6 @@
         "armour-of-contempt-space-marines-11",
         "fire-discipline",
         "inescapable-justice",
-        "mercy-is-weakness",
         "rigid-discipline",
         "hail-of-vengeance",
         "spoor-of-the-unholy",
@@ -600,7 +646,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -902,7 +958,6 @@
         "spoor-of-the-unholy",
         "overpowering-exaction",
         "pinning-fire",
-        "mercy-is-weakness",
         "assail",
         "unyielding-might",
         "alpha-strike",
@@ -1008,7 +1063,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1290,7 +1355,6 @@
         "practical-tactics",
         "unto-the-burning-skies",
         "runes-of-claiming",
-        "mercy-is-weakness",
         "armour-of-contempt-space-marines-21",
         "thunderous-pursuit",
         "inescapable-justice",
@@ -1336,7 +1400,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1514,7 +1588,6 @@
         "practical-tactics",
         "iron-arm",
         "perfervid-intervention",
-        "mercy-is-weakness",
         "armour-of-contempt-space-marines-11",
         "eye-of-the-pack",
         "heresy-undone",
@@ -1673,7 +1746,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -1784,7 +1867,13 @@
           "id": "blood-chalice",
           "name": "Blood Chalice",
           "description": "While this model is leading a unit, that unit's models have +1 to their Toughness characteristic.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "toughnessMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -1851,7 +1940,6 @@
         "armour-of-contempt-space-marines-24",
         "brute-fervour",
         "stunning-fusillade",
-        "mercy-is-weakness",
         "light-of-vengeance",
         "tactical-foresight",
         "only-in-death-does-duty-end",
@@ -1999,7 +2087,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "laurels-of-thunder",
@@ -2305,7 +2403,6 @@
         "for-the-emperors-honour",
         "armour-of-contempt-space-marines-14",
         "only-in-death-does-duty-end",
-        "mercy-is-weakness",
         "heresy-undone",
         "lay-low-the-tyrants",
         "immolation-protocols",
@@ -2454,7 +2551,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -2810,7 +2917,6 @@
         "hearts-hardened-to-duty",
         "unrelenting-hunters",
         "into-darkness",
-        "mercy-is-weakness",
         "crucible-of-battle",
         "armour-of-contempt-space-marines-28",
         "armour-of-contempt-space-marines-2",
@@ -2860,7 +2966,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -3280,7 +3396,10 @@
         "forged-in-fire",
         "burning-vengeance",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "adamantine-terror",
+        "unstoppable-advance-space-marines",
+        "layered-ceramite"
       ],
       "enhancementIds": [
         "calibanite-armaments",
@@ -3574,7 +3693,6 @@
         "crusading-conquerors",
         "armour-of-contempt-space-marines-6",
         "blind-screen",
-        "mercy-is-weakness",
         "target-weak-point",
         "full-throttle-space-marines",
         "shock-onslaught",
@@ -3676,7 +3794,10 @@
         "forged-in-fire",
         "burning-vengeance",
         "crucible-of-battle",
-        "establish-supremacy"
+        "establish-supremacy",
+        "layered-ceramite",
+        "might-of-the-machine-spirit",
+        "headhunter-doctrine"
       ],
       "enhancementIds": [
         "calibanite-armaments",
@@ -4039,7 +4160,6 @@
         "unrelenting-hunters",
         "armour-of-contempt-space-marines-12",
         "wrathful-inferno",
-        "mercy-is-weakness",
         "augmented-targeting",
         "armour-of-contempt-space-marines-29",
         "onward-for-the-emperor",
@@ -4183,7 +4303,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -4573,7 +4703,6 @@
         "armour-of-contempt-space-marines-9",
         "armour-of-contempt-space-marines-11",
         "relentless-momentum",
-        "mercy-is-weakness",
         "limb-from-limb",
         "armour-of-contempt-space-marines-14",
         "unrelenting-hunters",
@@ -4675,7 +4804,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "calibanite-armaments"
@@ -5003,7 +5142,6 @@
         "marching-ever-on",
         "focused-fury",
         "armour-of-contempt-space-marines-24",
-        "mercy-is-weakness",
         "reclaim-our-honour",
         "devout-push",
         "tactical-foresight",
@@ -5070,7 +5208,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "hunters-instincts-space-marines",
@@ -5504,7 +5652,6 @@
         "purgation-doctrine",
         "lay-low-the-tyrants",
         "unyielding-might",
-        "mercy-is-weakness",
         "lions-will",
         "litanies-of-purgation",
         "devout-push",
@@ -5573,7 +5720,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "orbital-uplink-reliquary",
@@ -5877,7 +6034,13 @@
           "id": "black-rage",
           "name": "Black Rage",
           "description": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll. While this unit is not within 6\" of one or more friendly Blood Angels Character models, or not within 12\" of one or more friendly Chaplain models, it cannot be selected to Fall Back and its Objective Control characteristic is 0.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "effects": {
+              "rerollAllHits": true
+            }
+          }
         },
         {
           "id": "death-vision-of-sanguinius",
@@ -5944,7 +6107,6 @@
         "adaptive-strategy",
         "pinning-fire",
         "armour-of-contempt-space-marines-25",
-        "mercy-is-weakness",
         "battle-drill-recall",
         "final-retribution",
         "evasive-repositioning",
@@ -6124,7 +6286,17 @@
         "burning-vengeance",
         "wrath-and-ruin",
         "establish-supremacy",
-        "hunters-instincts-spearpoint-task-force"
+        "hunters-instincts-spearpoint-task-force",
+        "responsive-tactics",
+        "masterful-tactics",
+        "relentless-assault-tacticus-attack-force",
+        "transhuman-swiftness",
+        "tactical-focus",
+        "for-the-emperor",
+        "relentless-assault-tacticus-firestorm-force",
+        "point-blank-brutality",
+        "aggressive-disembarkation-space-marines",
+        "duty-is-never-done"
       ],
       "enhancementIds": [
         "prescient-flash",

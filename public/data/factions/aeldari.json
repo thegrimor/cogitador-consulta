@@ -302,7 +302,15 @@
         {
           "id": "dance-of-distortion",
           "name": "Dance of Distortion",
-          "description": "Friendly <span class=\"kwb\">HARLEQUINS</span> units have Stealth.<br><br>This detachment has the <span class=\"kwb\">ACROBATIC</span> tag and cannot be taken with another <span class=\"kwb\">ACROBATIC</span> detachment."
+          "description": "Friendly <span class=\"kwb\">HARLEQUINS</span> units have Stealth.<br><br>This detachment has the <span class=\"kwb\">ACROBATIC</span> tag and cannot be taken with another <span class=\"kwb\">ACROBATIC</span> detachment.",
+          "effect": {
+            "effects": {
+              "stealth": true
+            },
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "harlequins",
+            "target": "defender"
+          }
         }
       ]
     }
@@ -566,7 +574,16 @@
       "type": "Corsair Coterie – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Aeldari Infantry unit from your army that is within range of an objective marker that you control and that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have the Stealth ability and your unit can only be selected as the target of a ranged attack if the attacking model is within 18\"."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Aeldari Infantry unit from your army that is within range of an objective marker that you control and that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, models in your unit have the Stealth ability and your unit can only be selected as the target of a ranged attack if the attacking model is within 18\".",
+      "effect": {
+        "effects": {
+          "stealth": true
+        },
+        "isStratagem": true,
+        "cpCost": 1,
+        "combatType": "ranged",
+        "target": "defender"
+      }
     },
     {
       "id": "vengeful-sorrow",
@@ -1090,7 +1107,16 @@
       "type": "Spirit Conclave – Battle Tactic Stratagem",
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
-      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One Aeldari Psyker model from your army and one friendly Wraith Construct unit within 12\" of it that has not been selected to shoot or fight this phase.<br><br><b>EFFECT:</b> Select one enemy unit visible to your <span class=\"kwb\">PSYKER</span> model. Until the end of the phase, each time a model in your <span class=\"kwb\">WRAITH</span> <span class=\"kwb\">CONSTRUCT</span> unit makes an attack that targets that enemy unit, you can ignore any or all modifiers to the Armour Penetration and/or Damage characteristics of that attack."
+      "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One Aeldari Psyker model from your army and one friendly Wraith Construct unit within 12\" of it that has not been selected to shoot or fight this phase.<br><br><b>EFFECT:</b> Select one enemy unit visible to your <span class=\"kwb\">PSYKER</span> model. Until the end of the phase, each time a model in your <span class=\"kwb\">WRAITH</span> <span class=\"kwb\">CONSTRUCT</span> unit makes an attack that targets that enemy unit, you can ignore any or all modifiers to the Armour Penetration and/or Damage characteristics of that attack.",
+      "effect": {
+        "effects": {
+          "ignoreApPenalties": true,
+          "ignoreDamagePenalties": true
+        },
+        "isStratagem": true,
+        "cpCost": 1,
+        "requiresAttackerKeyword": "wraith construct"
+      }
     },
     {
       "id": "spirit-token",
@@ -1706,15 +1732,7 @@
       "cost": 10,
       "detachmentId": "spirit-conclave",
       "detachmentName": "Spirit Conclave",
-      "description": "Spiritseer model only. In your Command phase, select one friendly Wraith Construct unit within 12\" of the bearer. Until the start of your next Command phase, each time a ranged attack targets that unit, unless the attacking model is within 18\", models in that unit have the Benefit of Cover against that attack.",
-      "effect": {
-        "effects": {
-          "benefitOfCover": true
-        },
-        "target": "defender",
-        "combatType": "ranged",
-        "optIn": true
-      }
+      "description": "Spiritseer model only. In your Command phase, select one friendly Wraith Construct unit within 12\" of the bearer. Until the start of your next Command phase, each time a ranged attack targets that unit, unless the attacking model is within 18\", models in that unit have the Benefit of Cover against that attack."
     },
     {
       "id": "protector-of-the-paths",
@@ -4495,7 +4513,13 @@
           "id": "runes-of-battle-psychic",
           "name": "Runes of Battle (Psychic)",
           "description": "Weapons equipped by models in this unit have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged"
+          }
         },
         {
           "id": "psychic-communion-psychic",
@@ -9770,7 +9794,8 @@
         "lightning-fast-reactions",
         "vauls-vengeance",
         "feigned-retreat",
-        "blitzing-firepower"
+        "blitzing-firepower",
+        "vectored-engines"
       ],
       "enhancementIds": [],
       "detachmentAbilityIds": [
@@ -10021,7 +10046,14 @@
           "id": "psychic-guidance",
           "name": "Psychic Guidance",
           "description": "While this model is within 12\" of one or more friendly Aeldari Psyker models, improve the Ballistic Skill and Weapon Skill characteristics of weapons equipped by this model by 1 and it has a Leadership characteristic of 6+.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "bsMod": -1,
+              "wsMod": -1
+            },
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -11363,7 +11395,14 @@
           "id": "faolchu",
           "name": "Faolchú",
           "description": "Ranged weapons equipped by models in the bearer’s unit have the [IGNORES COVER] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true
+          }
         },
         {
           "id": "mistshield",
@@ -11710,7 +11749,15 @@
           "id": "target-acquisition",
           "name": "Target Acquisition",
           "description": "In your Shooting phase, after this unit has shot, select one enemy unit hit by one or more of those attacks made with a long rifle. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged",
+            "optIn": true,
+            "appliesToNearby": true
+          }
         }
       ],
       "keywords": [
