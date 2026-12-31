@@ -5315,7 +5315,17 @@
           "id": "glamour-of-tzeentch-aura-psychic",
           "name": "Glamour of Tzeentch (Aura, Psychic)",
           "description": "While a friendly <span class=\"kwb\">THOUSAND</span> <span class=\"kwb\">SONS</span> <span class=\"kwb\">INFANTRY</span> unit is within 6\" of this unit, that unit is shrouded:<ul><li>When an enemy unit is selected to shoot, friendly shrouded units more than 12\" from that enemy unit have Stealth until that enemy unit has shot.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "infantry",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         },
         {
           "id": "strategic-commander",
