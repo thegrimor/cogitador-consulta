@@ -1,14 +1,13 @@
 import type { GameData, Datasheet, Weapon, CombatType, RosterEntry } from '@/types'
 import type { ModifierRule, PanelSelection } from '../types'
 import { resolveWeaponQuantities, weaponKeyResolver, weaponBaseName } from '@/core/utils/roster'
-import { calculateDamage, resolveModifiers, mergeMods, combineAttackerMods, getInnateFeelNoPain, DEFAULT_MODS } from './mathhammer'
-import { deriveModifierRules, deriveDebuffRules, isRuleApplicable, type RuleVisibilityContext } from './deriveRules'
-import { damageDistribution, type WeaponGroup } from './distribution'
+import { calculateDamage, getInnateFeelNoPain } from './mathhammer'
+import { deriveModifierRules, deriveDebuffRules } from './deriveRules'
+import { damageDistribution } from './distribution'
 import { allocationDistribution } from './allocation'
 import { defenderGroups, modelLines } from './defenderGroups'
-import { unitKeywords, reachesModels } from './unitKeywords'
-import { isCharacterDatasheet } from '@/core/utils/roster'
-import { ownAbilityIds, hasAbilityNamed } from './defaults'
+import { scopeRules, attackerModifiers, frontTarget, volleyGroups, allocationRequest } from './matchup'
+import { autoIds, hasAbilityNamed } from './defaults'
 import { legalShots } from './closeQuarters'
 import { stratagemsFor, enhancementsFor, charactersFor } from './panelScope'
 
@@ -162,44 +161,18 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
     }
   }
 
-  const defenderKeywords = unitKeywords(defender.unit, null)
-  const attackerCtx: RuleVisibilityContext = {
-    isAttacker: true,
-    enhancementId,
+  const attackerSide = { unit: attacker.unit, character, enhancementId }
+  const { attackerScope, defenderScope, defenderKeywords } = scopeRules({
+    attacker: attackerSide,
+    defender: { unit: defender.unit, character: null, enhancementId: null },
+    attackerRules,
+    defenderRules,
+    weapons: candidates.map(c => c.weapon),
     combatType,
-    anySelectedHeavy: candidates.some(c => c.weapon.isHeavy),
-    anySelectedLance: candidates.some(c => c.weapon.isLance),
-    anySelectedTorrent: candidates.some(c => c.weapon.isTorrent),
-    anySelectedIndirect: candidates.some(c => c.weapon.isIndirectFire),
-    anySelectedPsychic: candidates.some(c => c.weapon.isPsychic),
-    weaponAntiKeywords: candidates.flatMap(c => c.weapon.antiEntries.map(e => e.keyword)),
-    defenderKeywords,
-    attackerKeywords: unitKeywords(attacker.unit, character),
-  }
-  const defenderCtx: RuleVisibilityContext = {
-    isAttacker: false,
-    hasCharacter: false,
-    isCharacterUnit: isCharacterDatasheet(defender.unit),
-    enhancementId: null,
-    combatType,
-    anySelectedHeavy: false,
-    anySelectedLance: false,
-    anySelectedTorrent: false,
-    anySelectedIndirect: false,
-    anySelectedPsychic: false,
-    weaponAntiKeywords: [],
-    defenderKeywords,
-    attackerKeywords: defenderKeywords,
-  }
-  const attackerScope = attackerRules.filter(r => isRuleApplicable(r, attackerCtx))
-  const defenderScope = defenderRules.filter(r => isRuleApplicable(r, defenderCtx))
+  })
 
-  const attackerIds = new Set([
-    ...ownAbilityIds(attackerScope, 'datasheetId', attacker.unit.id),
-    ...ownAbilityIds(attackerScope, 'leaderDatasheetId', character?.id ?? null),
-    ...attackerScope.filter(r => enhancementId && r.enhancementId === enhancementId && !r.optIn && !r.isOption).map(r => r.id),
-  ])
-  const defenderIds = new Set(ownAbilityIds(defenderScope, 'datasheetId', defender.unit.id))
+  const attackerIds = new Set(autoIds(attackerScope, { datasheetId: attacker.unit.id, characterId: character?.id ?? null, enhancementId }))
+  const defenderIds = new Set(autoIds(defenderScope, { datasheetId: defender.unit.id, characterId: null, enhancementId: null }))
 
   // Reglas pedidas por nombre
   for (const wanted of request.rules ?? []) {
@@ -215,15 +188,7 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
     else warnings.push(`«${wanted}» no se puede aplicar: no está en juego aquí o no tiene efecto calculable.`)
   }
 
-  // Igual que la página: cada bloque de modificadores por separado.
-  const attackerList = [...attackerIds]
-  const ownRules = attackerScope.filter(r => !r.onMarkedEnemy)
-  const debuffs = resolveModifiers(attackerList, attackerScope.filter(r => r.onMarkedEnemy))
-  const unitMods = resolveModifiers(attackerList, ownRules.filter(r => !r.bearerOnly && reachesModels(r, attacker.unit)))
-  const characterMods = resolveModifiers(attackerList, ownRules.filter(r => !r.bearerOnly && reachesModels(r, character)))
-  const bearerMods = resolveModifiers(attackerList, ownRules.filter(r => r.bearerOnly))
-  const attackerUnit = character ? unitMods : combineAttackerMods(unitMods, bearerMods)
-  const attackerLeader = character ? combineAttackerMods(characterMods, bearerMods) : attackerUnit
+  const mods = attackerModifiers([...attackerIds], attackerScope, attackerSide)
 
   const groups = defenderGroups({
     unit: defender.unit,
@@ -233,29 +198,22 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
     rules: defenderScope,
     activeIds: [...defenderIds],
     bearers: {},
-    attackerUnit,
-    attackerLeader,
-    debuffs,
+    attackerUnit: mods.unit,
+    attackerLeader: mods.leader,
+    debuffs: mods.debuffs,
     protectBoss: true,
     stealth: hasAbilityNamed(defender.unit, 'Stealth'),
   })
-  const front = groups.find(g => g.bodyguard) ?? groups[0]
-  const model = front
-    ? { ...defender.unit.models[0], T: front.T, W: front.W, Sv: front.Sv, invSv: front.invSv }
-    : defender.unit.models[0]
+  const overwatch = request.overwatch === true && combatType === 'ranged'
+  const front = frontTarget(groups, defender.unit.models[0], mods, overwatch)
+  const model = front.model
   const targets = groups.reduce((t, g) => t + g.count, 0) || defenderModels
-  const overwatchHit = request.overwatch === true && combatType === 'ranged'
-  const meltaBonus = (w: Weapon) => request.halfRange && w.isMelta ? w.meltaValue : 0
-  const withExtras = (mods: typeof DEFAULT_MODS, w: Weapon) => ({ ...mods, damageMod: mods.damageMod + meltaBonus(w), overwatchHit })
-  const frontMods = (fromCharacter: boolean) =>
-    (fromCharacter ? front?.leader : front?.unit)
-      ?? mergeMods(DEFAULT_MODS, fromCharacter ? attackerLeader : attackerUnit, DEFAULT_MODS, debuffs)
-  const rapidFire = (w: Weapon) => request.halfRange && w.rapidFireValue !== '' ? String(w.rapidFireValue) : ''
+  const shot = (c: Candidate) => ({ ...c, melta: request.halfRange, rapidFire: request.halfRange })
 
-  const scored = candidates.map(c => ({
-    ...c,
-    calc: calculateDamage(c.weapon, model, withExtras(frontMods(c.fromCharacter), c.weapon), defenderKeywords, targets, rapidFire(c.weapon)),
-  }))
+  const scored = candidates.map(c => {
+    const [volley] = volleyGroups([shot(c)], front.mods, front.leaderMods, overwatch)
+    return { ...c, calc: calculateDamage(c.weapon, model, volley.mods, defenderKeywords, targets, volley.extraAttacks) }
+  })
 
   // Un arma con varios perfiles solo dispara con uno: se usa el que más daño hace a este objetivo.
   const byGroup = new Map<string, typeof scored>()
@@ -271,17 +229,15 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
   if (dropped.length) warnings.push(`Sin disparar (una miniatura usa pistolas u otras armas, no ambas): ${dropped.join(', ')}.`)
 
   // La distribución exacta, con el reparto de daño si el objetivo tiene más de un tipo de miniatura.
-  const volley: WeaponGroup[] = chosen.map(c => ({
-    weapon: c.weapon, mods: withExtras(frontMods(c.fromCharacter), c.weapon), qty: c.count, extraAttacks: rapidFire(c.weapon),
-  }))
-  const distribution = groups.length > 1
-    ? allocationDistribution({
-      weapons: volley,
-      groups,
-      modsFor: (w, g) => withExtras(chosen[w].fromCharacter ? groups[g].leader : groups[g].unit, chosen[w].weapon),
-      defenderKeywords,
-    })
-    : damageDistribution(volley, model, targets, { defenderKeywords })
+  const shots = chosen.map(shot)
+  const volley = volleyGroups(shots, front.mods, front.leaderMods, overwatch)
+  let distribution
+  if (groups.length > 1) {
+    const { mods: table, ...rest } = allocationRequest(shots, volley, { groups, defenderKeywords, overwatch, precision: false, order: null })
+    distribution = allocationDistribution({ ...rest, modsFor: (w, g) => table[w][g] })
+  } else {
+    distribution = damageDistribution(volley, model, targets, { defenderKeywords })
+  }
   /** El menor daño que se alcanza con probabilidad `q`. */
   const percentile = (q: number) => {
     let sum = 0

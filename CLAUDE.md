@@ -854,8 +854,9 @@ those two. It reuses `buildGameData`, and from `src/features/mathhammer/utils/`:
 the UI). Anything imported from there must stay free of React, the DOM and `import.meta.env`.
 `simulate` differs from the page in three ways: weapons come from the datasheet's default loadout
 (or `weapons`), a weapon with several profiles uses the best one against that target, and rules that
-need a choice (stratagems, stances, cover) are applied only when named in `rules`. A change to how
-`MathhammerPage` combines modifiers must be repeated in `simulate.ts`. Its damage, kills, P10-P90 and
+need a choice (stratagems, stances, cover) are applied only when named in `rules`. Which rules
+are in scope, how modifiers combine, the front target and the volley live in `utils/matchup.ts`, which the page
+and `simulate.ts` both call: put such logic there, never in either caller. Its damage, kills, P10-P90 and
 kill chance come from the exact distribution (with damage allocation, as on the page); the per-weapon
 figures are gross.
 

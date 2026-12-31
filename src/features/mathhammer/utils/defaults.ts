@@ -13,6 +13,15 @@ export function ownAbilityIds(rules: ModifierRule[], key: 'datasheetId' | 'leade
   return rules.filter(r => r[key] === id && !r.isOption && !r.optIn).map(r => r.id)
 }
 
+/** Every rule that turns on by itself for a side: the unit's, its character's and the enhancement's. */
+export function autoIds(rules: ModifierRule[], selection: { datasheetId: string | null; characterId: string | null; enhancementId: string | null }): string[] {
+  return [
+    ...ownAbilityIds(rules, 'datasheetId', selection.datasheetId),
+    ...ownAbilityIds(rules, 'leaderDatasheetId', selection.characterId),
+    ...rules.filter(r => selection.enhancementId && r.enhancementId === selection.enhancementId && !r.optIn && !r.isOption).map(r => r.id),
+  ]
+}
+
 /** Whether `unit` carries an ability literally named `name` (case-insensitive) — used to check
  * for Stealth, since that ability is stored as a bare Core-rules stub with no `effect` of its
  * own — Mathhammer has no dedicated Stealth rule to toggle (the earlier `unit-stealth` universal

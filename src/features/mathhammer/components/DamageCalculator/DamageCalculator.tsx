@@ -4,7 +4,7 @@ import { calculateDamage, getBlastBonusAttacks, effectiveInvSv, effectiveSv, DEF
 import type { Weapon, ModelProfile, CombatType } from '@/types'
 import type { CombatModifiers } from '../../types'
 import { damageDistribution } from '../../utils/distribution'
-import type { WeaponGroup } from '../../utils/distribution'
+import { volleyGroups, allocationRequest, meltaDamage, rapidFireAttacks, type VolleyShot } from '../../utils/matchup'
 import { ResultSummary } from './ResultSummary'
 import { AllocationPanel } from './AllocationPanel'
 import type { AllocationProps } from './AllocationPanel'
@@ -81,13 +81,11 @@ function wKey(w: Weapon, leaderWeapons?: Weapon[]): string {
  * fixed modifier effect — each selected weapon gets its own half-range toggle, keyed
  * by wKey, and the bonus is read directly from that weapon's own value. */
 function rapidFireDice(weapon: Weapon, activeKeys: string[] = [], leaderWeapons?: Weapon[]): string {
-  return weapon.rapidFireValue !== '' && activeKeys.includes(wKey(weapon, leaderWeapons))
-    ? String(weapon.rapidFireValue)
-    : ''
+  return rapidFireAttacks({ weapon, rapidFire: activeKeys.includes(wKey(weapon, leaderWeapons)) })
 }
 
 function meltaBonusDamage(weapon: Weapon, activeKeys: string[] = [], leaderWeapons?: Weapon[]): number {
-  return weapon.isMelta && activeKeys.includes(wKey(weapon, leaderWeapons)) ? weapon.meltaValue : 0
+  return meltaDamage({ weapon, melta: activeKeys.includes(wKey(weapon, leaderWeapons)) })
 }
 
 /** A part of the screen that stays folded until asked for. */
@@ -298,15 +296,14 @@ export function DamageCalculator({
 
   const canOverwatch = combatType === 'ranged'
 
-  const groups: WeaponGroup[] = weapons.map(w => {
-    const base = modsFor(w)
-    return {
-      weapon: w,
-      mods: { ...base, damageMod: base.damageMod + meltaBonusDamage(w, meltaActiveKeys, leaderWeapons) },
-      qty: getQty(w),
-      extraAttacks: rapidFireDice(w, rapidFireActiveKeys, leaderWeapons),
-    }
-  })
+  const shots: VolleyShot[] = weapons.map(w => ({
+    weapon: w,
+    count: getQty(w),
+    fromCharacter: !!leaderWeapons?.includes(w),
+    melta: meltaActiveKeys.includes(wKey(w, leaderWeapons)),
+    rapidFire: rapidFireActiveKeys.includes(wKey(w, leaderWeapons)),
+  }))
+  const groups = volleyGroups(shots, mods, leaderMods ?? mods, overwatchActive)
   // The props are new objects on every render: recompute only when their content changes.
   const mixed = allocation && allocation.groups.length > 1 ? allocation : null
   const inputKey = defenderModel ? JSON.stringify([groups, defenderModel, defenderModels, defenderKeywords,
@@ -317,20 +314,14 @@ export function DamageCalculator({
       : null,
     [inputKey], // eslint-disable-line react-hooks/exhaustive-deps
   )
-  const { result: allocated, stale } = useAllocation(mixed && defenderModel && groups.length > 0 ? inputKey : null, () => ({
-    weapons: groups.map(g => ({ ...g, precision: mixed!.precision })),
-    groups: mixed!.groups,
-    mods: weapons.map(w => mixed!.groups.map(group => {
-      const base = leaderWeapons?.includes(w) ? group.leader : group.unit
-      return {
-        ...base,
-        damageMod: base.damageMod + meltaBonusDamage(w, meltaActiveKeys, leaderWeapons),
-        overwatchHit: overwatchActive,
-      }
-    })),
-    defenderKeywords,
-    order: mixed!.order,
-  }))
+  const { result: allocated, stale } = useAllocation(mixed && defenderModel && groups.length > 0 ? inputKey : null,
+    () => allocationRequest(shots, groups, {
+      groups: mixed!.groups,
+      defenderKeywords,
+      overwatch: overwatchActive,
+      precision: mixed!.precision,
+      order: mixed!.order,
+    }))
   const result = mixed ? allocated : single
   const computing = !!mixed && !allocated && weapons.length > 0 && !!defenderModel
   const allocationPanel = allocation && (

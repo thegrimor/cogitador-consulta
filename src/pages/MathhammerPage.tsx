@@ -1,20 +1,19 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { defenderGroups, lineKey, modelLines } from '../features/mathhammer/utils/defenderGroups'
 import type { ModelLine } from '../features/mathhammer/utils/defenderGroups'
-import { unitKeywords, reachesModels } from '../features/mathhammer/utils/unitKeywords'
 import { useSearchParams } from 'react-router-dom'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
 import { usePanelState } from '@/features/mathhammer/hooks/usePanelState'
 import { UnitPanel } from '@/features/mathhammer/components/UnitPanel'
 import { DamageCalculator } from '@/features/mathhammer/components/DamageCalculator'
-import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS } from '@/features/mathhammer/utils/mathhammer'
-import { deriveModifierRules, deriveDebuffRules, isRuleApplicable } from '@/features/mathhammer/utils/deriveRules'
+import { DEFAULT_MODS } from '@/features/mathhammer/utils/mathhammer'
+import { scopeRules, attackerModifiers, frontTarget } from '@/features/mathhammer/utils/matchup'
+import { deriveModifierRules, deriveDebuffRules } from '@/features/mathhammer/utils/deriveRules'
 import { weaponKey, restoreUnitWeapons, cleanSavedQuantities, ownedWeapons, withoutCharacterKeys } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
 import { selectRosterById } from '@/store/rosterSlice'
-import { isCharacterDatasheet } from '@/core/utils/roster'
-import { ownAbilityIds, hasAbilityNamed, defaultWeaponQuantity } from '@/features/mathhammer/utils/defaults'
+import { ownAbilityIds, autoIds, hasAbilityNamed, defaultWeaponQuantity } from '@/features/mathhammer/utils/defaults'
 import { legalShots } from '@/features/mathhammer/utils/closeQuarters'
 import type { Datasheet, Weapon, CombatType } from '@/types'
 import type { ModifierRule } from '@/features/mathhammer/types'
@@ -22,15 +21,6 @@ import type { ModifierRule } from '@/features/mathhammer/types'
 type MobileTab = 'attacker' | 'result' | 'defender'
 
 interface SavedRules { activeModIds?: string[]; knownDefaults?: string[]; rulesVersion?: number }
-
-/** Every rule that turns on by itself for a side: the unit's, its character's and the enhancement's. */
-function autoIds(rules: ModifierRule[], selection: { datasheetId: string | null; characterId: string | null; enhancementId: string | null }): string[] {
-  return [
-    ...ownAbilityIds(rules, 'datasheetId', selection.datasheetId),
-    ...ownAbilityIds(rules, 'leaderDatasheetId', selection.characterId),
-    ...rules.filter(r => selection.enhancementId && r.enhancementId === selection.enhancementId && !r.optIn && !r.isOption).map(r => r.id),
-  ]
-}
 
 /** Rules turned off when a unit was saved, and who was attached and equipped then. */
 interface TurnedOff { ids: Set<string>; characterId: string | null; enhancementId: string | null }
@@ -212,51 +202,14 @@ export function MathhammerPage() {
   // types/targets it was never meant for. Computed up here (rather than just before the render)
   // so the restore-on-select logic below can also use `applicableRightRules` to seed FNP/Stealth
   // defaults for whichever rules are actually in scope for the selected defender.
-  // The datasheet's own name counts as a keyword: rules address units by title ("VIGILATOR SQUAD
-  // unit") without that title being in the keyword list.
-  const defenderKeywords: string[] = rightPanel.selectedUnit
-    ? unitKeywords(rightPanel.selectedUnit, rightPanel.selectedCharacter)
-    : []
-  const attackerKeywords: string[] = leftPanel.selectedUnit
-    ? unitKeywords(leftPanel.selectedUnit, leftPanel.selectedCharacter)
-    : []
-  const selectedWeaponAntiKeywords: string[] = selectedWeapons.flatMap(w =>
-    w.antiEntries.map(e => e.keyword)
-  )
-  const leftRuleCtx = {
-    isAttacker: true,
-    enhancementId: leftPanel.selection.enhancementId,
+  const { attackerScope: applicableLeftRules, defenderScope: applicableRightRules, defenderKeywords, antiKeywords: selectedWeaponAntiKeywords } = scopeRules({
+    attacker: { unit: leftPanel.selectedUnit, character: leftPanel.selectedCharacter, enhancementId: leftPanel.selection.enhancementId },
+    defender: { unit: rightPanel.selectedUnit, character: rightPanel.selectedCharacter, enhancementId: rightPanel.selection.enhancementId },
+    attackerRules: leftRules,
+    defenderRules: rightRules,
+    weapons: selectedWeapons,
     combatType,
-    anySelectedHeavy: selectedWeapons.some(w => w.isHeavy),
-    anySelectedLance: selectedWeapons.some(w => w.isLance),
-    anySelectedTorrent: selectedWeapons.some(w => w.isTorrent),
-    anySelectedIndirect: selectedWeapons.some(w => w.isIndirectFire),
-    anySelectedPsychic: selectedWeapons.some(w => w.isPsychic),
-    weaponAntiKeywords: selectedWeaponAntiKeywords,
-    defenderKeywords,
-    attackerKeywords,
-  }
-  // The defender panel doesn't track a weapon selection of its own (see the right-side
-  // UnitPanel instantiation below, which passes none) — so the weapon-conditional and
-  // ANTI-keyword fields UnitPanel would default to empty/false stay that way here too.
-  const rightRuleCtx = {
-    isAttacker: false,
-    hasCharacter: !!rightPanel.selectedCharacter,
-    isCharacterUnit: !!rightPanel.selectedUnit && isCharacterDatasheet(rightPanel.selectedUnit),
-    enhancementId: rightPanel.selection.enhancementId,
-    combatType,
-    anySelectedHeavy: false,
-    anySelectedLance: false,
-    anySelectedTorrent: false,
-    anySelectedIndirect: false,
-    anySelectedPsychic: false,
-    weaponAntiKeywords: [] as string[],
-    // For a defender's rule, "the target" is the defender itself.
-    defenderKeywords,
-    attackerKeywords: defenderKeywords,
-  }
-  const applicableLeftRules = leftRules.filter(r => isRuleApplicable(r, leftRuleCtx))
-  const applicableRightRules = rightRules.filter(r => isRuleApplicable(r, rightRuleCtx))
+  })
 
   // Derive combatType from first selected weapon
   const firstWeaponRange = selectedWeapons[0]?.range ?? null
@@ -578,29 +531,10 @@ export function MathhammerPage() {
     setChosenCount(null)
   }
 
-  // Split attacker rules into "applies to any selected weapon" vs "bearer-only" (e.g.
-  // enhancements phrased as "this model's melee attacks have +1 A") so a character's own
-  // bonus doesn't leak onto the unit it's attached to when both share a weapon selection.
   const attackerIdsList = Array.from(attackerActiveIds)
-  // Penalties put on the attacker are a source of their own, so "ignore penalties" can tell them apart.
-  const ownRules = applicableLeftRules.filter(r => !r.onMarkedEnemy)
-  const debuffMods = resolveModifiers(attackerIdsList, applicableLeftRules.filter(r => r.onMarkedEnemy))
-  const attackerUnitMods = resolveModifiers(attackerIdsList,
-    ownRules.filter(r => !r.bearerOnly && reachesModels(r, leftPanel.selectedUnit)))
-  const attackerCharacterMods = resolveModifiers(attackerIdsList,
-    ownRules.filter(r => !r.bearerOnly && reachesModels(r, leftPanel.selectedCharacter)))
-  const attackerBearerMods = resolveModifiers(attackerIdsList, ownRules.filter(r => r.bearerOnly))
-  // When no character is attached, the selected unit IS the bearer — bearer-only effects
-  // apply to it directly, same as a unit-wide effect would.
+  const attackerMods = attackerModifiers(attackerIdsList, applicableLeftRules,
+    { unit: leftPanel.selectedUnit, character: leftPanel.selectedCharacter, enhancementId: leftPanel.selection.enhancementId })
   const hasAttachedCharacter = leftPanel.selection.characterId !== null
-  const attackerEffectiveUnitMods = hasAttachedCharacter
-    ? attackerUnitMods
-    : combineAttackerMods(attackerUnitMods, attackerBearerMods)
-  // An attached leader still benefits from unit-wide auras of the unit it's leading,
-  // on top of its own bearer-only bonus.
-  const attackerLeaderMods = hasAttachedCharacter
-    ? combineAttackerMods(attackerCharacterMods, attackerBearerMods)
-    : attackerEffectiveUnitMods
 
   const defenderId = rightPanel.selection.datasheetId
   if ((chosenModel && chosenModel.id !== defenderId) || (chosenCount && chosenCount.id !== defenderId)) {
@@ -654,23 +588,22 @@ export function MathhammerPage() {
     rules: applicableRightRules,
     activeIds: Array.from(defenderActiveIds),
     bearers: choice.bearers,
-    attackerUnit: attackerEffectiveUnitMods,
-    attackerLeader: attackerLeaderMods,
-    debuffs: debuffMods,
+    attackerUnit: attackerMods.unit,
+    attackerLeader: attackerMods.leader,
+    debuffs: attackerMods.debuffs,
     protectBoss: choice.protectBoss,
     // A unit's own Stealth is a bare Core ability with no `effect`, so it is read by name.
     stealth: hasAbilityNamed(rightPanel.selectedUnit, 'Stealth'),
   }) : []
   const defenderModels = groups.reduce((t, g) => t + g.count, 0) || chosenModels
-  // The per-weapon table is computed against the profile picked in the defender's panel, or else
-  // the first group of bodyguards.
+  // The per-weapon table is computed against the profile picked in the defender's panel.
   const pickedLine = chosenModel && chosenModel.id === defenderId && unitLines[chosenModel.idx]
     ? lineKey(rightPanel.selectedUnit!, unitLines[chosenModel.idx]) : null
-  const front = groups.find(g => pickedLine !== null && g.lines.includes(pickedLine))
-    ?? groups.find(g => g.bodyguard) ?? groups[0]
-  const frontModel = front && { ...effectiveDefenderModel!, T: front.T, W: front.W, Sv: front.Sv, invSv: front.invSv }
-  const mods = { ...(front?.unit ?? mergeMods(DEFAULT_MODS, attackerEffectiveUnitMods, DEFAULT_MODS, debuffMods)), overwatchHit: overwatchActive }
-  const leaderMods = { ...(front?.leader ?? mergeMods(DEFAULT_MODS, attackerLeaderMods, DEFAULT_MODS, debuffMods)), overwatchHit: overwatchActive }
+  const front = effectiveDefenderModel
+    ? frontTarget(groups, effectiveDefenderModel, attackerMods, overwatchActive, pickedLine) : null
+  const mods = { ...(front?.mods ?? DEFAULT_MODS) }
+  const leaderMods = front?.leaderMods ?? DEFAULT_MODS
+  const frontModel = front?.model
   const leaderWeapons = hasAttachedCharacter ? leftPanel.selectedCharacter?.weapons : undefined
   const allocation = {
     groups,
