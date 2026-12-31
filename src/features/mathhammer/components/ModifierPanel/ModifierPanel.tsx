@@ -50,7 +50,7 @@ function RuleButton({
         <div className="text-xs font-mono leading-snug">
           <span className="mr-1.5">{active ? '▶' : '○'}</span>
           {rule.label}{cpLabel}
-          {rule.characterAlone && (
+          {rule.characterAlone && rule.sourceDatasheetId && (
             <span className="ml-1.5 text-[9px] uppercase tracking-wide text-parchment-dim opacity-80">
               (simplificado: solo el personaje)
             </span>
