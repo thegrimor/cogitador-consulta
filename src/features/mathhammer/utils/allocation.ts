@@ -25,6 +25,10 @@ export interface DefenderGroup {
   character: boolean
   /** Counts for the unit's Toughness while alive (attached units use the bodyguard's). */
   bodyguard: boolean
+  /** The squad's leader model (Nob, Sergeant...), as opposed to a CHARACTER. */
+  boss?: boolean
+  /** The defender keeps it until the other non-CHARACTER groups are gone. */
+  last?: boolean
 }
 
 export interface AllocationWeapon extends WeaponGroup {
@@ -82,11 +86,12 @@ export function legalOrders(groups: DefenderGroup[]): number[][] {
   const permute = (ids: number[]): number[][] => ids.length < 2 ? [ids]
     : ids.flatMap(i => permute(ids.filter(j => j !== i)).map(rest => [i, ...rest]))
   const all = groups.map((_, i) => i)
-  const ranks = all.filter(i => !groups[i].character)
+  const ranks = all.filter(i => !groups[i].character && !groups[i].last)
+  const kept = all.filter(i => !groups[i].character && groups[i].last)
   const rank = ranks.length <= 3 ? permute(ranks)
     : ranks.flatMap(i => ranks.filter(j => j !== i).map(j => [i, j, ...ranks.filter(k => k !== i && k !== j)]))
   const chars = permute(all.filter(i => groups[i].character))
-  return rank.flatMap(a => chars.map(b => [...a, ...b]))
+  return rank.flatMap(a => chars.map(b => [...a, ...kept, ...b]))
 }
 
 /** Work that does not depend on the order, shared by every order tried. */

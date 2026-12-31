@@ -19,6 +19,8 @@ export interface AllocationProps {
   onBearersChange: (id: string, n: number) => void
   order: string[] | null
   onOrderChange: (order: string[] | null) => void
+  protectBoss: boolean
+  onProtectBossChange: (on: boolean) => void
   precision: boolean
   onPrecisionChange: (on: boolean) => void
 }
@@ -72,6 +74,19 @@ export function AllocationPanel({ allocation, result, hasPrecision }: {
         <label className="flex items-center gap-2 text-[10px] font-mono text-parchment">
           <input type="checkbox" checked={allocation.precision} onChange={e => allocation.onPrecisionChange(e.target.checked)} />
           [PRECISION]: el atacante apunta al personaje
+        </label>
+      )}
+      {groups.some(g => g.boss) && (
+        <label className="flex flex-col gap-1 text-[10px] font-mono text-parchment">
+          Jefe de escuadra ({groups.filter(g => g.boss).map(g => g.label).join(', ')})
+          <select
+            value={allocation.protectBoss ? 'last' : 'free'}
+            onChange={e => allocation.onProtectBossChange(e.target.value === 'last')}
+            className="bg-surface-2 border border-rim-bright text-[10px] font-mono text-parchment px-1 py-1 w-full"
+          >
+            <option value="last">Protegerlo: muere el último</option>
+            <option value="free">Perder menos miniaturas, aunque caiga él</option>
+          </select>
         </label>
       )}
       {several && result && (

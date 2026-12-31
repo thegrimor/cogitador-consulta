@@ -73,8 +73,9 @@ interface AllocationChoice {
   bearers: Record<string, number>
   order: string[] | null
   precision: boolean
+  protectBoss: boolean
 }
-const NO_CHOICE: AllocationChoice = { key: '', lines: {}, bearers: {}, order: null, precision: false }
+const NO_CHOICE: AllocationChoice = { key: '', lines: {}, bearers: {}, order: null, precision: false, protectBoss: true }
 
 /** The choices saved for a unit and its attached character, so they survive reloads and swaps. */
 function savedChoice(key: string): AllocationChoice {
@@ -639,6 +640,7 @@ export function MathhammerPage() {
     attackerUnit: attackerEffectiveUnitMods,
     attackerLeader: attackerLeaderMods,
     debuffs: debuffMods,
+    protectBoss: choice.protectBoss,
     // A unit's own Stealth is a bare Core ability with no `effect`, so it is read by name.
     stealth: hasAbilityNamed(rightPanel.selectedUnit, 'Stealth'),
   }) : []
@@ -662,6 +664,8 @@ export function MathhammerPage() {
     onBearersChange: (id: string, n: number) => choose({ bearers: { ...choice.bearers, [id]: n }, order: null }),
     order: choice.order,
     onOrderChange: (order: string[] | null) => choose({ order }),
+    protectBoss: choice.protectBoss,
+    onProtectBossChange: (protectBoss: boolean) => choose({ protectBoss, order: null }),
     precision: choice.precision,
     onPrecisionChange: (precision: boolean) => choose({ precision }),
   }

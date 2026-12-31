@@ -14,6 +14,7 @@ export interface ModelLine {
   model: ModelProfile
   count: number
   character: boolean
+  boss?: boolean
 }
 
 const singularWord = (w: string) => w.replace(/men$/, 'man').replace(/ves$/, 'f').replace(/ies$/, 'y').replace(/[sz]$/, '')
@@ -62,7 +63,11 @@ export function modelLines(sheet: Datasheet, total: number = sheet.modelCountMin
   if (!counts.some(c => c > 0)) counts.fill(1)
   const rest = total - counts.reduce((t, c) => t + c, 0)
   counts[main] = Math.max(0, counts[main] + rest)
-  return models.map((model, i) => ({ name: model.name, model, count: counts[i], character: i === characterLine }))
+    // The squad's leader: the one or two models the composition sets apart from a larger rank and file.
+  const small = (slot: typeof slots[number]) => slot.min === 1 && (slot.firstMax ?? slot.max) <= 2
+  const bosses = slots.some(s => s.max >= 3) ? slots.filter(small).map(s => singular(s.role)) : []
+  const isBoss = (i: number) => i !== characterLine && names[i].some(part => bosses.includes(part))
+  return models.map((model, i) => ({ name: model.name, model, count: counts[i], character: i === characterLine, boss: isBoss(i) }))
 }
 
 export interface GroupWithMods extends DefenderGroup {
@@ -89,6 +94,8 @@ export interface DefenderGroupsInput {
   attackerLeader: CombatModifiers
   debuffs: CombatModifiers
   stealth: boolean
+  /** Keep the squad's leader model until the rest of the squad is gone. */
+  protectBoss: boolean
 }
 
 export function defenderGroups(input: DefenderGroupsInput): GroupWithMods[] {
@@ -135,6 +142,7 @@ export function defenderGroups(input: DefenderGroupsInput): GroupWithMods[] {
       label, count, W,
       T: line.model.T, Sv: line.model.Sv, invSv: line.model.invSv,
       character: line.character, bodyguard,
+      boss: !!line.boss && !line.character, last: !!line.boss && !line.character && input.protectBoss,
       unit: merge(attackerUnit), leader: merge(attackerLeader),
     }
     // Models that defend alike are one group (05.03), whichever datasheet they come from.
@@ -142,6 +150,9 @@ export function defenderGroups(input: DefenderGroupsInput): GroupWithMods[] {
       && JSON.stringify([g.unit, g.leader]) === JSON.stringify([group.unit, group.leader]))
     if (same) {
       same.count += count
+      // Merged with rank and file that defends alike, there is no separate leader to keep.
+      same.boss &&= group.boss
+      same.last &&= group.last
       same.lines.push(...group.lines)
       // The bodyguards' Toughness is the one that counts while any of them stands.
       if (bodyguard && !same.bodyguard) { same.bodyguard = true; same.T = group.T }

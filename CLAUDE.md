@@ -1299,7 +1299,8 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
   is walked group by group with each group's own W/Sv/InSv/FNP, saves resolved from the lowest die up, Toughness the
   bodyguards' highest. **Always in the defender's favour**: the best order per weapon and the best single order for the
   whole attack are both computed and the one losing fewest characters, then models, then wounds is shown; the player
-  can fix an order. Four or more kinds of non-character model only search the first two places. Model counts per line
+  can fix an order. A squad's leader model (Nob, Sergeant: the one or two the composition sets apart from a larger
+  rank and file) is by default kept until last among non-Characters; a selector lets it take damage first. Four or more kinds of non-character model only search the first two places. Model counts per line
   are guessed from `unitComposition` (`modelLines`) and editable, as is which line is a Character. Characters without
   the keyword only count as such when the sheet is a lone model (Wardens of Ultramar are bodyguard-like soakers).
   Attacks are not split per model when choosing within a group.

@@ -72,6 +72,14 @@ test('Precision moves on to the next Character once one is dead', () => {
   near(r.groups[1].expectedKills + r.groups[2].expectedKills, 2 * 5 / 6)
 })
 
+test('a protected squad leader goes after the rank and file', () => {
+  const groups = [group('boy', 3, 1, '7+'), group('nob', 1, 3, '7+', { boss: true, last: true })]
+  const r = run([{ weapon: gun({ A: '6' }), mods: E.DEFAULT_MODS, qty: 1 }], groups)
+  assert.deepEqual(r.order, ['boy', 'nob'])
+  const free = run([{ weapon: gun({ A: '6' }), mods: E.DEFAULT_MODS, qty: 1 }], [groups[0], { ...groups[1], last: false }])
+  assert.ok(free.expectedKills < r.expectedKills && free.groups[1].pWiped > r.groups[1].pWiped)
+})
+
 test('mortal wounds go to non-characters first, one model per critical', () => {
   const groups = [group('grunt', 2, 1, '2+'), group('hero', 1, 6, '2+', { character: true, bodyguard: false })]
   const r = run([{ weapon: gun({ A: '2', D: '3', isDevastatingWounds: true }), mods: E.DEFAULT_MODS, qty: 1 }], groups, { modsFor: () => mods({ woundCritThreshold: 2 }) })
