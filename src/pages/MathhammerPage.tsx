@@ -425,11 +425,15 @@ export function MathhammerPage() {
   const prevAttackerCharacterId = useRef<string | null>(null)
   // What attaching turned on: the rules of a detached character are no longer in `leftRules`.
   const attackerCharacterRuleIds = useRef<string[]>([])
+  const attackerCharacterUnitId = useRef<string | null>(null)
   useEffect(() => {
     const characterId = leftPanel.selection.characterId
+    // On a unit change the list has just been restored for the new unit: nothing of the old one to remove.
+    const unitChanged = leftPanel.selection.datasheetId !== attackerCharacterUnitId.current
+    attackerCharacterUnitId.current = leftPanel.selection.datasheetId
     if (characterId === prevAttackerCharacterId.current) return
     const unitIds = ownAbilityIds(leftRules, 'datasheetId', leftPanel.selection.datasheetId)
-    const prevRuleIds = attackerCharacterRuleIds.current.filter(id => !unitIds.includes(id))
+    const prevRuleIds = unitChanged ? [] : attackerCharacterRuleIds.current.filter(id => !unitIds.includes(id))
     const characterIds = ownAbilityIds(leftRules, 'leaderDatasheetId', characterId)
     const same = characterId === attackerTurnedOff.characterId
     const off = same ? attackerTurnedOff.ids : NOTHING_OFF.ids
@@ -445,11 +449,15 @@ export function MathhammerPage() {
   const prevDefenderCharacterId = useRef<string | null>(null)
   // What attaching turned on: the rules of a detached character are no longer in `rightRules`.
   const defenderCharacterRuleIds = useRef<string[]>([])
+  const defenderCharacterUnitId = useRef<string | null>(null)
   useEffect(() => {
     const characterId = rightPanel.selection.characterId
+    // On a unit change the list has just been restored for the new unit: nothing of the old one to remove.
+    const unitChanged = rightPanel.selection.datasheetId !== defenderCharacterUnitId.current
+    defenderCharacterUnitId.current = rightPanel.selection.datasheetId
     if (characterId === prevDefenderCharacterId.current) return
     const unitIds = ownAbilityIds(rightRules, 'datasheetId', rightPanel.selection.datasheetId)
-    const prevRuleIds = defenderCharacterRuleIds.current.filter(id => !unitIds.includes(id))
+    const prevRuleIds = unitChanged ? [] : defenderCharacterRuleIds.current.filter(id => !unitIds.includes(id))
     const characterIds = ownAbilityIds(rightRules, 'leaderDatasheetId', characterId)
     const same = characterId === defenderTurnedOff.characterId
     const off = same ? defenderTurnedOff.ids : NOTHING_OFF.ids
@@ -500,6 +508,9 @@ export function MathhammerPage() {
       setDefenderTurnedOff(off(leftRules, prevLeftSelection, attackerIdsArr))
       setAttackerIdsArr(defenderIdsArr)
       setDefenderIdsArr(attackerIdsArr)
+      // The lists travel whole: the character effects must not take anything out of them.
+      attackerCharacterRuleIds.current = []
+      defenderCharacterRuleIds.current = []
     }
     leftPanel.replaceSelection(prevRightSelection)
     rightPanel.replaceSelection(prevLeftSelection)
