@@ -330,7 +330,10 @@ export function MathhammerPage() {
     [defenderTurnedOff, setDefenderTurnedOff, rightPanel.selection],
   ] as const) {
     for (const field of ['characterId', 'enhancementId'] as const) {
-      if (off[field] !== null && off[field] !== selection[field]) setOff(prev => ({ ...prev, [field]: null }))
+      // Compared inside the updater: the restore above may have just replaced what was saved.
+      if (off[field] !== null && off[field] !== selection[field]) {
+        setOff(prev => prev[field] !== null && prev[field] !== selection[field] ? { ...prev, [field]: null } : prev)
+      }
     }
   }
 
