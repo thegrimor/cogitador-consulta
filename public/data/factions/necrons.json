@@ -616,8 +616,7 @@
             },
             "target": "defender",
             "isStratagem": true,
-            "cpCost": 1,
-            "requiresTargetKeyword": "necron warriors"
+            "cpCost": 1
           }
         },
         {
@@ -628,8 +627,7 @@
             },
             "target": "defender",
             "isStratagem": true,
-            "cpCost": 1,
-            "requiresTargetKeyword": "immortals"
+            "cpCost": 1
           }
         }
       ]

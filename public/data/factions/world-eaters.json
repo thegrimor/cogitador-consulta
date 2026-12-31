@@ -583,7 +583,6 @@
               "invulnerableSave": 5
             },
             "target": "defender",
-            "requiresTargetKeyword": "world eaters",
             "isStratagem": true,
             "cpCost": 1
           }
@@ -595,7 +594,6 @@
               "invulnerableSave": 4
             },
             "target": "defender",
-            "requiresTargetKeyword": "world eaters",
             "isStratagem": true,
             "cpCost": 1
           }
