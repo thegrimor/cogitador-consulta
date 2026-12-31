@@ -153,7 +153,8 @@
             "effects": {
               "woundMod": 1
             },
-            "requiresAttackerKeyword": "character"
+            "requiresAttackerKeyword": "character",
+            "perModel": true
           }
         }
       ]

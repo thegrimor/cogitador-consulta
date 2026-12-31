@@ -1815,9 +1815,9 @@
                 "combatType": "ranged",
                 "effects": {
                   "rerollWoundsOf1": true
-                },
-                "always": true
-              }
+                }
+              },
+              "always": true
             },
             {
               "name": "Reroll Wound completo (objetivo cerca de marcador no controlado)",
@@ -6683,9 +6683,9 @@
                 "effects": {
                   "rerollHitsOf1": true,
                   "rerollWoundsOf1": true
-                },
-                "always": true
-              }
+                }
+              },
+              "always": true
             },
             {
               "name": "vs Character Psyker (reroll completo)",

@@ -196,6 +196,9 @@ export interface CombatEffect {
   excludesTargetKeywords?: string[]
   requiresAttackerKeyword?: string
   bearerOnly?: boolean
+  /** The card speaks of models with `requiresAttackerKeyword`, not units: an attached character's
+   * keyword does not give the rule to the unit it joins, nor the unit's to the character. */
+  perModel?: boolean
   isStratagem?: boolean
   cpCost?: number
   /** This ability's effect is an aura for OTHER nearby units, not for its own bearer's unit

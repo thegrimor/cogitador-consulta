@@ -35,6 +35,7 @@ function effectToRule(
     excludesTargetKeywords: effect.excludesTargetKeywords,
     requiresAttackerKeyword: effect.requiresAttackerKeyword,
     bearerOnly: effect.bearerOnly,
+    perModel: effect.perModel,
     optIn: effect.optIn,
     effects: effect.effects,
     ...extra,
@@ -150,7 +151,7 @@ function withDistinctIds(rules: ModifierRule[]): ModifierRule[] {
   return rules.map(rule => {
     const what = JSON.stringify([rule.effects, rule.target, rule.combatType, rule.isStratagem, rule.optIn,
       rule.requiresAttackerKeyword, rule.requiresTargetKeyword, rule.excludesTargetKeywords,
-      rule.requiresAntiKeyword, rule.bearerOnly])
+      rule.requiresAntiKeyword, rule.bearerOnly, rule.perModel])
     const first = seen.get(rule.id)
     if (first === undefined) seen.set(rule.id, what)
     if (first === undefined || first === what) return rule

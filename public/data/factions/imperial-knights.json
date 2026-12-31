@@ -3566,9 +3566,9 @@
                 "effects": {
                   "hitMod": 1
                 },
-                "requiresTargetKeyword": "monster",
-                "always": true
-              }
+                "requiresTargetKeyword": "monster"
+              },
+              "always": true
             },
             {
               "name": "vs VEHICLE",
@@ -3576,9 +3576,9 @@
                 "effects": {
                   "hitMod": 1
                 },
-                "requiresTargetKeyword": "vehicle",
-                "always": true
-              }
+                "requiresTargetKeyword": "vehicle"
+              },
+              "always": true
             },
             {
               "name": "vs TITANIC",
@@ -3587,9 +3587,9 @@
                   "hitMod": 1,
                   "woundMod": 1
                 },
-                "requiresTargetKeyword": "titanic",
-                "always": true
-              }
+                "requiresTargetKeyword": "titanic"
+              },
+              "always": true
             },
             {
               "name": "vs TOWERING",
@@ -3598,9 +3598,9 @@
                   "hitMod": 1,
                   "woundMod": 1
                 },
-                "requiresTargetKeyword": "towering",
-                "always": true
-              }
+                "requiresTargetKeyword": "towering"
+              },
+              "always": true
             }
           ]
         },
@@ -5931,9 +5931,9 @@
                   "rerollAllDamage": true
                 },
                 "combatType": "ranged",
-                "requiresTargetKeyword": "monster",
-                "always": true
-              }
+                "requiresTargetKeyword": "monster"
+              },
+              "always": true
             },
             {
               "name": "vs VEHICLE",
@@ -5942,9 +5942,9 @@
                   "rerollAllDamage": true
                 },
                 "combatType": "ranged",
-                "requiresTargetKeyword": "vehicle",
-                "always": true
-              }
+                "requiresTargetKeyword": "vehicle"
+              },
+              "always": true
             }
           ]
         },
@@ -6515,11 +6515,11 @@
                   "damageMod": 1
                 },
                 "requiresTargetKeyword": "vehicle",
-                "always": true,
                 "excludesTargetKeywords": [
                   "fortification"
                 ]
-              }
+              },
+              "always": true
             },
             {
               "name": "vs FORTIFICATION",
@@ -6528,9 +6528,9 @@
                   "strengthMod": 2,
                   "damageMod": 2
                 },
-                "requiresTargetKeyword": "fortification",
-                "always": true
-              }
+                "requiresTargetKeyword": "fortification"
+              },
+              "always": true
             }
           ]
         },
@@ -7195,9 +7195,9 @@
                 "target": "defender",
                 "effects": {
                   "feelNoPainThreshold": 5
-                },
-                "always": true
-              }
+                }
+              },
+              "always": true
             },
             {
               "name": "FNP 4+ (unidad Electro-Priests)",

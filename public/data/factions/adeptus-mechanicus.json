@@ -135,7 +135,8 @@
                   "apMod": 1
                 },
                 "combatType": "ranged",
-                "requiresAttackerKeyword": "cult mechanicus"
+                "requiresAttackerKeyword": "cult mechanicus",
+                "perModel": true
               }
             },
             {
@@ -146,7 +147,8 @@
                   "attacksMod": 1
                 },
                 "combatType": "melee",
-                "requiresAttackerKeyword": "cult mechanicus"
+                "requiresAttackerKeyword": "cult mechanicus",
+                "perModel": true
               }
             }
           ]

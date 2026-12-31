@@ -576,7 +576,8 @@
             "effects": {
               "strengthMod": 1
             },
-            "requiresAttackerKeyword": "psyker"
+            "requiresAttackerKeyword": "psyker",
+            "perModel": true
           }
         }
       ]

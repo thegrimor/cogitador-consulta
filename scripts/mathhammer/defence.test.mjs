@@ -119,3 +119,24 @@ test('[SUSTAINED HITS D3] rolls the dice per critical, not a flat 2', () => {
   const spread = w => outcome(w).reduce((s, [n, , p]) => s + n * n * p, 0)
   assert.ok(spread(d3) > spread(flat))
 })
+
+test('effects only carry keys the engine reads', () => {
+  const EFFECT = new Set(['combatType', 'target', 'requiresAntiKeyword', 'requiresTargetKeyword',
+    'excludesTargetKeywords', 'requiresAttackerKeyword', 'bearerOnly', 'perModel', 'isStratagem', 'cpCost',
+    'appliesToNearby', 'optIn', 'effects'])
+  const MODS = new Set(Object.keys(E.DEFAULT_MODS))
+  const bad = []
+  const check = (effect, where) => {
+    for (const k of Object.keys(effect ?? {})) if (!EFFECT.has(k)) bad.push(`${where}: ${k}`)
+    for (const k of Object.keys(effect?.effects ?? {})) if (!MODS.has(k)) bad.push(`${where}: effects.${k}`)
+  }
+  const walk = (o, file) => {
+    if (Array.isArray(o)) return o.forEach(v => walk(v, file))
+    if (!o || typeof o !== 'object') return
+    check(o.effect, `${file} ${o.id ?? o.name}`)
+    Object.values(o).forEach(v => walk(v, file))
+  }
+  const dir = new URL('../../public/data/factions/', import.meta.url)
+  for (const file of readdirSync(dir)) walk(JSON.parse(readFileSync(new URL(file, dir), 'utf8')), file)
+  assert.deepEqual(bad, [])
+})

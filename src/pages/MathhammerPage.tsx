@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
-import { unitKeywords } from '../features/mathhammer/utils/unitKeywords'
+import { unitKeywords, reachesModels } from '../features/mathhammer/utils/unitKeywords'
 import { useSearchParams } from 'react-router-dom'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
@@ -477,9 +477,13 @@ export function MathhammerPage() {
   // enhancements phrased as "this model's melee attacks have +1 A") so a character's own
   // bonus doesn't leak onto the unit it's attached to when both share a weapon selection.
   const attackerIdsList = Array.from(attackerActiveIds)
-  const attackerUnitMods = resolveModifiers(attackerIdsList, applicableLeftRules.filter(r => !r.bearerOnly))
+  const attackerUnitMods = resolveModifiers(attackerIdsList,
+    applicableLeftRules.filter(r => !r.bearerOnly && reachesModels(r, leftPanel.selectedUnit)))
+  const attackerCharacterMods = resolveModifiers(attackerIdsList,
+    applicableLeftRules.filter(r => !r.bearerOnly && reachesModels(r, leftPanel.selectedCharacter)))
   const attackerBearerMods = resolveModifiers(attackerIdsList, applicableLeftRules.filter(r => r.bearerOnly))
-  const defenderMods = resolveModifiers(Array.from(defenderActiveIds), applicableRightRules)
+  const defenderMods = resolveModifiers(Array.from(defenderActiveIds),
+    applicableRightRules.filter(r => reachesModels(r, rightPanel.selectedUnit)))
 
   // When no character is attached, the selected unit IS the bearer — bearer-only effects
   // apply to it directly, same as a unit-wide effect would.
@@ -490,7 +494,7 @@ export function MathhammerPage() {
   // An attached leader still benefits from unit-wide auras of the unit it's leading,
   // on top of its own bearer-only bonus.
   const attackerLeaderMods = hasAttachedCharacter
-    ? combineAttackerMods(attackerUnitMods, attackerBearerMods)
+    ? combineAttackerMods(attackerCharacterMods, attackerBearerMods)
     : attackerEffectiveUnitMods
 
   // Merge: defender contributes penalty modifiers into the attacker's calculation.

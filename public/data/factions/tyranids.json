@@ -90,7 +90,8 @@
             "effects": {
               "hitMod": 1
             },
-            "requiresAttackerKeyword": "monster"
+            "requiresAttackerKeyword": "monster",
+            "perModel": true
           }
         }
       ]
@@ -190,7 +191,8 @@
                   "invulnerableSave": 5
                 },
                 "requiresAttackerKeyword": "tyranid warriors with melee bio-weapons",
-                "target": "defender"
+                "target": "defender",
+                "perModel": true
               }
             },
             {
@@ -200,7 +202,8 @@
                   "invulnerableSave": 5
                 },
                 "requiresAttackerKeyword": "tyranid warriors with ranged bio-weapons",
-                "target": "defender"
+                "target": "defender",
+                "perModel": true
               }
             },
             {
@@ -210,7 +213,8 @@
                   "invulnerableSave": 5
                 },
                 "requiresAttackerKeyword": "tyranid prime with lash whip",
-                "target": "defender"
+                "target": "defender",
+                "perModel": true
               }
             },
             {
@@ -220,7 +224,8 @@
                   "invulnerableSave": 5
                 },
                 "requiresAttackerKeyword": "winged tyranid prime",
-                "target": "defender"
+                "target": "defender",
+                "perModel": true
               }
             }
           ]
@@ -10581,49 +10586,7 @@
           "id": "swallow-whole",
           "name": "Swallow Whole",
           "description": "Each time an attack with this model’s gaping maw targets an <span class=\"kwb\">INFANTRY</span>, <span class=\"kwb\">MOUNTED</span> or <span class=\"kwb\">BEASTS</span> unit, each successful unmodified Wound roll is a Critical Wound. Each time an <span class=\"kwb\">INFANTRY</span>, <span class=\"kwb\">MOUNTED</span> or <span class=\"kwb\">BEASTS</span> model is destroyed as a result of an attack made by this model’s gaping maw, this model regains up to D3+2 lost wounds.",
-          "type": "Datasheet",
-          "options": [
-            {
-              "name": "vs Infantry",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "infantry"
-              }
-            },
-            {
-              "name": "vs Mounted",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "mounted"
-              }
-            },
-            {
-              "name": "vs Beasts",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "beast"
-              }
-            },
-            {
-              "name": "vs Beasts (keyword \"Beasts\")",
-              "effect": {
-                "effects": {
-                  "woundCritThreshold": 2
-                },
-                "combatType": "melee",
-                "requiresTargetKeyword": "beasts"
-              }
-            }
-          ]
+          "type": "Datasheet"
         },
         {
           "id": "subterranean-hunter",

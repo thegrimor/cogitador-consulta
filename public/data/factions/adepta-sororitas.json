@@ -7234,9 +7234,9 @@
                   "hitMod": 1,
                   "woundMod": 1
                 },
-                "requiresTargetKeyword": "monster",
-                "always": true
-              }
+                "requiresTargetKeyword": "monster"
+              },
+              "always": true
             },
             {
               "name": "vs VEHICLE",
@@ -7245,9 +7245,9 @@
                   "hitMod": 1,
                   "woundMod": 1
                 },
-                "requiresTargetKeyword": "vehicle",
-                "always": true
-              }
+                "requiresTargetKeyword": "vehicle"
+              },
+              "always": true
             }
           ]
         }
@@ -7787,9 +7787,9 @@
               "effect": {
                 "effects": {
                   "rerollHitsOf1": true
-                },
-                "always": true
-              }
+                }
+              },
+              "always": true
             },
             {
               "name": "Reroll Hit completo (vs objetivo cerca de marcador)",

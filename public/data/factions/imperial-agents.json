@@ -67,7 +67,8 @@
                 "effects": {
                   "ignoresCover": true
                 },
-                "requiresAttackerKeyword": "adeptus arbites"
+                "requiresAttackerKeyword": "adeptus arbites",
+                "perModel": true
               }
             },
             {
@@ -78,7 +79,7 @@
                   "ignoresCover": true
                 },
                 "requiresAttackerKeyword": "inquisitor",
-                "bearerOnly": true
+                "perModel": true
               }
             },
             {
@@ -88,7 +89,8 @@
                 "effects": {
                   "ignoresCover": true
                 },
-                "requiresAttackerKeyword": "inquisitorial agents"
+                "requiresAttackerKeyword": "inquisitorial agents",
+                "perModel": true
               }
             },
             {
@@ -98,7 +100,8 @@
                 "effects": {
                   "ignoresCover": true
                 },
-                "requiresAttackerKeyword": "ordo hereticus"
+                "requiresAttackerKeyword": "ordo hereticus",
+                "perModel": true
               }
             },
             {
@@ -109,7 +112,8 @@
                 },
                 "requiresAttackerKeyword": "adeptus arbites",
                 "requiresTargetKeyword": "chaos",
-                "optIn": true
+                "optIn": true,
+                "perModel": true
               }
             },
             {
@@ -121,7 +125,7 @@
                 "requiresAttackerKeyword": "inquisitor",
                 "requiresTargetKeyword": "chaos",
                 "optIn": true,
-                "bearerOnly": true
+                "perModel": true
               }
             },
             {
@@ -132,7 +136,8 @@
                 },
                 "requiresAttackerKeyword": "inquisitorial agents",
                 "requiresTargetKeyword": "chaos",
-                "optIn": true
+                "optIn": true,
+                "perModel": true
               }
             },
             {
@@ -143,7 +148,8 @@
                 },
                 "requiresAttackerKeyword": "ordo hereticus",
                 "requiresTargetKeyword": "chaos",
-                "optIn": true
+                "optIn": true,
+                "perModel": true
               }
             }
           ]
@@ -169,7 +175,7 @@
                   "rerollHitsOf1": true
                 },
                 "requiresAttackerKeyword": "inquisitor",
-                "bearerOnly": true
+                "perModel": true
               }
             },
             {
@@ -178,7 +184,8 @@
                 "effects": {
                   "rerollHitsOf1": true
                 },
-                "requiresAttackerKeyword": "inquisitorial agents"
+                "requiresAttackerKeyword": "inquisitorial agents",
+                "perModel": true
               }
             },
             {
@@ -187,7 +194,8 @@
                 "effects": {
                   "rerollHitsOf1": true
                 },
-                "requiresAttackerKeyword": "ordo malleus"
+                "requiresAttackerKeyword": "ordo malleus",
+                "perModel": true
               }
             },
             {
@@ -198,7 +206,7 @@
                 },
                 "requiresAttackerKeyword": "inquisitor",
                 "requiresTargetKeyword": "daemon",
-                "bearerOnly": true
+                "perModel": true
               }
             },
             {
@@ -208,7 +216,8 @@
                   "rerollWoundsOf1": true
                 },
                 "requiresAttackerKeyword": "inquisitorial agents",
-                "requiresTargetKeyword": "daemon"
+                "requiresTargetKeyword": "daemon",
+                "perModel": true
               }
             },
             {
@@ -218,7 +227,8 @@
                   "rerollWoundsOf1": true
                 },
                 "requiresAttackerKeyword": "ordo malleus",
-                "requiresTargetKeyword": "daemon"
+                "requiresTargetKeyword": "daemon",
+                "perModel": true
               }
             }
           ]

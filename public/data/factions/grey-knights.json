@@ -2917,9 +2917,9 @@
               "effect": {
                 "effects": {
                   "rerollWoundsOf1": true
-                },
-                "always": true
-              }
+                }
+              },
+              "always": true
             },
             {
               "name": "Reroll Wound completo (cerca de objetivo)",
@@ -6322,9 +6322,9 @@
                   "rerollAllDamage": true
                 },
                 "combatType": "melee",
-                "requiresTargetKeyword": "monster",
-                "always": true
-              }
+                "requiresTargetKeyword": "monster"
+              },
+              "always": true
             },
             {
               "name": "Vehicle",
@@ -6335,9 +6335,9 @@
                   "rerollAllDamage": true
                 },
                 "combatType": "melee",
-                "requiresTargetKeyword": "vehicle",
-                "always": true
-              }
+                "requiresTargetKeyword": "vehicle"
+              },
+              "always": true
             }
           ]
         },
