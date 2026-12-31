@@ -1135,7 +1135,8 @@
               "invulnerableSave": 4
             },
             "target": "defender",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -1865,7 +1866,8 @@
             "target": "defender",
             "effects": {
               "woundMod": -1
-            }
+            },
+            "bearerOnly": true
           }
         },
         {
@@ -7985,7 +7987,8 @@
             "optIn": true,
             "effects": {
               "invulnerableSave": 4
-            }
+            },
+            "bearerOnly": true
           }
         },
         {

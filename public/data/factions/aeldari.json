@@ -7271,7 +7271,8 @@
               "woundModIfStronger": -1
             },
             "combatType": "ranged",
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -8121,7 +8122,8 @@
               "invulnerableSave": 4
             },
             "target": "defender",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -10271,7 +10273,8 @@
               "invulnerableSave": 4
             },
             "target": "defender",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -15101,7 +15104,8 @@
               "invulnerableSave": 4
             },
             "target": "defender",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],

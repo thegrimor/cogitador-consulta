@@ -9554,7 +9554,8 @@
             "effects": {
               "feelNoPainMortalThreshold": 4
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         }
       ],

@@ -5561,7 +5561,8 @@
             "effects": {
               "woundModIfStronger": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {

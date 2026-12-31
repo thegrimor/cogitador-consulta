@@ -1975,7 +1975,8 @@
               "damageReduction": 1
             },
             "target": "defender",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -2507,7 +2508,8 @@
             "effects": {
               "woundModIfStronger": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -3917,7 +3919,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -4096,7 +4099,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -5850,7 +5854,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -9281,7 +9286,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {

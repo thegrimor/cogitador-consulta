@@ -1921,7 +1921,8 @@
               "invulnerableSave": 2
             },
             "target": "defender",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {

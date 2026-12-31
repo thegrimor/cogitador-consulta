@@ -2115,7 +2115,8 @@
             "effects": {
               "woundModIfStronger": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -5346,7 +5347,8 @@
             "optIn": true,
             "effects": {
               "invulnerableSave": 4
-            }
+            },
+            "bearerOnly": true
           }
         }
       ],
@@ -6057,7 +6059,8 @@
               "invulnerableSave": 4
             },
             "target": "defender",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -7404,7 +7407,8 @@
               "invulnerableSave": 4
             },
             "target": "defender",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -8256,7 +8260,8 @@
               "invulnerableSave": 4
             },
             "target": "defender",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],

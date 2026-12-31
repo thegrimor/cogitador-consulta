@@ -189,6 +189,8 @@ function withoutCopies(rules: ModifierRule[]): ModifierRule[] {
  * out here so MathhammerPage can apply the identical check before resolving effects (see
  * `isRuleApplicable`). */
 export interface RuleVisibilityContext {
+  /** A character is attached to the unit on this side. */
+  hasCharacter?: boolean
   isAttacker: boolean
   enhancementId: string | null
   combatType?: CombatType
@@ -216,6 +218,9 @@ export function isRuleApplicable(rule: ModifierRule, ctx: RuleVisibilityContext)
   const ruleTarget = rule.target ?? 'attacker'
   if (ctx.isAttacker && ruleTarget === 'defender') return false
   if (!ctx.isAttacker && ruleTarget === 'attacker') return false
+  // A defender has one profile for the whole unit, so what protects only the attached character
+  // or the bearer of its enhancement cannot be applied while someone is attached.
+  if (!ctx.isAttacker && ctx.hasCharacter && rule.bearerOnly && (rule.leaderDatasheetId || rule.enhancementId)) return false
   if (rule.enhancementId && rule.enhancementId !== ctx.enhancementId) return false
   if (rule.combatType && rule.combatType !== ctx.combatType) return false
   if (rule.id === 'weapon-heavy'       && !ctx.anySelectedHeavy)      return false

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { calculateDamage, getBlastBonusAttacks, effectiveInvSv } from '../../utils/mathhammer'
+import { calculateDamage, getBlastBonusAttacks, effectiveInvSv, DEFAULT_MODS } from '../../utils/mathhammer'
 import type { Weapon, ModelProfile, CombatType } from '@/types'
 import type { CombatModifiers } from '../../types'
 import { damageDistribution } from '../../utils/distribution'
@@ -265,16 +265,7 @@ export function DamageCalculator({
   const hasCleaveWeapons = weapons.some(w => w.cleaveValue > 0) || mods.cleaveBonus > 0 || (leaderMods?.cleaveBonus ?? 0) > 0
 
   function isActive(m: CombatModifiers): boolean {
-    return (
-      m.hitMod !== 0 || m.rerollHitsOf1 || m.rerollAllHits || m.rerollOneHit ||
-      m.critThreshold !== 6 || m.sustainedHitsBonus !== 0 || m.lethalHitsBonus ||
-      m.cleaveBonus !== 0 || m.devastatingWoundsBonus ||
-      m.strengthMod !== 0 || m.rerollWoundsOf1 || m.rerollAllWounds || m.rerollOneWound ||
-      m.woundMod !== 0 || m.woundModIfStronger !== 0 || m.woundModIfNotStronger !== 0 ||
-      m.woundModIfWeaker !== 0 || m.toughnessMod !== 0 || m.apMod !== 0 || m.saveMod !== 0 ||
-      m.attacksMod !== 0 || m.rerollOneDamage || m.rerollDamageOf1 || m.rerollAllDamage ||
-      m.invulnerableSave !== null || m.feelNoPainThreshold !== null || m.feelNoPainMortalThreshold !== null || m.ignoresCover || m.benefitOfCover || m.stealth
-    )
+    return (Object.keys(DEFAULT_MODS) as (keyof CombatModifiers)[]).some(k => m[k] !== DEFAULT_MODS[k])
   }
   const hasActiveMods = weapons.some(w => isActive(modsFor(w)))
 

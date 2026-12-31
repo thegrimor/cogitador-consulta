@@ -2015,7 +2015,8 @@
             "optIn": true,
             "effects": {
               "invulnerableSave": 4
-            }
+            },
+            "bearerOnly": true
           }
         }
       ],

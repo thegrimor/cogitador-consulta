@@ -188,6 +188,7 @@ export function MathhammerPage() {
   // ANTI-keyword fields UnitPanel would default to empty/false stay that way here too.
   const rightRuleCtx = {
     isAttacker: false,
+    hasCharacter: !!rightPanel.selectedCharacter,
     enhancementId: rightPanel.selection.enhancementId,
     combatType,
     anySelectedHeavy: false,

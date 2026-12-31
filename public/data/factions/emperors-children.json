@@ -1487,7 +1487,8 @@
             "effects": {
               "hitMod": -1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -4092,7 +4093,8 @@
             "effects": {
               "damageReduction": 1
             },
-            "target": "defender"
+            "target": "defender",
+            "bearerOnly": true
           }
         },
         {
@@ -5861,7 +5863,8 @@
             "target": "defender",
             "effects": {
               "hitMod": -1
-            }
+            },
+            "bearerOnly": true
           }
         },
         {

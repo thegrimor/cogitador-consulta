@@ -5743,7 +5743,8 @@
             "effects": {
               "invulnerableSave": 4
             },
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         }
       ],
@@ -17148,7 +17149,8 @@
             },
             "target": "defender",
             "combatType": "ranged",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {

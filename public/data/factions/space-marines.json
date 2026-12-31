@@ -4792,7 +4792,8 @@
             "optIn": true,
             "effects": {
               "invulnerableSave": 2
-            }
+            },
+            "bearerOnly": true
           }
         },
         {
@@ -9233,7 +9234,8 @@
             "optIn": true,
             "effects": {
               "invulnerableSave": 4
-            }
+            },
+            "bearerOnly": true
           }
         }
       ],
@@ -17433,7 +17435,8 @@
             "optIn": true,
             "effects": {
               "invulnerableSave": 5
-            }
+            },
+            "bearerOnly": true
           }
         }
       ],

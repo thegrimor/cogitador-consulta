@@ -1450,7 +1450,8 @@
         "effects": {
           "feelNoPainThreshold": 4
         },
-        "optIn": true
+        "optIn": true,
+        "bearerOnly": true
       }
     },
     {
@@ -8194,7 +8195,8 @@
               "invulnerableSave": 4
             },
             "target": "defender",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -9777,7 +9779,8 @@
             "effects": {
               "invulnerableSave": 4
             },
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {
@@ -13941,7 +13944,8 @@
             },
             "target": "defender",
             "combatType": "ranged",
-            "optIn": true
+            "optIn": true,
+            "bearerOnly": true
           }
         },
         {

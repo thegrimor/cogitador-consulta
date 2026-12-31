@@ -5171,7 +5171,8 @@
             "target": "defender",
             "effects": {
               "hitMod": -1
-            }
+            },
+            "bearerOnly": true
           }
         },
         {
@@ -6492,7 +6493,8 @@
             "optIn": true,
             "effects": {
               "toughnessMod": 1
-            }
+            },
+            "bearerOnly": true
           }
         },
         {
@@ -10410,7 +10412,8 @@
             "optIn": true,
             "effects": {
               "toughnessMod": 1
-            }
+            },
+            "bearerOnly": true
           }
         },
         {

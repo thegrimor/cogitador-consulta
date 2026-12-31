@@ -278,7 +278,35 @@
         {
           "id": "extremis-sanction",
           "name": "Extremis Sanction",
-          "description": "Officio Assassinorum units from your army can use the Overkill, Soulless Horror and Shieldbreaker abilities twice per battle, instead of once per battle (but cannot use such an ability more than once in the same battle round).<br><br>When mustering your army, each <span class=\"kwb\">OFFICIO</span> <span class=\"kwb\">ASSASSINORUM</span> unit from your army has the relevant Extremis ability shown on the right, and you must increase the points cost of each of those units by the amount shown. If this causes your army to exceed the points limit for the battle you are playing, you cannot include that unit in your army."
+          "description": "Officio Assassinorum units from your army can use the Overkill, Soulless Horror and Shieldbreaker abilities twice per battle, instead of once per battle (but cannot use such an ability more than once in the same battle round).<br><br>When mustering your army, each <span class=\"kwb\">OFFICIO</span> <span class=\"kwb\">ASSASSINORUM</span> unit from your army has the relevant Extremis ability shown on the right, and you must increase the points cost of each of those units by the amount shown. If this causes your army to exceed the points limit for the battle you are playing, you cannot include that unit in your army.",
+          "options": [
+            {
+              "name": "Micromelta Rounds (fusil exitus) — Anti-Vehicle 4+",
+              "effect": {
+                "effects": {
+                  "woundCritThreshold": 4
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "bearerOnly": true,
+                "optIn": true,
+                "requiresAttackerKeyword": "vindicare assassin"
+              }
+            },
+            {
+              "name": "Micromelta Rounds (fusil exitus) — Anti-Monster 4+",
+              "effect": {
+                "effects": {
+                  "woundCritThreshold": 4
+                },
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "bearerOnly": true,
+                "optIn": true,
+                "requiresAttackerKeyword": "vindicare assassin"
+              }
+            }
+          ]
         }
       ]
     }

@@ -177,10 +177,10 @@ export function UnitPanel({
     const ctx = {
       isAttacker, enhancementId: selection.enhancementId, combatType,
       anySelectedHeavy, anySelectedLance, anySelectedTorrent, anySelectedIndirect, anySelectedPsychic,
-      weaponAntiKeywords, defenderKeywords, attackerKeywords,
+      weaponAntiKeywords, defenderKeywords, attackerKeywords, hasCharacter: !!selectedCharacter,
     }
     return baseRules.filter(rule => isRuleApplicable(rule, ctx))
-  }, [baseRules, isAttacker, selection, combatType, anySelectedHeavy, anySelectedLance, anySelectedTorrent, anySelectedIndirect, anySelectedPsychic, weaponAntiKeywords, defenderKeywords, attackerKeywords])
+  }, [baseRules, isAttacker, selection, combatType, anySelectedHeavy, anySelectedLance, anySelectedTorrent, anySelectedIndirect, anySelectedPsychic, weaponAntiKeywords, defenderKeywords, attackerKeywords, selectedCharacter])
 
   const halfRangeWeapons = useMemo(
     () => selectedWeapons.filter(w => w.isMelta || w.rapidFireValue !== ''),
