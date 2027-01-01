@@ -86,13 +86,28 @@
           "id": "enraged-behemoths",
           "name": "Enraged Behemoths",
           "description": "Each time a Tyranids Monster model from your army makes an attack, add 1 to the Hit roll if that model’s unit is below its Starting Strength, and add 1 to the Wound roll as well if that model’s unit is Below Half-strength. In addition, while a <span class=\"kwb\">TYRANIDS</span> <span class=\"kwb\">MONSTER</span> unit from your army (excluding Battle-shocked units) is at its Starting Strength, add 2 to the Objective Control characteristic of models in that unit.",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "+1 impactar (bajo fuerza inicial)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "requiresAttackerKeyword": "monster",
+                "perModel": true
+              }
             },
-            "requiresAttackerKeyword": "monster",
-            "perModel": true
-          }
+            {
+              "name": "+1 herir además (bajo la mitad)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "requiresAttackerKeyword": "monster",
+                "perModel": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -457,16 +472,34 @@
       "turn": "Either player’s turn",
       "phase": "Fight phase",
       "description": "<b>WHEN:</b> Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Tyranids Monster unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> That enemy unit must take a Battle-shock test and, until the end of the phase, each time a model in that enemy unit makes an attack that targets your unit, subtract 1 from the Hit roll. If that Battle-shock test was failed, subtract 1 from the Wound roll as well.",
-      "effect": {
-        "effects": {
-          "hitMod": -1
+      "options": [
+        {
+          "name": "-1 impactar",
+          "effect": {
+            "effects": {
+              "hitMod": -1
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1,
+            "target": "defender",
+            "requiresTargetKeyword": "monster"
+          }
         },
-        "combatType": "melee",
-        "isStratagem": true,
-        "cpCost": 1,
-        "target": "defender",
-        "requiresTargetKeyword": "monster"
-      }
+        {
+          "name": "-1 herir además (falló el test)",
+          "effect": {
+            "effects": {
+              "woundMod": -1
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1,
+            "target": "defender",
+            "requiresTargetKeyword": "monster"
+          }
+        }
+      ]
     },
     {
       "id": "swarm-guided-salvoes",
@@ -861,14 +894,30 @@
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase, just after a Vanguard Invader unit from your army has selected its targets.<br><br><b>TARGET:</b> That <span class=\"kwb\">VANGUARD</span> <span class=\"kwb\">INVADER</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit that was selected as the target of one or more of your unit’s attacks. That enemy unit must take a Battle-shock test. Until the end of the phase, each time a model in your unit makes an attack that targets that enemy unit, add 1 to the Hit roll. If the Battle-shock test was failed, add 1 to the Wound roll as well.",
-      "effect": {
-        "effects": {
-          "hitMod": 1
+      "options": [
+        {
+          "name": "+1 impactar",
+          "effect": {
+            "effects": {
+              "hitMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresAttackerKeyword": "vanguard invader"
+          }
         },
-        "isStratagem": true,
-        "cpCost": 1,
-        "requiresAttackerKeyword": "vanguard invader"
-      }
+        {
+          "name": "+1 herir además (falló el test)",
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresAttackerKeyword": "vanguard invader"
+          }
+        }
+      ]
     },
     {
       "id": "unseen-lurkers",
@@ -2618,11 +2667,25 @@
           "name": "Vanguard Predator",
           "description": "Each time a model in this unit makes an attack, re-roll a Hit roll of 1. If the target is within range of one or more objective markers, re-roll a Wound roll of 1 as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "rerollHitsOf1": true
+          "options": [
+            {
+              "name": "Repetir 1s de impactar",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true
+                }
+              },
+              "always": true
+            },
+            {
+              "name": "Repetir 1s de herir además (en objetivo)",
+              "effect": {
+                "effects": {
+                  "rerollWoundsOf1": true
+                }
+              }
             }
-          }
+          ]
         }
       ],
       "keywords": [
@@ -3793,13 +3856,28 @@
           "name": "Encephalic Diffusion (Aura, Psychic)",
           "description": "While an enemy unit is within 6\" of this model, each time a model in that unit makes an attack, subtract 1 from the Hit roll, and, if that enemy unit is Below Half-strength, subtract 1 from the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "onMarkedEnemy": true,
-            "optIn": true,
-            "effects": {
-              "hitMod": -1
+          "options": [
+            {
+              "name": "-1 impactar",
+              "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
+                "effects": {
+                  "hitMod": -1
+                }
+              }
+            },
+            {
+              "name": "-1 herir además (bajo la mitad)",
+              "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
+                "effects": {
+                  "woundMod": -1
+                }
+              }
             }
-          }
+          ]
         }
       ],
       "keywords": [
@@ -8298,11 +8376,25 @@
           "name": "Node Lash (Psychic)",
           "description": "While this model is leading a unit, each time a model in that unit makes an attack, add 1 to the Hit roll. If the target is Battle-shocked, add 1 to the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "+1 impactar",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                }
+              },
+              "always": true
+            },
+            {
+              "name": "+1 herir además (Battle-shocked)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                }
+              }
             }
-          }
+          ]
         },
         {
           "id": "psychic-terror-psychic",
@@ -8523,13 +8615,28 @@
           "name": "Feeding Frenzy",
           "description": "Each time this model makes a melee attack that targets a unit that is below its Starting Strength, add 1 to the Hit roll. If that target is also Below Half-strength, add 1 to the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "+1 impactar (bajo fuerza inicial)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "melee",
+                "optIn": true
+              }
             },
-            "combatType": "melee",
-            "optIn": true
-          }
+            {
+              "name": "+1 herir además (bajo la mitad)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "combatType": "melee",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [

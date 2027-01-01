@@ -1466,14 +1466,9 @@ value look plausible."
     Half-strength, [SUSTAINED HITS 2] instead") — this needs a base-tier option and an
     upgraded-tier option, **not** just the weaker tier kept alone (dropping the escalation
     understates the ability) and **not** both values summed into one effect (double-counts it).
-  - Contrast this with a **genuine additive superset** — "add 1 to the Hit roll; add 1 to the
-    Wound roll *as well* if [unrepresentable condition]" — where the correct move is the
-    opposite: keep only the unconditional baseline field and drop the rarer conditional add-on
-    entirely, with **no** options split (adding an "as well" option here would let a user
-    incorrectly toggle the Wound bonus without the Hit bonus, or without the condition ever being
-    checked at all). The tell: does the escalation replace the same field's *value*, or add a
-    *different* field on top? Replace → options. Add-on to a real but unrepresentable condition →
-    drop the add-on, no split.
+  - A **two-tier card** ("+1 to Hit; +1 to Wound as well if…") also takes two options: the base one and one
+    carrying **only the extra**, so the player presses both (`always: true` on a base that needs no condition).
+    Never add a combined "Ambos" button: options are independent toggles.
 - **"excluding MONSTER/VEHICLE units" on the target → `excludesTargetKeywords: ["monster", "vehicle"]`**
   (`CombatEffect`/`ModifierRule`; the rule is hidden when the defender has ANY listed keyword). Never approximate it
   with `requiresTargetKeyword: "infantry"` — that silently drops Mounted, Beasts, Swarms, etc. Only the *target*

@@ -989,18 +989,6 @@
             "isStratagem": true,
             "cpCost": 1
           }
-        },
-        {
-          "name": "Ambos (Hazardous)",
-          "effect": {
-            "effects": {
-              "lethalHitsBonus": true,
-              "sustainedHitsBonus": 1
-            },
-            "combatType": "ranged",
-            "isStratagem": true,
-            "cpCost": 1
-          }
         }
       ]
     },

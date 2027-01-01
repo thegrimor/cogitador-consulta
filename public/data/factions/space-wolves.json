@@ -1710,12 +1710,27 @@
           "name": "Oathbound",
           "description": "While this model is leading a unit, each time a model in that unit makes a melee attack, add 1 to the Hit roll. If that attack targets a unit that has this model’s Slayer’s Oath keyword (see above), add 1 to the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "+1 impactar",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "melee"
+              },
+              "always": true
             },
-            "combatType": "melee"
-          }
+            {
+              "name": "+1 herir además (Slayer’s Oath)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "combatType": "melee"
+              }
+            }
+          ]
         }
       ],
       "keywords": [

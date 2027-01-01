@@ -1027,12 +1027,26 @@
       "detachmentId": "mercurial-host",
       "detachmentName": "Mercurial Host",
       "description": "Emperor’s Children model only. Each time a model in the bearer’s unit makes an attack that targets an enemy unit below its Starting Strength, add 1 to the Hit roll. If that target is also Below Half-strength, add 1 to the Wound roll as well.",
-      "effect": {
-        "effects": {
-          "hitMod": 1
+      "options": [
+        {
+          "name": "+1 impactar (bajo fuerza inicial)",
+          "effect": {
+            "effects": {
+              "hitMod": 1
+            },
+            "optIn": true
+          }
         },
-        "optIn": true
-      }
+        {
+          "name": "+1 herir además (bajo la mitad)",
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "tears-of-the-phoenix",
@@ -4802,12 +4816,26 @@
           "name": "Glutton for Punishment",
           "description": "Each time this model makes an attack, if it is below its Starting Strength, add 1 to the Hit roll. If this model is also Below Half-strength, add 1 to the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "+1 impactar (bajo fuerza inicial)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "optIn": true
+              }
             },
-            "optIn": true
-          }
+            {
+              "name": "+1 herir además (bajo la mitad)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [

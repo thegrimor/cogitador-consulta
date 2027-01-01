@@ -3101,18 +3101,38 @@
           "name": "Beacons of Rage (Aura)",
           "description": "While a friendly <span class=\"kwb\">WORLD</span> <span class=\"kwb\">EATERS</span> unit is within 6\" of this unit, each time a model in that unit makes a melee attack that targets a unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>), add 1 to the Hit roll. If that attack targets a unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) that is Below Half-strength, add 1 to the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "+1 impactar",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "world eaters",
+                "appliesToNearby": true,
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
             },
-            "combatType": "melee",
-            "requiresAttackerKeyword": "world eaters",
-            "appliesToNearby": true,
-            "excludesTargetKeywords": [
-              "monster",
-              "vehicle"
-            ]
-          }
+            {
+              "name": "+1 herir además (bajo la mitad)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "world eaters",
+                "appliesToNearby": true,
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -4794,13 +4814,28 @@
           "name": "Savage Exaltation",
           "description": "Each time this model makes a melee attack that targets an enemy unit that is below its Starting Strength, add 1 to the Hit roll and, if that attack targets an enemy unit that is Below Half-strength, add 1 to the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "+1 impactar (bajo fuerza inicial)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "combatType": "melee",
+                "optIn": true
+              }
             },
-            "combatType": "melee",
-            "optIn": true
-          }
+            {
+              "name": "+1 herir además (bajo la mitad)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "combatType": "melee",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [

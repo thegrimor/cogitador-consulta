@@ -1607,14 +1607,30 @@
           "name": "Mind Control (Psychic)",
           "description": "At the start of your opponent’s Shooting phase, one Psyker model from your army with this ability can use it. If used, select one enemy unit within 18\" of that <span class=\"kwb\">PSYKER</span> model and roll one D6: on a 1, that <span class=\"kwb\">PSYKER</span> model suffers D3 mortal wounds; on a 2-5, until the end of the phase, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll; on a 6, each time a model in that enemy unit makes an attack, subtract 1 from the Hit roll and subtract 1 from the Wound roll.",
           "type": "Datasheet",
-          "effect": {
-            "onMarkedEnemy": true,
-            "optIn": true,
-            "combatType": "ranged",
-            "effects": {
-              "hitMod": -1
+          "options": [
+            {
+              "name": "-1 impactar (2-5)",
+              "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
+                "combatType": "ranged",
+                "effects": {
+                  "hitMod": -1
+                }
+              }
+            },
+            {
+              "name": "-1 herir además (6)",
+              "effect": {
+                "onMarkedEnemy": true,
+                "optIn": true,
+                "combatType": "ranged",
+                "effects": {
+                  "woundMod": -1
+                }
+              }
             }
-          }
+          ]
         },
         {
           "id": "psychic-familiar",

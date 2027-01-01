@@ -622,18 +622,6 @@
               "lethalHitsBonus": true
             }
           }
-        },
-        {
-          "name": "Ambos (Hazardous no modelado)",
-          "effect": {
-            "combatType": "ranged",
-            "isStratagem": true,
-            "cpCost": 1,
-            "effects": {
-              "sustainedHitsBonus": 1,
-              "lethalHitsBonus": true
-            }
-          }
         }
       ]
     },

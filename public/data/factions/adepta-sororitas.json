@@ -23,11 +23,24 @@
           "id": "the-blood-of-martyrs",
           "name": "The Blood of Martyrs",
           "description": "Each time an <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model from your army makes an attack, add 1 to the Hit roll if that model’s unit is below its Starting Strength, and add 1 to the Wound roll as well if that model’s unit is Below Half-strength.",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "+1 impactar (bajo fuerza inicial)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "+1 herir además (bajo la mitad)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                }
+              }
             }
-          }
+          ]
         }
       ]
     },
@@ -434,14 +447,30 @@
       "turn": "Either player’s turn",
       "phase": "Fight phase",
       "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> unit from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the turn, improve the Strength characteristic of melee weapons equipped by models in your unit by 1. If your unit is Righteous, until the end of the phase, improve the Armour Penetration characteristic of melee weapons equipped by models in your unit by 1 as well.",
-      "effect": {
-        "effects": {
-          "strengthMod": 1
+      "options": [
+        {
+          "name": "+1 F",
+          "effect": {
+            "effects": {
+              "strengthMod": 1
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1
+          }
         },
-        "combatType": "melee",
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "+1 PA además (Righteous)",
+          "effect": {
+            "effects": {
+              "apMod": 1
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "path-of-the-righteous",
@@ -558,14 +587,30 @@
       "turn": "Either player’s turn",
       "phase": "Fight phase",
       "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> unit from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes a melee attack, you can re-roll the Hit roll and, if your unit is Below Half-strength, you can re-roll the Wound roll as well.",
-      "effect": {
-        "effects": {
-          "rerollAllHits": true
+      "options": [
+        {
+          "name": "Repetir impactos",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 0
+          }
         },
-        "combatType": "melee",
-        "isStratagem": true,
-        "cpCost": 0
-      }
+        {
+          "name": "Repetir heridas además (bajo la mitad)",
+          "effect": {
+            "effects": {
+              "rerollAllWounds": true
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 0
+          }
+        }
+      ]
     },
     {
       "id": "divine-intervention",
@@ -3776,13 +3821,29 @@
           "name": "Storm of Retribution",
           "description": "Each time a model in this unit makes a ranged attack, that model can re-roll a Hit roll of 1 and re-roll a Wound roll of 1. If such an attack targets an enemy unit that has destroyed one or more <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> units from your army during the battle, add 1 to the Hit roll and add 1 to the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "rerollHitsOf1": true,
-              "rerollWoundsOf1": true
+          "options": [
+            {
+              "name": "Repetir 1s de impactar y herir",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true,
+                  "rerollWoundsOf1": true
+                },
+                "combatType": "ranged"
+              },
+              "always": true
             },
-            "combatType": "ranged"
-          }
+            {
+              "name": "+1 impactar y herir además (destruyó Sororitas)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                },
+                "combatType": "ranged"
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -5666,16 +5727,6 @@
               "name": "Lethal Hits",
               "effect": {
                 "effects": {
-                  "lethalHitsBonus": true
-                },
-                "combatType": "melee"
-              }
-            },
-            {
-              "name": "Ambos (si esta unidad cargó)",
-              "effect": {
-                "effects": {
-                  "sustainedHitsBonus": 1,
                   "lethalHitsBonus": true
                 },
                 "combatType": "melee"

@@ -6,12 +6,27 @@
       "id": "for-the-greater-good",
       "name": "For the Greater Good",
       "description": "If your Army Faction is <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span>, at the start of your Shooting phase you can select units from your army with this ability to become Observer units.<br><br>During your Shooting phase, for each Observer unit from your army that has not been selected to shoot this phase and is eligible to shoot (excluding <span class=\"kwb\">FORTIFICATION</span> and Battle-shocked units) select one enemy unit that is visible to be marked as their Spotted unit until the end of the phase. Each enemy unit can only be marked as a Spotted unit once per phase.<br><br>Units from your army with the For the Greater Good ability (excluding Observer units) are Guided units while targeting one or more Spotted units.<br><br>Until the end of the phase, each time a model from your army in a Guided unit makes an attack that targets a Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and, if the Spotted unit was marked by an Observer unit that has the Markerlight keyword, that attack has the [IGNORES COVER] ability.",
-      "effect": {
-        "effects": {
-          "bsMod": -1
+      "options": [
+        {
+          "name": "+1 BS",
+          "effect": {
+            "effects": {
+              "bsMod": -1
+            },
+            "combatType": "ranged"
+          },
+          "always": true
         },
-        "combatType": "ranged"
-      }
+        {
+          "name": "Ignores Cover además (Markerlight)",
+          "effect": {
+            "effects": {
+              "ignoresCover": true
+            },
+            "combatType": "ranged"
+          }
+        }
+      ]
     }
   ],
   "detachments": [
@@ -72,13 +87,28 @@
           "id": "bonded-heroes",
           "name": "Bonded Heroes",
           "description": "Each time a <span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> <span class=\"kwb\">BATTLESUIT</span> model from your army makes a ranged attack that targets a unit within 12\", improve the Strength characteristic of that attack by 1. If that attack targets a unit within 8\", improve the Armour Penetration characteristic of that attack by 1 as well.",
-          "effect": {
-            "effects": {
-              "strengthMod": 1
+          "options": [
+            {
+              "name": "+1 F (a 12\")",
+              "effect": {
+                "effects": {
+                  "strengthMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "battlesuit"
+              }
             },
-            "combatType": "ranged",
-            "requiresAttackerKeyword": "battlesuit"
-          }
+            {
+              "name": "+1 PA además (a 8\")",
+              "effect": {
+                "effects": {
+                  "apMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "battlesuit"
+              }
+            }
+          ]
         }
       ],
       "exclusivityTag": "UNIQUE BATTLESUIT"
@@ -94,12 +124,26 @@
           "id": "hunters-instincts-tau-empire",
           "name": "Hunter’s Instincts",
           "description": "Each time a Kroot model from your army makes an attack, add 1 to the Hit roll if the target of that attack is below its Starting Strength, and add 1 to the Wound roll as well if the target of that attack is Below Half-strength.",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "+1 impactar (bajo fuerza inicial)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1
+                },
+                "requiresAttackerKeyword": "kroot"
+              }
             },
-            "requiresAttackerKeyword": "kroot"
-          }
+            {
+              "name": "+1 herir además (bajo la mitad)",
+              "effect": {
+                "effects": {
+                  "woundMod": 1
+                },
+                "requiresAttackerKeyword": "kroot"
+              }
+            }
+          ]
         },
         {
           "id": "skirmish-fighters",
@@ -769,13 +813,29 @@
       "detachmentId": "kauyon",
       "detachmentName": "Kauyon",
       "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only. Each time the bearer makes a ranged attack, add 1 to the Hit roll. From the third battle round onwards, add 1 to the Wound roll as well.",
-      "effect": {
-        "effects": {
-          "hitMod": 1
+      "options": [
+        {
+          "name": "+1 impactar",
+          "effect": {
+            "effects": {
+              "hitMod": 1
+            },
+            "combatType": "ranged",
+            "bearerOnly": true
+          },
+          "always": true
         },
-        "combatType": "ranged",
-        "bearerOnly": true
-      }
+        {
+          "name": "+1 herir además (ronda 3+)",
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "combatType": "ranged",
+            "bearerOnly": true
+          }
+        }
+      ]
     },
     {
       "id": "prototype-weapon-system",

@@ -637,13 +637,28 @@
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Start of your Shooting phase or the start of the Fight phase.<br><br><b>TARGET:</b> Up to two Drukhari Battleline units from your army, or one other Drukhari unit from your army.<br><br><b>EFFECT:</b> You can spend 1 Pain token. Until the end of the phase, each time a model in each of those units makes an attack that targets an enemy unit that is Below Half-strength, add 1 to the Hit roll. If you spent 1 Pain token, add 1 to the Wound roll as well.",
-      "effect": {
-        "effects": {
-          "hitMod": 1
+      "options": [
+        {
+          "name": "+1 impactar (bajo la mitad)",
+          "effect": {
+            "effects": {
+              "hitMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
         },
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "+1 herir además (1 Pain token)",
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "fighting-shadows",
@@ -2366,13 +2381,28 @@
           "name": "Silent Executioner",
           "description": "Each time this model makes an attack that targets a unit that is below its Starting Strength, you can re-roll the Hit roll. If that target is Below Half-strength, you can re-roll the Wound roll as well.",
           "type": "Datasheet",
-          "effect": {
-            "effects": {
-              "rerollAllHits": true
+          "options": [
+            {
+              "name": "Repetir impactos (bajo fuerza inicial)",
+              "effect": {
+                "effects": {
+                  "rerollAllHits": true
+                },
+                "optIn": true,
+                "bearerOnly": true
+              }
             },
-            "optIn": true,
-            "bearerOnly": true
-          }
+            {
+              "name": "Repetir heridas además (bajo la mitad)",
+              "effect": {
+                "effects": {
+                  "rerollAllWounds": true
+                },
+                "optIn": true,
+                "bearerOnly": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [

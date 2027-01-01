@@ -5934,15 +5934,35 @@
           "name": "Blight Bombardment",
           "description": "At the start of your Shooting phase, select one enemy unit within 30\" of and visible to this model. Until the end of the phase, each time a friendly Death Guard model makes a ranged attack that targets that unit, re-roll a Hit roll of 1 (if that attack is made with a Blast weapon, you can re-roll the Hit roll instead).",
           "type": "Datasheet",
-          "effect": {
-            "combatType": "ranged",
-            "requiresAttackerKeyword": "death guard",
-            "appliesToNearby": true,
-            "optIn": true,
-            "effects": {
-              "rerollHitsOf1": true
+          "options": [
+            {
+              "name": "Repetir 1s de impactar",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "death guard",
+                "appliesToNearby": true,
+                "optIn": true,
+                "effects": {
+                  "rerollHitsOf1": true
+                }
+              }
+            },
+            {
+              "name": "Blast: repetir cualquier impacto",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "death guard",
+                "appliesToNearby": true,
+                "optIn": true,
+                "effects": {
+                  "rerollAllHits": true
+                },
+                "weaponsWith": [
+                  "blast"
+                ]
+              }
             }
-          }
+          ]
         },
         {
           "id": "strategic-commander",

@@ -638,14 +638,30 @@
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One DAMNED unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Your unit can make a Desperate Pact. If it does, until the end of the phase, each time a model in your unit makes an attack, improve the Armour Penetration characteristic of that attack by 1, and if your unit did not fail the resulting Leadership test when making that Desperate Pact, improve the Strength characteristic of that attack by 1 as well.",
-      "effect": {
-        "effects": {
-          "apMod": 1
+      "options": [
+        {
+          "name": "+1 PA",
+          "effect": {
+            "effects": {
+              "apMod": 1
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
         },
-        "combatType": "ranged",
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "+1 F además (superó el test)",
+          "effect": {
+            "effects": {
+              "strengthMod": 1
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "chosen-for-glory",
@@ -656,13 +672,28 @@
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One DAMNED unit from your army that has not been selected to shoot or fight this phase.<br><br><b>EFFECT:</b> Your unit can make a Desperate Pact. If it does, until the end of the phase, each time a model in your unit makes an attack, you can re-roll the Hit roll, and if your unit did not fail the resulting Leadership test when making that Desperate Pact, you can re-roll the Wound roll as well.",
-      "effect": {
-        "effects": {
-          "rerollAllHits": true
+      "options": [
+        {
+          "name": "Repetir impactos",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
         },
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "Repetir heridas además (superó el test)",
+          "effect": {
+            "effects": {
+              "rerollAllWounds": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "infernal-sacrifice",
@@ -673,14 +704,30 @@
       "turn": "Either player’s turn",
       "phase": "Fight phase",
       "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One DAMNED unit from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Your unit can make a Desperate Pact. If it does, your unit suffers D3 mortal wounds (in  addition to any suffered for failing the resulting Leadership test), and until the end of the phase, add 1 to the Attacks characteristic of the melee weapons equipped by models in your unit, and if your unit did not fail the resulting Leadership test when making that Desperate Pact, until the end of the  phase, improve the Strength characteristic of those  weapons by 1 as well.",
-      "effect": {
-        "effects": {
-          "attacksMod": 1
+      "options": [
+        {
+          "name": "+1 A",
+          "effect": {
+            "effects": {
+              "attacksMod": 1
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1
+          }
         },
-        "combatType": "melee",
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "+1 F además (superó el test)",
+          "effect": {
+            "effects": {
+              "strengthMod": 1
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "mortal-thralls",
@@ -913,14 +960,30 @@
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes an attack that targets a unit that is below its Starting Strength, you can re-roll the Hit roll. If the target is Below Half-strength, you can re-roll the Wound roll as well.",
-      "effect": {
-        "effects": {
-          "rerollAllHits": true
+      "options": [
+        {
+          "name": "Repetir impactos (bajo fuerza inicial)",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
         },
-        "combatType": "ranged",
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "Repetir heridas además (bajo la mitad)",
+          "effect": {
+            "effects": {
+              "rerollAllWounds": true
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "from-all-sides",
@@ -1058,14 +1121,30 @@
       "turn": "Either player’s turn",
       "phase": "Fight phase",
       "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> unit from your army that was selected as the target of one or more attacks this phase and has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes an attack, you can re-roll the Hit roll, and if your unit is Below Half-strength you can re-roll the Wound roll as well.",
-      "effect": {
-        "effects": {
-          "rerollAllHits": true
+      "options": [
+        {
+          "name": "Repetir impactos",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1
+          }
         },
-        "combatType": "melee",
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "Repetir heridas además (bajo la mitad)",
+          "effect": {
+            "effects": {
+              "rerollAllWounds": true
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "point-blank-destruction",
@@ -2477,14 +2556,42 @@
       "detachmentId": "pactbound-zealots",
       "detachmentName": "Pactbound Zealots",
       "description": "Heretic Astartes Khorne model only. Add 1 to the Attacks and Strength characteristics of the bearer’s melee weapons. Each time the bearer’s unit makes a Dark Pact and does not fail the resulting Leadership test, roll one D3: until the end of the phase, add the result to the Attacks and Strength characteristics of the bearers melee weapons instead.",
-      "effect": {
-        "effects": {
-          "attacksMod": 1,
-          "strengthMod": 1
+      "options": [
+        {
+          "name": "+1 A y F",
+          "effect": {
+            "effects": {
+              "attacksMod": 1,
+              "strengthMod": 1
+            },
+            "combatType": "melee",
+            "bearerOnly": true
+          },
+          "always": true
         },
-        "combatType": "melee",
-        "bearerOnly": true
-      }
+        {
+          "name": "Dark Pact, D3 = 2 (+1 más)",
+          "effect": {
+            "effects": {
+              "attacksMod": 1,
+              "strengthMod": 1
+            },
+            "combatType": "melee",
+            "bearerOnly": true
+          }
+        },
+        {
+          "name": "Dark Pact, D3 = 3 (+2 más)",
+          "effect": {
+            "effects": {
+              "attacksMod": 2,
+              "strengthMod": 2
+            },
+            "combatType": "melee",
+            "bearerOnly": true
+          }
+        }
+      ]
     },
     {
       "id": "willbreaker",

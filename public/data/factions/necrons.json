@@ -394,13 +394,28 @@
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One DESTROYER CULT or FLAYED ONES unit from your army that has not been selected to shoot or fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model from your unit makes an attack that targets a unit below Starting Strength, add 1 to the Hit roll. If the target is Below Half-strength, add 1 to the Wound roll as well.",
-      "effect": {
-        "effects": {
-          "hitMod": 1
+      "options": [
+        {
+          "name": "+1 impactar (bajo fuerza inicial)",
+          "effect": {
+            "effects": {
+              "hitMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
         },
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "+1 herir además (bajo la mitad)",
+          "effect": {
+            "effects": {
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "pitiless-hunters-necrons",
@@ -952,13 +967,28 @@
       "turn": "Either player’s turn",
       "phase": "Shooting or Fight phase",
       "description": "<b>WHEN:</b> Your Shooting phase or the Fight phase.<br><br><b>TARGET:</b> One <span class=\"kwb\">NECRONS</span> unit (excluding Monsters) from your army that has not been selected to shoot or fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, each time a model in your unit makes an attack that targets an enemy unit, re-roll a Hit roll of 1. If the target of that attack is unravelling, re-roll a Wound roll of 1 as well.",
-      "effect": {
-        "effects": {
-          "rerollHitsOf1": true
+      "options": [
+        {
+          "name": "Repetir 1s de impactar",
+          "effect": {
+            "effects": {
+              "rerollHitsOf1": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
         },
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "Repetir 1s de herir además (unravelling)",
+          "effect": {
+            "effects": {
+              "rerollWoundsOf1": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "mass-transmogrification",
@@ -1455,15 +1485,32 @@
       "detachmentId": "pantheon-of-woe",
       "detachmentName": "Pantheon of Woe",
       "description": "C’tan Shard of the Void Dragon model only. Once per turn, at the start of your opponent’s Shooting phase, select one enemy <span class=\"kwb\">VEHICLE</span> unit visible to the bearer. That unit must take a Leadership test. Until the end of the phase, each time a model in that unit makes an attack, subtract 1 from the Hit roll and, if that Leadership test was failed, subtract 1 from the Wound roll as well.",
-      "effect": {
-        "onMarkedEnemy": true,
-        "optIn": true,
-        "combatType": "ranged",
-        "requiresAttackerKeyword": "vehicle",
-        "effects": {
-          "hitMod": -1
+      "options": [
+        {
+          "name": "-1 impactar",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "vehicle",
+            "effects": {
+              "hitMod": -1
+            }
+          }
+        },
+        {
+          "name": "-1 herir además (falló el test)",
+          "effect": {
+            "onMarkedEnemy": true,
+            "optIn": true,
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "vehicle",
+            "effects": {
+              "woundMod": -1
+            }
+          }
         }
-      }
+      ]
     },
     {
       "id": "warrior-noble",

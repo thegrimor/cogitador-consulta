@@ -70,7 +70,7 @@ const isWeaponRule = (r: ModifierRule) => !!(r.weapons?.length || r.weaponsWith?
 
 function reachesWeapon(rule: ModifierRule, weapon: Weapon): boolean {
   const name = weaponBaseName(weapon.name)
-  const has = { torrent: weapon.isTorrent, melta: weapon.isMelta, psychic: weapon.isPsychic }
+  const has = { torrent: weapon.isTorrent, melta: weapon.isMelta, psychic: weapon.isPsychic, blast: weapon.isBlast }
   return !!rule.weapons?.some(w => name.startsWith(weaponBaseName(w))) || !!rule.weaponsWith?.some(k => has[k])
 }
 
