@@ -3209,6 +3209,19 @@
                   "lethalHitsBonus": true
                 }
               }
+            },
+            {
+              "name": "Bolt of Change: Sustained Hits D3",
+              "effect": {
+                "weapons": [
+                  "bolt of change"
+                ],
+                "combatType": "ranged",
+                "bearerOnly": true,
+                "effects": {
+                  "sustainedHitsD3": true
+                }
+              }
             }
           ]
         },

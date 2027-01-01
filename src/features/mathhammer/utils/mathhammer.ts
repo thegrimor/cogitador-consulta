@@ -191,6 +191,7 @@ export const DEFAULT_MODS: CombatModifiers = {
   rerollOneWound: false,
   lethalHitsBonus: false,
   sustainedHitsBonus: 0,
+  sustainedHitsD3: false,
   cleaveBonus: 0,
   apMod: 0,
   saveMod: 0,
@@ -256,6 +257,7 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
   if (e.benefitOfCover)      result.benefitOfCover       = true
   if (e.stealth)             result.stealth              = true
   if (e.sustainedHitsBonus)  result.sustainedHitsBonus   = Math.max(result.sustainedHitsBonus, e.sustainedHitsBonus)
+  if (e.sustainedHitsD3)     result.sustainedHitsD3      = true
   if (e.cleaveBonus)         result.cleaveBonus          = Math.max(result.cleaveBonus, e.cleaveBonus)
   if (e.critThreshold != null)      result.critThreshold      = Math.min(result.critThreshold, e.critThreshold)
   if (e.woundCritThreshold != null) result.woundCritThreshold = Math.min(result.woundCritThreshold, e.woundCritThreshold)
@@ -373,6 +375,7 @@ export function mergeMods(
     lethalHitsBonus:    base.lethalHitsBonus    || attackerRuleMods.lethalHitsBonus,
     devastatingWoundsBonus: base.devastatingWoundsBonus || attackerRuleMods.devastatingWoundsBonus,
     sustainedHitsBonus: Math.max(base.sustainedHitsBonus, attackerRuleMods.sustainedHitsBonus),
+    sustainedHitsD3:    base.sustainedHitsD3    || attackerRuleMods.sustainedHitsD3,
     cleaveBonus:        Math.max(base.cleaveBonus, attackerRuleMods.cleaveBonus),
     ignoresCover:       base.ignoresCover       || attackerRuleMods.ignoresCover,
     benefitOfCover:     base.benefitOfCover     || attackerRuleMods.benefitOfCover || defenderRuleMods.benefitOfCover,
@@ -527,7 +530,8 @@ export function weaponAttack(
   const isLethal = (weapon.isLethalHits && conditionMet(cond?.lethalHits)) || mods.lethalHitsBonus
   const ownSustained = conditionMet(cond?.sustainedHits)
   // A rule granting a fixed value of at least the dice's average is taken instead of the dice.
-  const dice = ownSustained && weapon.sustainedHitsDice ? dicePmf(weapon.sustainedHitsDice).map(([value, p]) => ({ value, p })) : null
+  const diceSpec = (ownSustained && weapon.sustainedHitsDice) || (mods.sustainedHitsD3 ? 'D3' : null)
+  const dice = diceSpec ? dicePmf(diceSpec).map(([value, p]) => ({ value, p })) : null
   const diceMean = dice ? dice.reduce((s, r) => s + r.value * r.p, 0) : 0
   const sustainedPmf = dice && mods.sustainedHitsBonus < diceMean
     ? dice

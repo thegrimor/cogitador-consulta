@@ -504,9 +504,9 @@ export function DamageCalculator({
             {weapons[0].isTorrent && ' [Torrent]'}
             {(weapons[0].isDevastatingWounds || displayMods.devastatingWoundsBonus) && ' [Devastating Wounds]'}
             {(weapons[0].isLethalHits || displayMods.lethalHitsBonus) && ' [Lethal Hits]'}
-            {Math.max(weapons[0].sustainedHitsValue, displayMods.sustainedHitsBonus) > 0
-              && ` [Sustained ${weapons[0].sustainedHitsDice && displayMods.sustainedHitsBonus < 2
-                ? weapons[0].sustainedHitsDice
+            {(displayMods.sustainedHitsD3 || Math.max(weapons[0].sustainedHitsValue, displayMods.sustainedHitsBonus) > 0)
+              && ` [Sustained ${(weapons[0].sustainedHitsDice || displayMods.sustainedHitsD3) && displayMods.sustainedHitsBonus < 2
+                ? weapons[0].sustainedHitsDice ?? 'D3'
                 : Math.max(weapons[0].sustainedHitsValue, displayMods.sustainedHitsBonus)}]`}
             {Math.max(weapons[0].cleaveValue, displayMods.cleaveBonus) > 0
               && ` [Cleave ${Math.max(weapons[0].cleaveValue, displayMods.cleaveBonus)}]`}

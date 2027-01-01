@@ -170,6 +170,8 @@ export interface CombatModifiers {
   rerollOneWound: boolean
   lethalHitsBonus: boolean
   sustainedHitsBonus: number
+  /** [SUSTAINED HITS D3] granted by a rule. */
+  sustainedHitsD3: boolean
   cleaveBonus: number
   apMod: number
   saveMod: number

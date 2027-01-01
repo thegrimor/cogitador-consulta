@@ -120,6 +120,12 @@ test('[SUSTAINED HITS D3] rolls the dice per critical, not a flat 2', () => {
   assert.ok(spread(d3) > spread(flat))
 })
 
+test('a rule granting Sustained D3 equals a weapon that has it', () => {
+  const def = model({ Sv: '4+', W: 1 })
+  const own = attack({ sustainedHitsValue: 2, sustainedHitsDice: 'D3' })
+  assert.ok(Math.abs(mean(attack({}), def, mods({ sustainedHitsD3: true })) - mean(own, def, mods())) < 1e-9)
+})
+
 test('effects only carry keys the engine reads', () => {
   const EFFECT = new Set(['combatType', 'target', 'requiresAntiKeyword', 'requiresTargetKeyword',
     'excludesTargetKeywords', 'requiresAttackerKeyword', 'bearerOnly', 'perModel', 'isStratagem', 'cpCost',

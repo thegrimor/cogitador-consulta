@@ -44,6 +44,7 @@ export function describeEffects(effects: Partial<CombatModifiers>, combatType?: 
   if (effects.ignoreDamagePenalties)   parts.push('Ignora penalizadores al daño')
   if (effects.lethalHitsBonus)     parts.push('[Lethal Hits]')
   if (effects.sustainedHitsBonus)  parts.push(`[Sustained ${effects.sustainedHitsBonus}]`)
+  if (effects.sustainedHitsD3)     parts.push('[Sustained D3]')
   if (effects.cleaveBonus)         parts.push(`[Cleave ${effects.cleaveBonus}]`)
   if (effects.devastatingWoundsBonus) parts.push('[Devastating Wounds]')
   if (effects.apMod)               parts.push(`[${signed(effects.apMod)} PA]`)

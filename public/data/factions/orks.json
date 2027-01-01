@@ -11613,6 +11613,50 @@
           "type": "Datasheet",
           "options": [
             {
+              "name": "1 miniatura embarcada: +2 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 2
+                }
+              }
+            },
+            {
+              "name": "2 miniaturas embarcadas: +4 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 4
+                }
+              }
+            },
+            {
+              "name": "3 miniaturas embarcadas: +6 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 6
+                }
+              }
+            },
+            {
+              "name": "4 miniaturas embarcadas: +8 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 8
+                }
+              }
+            },
+            {
               "name": "5 miniaturas embarcadas: +10 A",
               "effect": {
                 "weapons": [
@@ -11620,6 +11664,50 @@
                 ],
                 "effects": {
                   "attacksMod": 10
+                }
+              }
+            },
+            {
+              "name": "6 miniaturas embarcadas: +12 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 12
+                }
+              }
+            },
+            {
+              "name": "7 miniaturas embarcadas: +14 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 14
+                }
+              }
+            },
+            {
+              "name": "8 miniaturas embarcadas: +16 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 16
+                }
+              }
+            },
+            {
+              "name": "9 miniaturas embarcadas: +18 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 18
                 }
               }
             },
