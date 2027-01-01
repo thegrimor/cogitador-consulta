@@ -1706,7 +1706,17 @@
       "type": "Forgefather's Seekers – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack. EFFECT: That unit's [TORRENT] weapons have +1 to their AP characteristic until the end of the phase."
+      "description": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack. EFFECT: That unit's [TORRENT] weapons have +1 to their AP characteristic until the end of the phase.",
+      "effect": {
+        "weaponsWith": [
+          "torrent"
+        ],
+        "combatType": "ranged",
+        "optIn": true,
+        "effects": {
+          "apMod": 1
+        }
+      }
     },
     {
       "id": "crucible-of-battle",
@@ -2607,7 +2617,16 @@
       "name": "Immolator",
       "cost": 20,
       "detachmentId": "forgefathers-seekers",
-      "description": "ADEPTUS ASTARTES model only. Add 1 to the Attacks characteristic of the bearer's unit's [TORRENT] weapons."
+      "description": "ADEPTUS ASTARTES model only. Add 1 to the Attacks characteristic of the bearer's unit's [TORRENT] weapons.",
+      "effect": {
+        "weaponsWith": [
+          "torrent"
+        ],
+        "combatType": "ranged",
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "war-tempered-artifice",
@@ -5814,7 +5833,19 @@
           "id": "forgefather",
           "name": "Forgefather",
           "description": "In your Shooting phase, select one visible enemy unit within 24\" of this model. Friendly <span class=\"kwb\">ADEPTUS ASTARTES</span> units' [MELTA]/[TORRENT] attacks that target that enemy unit have +2 S.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "weaponsWith": [
+              "melta",
+              "torrent"
+            ],
+            "requiresAttackerKeyword": "adeptus astartes",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "strengthMod": 2
+            }
+          }
         }
       ],
       "keywords": [
@@ -20649,7 +20680,51 @@
           "id": "terminatus-assault",
           "name": "Terminatus Assault",
           "description": "If this unit made a charge move this turn, this unit's:<ul><li>Lightning Claws weapons have [SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li>Thunder Hammer weapons have [SUSTAINED HITS 1: MONSTER/VEHICLE].</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Cargó: Lightning Claws, Sustained Hits 1",
+              "effect": {
+                "weapons": [
+                  "twin lightning claws"
+                ],
+                "combatType": "melee",
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ],
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            },
+            {
+              "name": "Cargó: Thunder Hammer contra MONSTER, Sustained Hits 1",
+              "effect": {
+                "weapons": [
+                  "thunder hammer"
+                ],
+                "combatType": "melee",
+                "requiresTargetKeyword": "monster",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            },
+            {
+              "name": "Cargó: Thunder Hammer contra VEHICLE, Sustained Hits 1",
+              "effect": {
+                "weapons": [
+                  "thunder hammer"
+                ],
+                "combatType": "melee",
+                "requiresTargetKeyword": "vehicle",
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "storm-shield",

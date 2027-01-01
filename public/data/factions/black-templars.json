@@ -5009,6 +5009,9 @@
               "effect": {
                 "combatType": "melee",
                 "bearerOnly": true,
+                "weapons": [
+                  "master-crafted power weapon"
+                ],
                 "effects": {
                   "attacksMod": 1
                 }
@@ -5019,6 +5022,9 @@
               "effect": {
                 "combatType": "melee",
                 "bearerOnly": true,
+                "weapons": [
+                  "master-crafted power weapon"
+                ],
                 "effects": {
                   "attacksMod": 2
                 }
@@ -5029,6 +5035,9 @@
               "effect": {
                 "combatType": "melee",
                 "bearerOnly": true,
+                "weapons": [
+                  "master-crafted power weapon"
+                ],
                 "effects": {
                   "attacksMod": 3
                 }

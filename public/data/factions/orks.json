@@ -1394,6 +1394,9 @@
           "effect": {
             "combatType": "ranged",
             "bearerOnly": true,
+            "weapons": [
+              "shokk attack gun"
+            ],
             "effects": {
               "attacksMod": 1
             }
@@ -1404,6 +1407,9 @@
           "effect": {
             "combatType": "ranged",
             "bearerOnly": true,
+            "weapons": [
+              "shokk attack gun"
+            ],
             "effects": {
               "sustainedHitsBonus": 2
             }
@@ -3359,7 +3365,20 @@
           "id": "blitz-dem-gitz",
           "name": "Blitz Dem Gitz!",
           "description": "In your Shooting phase, if this model's Blitzkannon targets a unit (excluding <span class=\"kwb\">MONSTER</span> and <span class=\"kwb\">VEHICLE</span> units), that weapon has +6 A.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "weapons": [
+              "blitzkannon"
+            ],
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "effects": {
+              "attacksMod": 6
+            }
+          }
         }
       ],
       "keywords": [
@@ -11591,7 +11610,42 @@
           "id": "fully-loaded-butchery",
           "name": "Fully Loaded Butchery",
           "description": "This unit's Butcha Boyz weapon has +2 A for each model embarked within this unit (to a maximum of +22 A).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "5 miniaturas embarcadas: +10 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 10
+                }
+              }
+            },
+            {
+              "name": "10 miniaturas embarcadas: +20 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 20
+                }
+              }
+            },
+            {
+              "name": "11 miniaturas embarcadas: +22 A",
+              "effect": {
+                "weapons": [
+                  "butcha boyz"
+                ],
+                "effects": {
+                  "attacksMod": 22
+                }
+              }
+            }
+          ]
         },
         {
           "id": "tramplasquig-charge",

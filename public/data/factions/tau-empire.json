@@ -7500,7 +7500,19 @@
           "id": "titan-hunter",
           "name": "Titan Hunter",
           "description": "This model’s twin heavy rail cannon and seeker missiles have the [ANTI-TITANIC 3+] ability while targeting a unit within half range.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "weapons": [
+              "twin heavy rail cannon",
+              "seeker missile"
+            ],
+            "combatType": "ranged",
+            "requiresTargetKeyword": "titanic",
+            "optIn": true,
+            "effects": {
+              "woundCritThreshold": 3
+            }
+          }
         },
         {
           "id": "one-shot",

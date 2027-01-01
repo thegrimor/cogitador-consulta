@@ -2319,6 +2319,9 @@
             "combatType": "ranged",
             "optIn": true,
             "bearerOnly": true,
+            "weapons": [
+              "bloody twins"
+            ],
             "effects": {
               "devastatingWoundsBonus": true,
               "damageMod": 1
@@ -2331,6 +2334,9 @@
                 "combatType": "ranged",
                 "requiresTargetKeyword": "infantry",
                 "bearerOnly": true,
+                "weapons": [
+                  "bloody twins"
+                ],
                 "effects": {
                   "woundCritThreshold": 5
                 }

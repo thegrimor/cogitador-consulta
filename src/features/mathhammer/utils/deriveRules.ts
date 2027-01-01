@@ -32,6 +32,8 @@ function effectToRule(
     isStratagem: effect.isStratagem,
     cpCost: effect.cpCost,
     requiresAntiKeyword: effect.requiresAntiKeyword,
+    weapons: effect.weapons,
+    weaponsWith: effect.weaponsWith,
     requiresTargetKeyword: effect.requiresTargetKeyword,
     excludesTargetKeywords: effect.excludesTargetKeywords,
     requiresAttackerKeyword: effect.requiresAttackerKeyword,
@@ -216,7 +218,7 @@ function withDistinctIds(rules: ModifierRule[]): ModifierRule[] {
     const what = JSON.stringify([rule.effects, rule.target, rule.combatType, rule.isStratagem, rule.optIn,
       rule.requiresAttackerKeyword, rule.requiresTargetKeyword, rule.excludesTargetKeywords,
       rule.requiresAntiKeyword, rule.bearerOnly, rule.perModel, rule.excludesAttackerKeywords,
-      rule.characterAlone, rule.bearerModel])
+      rule.characterAlone, rule.bearerModel, rule.weapons, rule.weaponsWith])
     const first = seen.get(rule.id)
     if (first === undefined) seen.set(rule.id, what)
     if (first === undefined || first === what) return rule
@@ -246,7 +248,7 @@ function withoutCopies(rules: ModifierRule[]): ModifierRule[] {
   rules = rules.filter(r => {
     if (!r.sourceDatasheetId) return true
     const key = JSON.stringify([r.label, r.effects, r.target, r.combatType, r.requiresAttackerKeyword,
-      r.excludesAttackerKeywords, r.requiresTargetKeyword, r.excludesTargetKeywords, r.characterAlone, r.perModel, r.bearerModel])
+      r.excludesAttackerKeywords, r.requiresTargetKeyword, r.excludesTargetKeywords, r.characterAlone, r.perModel, r.bearerModel, r.weapons, r.weaponsWith])
     if (auras.has(key)) return false
     auras.add(key)
     return true

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { calculateDamage, getBlastBonusAttacks, effectiveInvSv, effectiveSv, DEFAULT_MODS } from '../../utils/mathhammer'
+import { calculateDamage, combineAttackerMods, getBlastBonusAttacks, effectiveInvSv, effectiveSv, DEFAULT_MODS } from '../../utils/mathhammer'
 import type { Weapon, ModelProfile, CombatType } from '@/types'
 import type { CombatModifiers } from '../../types'
 import { damageDistribution } from '../../utils/distribution'
@@ -18,6 +18,8 @@ interface Props {
   attackerName: string
   defenderName: string
   mods: CombatModifiers
+  /** What the rules about particular weapons add to one of them. */
+  extraMods?: (weapon: Weapon) => CombatModifiers | undefined
   /** Mods to use instead of `mods` for weapons that belong to the attached leader
    * (see `leaderWeapons`) — includes bearer-only enhancement/ability effects. */
   leaderMods?: CombatModifiers
@@ -268,10 +270,12 @@ export function DamageCalculator({
   weapons, weaponQuantities = {}, defenderModel, defenderKeywords = [], attackerName, defenderName, mods,
   leaderMods, leaderWeapons, combatType, onCombatTypeChange,
   unitMin, unitMax, defenderMin, defenderMax, meltaActiveKeys = [], rapidFireActiveKeys = [], overwatchActive = false, onOverwatchToggle,
-  onSwapSides, defenderModels, onDefenderModelsChange, allocation,
+  onSwapSides, defenderModels, onDefenderModelsChange, allocation, extraMods,
 }: Props) {
   function modsFor(w: Weapon): CombatModifiers {
-    return leaderMods && leaderWeapons?.includes(w) ? leaderMods : mods
+    const base = leaderMods && leaderWeapons?.includes(w) ? leaderMods : mods
+    const extra = extraMods?.(w)
+    return extra ? combineAttackerMods(base, extra) : base
   }
 
   function getQty(w: Weapon): number {
@@ -302,6 +306,7 @@ export function DamageCalculator({
     fromCharacter: !!leaderWeapons?.includes(w),
     melta: meltaActiveKeys.includes(wKey(w, leaderWeapons)),
     rapidFire: rapidFireActiveKeys.includes(wKey(w, leaderWeapons)),
+    extra: extraMods?.(w),
   }))
   const groups = volleyGroups(shots, mods, leaderMods ?? mods, overwatchActive)
   // The props are new objects on every render: recompute only when their content changes.

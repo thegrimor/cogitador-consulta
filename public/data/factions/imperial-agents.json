@@ -8645,7 +8645,18 @@
           "id": "tox-cycler",
           "name": "Tox-cycler",
           "description": "In your Shooting phase, after this unit has shot, if this model scored a hit with its Jindarii tox-cycler, until the end of the battle, add 2 to the Strength and Damage characteristics of that weapon (to a maximum Damage characteristic of 6). ",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "weapons": [
+              "jindarii tox-cycler"
+            ],
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "strengthMod": 2,
+              "damageMod": 2
+            }
+          }
         },
         {
           "id": "strategic-commander",

@@ -5756,7 +5756,17 @@
           "id": "overwhelming-obliteration",
           "name": "Overwhelming Obliteration",
           "description": "In your Movement phase, if this model Remains Stationary, until the end of the turn, its doomsday cannon has the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "weapons": [
+              "doomsday cannon"
+            ],
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "devastatingWoundsBonus": true
+            }
+          }
         }
       ],
       "keywords": [

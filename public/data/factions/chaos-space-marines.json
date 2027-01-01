@@ -1707,7 +1707,19 @@
       "type": "Veterans of the Long War – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase<br><br><b>TARGET:</b> One HERETIC ASTARTES INFANTRY unit or HERETIC ASTARTES MOUNTED unit from your army  (excluding DAMNED units).<br><br><b>EFFECT:</b> Until the end of the turn, your unit is  eligible to shoot in a turn in which it Advanced  or Fell Back, and bolt pistols, boltguns and combi-bolters equipped by models in your unit have  the [DEVASTATING WOUNDS] ability while your unit has not already inflicted 6 wounds this turn using that ability."
+      "description": "<b>WHEN:</b> Your Movement phase<br><br><b>TARGET:</b> One HERETIC ASTARTES INFANTRY unit or HERETIC ASTARTES MOUNTED unit from your army  (excluding DAMNED units).<br><br><b>EFFECT:</b> Until the end of the turn, your unit is  eligible to shoot in a turn in which it Advanced  or Fell Back, and bolt pistols, boltguns and combi-bolters equipped by models in your unit have  the [DEVASTATING WOUNDS] ability while your unit has not already inflicted 6 wounds this turn using that ability.",
+      "effect": {
+        "weapons": [
+          "bolt pistol",
+          "boltgun",
+          "combi-bolter"
+        ],
+        "combatType": "ranged",
+        "optIn": true,
+        "effects": {
+          "devastatingWoundsBonus": true
+        }
+      }
     },
     {
       "id": "empyric-dislocation",

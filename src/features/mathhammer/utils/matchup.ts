@@ -1,6 +1,6 @@
 import type { Datasheet, Weapon, CombatType, ModelProfile } from '@/types'
 import type { CombatModifiers, ModifierRule } from '../types'
-import { isCharacterDatasheet } from '@/core/utils/roster'
+import { isCharacterDatasheet, weaponBaseName } from '@/core/utils/roster'
 import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS } from './mathhammer'
 import { isRuleApplicable, type RuleVisibilityContext } from './deriveRules'
 import { unitKeywords, reachesModels } from './unitKeywords'
@@ -66,10 +66,29 @@ export function scopeRules(input: {
   }
 }
 
+const isWeaponRule = (r: ModifierRule) => !!(r.weapons?.length || r.weaponsWith?.length)
+
+function reachesWeapon(rule: ModifierRule, weapon: Weapon): boolean {
+  const name = weaponBaseName(weapon.name)
+  const has = { torrent: weapon.isTorrent, melta: weapon.isMelta, psychic: weapon.isPsychic }
+  return !!rule.weapons?.some(w => name.startsWith(weaponBaseName(w))) || !!rule.weaponsWith?.some(k => has[k])
+}
+
+/** What the active rules about particular weapons add to this one, if any does. */
+export function weaponModifiers(
+  activeIds: string[], scope: ModifierRule[], side: MatchupSide, weapon: Weapon, fromCharacter: boolean,
+): CombatModifiers | undefined {
+  const rules = scope.filter(r => activeIds.includes(r.id) && !r.onMarkedEnemy && reachesWeapon(r, weapon)
+    // With a character attached, "this model's weapon" is only the weapon of whoever has the rule.
+    && !(r.bearerOnly && side.character && !!r.leaderDatasheetId !== fromCharacter))
+  return rules.length ? resolveModifiers(rules.map(r => r.id), rules) : undefined
+}
+
 /** What the unit's weapons get, what the attached character's get and the penalties put on both. */
 export function attackerModifiers(activeIds: string[], scope: ModifierRule[], side: MatchupSide) {
   // Penalties put on the attacker are a source of their own, so "ignore penalties" can tell them apart.
-  const own = scope.filter(r => !r.onMarkedEnemy)
+  // Rules about particular weapons are added per weapon, in `weaponModifiers`.
+  const own = scope.filter(r => !r.onMarkedEnemy && !isWeaponRule(r))
   const debuffs = resolveModifiers(activeIds, scope.filter(r => r.onMarkedEnemy))
   const unitMods = resolveModifiers(activeIds, own.filter(r => !r.bearerOnly && reachesModels(r, side.unit)))
   const characterMods = resolveModifiers(activeIds, own.filter(r => !r.bearerOnly && reachesModels(r, side.character)))
@@ -108,14 +127,18 @@ export interface VolleyShot {
   /** Within half range: [MELTA X] and [RAPID FIRE X] of this weapon apply. */
   melta?: boolean
   rapidFire?: boolean
+  /** From `weaponModifiers`. */
+  extra?: CombatModifiers
 }
 
 export const meltaDamage = (s: Pick<VolleyShot, 'weapon' | 'melta'>) => s.melta && s.weapon.isMelta ? s.weapon.meltaValue : 0
 export const rapidFireAttacks = (s: Pick<VolleyShot, 'weapon' | 'rapidFire'>) =>
   s.rapidFire && s.weapon.rapidFireValue !== '' ? String(s.weapon.rapidFireValue) : ''
 
-const armed = (mods: CombatModifiers, s: VolleyShot, overwatch: boolean): CombatModifiers =>
-  ({ ...mods, damageMod: mods.damageMod + meltaDamage(s), overwatchHit: overwatch })
+const armed = (base: CombatModifiers, s: VolleyShot, overwatch: boolean): CombatModifiers => {
+  const mods = s.extra ? combineAttackerMods(base, s.extra) : base
+  return { ...mods, damageMod: mods.damageMod + meltaDamage(s), overwatchHit: overwatch }
+}
 
 export function volleyGroups(shots: VolleyShot[], mods: CombatModifiers, leaderMods: CombatModifiers, overwatch: boolean): WeaponGroup[] {
   return shots.map(s => ({

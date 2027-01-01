@@ -32,6 +32,8 @@ export interface ModifierRule {
   isStratagem?: boolean
   cpCost?: number
   effects: Partial<CombatModifiers>
+  weapons?: string[]                // solo estas armas reciben el modificador
+  weaponsWith?: ('torrent' | 'melta' | 'psychic')[]
   requiresAntiKeyword?: string      // regla solo aparece si el arma tiene ANTI-<keyword>
   requiresTargetKeyword?: string    // regla solo aparece si el defensor tiene esta keyword
   excludesTargetKeywords?: string[] // regla NO aparece si el defensor tiene alguna de estas keywords

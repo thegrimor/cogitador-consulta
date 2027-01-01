@@ -5633,7 +5633,17 @@
           "id": "devoted-to-pain",
           "name": "Devoted to Pain",
           "description": "If a model in this unit is equipped with 2 macro-scalpels, those weapons have the [TWIN-LINKED] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "weapons": [
+              "macro-scalpel"
+            ],
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "rerollAllWounds": true
+            }
+          }
         },
         {
           "id": "torture-device",

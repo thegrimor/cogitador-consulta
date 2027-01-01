@@ -903,6 +903,9 @@
             "combatType": "melee",
             "optIn": true,
             "bearerOnly": true,
+            "weapons": [
+              "frostfang"
+            ],
             "effects": {
               "attacksMod": 2
             }

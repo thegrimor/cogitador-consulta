@@ -225,6 +225,10 @@ export interface CombatEffect {
   combatType?: CombatType
   target?: 'attacker' | 'defender'
   requiresAntiKeyword?: string
+  /** Attacker side: only these weapons get it (names; a name also matches its profiles). */
+  weapons?: string[]
+  /** Same, by weapon ability: only weapons with one of these. */
+  weaponsWith?: ('torrent' | 'melta' | 'psychic')[]
   requiresTargetKeyword?: string
   /** Rule does not apply when the target has ANY of these keywords ("excluding MONSTER/VEHICLE units"). */
   excludesTargetKeywords?: string[]

@@ -8,7 +8,7 @@ import { usePanelState } from '@/features/mathhammer/hooks/usePanelState'
 import { UnitPanel } from '@/features/mathhammer/components/UnitPanel'
 import { DamageCalculator } from '@/features/mathhammer/components/DamageCalculator'
 import { DEFAULT_MODS } from '@/features/mathhammer/utils/mathhammer'
-import { scopeRules, attackerModifiers, frontTarget } from '@/features/mathhammer/utils/matchup'
+import { scopeRules, attackerModifiers, weaponModifiers, frontTarget } from '@/features/mathhammer/utils/matchup'
 import { deriveModifierRules, deriveDebuffRules } from '@/features/mathhammer/utils/deriveRules'
 import { weaponKey, restoreUnitWeapons, cleanSavedQuantities, ownedWeapons, withoutCharacterKeys } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
@@ -535,6 +535,9 @@ export function MathhammerPage() {
   const attackerMods = attackerModifiers(attackerIdsList, applicableLeftRules,
     { unit: leftPanel.selectedUnit, character: leftPanel.selectedCharacter, enhancementId: leftPanel.selection.enhancementId })
   const hasAttachedCharacter = leftPanel.selection.characterId !== null
+  const extraMods = (w: Weapon) => weaponModifiers(attackerIdsList, applicableLeftRules,
+    { unit: leftPanel.selectedUnit, character: leftPanel.selectedCharacter, enhancementId: leftPanel.selection.enhancementId },
+    w, !!leftPanel.selectedCharacter?.weapons.includes(w))
 
   const defenderId = rightPanel.selection.datasheetId
   if ((chosenModel && chosenModel.id !== defenderId) || (chosenCount && chosenCount.id !== defenderId)) {
@@ -687,6 +690,7 @@ export function MathhammerPage() {
             defenderName={defenderName}
             mods={mods}
             leaderMods={leaderMods}
+            extraMods={extraMods}
             leaderWeapons={leaderWeapons}
             combatType={combatType}
             onCombatTypeChange={setCombatType}
@@ -754,6 +758,7 @@ export function MathhammerPage() {
               defenderName={defenderName}
               mods={mods}
               leaderMods={leaderMods}
+              extraMods={extraMods}
               leaderWeapons={leaderWeapons}
               combatType={combatType}
               onCombatTypeChange={setCombatType}

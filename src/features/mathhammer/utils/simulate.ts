@@ -6,7 +6,7 @@ import { deriveModifierRules, deriveDebuffRules } from './deriveRules'
 import { damageDistribution } from './distribution'
 import { allocationDistribution } from './allocation'
 import { defenderGroups, modelLines } from './defenderGroups'
-import { scopeRules, attackerModifiers, frontTarget, volleyGroups, allocationRequest } from './matchup'
+import { scopeRules, attackerModifiers, weaponModifiers, frontTarget, volleyGroups, allocationRequest } from './matchup'
 import { autoIds, hasAbilityNamed } from './defaults'
 import { legalShots } from './closeQuarters'
 import { stratagemsFor, enhancementsFor, charactersFor } from './panelScope'
@@ -208,7 +208,10 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
   const front = frontTarget(groups, defender.unit.models[0], mods, overwatch)
   const model = front.model
   const targets = groups.reduce((t, g) => t + g.count, 0) || defenderModels
-  const shot = (c: Candidate) => ({ ...c, melta: request.halfRange, rapidFire: request.halfRange })
+  const shot = (c: Candidate) => ({
+    ...c, melta: request.halfRange, rapidFire: request.halfRange,
+    extra: weaponModifiers([...attackerIds], attackerScope, attackerSide, c.weapon, c.fromCharacter),
+  })
 
   const scored = candidates.map(c => {
     const [volley] = volleyGroups([shot(c)], front.mods, front.leaderMods, overwatch)

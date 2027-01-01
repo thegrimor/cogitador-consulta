@@ -3182,7 +3182,35 @@
           "id": "master-of-magicks-psychic",
           "name": "Master of Magicks (Psychic)",
           "description": "In your Shooting phase, select one of the following abilities: [IGNORES COVER]; [LETHAL HITS]; [SUSTAINED HITS D3]. Until the end of the phase, this model’s Bolt of Change has that ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Bolt of Change: Ignores Cover",
+              "effect": {
+                "weapons": [
+                  "bolt of change"
+                ],
+                "combatType": "ranged",
+                "bearerOnly": true,
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "Bolt of Change: Lethal Hits",
+              "effect": {
+                "weapons": [
+                  "bolt of change"
+                ],
+                "combatType": "ranged",
+                "bearerOnly": true,
+                "effects": {
+                  "lethalHitsBonus": true
+                }
+              }
+            }
+          ]
         },
         {
           "id": "greater-daemon-of-tzeentch-aura",

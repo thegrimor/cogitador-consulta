@@ -1407,6 +1407,10 @@ match who the text says benefits. Before touching the stored `effect` at all, re
 and independently work out from scratch what it *should* be — don't start from "does the stored
 value look plausible."
 
+- **A rule about particular weapons** ("its doomsday cannon has…", "[TORRENT] weapons have…") takes
+  `weapons: ["doomsday cannon"]` (a name also covers its profiles) or `weaponsWith: ["torrent"|"melta"|"psychic"]`.
+  It is still one toggle on the unit; `weaponModifiers` (`matchup.ts`) adds it only to those weapons. Never attach
+  such a rule without the filter.
 - `effects` should only use `CombatModifiers` keys that represent what the rule text describes.
   If the text describes something this app doesn't model in `CombatModifiers` (Leadership,
   healing wounds, Lone Operative, Objective Control, a SET/override of a characteristic
