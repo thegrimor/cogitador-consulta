@@ -63,7 +63,36 @@
         {
           "id": "fates-in-flux",
           "name": "Fates in Flux",
-          "description": "You start the battle with three Flux tokens (we recommend using a dice to track how many Flux tokens you have). You can spend one Flux token just after an Advance roll, Hit roll, Wound roll, Damage roll, saving throw or Hazardous test is made for a Legiones Daemonica Tzeentch model or <span class=\"kwb\">LEGIONES</span> <span class=\"kwb\">DAEMONICA</span> <span class=\"kwb\">TZEENTCH</span> unit from your army to re-roll the result of that roll, throw or test. Flux tokens can also be spent to enhance the effect of some Stratagems. Each time you spend a Flux token, reduce the number of Flux tokens you have by one and your opponent gains one Flux token.<br><br>Whenever your opponent has one or more Flux tokens, they can spend one Flux token after an Advance roll, Hit roll, Wound roll or saving throw is made for a model or unit from their army, to re-roll the result of that roll or throw. If they do, they reduce the number of Flux tokens they have by one and you gain one Flux token. This is ignored if your opponent has the Fates in Flux Detachment rule.<br><br>In your Command phase, if your opponent has one or more Flux tokens, you gain one Flux token.<br><br><b>Designer’s Note:</b> <i>When using fast dice rolling, this rule can be used to spend any number of Flux tokens (up to the amount you have), to re-roll a number of dice up to the amount spent, after rolling multiple rolls or saving throws at once.</i>"
+          "description": "You start the battle with three Flux tokens (we recommend using a dice to track how many Flux tokens you have). You can spend one Flux token just after an Advance roll, Hit roll, Wound roll, Damage roll, saving throw or Hazardous test is made for a Legiones Daemonica Tzeentch model or <span class=\"kwb\">LEGIONES</span> <span class=\"kwb\">DAEMONICA</span> <span class=\"kwb\">TZEENTCH</span> unit from your army to re-roll the result of that roll, throw or test. Flux tokens can also be spent to enhance the effect of some Stratagems. Each time you spend a Flux token, reduce the number of Flux tokens you have by one and your opponent gains one Flux token.<br><br>Whenever your opponent has one or more Flux tokens, they can spend one Flux token after an Advance roll, Hit roll, Wound roll or saving throw is made for a model or unit from their army, to re-roll the result of that roll or throw. If they do, they reduce the number of Flux tokens they have by one and you gain one Flux token. This is ignored if your opponent has the Fates in Flux Detachment rule.<br><br>In your Command phase, if your opponent has one or more Flux tokens, you gain one Flux token.<br><br><b>Designer’s Note:</b> <i>When using fast dice rolling, this rule can be used to spend any number of Flux tokens (up to the amount you have), to re-roll a number of dice up to the amount spent, after rolling multiple rolls or saving throws at once.</i>",
+          "options": [
+            {
+              "name": "Repetir un impacto (ficha Flux)",
+              "effect": {
+                "requiresAttackerKeyword": "tzeentch",
+                "effects": {
+                  "rerollOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Repetir una herida (ficha Flux)",
+              "effect": {
+                "requiresAttackerKeyword": "tzeentch",
+                "effects": {
+                  "rerollOneWound": true
+                }
+              }
+            },
+            {
+              "name": "Repetir un daño (ficha Flux)",
+              "effect": {
+                "requiresAttackerKeyword": "tzeentch",
+                "effects": {
+                  "rerollOneDamage": true
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -1139,7 +1168,14 @@
       "detachmentId": "lords-of-the-warp",
       "detachmentName": "Lords of the Warp",
       "description": "<span class=\"kwb\">LEGIONES DAEMONICA CHARACTER</span> model only (excluding <span class=\"kwb\">MONSTER</span> units). This model has +2 W.",
-      "upgrade": true
+      "upgrade": true,
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "woundsMod": 2
+        }
+      }
     },
     {
       "id": "bane-forged-weapons",

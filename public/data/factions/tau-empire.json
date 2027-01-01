@@ -718,7 +718,15 @@
       "cost": 30,
       "detachmentId": "montka",
       "detachmentName": "Mont’ka",
-      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [SUSTAINED HITS 1] ability while targeting their Spotted unit."
+      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [SUSTAINED HITS 1] ability while targeting their Spotted unit.",
+      "effect": {
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "sustainedHitsBonus": 1
+        }
+      }
     },
     {
       "id": "exemplar-of-the-kauyon",
@@ -895,7 +903,15 @@
       "cost": 30,
       "detachmentId": "kauyon",
       "detachmentName": "Kauyon",
-      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [LETHAL HITS] ability while targeting their Spotted unit."
+      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [LETHAL HITS] ability while targeting their Spotted unit.",
+      "effect": {
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "lethalHitsBonus": true
+        }
+      }
     },
     {
       "id": "strike-swiftly",

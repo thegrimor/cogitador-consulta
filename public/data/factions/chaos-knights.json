@@ -985,7 +985,14 @@
       "cost": 25,
       "detachmentId": "infernal-lance",
       "detachmentName": "Infernal Lance",
-      "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. Add 2 to the bearer’s Wounds characteristic. Each time the bearer’s unit makes a Malefic Surge, you can re-roll the Leadership test taken to see if it suffers any mortal wounds."
+      "description": "<span class=\"kwb\">CHAOS</span> <span class=\"kwb\">KNIGHTS</span> model only. Add 2 to the bearer’s Wounds characteristic. Each time the bearer’s unit makes a Malefic Surge, you can re-roll the Leadership test taken to see if it suffers any mortal wounds.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "woundsMod": 2
+        }
+      }
     },
     {
       "id": "octagram-of-conjuration",

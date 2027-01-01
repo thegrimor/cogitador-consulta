@@ -2001,7 +2001,16 @@
           "id": "thrilling-spectacle",
           "name": "Thrilling Spectacle",
           "description": "Once per battle, at the start of the Fight phase, this model can use this ability. If it does, until the end of the phase, this model has a 3+ invulnerable save and change the Attacks characteristic of melee weapons equipped by this model to 12.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true,
+            "effects": {
+              "invulnerableSave": 3
+            }
+          }
         }
       ],
       "keywords": [
@@ -10100,7 +10109,17 @@
           "id": "hallucinogen-grenades",
           "name": "Hallucinogen Grenades",
           "description": "At the start of your opponent’s Shooting phase, this unit can use this ability. If it does, select one Aeldari Infantry unit from your army visible to and within 36\" of this unit: until the end of the phase, that unit has the Stealth ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "infantry",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         }
       ],
       "keywords": [

@@ -1387,7 +1387,29 @@
       "upgrade": true,
       "detachmentId": "madcap-meks",
       "detachmentName": "Madcap Meks",
-      "description": "<span class=\"kwb\">BIG MEK WITH SHOKK ATTACK GUN</span> model only. In your Shooting phase, when this unit is selected to shoot, you can roll one D6: on a 1, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[TORRENT]</span>, and when this unit has shot, this model is destroyed; on a 2-5, this model's Shokk Attack Gun weapon has +1 A; on a 6, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[SUSTAINED HITS 2]</span>. (Upgrade.)"
+      "description": "<span class=\"kwb\">BIG MEK WITH SHOKK ATTACK GUN</span> model only. In your Shooting phase, when this unit is selected to shoot, you can roll one D6: on a 1, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[TORRENT]</span>, and when this unit has shot, this model is destroyed; on a 2-5, this model's Shokk Attack Gun weapon has +1 A; on a 6, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[SUSTAINED HITS 2]</span>. (Upgrade.)",
+      "options": [
+        {
+          "name": "Tirada 2-5: +1 A",
+          "effect": {
+            "combatType": "ranged",
+            "bearerOnly": true,
+            "effects": {
+              "attacksMod": 1
+            }
+          }
+        },
+        {
+          "name": "Tirada 6: Sustained Hits 2",
+          "effect": {
+            "combatType": "ranged",
+            "bearerOnly": true,
+            "effects": {
+              "sustainedHitsBonus": 2
+            }
+          }
+        }
+      ]
     },
     {
       "id": "enhanced-runt-maw",
@@ -1491,7 +1513,19 @@
       "cost": 20,
       "detachmentId": "brute-bosses",
       "detachmentName": "Brute Bosses",
-      "description": "<span class=\"kwb\">WARBOSS</span> model only. A <span class=\"kwb\">TRANSPORT</span> unit (excluding <span class=\"kwb\">WALKER</span> units) this unit is embarked within has +2\" M and 5+ InSv."
+      "description": "<span class=\"kwb\">WARBOSS</span> model only. A <span class=\"kwb\">TRANSPORT</span> unit (excluding <span class=\"kwb\">WALKER</span> units) this unit is embarked within has +2\" M and 5+ InSv.",
+      "effect": {
+        "target": "defender",
+        "requiresAttackerKeyword": "transport",
+        "excludesAttackerKeywords": [
+          "walker"
+        ],
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "invulnerableSave": 5
+        }
+      }
     },
     {
       "id": "proper-killy",
@@ -3492,7 +3526,19 @@
           "id": "clever-know-wotz",
           "name": "Clever Know-wotz",
           "description": "In your Movement phase, at the start or end of this unit's move, you can select one friendly <span class=\"kwb\">ORKS VEHICLE</span> model (excluding <span class=\"kwb\">AIRCRAFT</span> and <span class=\"kwb\">TITANIC</span> models) within 3\" of this unit. That model heals D3 wounds and that model's attacks have +1 to hit rolls until the start of your next Movement phase.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresAttackerKeyword": "vehicle",
+            "excludesAttackerKeywords": [
+              "titanic",
+              "aircraft"
+            ],
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -12028,7 +12074,13 @@
           "id": "spiteful-power-trip",
           "name": "Spiteful Power Trip",
           "description": "This unit's attacks that target a unit that has no models with a Toughness characteristic of 7+ have +1 to hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "optIn": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         }
       ],
       "keywords": [

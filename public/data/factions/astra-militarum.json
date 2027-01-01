@@ -997,7 +997,14 @@
       "type": "Steel Hammer – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, just after an Astra Militarum Titanic unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> <span class=\"kwb\">TITANIC</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover."
+      "description": "<b>WHEN:</b> Your Shooting phase, just after an Astra Militarum Titanic unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> <span class=\"kwb\">TITANIC</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
+      "effect": {
+        "combatType": "ranged",
+        "optIn": true,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "adamantine-behemoth",
@@ -9870,7 +9877,15 @@
           "id": "slabshield",
           "name": "Slabshield",
           "description": "The bearer has a Wounds characteristic of 7.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "setWounds": 7
+            }
+          }
         },
         {
           "id": "loyal-protector",

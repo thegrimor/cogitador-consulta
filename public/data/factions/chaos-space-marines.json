@@ -2313,7 +2313,15 @@
       "cost": 40,
       "detachmentId": "soulforged-warpack",
       "detachmentName": "Soulforged Warpack",
-      "description": "HERETIC ASTARTES model only. Each time a HERETIC ASTARTES DAEMON VEHICLE unit from your army invokes its contract while within 3\" of the bearer:<br><ul><li>If it suffers one or more mortal wounds as a result  of that Dark Pact, add 1 to the number of mortal wounds it suffers.</li><li>Until the end of the phase, each time a model in that unit makes an attack, you can re-roll the Hit roll.</li></ul>"
+      "description": "HERETIC ASTARTES model only. Each time a HERETIC ASTARTES DAEMON VEHICLE unit from your army invokes its contract while within 3\" of the bearer:<br><ul><li>If it suffers one or more mortal wounds as a result  of that Dark Pact, add 1 to the number of mortal wounds it suffers.</li><li>Until the end of the phase, each time a model in that unit makes an attack, you can re-roll the Hit roll.</li></ul>",
+      "effect": {
+        "requiresAttackerKeyword": "daemon",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "rerollAllHits": true
+        }
+      }
     },
     {
       "id": "ironbound-enmity",
@@ -2480,7 +2488,15 @@
       "cost": 20,
       "detachmentId": "fellhammer-siege-host",
       "detachmentName": "Fellhammer Siege-host",
-      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Shooting phase, after the bearer has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover."
+      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Shooting phase, after the bearer has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
+      "effect": {
+        "combatType": "ranged",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "warped-foresight",

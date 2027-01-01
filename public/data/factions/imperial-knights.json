@@ -851,7 +851,15 @@
       "cost": 20,
       "detachmentId": "spearhead-at-arms",
       "detachmentName": "Spearhead-At-Arms",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearers Bondsman ability, each time each of those <span class=\"kwb\">ARMIGER</span> models makes an attack, you can re-roll a Hit roll of 1."
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearers Bondsman ability, each time each of those <span class=\"kwb\">ARMIGER</span> models makes an attack, you can re-roll a Hit roll of 1.",
+      "effect": {
+        "requiresAttackerKeyword": "armiger",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "rerollHitsOf1": true
+        }
+      }
     },
     {
       "id": "herald-of-triumph",
@@ -993,7 +1001,17 @@
       "cost": 10,
       "detachmentId": "spearhead-at-arms",
       "detachmentName": "Spearhead-At-Arms",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearer’s Bondsman ability, each time one of those <span class=\"kwb\">ARMIGER</span> models makes a melee attack, you can ignore any or all modifiers to the Hit roll and/or the Wound roll."
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearer’s Bondsman ability, each time one of those <span class=\"kwb\">ARMIGER</span> models makes a melee attack, you can ignore any or all modifiers to the Hit roll and/or the Wound roll.",
+      "effect": {
+        "combatType": "melee",
+        "requiresAttackerKeyword": "armiger",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
+        }
+      }
     },
     {
       "id": "magos-questoris",

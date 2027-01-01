@@ -930,7 +930,14 @@
       "cost": 5,
       "detachmentId": "ordo-malleus-daemon-hunters",
       "detachmentName": "Ordo Malleus Daemon Hunters",
-      "description": "INqUISITOR model only. Improve the bearer’s Leadership and Wounds characteristics by 1. Once per battle, at the start of any phase, you can select one friendly Battle-shocked unit within 12\" of the bearer. That unit is no longer Battle-shocked."
+      "description": "INqUISITOR model only. Improve the bearer’s Leadership and Wounds characteristics by 1. Once per battle, at the start of any phase, you can select one friendly Battle-shocked unit within 12\" of the bearer. That unit is no longer Battle-shocked.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "woundsMod": 1
+        }
+      }
     },
     {
       "id": "esoteric-explosives",

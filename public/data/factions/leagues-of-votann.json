@@ -1077,7 +1077,14 @@
       "type": "Hearthguard Covenant – Battle Tactic Stratagem",
       "turn": "Opponent's turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">EINHYR HEARTHGUARD</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">EINHYR HEARTHGUARD</span> unit.<br><br><b>EFFECT:</b> Your unit has 4+ InSv."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly <span class=\"kwb\">EINHYR HEARTHGUARD</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">EINHYR HEARTHGUARD</span> unit.<br><br><b>EFFECT:</b> Your unit has 4+ InSv.",
+      "effect": {
+        "target": "defender",
+        "optIn": true,
+        "effects": {
+          "invulnerableSave": 4
+        }
+      }
     },
     {
       "id": "fury-of-the-hearth-leagues-of-votann",
@@ -1381,7 +1388,14 @@
       "cost": 10,
       "detachmentId": "hearthband",
       "detachmentName": "Hearthband",
-      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. Add 2 to the bearer’s Wounds characteristic."
+      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. Add 2 to the bearer’s Wounds characteristic.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "woundsMod": 2
+        }
+      }
     },
     {
       "id": "nomad-strategist",
@@ -1510,7 +1524,14 @@
       "cost": 10,
       "detachmentId": "hearthguard-covenant",
       "detachmentName": "Hearthguard Covenant",
-      "description": "<span class=\"kwb\">KÂHL</span> model only. This model has +2 W."
+      "description": "<span class=\"kwb\">KÂHL</span> model only. This model has +2 W.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "woundsMod": 2
+        }
+      }
     }
   ],
   "datasheets": [

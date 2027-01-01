@@ -5002,7 +5002,39 @@
           "id": "pious-fervour",
           "name": "Pious Fervour",
           "description": "Each time this model’s unit is selected to fight, until the end of the phase, add 1 to the Attacks characteristic of this model’s master-crafted power weapon for each enemy unit within 6\" of this model (to a maximum of +3).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "1 unidad enemiga a 6\": +1 A",
+              "effect": {
+                "combatType": "melee",
+                "bearerOnly": true,
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "2 unidades enemigas a 6\": +2 A",
+              "effect": {
+                "combatType": "melee",
+                "bearerOnly": true,
+                "effects": {
+                  "attacksMod": 2
+                }
+              }
+            },
+            {
+              "name": "3 unidades enemigas a 6\": +3 A",
+              "effect": {
+                "combatType": "melee",
+                "bearerOnly": true,
+                "effects": {
+                  "attacksMod": 3
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
