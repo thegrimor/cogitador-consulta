@@ -42,6 +42,8 @@ interface Props {
   onOverwatchToggle?: () => void
   /** Swaps attacker/defender selection so the reverse matchup can be checked. Omitted → no button shown. */
   onSwapSides?: () => void
+  /** The "Simular" section: the button to throw the dice is here and nowhere else. */
+  simulator?: boolean
   /** Models in the target, owned by the page (this component is mounted twice). */
   defenderModels: number
   onDefenderModelsChange: (n: number) => void
@@ -138,10 +140,8 @@ function CombatTypeSelector({
 /** Overwatch and the attacker/defender swap sit together as the calculator's action buttons —
  * Overwatch only when it applies to the current combat type, swap whenever a handler is given. */
 function ActionsRow({
-  onSwapSides, canOverwatch, onOverwatchToggle, overwatchActive, showOverwatch, onSimulate, simulateDisabled,
+  onSwapSides, canOverwatch, onOverwatchToggle, overwatchActive, showOverwatch,
 }: {
-  onSimulate?: () => void
-  simulateDisabled?: boolean
   onSwapSides?: () => void
   canOverwatch: boolean
   onOverwatchToggle?: () => void
@@ -175,16 +175,6 @@ function ActionsRow({
           <span className="text-[10px]">⚡</span>
           Overwatch
           {overwatchActive && <span className="font-mono normal-case tracking-normal text-[9px] text-crimson-bright ml-1">6+</span>}
-        </button>
-      )}
-      {onSimulate && (
-        <button
-          onClick={onSimulate}
-          disabled={simulateDisabled}
-          className="flex items-center gap-1 px-2 py-1.5 text-[11px] font-display uppercase whitespace-nowrap border border-crimson-bright text-crimson-bright hover:bg-crimson/20 transition-colors disabled:opacity-40"
-        >
-          <span aria-hidden className="text-sm leading-none">⚂</span>
-          Simular
         </button>
       )}
     </div>
@@ -286,7 +276,7 @@ export function DamageCalculator({
   weapons, weaponQuantities = {}, defenderModel, defenderKeywords = [], attackerName, defenderName, mods,
   leaderMods, leaderWeapons, combatType, onCombatTypeChange,
   unitMin, unitMax, defenderMin, defenderMax, meltaActiveKeys = [], rapidFireActiveKeys = [], overwatchActive = false, onOverwatchToggle,
-  onSwapSides, defenderModels, onDefenderModelsChange, allocation, mortalsFor,
+  onSwapSides, defenderModels, onDefenderModelsChange, allocation, mortalsFor, simulator = false,
 }: Props) {
   function modsFor(w: Weapon): CombatModifiers {
     return leaderMods && leaderWeapons?.includes(w) ? leaderMods : mods
@@ -444,9 +434,16 @@ export function DamageCalculator({
         onOverwatchToggle={onOverwatchToggle}
         overwatchActive={overwatchActive}
         showOverwatch
-        onSimulate={simulate}
-        simulateDisabled={stale}
       />
+      {simulator && (
+        <button
+          onClick={simulate}
+          disabled={stale}
+          className="w-full py-3.5 rounded-xl bg-crimson text-white text-sm font-display font-bold uppercase tracking-widest disabled:opacity-40"
+        >
+          <span aria-hidden className="text-lg mr-2">⚂</span>Tirar los dados
+        </button>
+      )}
       {simulating && simulation && (
         <DiceSimulation
           key={simulation.throwId}

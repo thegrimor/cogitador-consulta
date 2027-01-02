@@ -19,6 +19,7 @@ export const ROUTES = {
   ROSTER_NEW: '/roster/new',
   ROSTER_EDIT: '/roster/:rosterId',
   MATHHAMMER: '/mathhammer',
+  SIMULATE: '/simulate',
   LOGIN: '/login',
   FORGOT_PASSWORD: '/forgot-password',
 } as const

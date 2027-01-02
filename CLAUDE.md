@@ -464,7 +464,7 @@ No general test suite: only the narrow `node:test` ones (`roster-test`, `strat-t
 
 ## Architecture
 
-**Warhammer 40K 11th edition data consultation + army-building + damage-calculation app**, all in Spanish. `public/data/catalog/core-rules.json`'s `sources[].edition` field was bumped `10` → `11` across all 72 entries to match — that's a metadata label only; the rule/stratagem/glossary *text* itself hasn't been re-audited for 11th-edition content changes, since neither this file's history nor a live source for that verification is available here. Four areas, reachable from the nav bar (`Archivo` / `Ejército` / `Mathhammer`) and the home page:
+**Warhammer 40K 11th edition data consultation + army-building + damage-calculation app**, all in Spanish. `public/data/catalog/core-rules.json`'s `sources[].edition` field was bumped `10` → `11` across all 72 entries to match — that's a metadata label only; the rule/stratagem/glossary *text* itself hasn't been re-audited for 11th-edition content changes, since neither this file's history nor a live source for that verification is available here. Four areas, reachable from the nav bar (`Archivo` / `Ejército` / `Mathhammer` / `Simular`, the last being Mathhammer with the dice to throw) and the home page:
 
 1. **Catalog** (`Archivo`) — browse factions, datasheets, detachments, stratagems, enhancements.
 2. **Reglamento** (core rules) — rules glossary, phases reference.
@@ -1064,6 +1064,7 @@ Routes defined in `src/core/constants/routes.ts` with helper functions (`faction
 /roster/:rosterId                          → RosterEditPage   (behind RequireAuth)
 
 /mathhammer                                → MathhammerPage (?faction=&datasheet=&detachments=&character=&roster=)
+/simulate                                  → MathhammerPage in `simulator` mode (dice throw)
 
 /login                                     → LoginPage (login + register, toggled in one form; ?next= to return after auth)
 /forgot-password                           → ForgotPasswordPage (reset password by username, logs in on success)
@@ -1374,7 +1375,9 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
   (`Weapon.deck`, named "<arma> (<unidad>)"), at most X models in total (`fitDeck`; Heavy Weapons Squads count 2). Who
   fits is parsed from the transport's "Transport" ability text (`canEmbark`; capacity itself is not checked). Rules for
   those weapons only use `weapons: { has: ['firingDeck'] }`. The chat's `calculate_damage` does not take passengers.
-- **Dice simulation** ("Simular" next to Intercambiar/Overwatch): `utils/rollSimulation.ts` (`rollVolley`) throws
+- **Dice simulation** (nav section "Simular", `/simulate`: `MathhammerPage` with `simulator`, whose "Resultado" tab
+  is "Tirada" and holds the "Tirar los dados" button; `/mathhammer` has no button. Re-rolled dice get a screen of
+  their own): `utils/rollSimulation.ts` (`rollVolley`) throws
   the configured attack once, die by die, and `components/DiceSimulation/` animates it (full screen, a history entry
   so the back gesture closes it; the request is snapshotted and thrown when the button is pressed, so going back
   and forward shows the same throw; a reload drops that history entry, in `MathhammerPage`). Dice and bases keep
