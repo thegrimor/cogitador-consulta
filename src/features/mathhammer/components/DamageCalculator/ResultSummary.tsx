@@ -155,7 +155,7 @@ export function ResultSummary({ result, groups, footnote }: {
         <p className="text-[9px] font-mono text-parchment-dim text-center mt-2">
           {oneModel
             ? `Media: ${dec(result.expectedDamage)} heridas`
-            : `Probabilidad de que caiga cada miniatura (1.ª, 2.ª…) · media ${dec(result.expectedKills)} (${dec(result.expectedDamage)} heridas)`}
+            : '% de matar al menos ese número de miniaturas'}
         </p>
         {footnote && <p className="text-[9px] font-mono text-gold text-center uppercase tracking-wider mt-1">{footnote}</p>}
       </div>
