@@ -1797,7 +1797,22 @@
       "type": "Veterans of the Long War – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase<br><br><b>TARGET:</b> One HERETIC ASTARTES INFANTRY unit or HERETIC ASTARTES MOUNTED unit from your army  (excluding DAMNED units).<br><br><b>EFFECT:</b> Until the end of the turn, your unit is  eligible to shoot in a turn in which it Advanced  or Fell Back, and bolt pistols, boltguns and combi-bolters equipped by models in your unit have  the [DEVASTATING WOUNDS] ability while your unit has not already inflicted 6 wounds this turn using that ability."
+      "description": "<b>WHEN:</b> Your Movement phase<br><br><b>TARGET:</b> One HERETIC ASTARTES INFANTRY unit or HERETIC ASTARTES MOUNTED unit from your army  (excluding DAMNED units).<br><br><b>EFFECT:</b> Until the end of the turn, your unit is  eligible to shoot in a turn in which it Advanced  or Fell Back, and bolt pistols, boltguns and combi-bolters equipped by models in your unit have  the [DEVASTATING WOUNDS] ability while your unit has not already inflicted 6 wounds this turn using that ability.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "weapons": {
+          "names": [
+            "bolt pistol",
+            "boltgun",
+            "combi-bolter"
+          ]
+        },
+        "effects": {
+          "devastatingWoundsBonus": true
+        }
+      }
     },
     {
       "id": "empyric-dislocation",
@@ -2402,7 +2417,15 @@
       "cost": 40,
       "detachmentId": "soulforged-warpack",
       "detachmentName": "Soulforged Warpack",
-      "description": "HERETIC ASTARTES model only. Each time a HERETIC ASTARTES DAEMON VEHICLE unit from your army invokes its contract while within 3\" of the bearer:<br><ul><li>If it suffers one or more mortal wounds as a result  of that Dark Pact, add 1 to the number of mortal wounds it suffers.</li><li>Until the end of the phase, each time a model in that unit makes an attack, you can re-roll the Hit roll.</li></ul>"
+      "description": "HERETIC ASTARTES model only. Each time a HERETIC ASTARTES DAEMON VEHICLE unit from your army invokes its contract while within 3\" of the bearer:<br><ul><li>If it suffers one or more mortal wounds as a result  of that Dark Pact, add 1 to the number of mortal wounds it suffers.</li><li>Until the end of the phase, each time a model in that unit makes an attack, you can re-roll the Hit roll.</li></ul>",
+      "effect": {
+        "requiresAttackerKeyword": "daemon",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "rerollAllHits": true
+        }
+      }
     },
     {
       "id": "ironbound-enmity",
@@ -2569,7 +2592,15 @@
       "cost": 20,
       "detachmentId": "fellhammer-siege-host",
       "detachmentName": "Fellhammer Siege-host",
-      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Shooting phase, after the bearer has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover."
+      "description": "<span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span> model only. In your Shooting phase, after the bearer has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "warped-foresight",
@@ -12814,7 +12845,16 @@
           "id": "malign-cover",
           "name": "Malign Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "fortification",

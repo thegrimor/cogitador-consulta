@@ -2286,7 +2286,20 @@
           "id": "vengeance-for-the-omnissiah",
           "name": "Vengeance for the Omnissiah",
           "description": "If a friendly Adeptus Mechanicus Vehicle model is destroyed within 12\" of this model, until the end of the battle, this model’s Omnissian axe has an Attacks characteristic of 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true,
+            "weapons": {
+              "names": [
+                "omnissian axe"
+              ]
+            },
+            "effects": {
+              "attacksMod": 3
+            }
+          }
         }
       ],
       "keywords": [

@@ -216,6 +216,7 @@ export const DEFAULT_MODS: CombatModifiers = {
   woundCritThreshold: 7,
   devastatingWoundsBonus: false,
   successfulWoundsCritical: false,
+  noBlast: false,
   ignoresCover: false,
   benefitOfCover: false,
   stealth: false,
@@ -254,6 +255,7 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
   if (e.lethalHitsBonus)     result.lethalHitsBonus      = true
   if (e.devastatingWoundsBonus) result.devastatingWoundsBonus = true
   if (e.successfulWoundsCritical) result.successfulWoundsCritical = true
+  if (e.noBlast) result.noBlast = true
   if (e.ignoresCover)        result.ignoresCover         = true
   if (e.benefitOfCover)      result.benefitOfCover       = true
   if (e.stealth)             result.stealth              = true
@@ -322,6 +324,7 @@ const TRAITS: Record<WeaponTrait, (w: Weapon) => boolean> = {
 export function weaponMatches(weapon: Weapon, f: WeaponFilter): boolean {
   const name = weapon.name.toLowerCase()
   if (f.names && !f.names.some(n => name.includes(n))) return false
+  if (f.notNames?.some(n => name.includes(n))) return false
   if (f.has && !f.has.some(t => TRAITS[t](weapon))) return false
   return !f.lacks?.some(t => TRAITS[t](weapon))
 }
@@ -401,6 +404,7 @@ export function mergeMods(
     lethalHitsBonus:    base.lethalHitsBonus    || attackerRuleMods.lethalHitsBonus,
     devastatingWoundsBonus: base.devastatingWoundsBonus || attackerRuleMods.devastatingWoundsBonus,
     successfulWoundsCritical: base.successfulWoundsCritical || attackerRuleMods.successfulWoundsCritical,
+    noBlast: base.noBlast || attackerRuleMods.noBlast,
     sustainedHitsBonus: Math.max(base.sustainedHitsBonus, attackerRuleMods.sustainedHitsBonus),
     cleaveBonus:        Math.max(base.cleaveBonus, attackerRuleMods.cleaveBonus),
     ignoresCover:       base.ignoresCover       || attackerRuleMods.ignoresCover,
@@ -510,7 +514,7 @@ export function weaponAttack(
   { defenderKeywords = [], targetModels = 0, extraAttacks = '' }: AttackOptions = {},
 ) {
   const mods = modsForWeapon(general, weapon)
-  const blastBonus = weapon.isBlast ? getBlastBonusAttacks(targetModels) * (weapon.blastValue || 1) : 0
+  const blastBonus = weapon.isBlast && !mods.noBlast ? getBlastBonusAttacks(targetModels) * (weapon.blastValue || 1) : 0
   // The same ability from two sources does not add up (confirmed by the user, not in core-rules): the best one applies.
   const cleaveTotal = Math.max(weapon.cleaveValue, mods.cleaveBonus)
   const cleaveBonus = cleaveTotal > 0 ? cleaveTotal * getBlastBonusAttacks(targetModels) : 0

@@ -1712,7 +1712,15 @@
       "upgrade": true,
       "detachmentId": "hand-of-the-dynasty",
       "detachmentName": "Hand of the Dynasty",
-      "description": "<span class=\"kwb\">IMMORTALS</span> unit only. This unit’s ranged attacks have [RAPID FIRE 1]."
+      "description": "<span class=\"kwb\">IMMORTALS</span> unit only. This unit’s ranged attacks have [RAPID FIRE 1].",
+      "effect": {
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "immortals",
+        "optIn": true,
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "recursive-reanimation-upgrade",
@@ -5073,7 +5081,15 @@
           "id": "shadowloom",
           "name": "Shadowloom",
           "description": "The bearer has the Stealth ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         },
         {
           "id": "shieldvanes",
@@ -5823,7 +5839,19 @@
           "id": "overwhelming-obliteration",
           "name": "Overwhelming Obliteration",
           "description": "In your Movement phase, if this model Remains Stationary, until the end of the turn, its doomsday cannon has the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "doomsday cannon"
+              ]
+            },
+            "effects": {
+              "devastatingWoundsBonus": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -10249,7 +10277,16 @@
           "id": "ancient-cover",
           "name": "Ancient Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "fortification",

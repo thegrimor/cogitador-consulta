@@ -565,7 +565,20 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "A media distancia: [RAPID FIRE 1]",
+          "effect": {
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "attacksMod": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "cloak-and-shadow",
@@ -1512,7 +1525,12 @@
           "devastatingWoundsBonus": true
         },
         "combatType": "ranged",
-        "bearerOnly": true
+        "bearerOnly": true,
+        "weapons": {
+          "names": [
+            "eldritch storm"
+          ]
+        }
       }
     },
     {
@@ -1931,7 +1949,12 @@
           "rerollAllDamage": true
         },
         "combatType": "ranged",
-        "requiresAttackerKeyword": "storm guardians"
+        "requiresAttackerKeyword": "storm guardians",
+        "weapons": {
+          "names": [
+            "fusion"
+          ]
+        }
       }
     },
     {
@@ -2314,7 +2337,44 @@
           "id": "hand-of-asuryan",
           "name": "Hand of Asuryan",
           "description": "Once per battle, when this model is selected to shoot, it can use this ability. If it does, until the end of the phase, its Bloody Twins weapon has a Damage characteristic of 3 and the [ANTI-INFANTRY 5+] and [DEVASTATING WOUNDS] abilities.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "requiresTargetKeyword": "infantry",
+            "optIn": true,
+            "bearerOnly": true,
+            "weapons": {
+              "names": [
+                "bloody twins"
+              ]
+            },
+            "effects": {
+              "damageMod": 1,
+              "woundCritThreshold": 5,
+              "devastatingWoundsBonus": true
+            }
+          },
+          "options": [
+            {
+              "name": "Contra no-Infantry: D3 y [DEVASTATING WOUNDS]",
+              "effect": {
+                "combatType": "ranged",
+                "excludesTargetKeywords": [
+                  "infantry"
+                ],
+                "bearerOnly": true,
+                "weapons": {
+                  "names": [
+                    "bloody twins"
+                  ]
+                },
+                "effects": {
+                  "damageMod": 1,
+                  "devastatingWoundsBonus": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -3225,7 +3285,15 @@
           "id": "aspect-training",
           "name": "ASPECT TRAINING",
           "description": "<ul><li>While this model is leading a Howling Banshees unit, it has the Fights First ability.</li><li>While this model is leading a Striking Scorpions unit, it has the Infiltrators, Scouts 7\" and Stealth abilities.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         },
         {
           "id": "strategic-commander",
@@ -4089,7 +4157,20 @@
           "id": "psychic-communion-psychic",
           "name": "Psychic Communion (Psychic)",
           "description": "Each time this unit is selected to shoot, for each Warlock model in this unit, until the end of the phase, add 1 to the Attacks and Strength characteristics of that model’s Destructor weapon for each other friendly Aeldari Psyker model within 6\" of that model (to a maximum of +2).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "effects": {
+              "attacksMod": 1,
+              "strengthMod": 1
+            },
+            "combatType": "ranged",
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "destructor"
+              ]
+            }
+          }
         }
       ],
       "keywords": [
@@ -4313,7 +4394,12 @@
             },
             "combatType": "ranged",
             "optIn": true,
-            "bearerOnly": true
+            "bearerOnly": true,
+            "weapons": {
+              "names": [
+                "destructor"
+              ]
+            }
           }
         }
       ],
@@ -4568,7 +4654,12 @@
               "strengthMod": 1
             },
             "combatType": "ranged",
-            "optIn": true
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "destructor"
+              ]
+            }
           }
         }
       ],
@@ -12748,7 +12839,12 @@
                 "effects": {
                   "sustainedHitsBonus": 3
                 },
-                "combatType": "ranged"
+                "combatType": "ranged",
+                "weapons": {
+                  "names": [
+                    "shrieker"
+                  ]
+                }
               }
             },
             {
@@ -12757,7 +12853,12 @@
                 "effects": {
                   "ignoresCover": true
                 },
-                "combatType": "ranged"
+                "combatType": "ranged",
+                "weapons": {
+                  "names": [
+                    "shrieker"
+                  ]
+                }
               }
             }
           ]

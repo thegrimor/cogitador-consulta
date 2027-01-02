@@ -5675,7 +5675,19 @@
           "id": "devoted-to-pain",
           "name": "Devoted to Pain",
           "description": "If a model in this unit is equipped with 2 macro-scalpels, those weapons have the [TWIN-LINKED] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "macro-scalpel"
+              ]
+            },
+            "effects": {
+              "rerollAllWounds": true
+            }
+          }
         },
         {
           "id": "torture-device",
@@ -10151,7 +10163,17 @@
           "id": "hallucinogen-grenades",
           "name": "Hallucinogen Grenades",
           "description": "At the start of your opponent’s Shooting phase, this unit can use this ability. If it does, select one Aeldari Infantry unit from your army visible to and within 36\" of this unit: until the end of the phase, that unit has the Stealth ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "requiresAttackerKeyword": "infantry",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         }
       ],
       "keywords": [

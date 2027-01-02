@@ -1170,7 +1170,14 @@
       "detachmentId": "lords-of-the-warp",
       "detachmentName": "Lords of the Warp",
       "description": "<span class=\"kwb\">LEGIONES DAEMONICA CHARACTER</span> model only (excluding <span class=\"kwb\">MONSTER</span> units). This model has +2 W.",
-      "upgrade": true
+      "upgrade": true,
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "woundsMod": 2
+        }
+      }
     },
     {
       "id": "bane-forged-weapons",
@@ -6659,6 +6666,11 @@
             "optIn": true,
             "effects": {
               "strengthMod": 2
+            },
+            "weapons": {
+              "names": [
+                "hellforged"
+              ]
             }
           }
         },
@@ -6672,6 +6684,11 @@
             "optIn": true,
             "effects": {
               "attacksMod": 3
+            },
+            "weapons": {
+              "names": [
+                "infernal cannon"
+              ]
             }
           }
         },
@@ -8777,7 +8794,16 @@
           "id": "diseased-cover",
           "name": "Diseased Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "fortification",
@@ -8891,7 +8917,16 @@
           "id": "cover",
           "name": "Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "fortification",
@@ -10561,7 +10596,12 @@
               "attacksMod": 3
             },
             "combatType": "melee",
-            "optIn": true
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "hellforged"
+              ]
+            }
           }
         },
         {
@@ -10606,6 +10646,11 @@
             "optIn": true,
             "effects": {
               "strengthMod": 2
+            },
+            "weapons": {
+              "names": [
+                "hellforged"
+              ]
             }
           }
         },
@@ -10619,6 +10664,11 @@
             "optIn": true,
             "effects": {
               "attacksMod": 3
+            },
+            "weapons": {
+              "names": [
+                "infernal cannon"
+              ]
             }
           }
         },

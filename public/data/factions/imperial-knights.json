@@ -577,7 +577,16 @@
       "type": "Spearhead-At-Arms – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Start of your Shooting phase.<br><br><b>TARGET:</b> One Armiger model from your army, or one Imperial Knights Titanic model from your army, and one or more friendly <span class=\"kwb\">ARMIGER</span> models affected by that model’s Bondsman ability.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by your <span class=\"kwb\">ARMIGER</span> models have the [RAPID FIRE 1] ability."
+      "description": "<b>WHEN:</b> Start of your Shooting phase.<br><br><b>TARGET:</b> One Armiger model from your army, or one Imperial Knights Titanic model from your army, and one or more friendly <span class=\"kwb\">ARMIGER</span> models affected by that model’s Bondsman ability.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by your <span class=\"kwb\">ARMIGER</span> models have the [RAPID FIRE 1] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "requiresAttackerKeyword": "armiger",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "exemplars-wisdom",
@@ -767,7 +776,21 @@
       "type": "Dominus Foebreakers – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly engaged <span class=\"kwb\">IMPERIAL KNIGHTS DOMINUS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">IMPERIAL KNIGHTS DOMINUS</span> unit.<br><br><b>EFFECT:</b> Your unit's [BLAST] ranged attacks do not have [BLAST] and have +1 A."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly engaged <span class=\"kwb\">IMPERIAL KNIGHTS DOMINUS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">IMPERIAL KNIGHTS DOMINUS</span> unit.<br><br><b>EFFECT:</b> Your unit's [BLAST] ranged attacks do not have [BLAST] and have +1 A.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "weapons": {
+          "has": [
+            "blast"
+          ]
+        },
+        "effects": {
+          "attacksMod": 1,
+          "noBlast": true
+        }
+      }
     },
     {
       "id": "fire-shocked",
@@ -851,7 +874,15 @@
       "cost": 20,
       "detachmentId": "spearhead-at-arms",
       "detachmentName": "Spearhead-At-Arms",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearers Bondsman ability, each time each of those <span class=\"kwb\">ARMIGER</span> models makes an attack, you can re-roll a Hit roll of 1."
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearers Bondsman ability, each time each of those <span class=\"kwb\">ARMIGER</span> models makes an attack, you can re-roll a Hit roll of 1.",
+      "effect": {
+        "requiresAttackerKeyword": "armiger",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "rerollHitsOf1": true
+        }
+      }
     },
     {
       "id": "herald-of-triumph",
@@ -993,7 +1024,17 @@
       "cost": 10,
       "detachmentId": "spearhead-at-arms",
       "detachmentName": "Spearhead-At-Arms",
-      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearer’s Bondsman ability, each time one of those <span class=\"kwb\">ARMIGER</span> models makes a melee attack, you can ignore any or all modifiers to the Hit roll and/or the Wound roll."
+      "description": "<span class=\"kwb\">IMPERIAL</span> <span class=\"kwb\">KNIGHTS</span> model only. While two or more Armiger models are under the effects of the bearer’s Bondsman ability, each time one of those <span class=\"kwb\">ARMIGER</span> models makes a melee attack, you can ignore any or all modifiers to the Hit roll and/or the Wound roll.",
+      "effect": {
+        "combatType": "melee",
+        "requiresAttackerKeyword": "armiger",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "ignoreHitPenalties": true,
+          "ignoreWoundPenalties": true
+        }
+      }
     },
     {
       "id": "magos-questoris",

@@ -417,7 +417,12 @@
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 2,
-        "requiresAttackerKeyword": "infantry"
+        "requiresAttackerKeyword": "infantry",
+        "weapons": {
+          "has": [
+            "psychic"
+          ]
+        }
       }
     },
     {
@@ -525,7 +530,12 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1,
-        "requiresAttackerKeyword": "infantry"
+        "requiresAttackerKeyword": "infantry",
+        "weapons": {
+          "names": [
+            "storm bolter"
+          ]
+        }
       }
     },
     {

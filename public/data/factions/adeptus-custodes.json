@@ -1798,7 +1798,12 @@
                   "attacksMod": 3
                 },
                 "combatType": "melee",
-                "bearerOnly": true
+                "bearerOnly": true,
+                "weapons": {
+                  "names": [
+                    "watcher"
+                  ]
+                }
               }
             },
             {

@@ -1698,6 +1698,7 @@
         "isStratagem": true,
         "cpCost": 1,
         "effects": {
+          "noBlast": true,
           "attacksMod": 1
         }
       }
@@ -1720,7 +1721,20 @@
       "type": "Forgefather's Seekers – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack. EFFECT: That unit's [TORRENT] weapons have +1 to their AP characteristic until the end of the phase."
+      "description": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack. EFFECT: That unit's [TORRENT] weapons have +1 to their AP characteristic until the end of the phase.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "weapons": {
+          "has": [
+            "torrent"
+          ]
+        },
+        "effects": {
+          "apMod": 1
+        }
+      }
     },
     {
       "id": "crucible-of-battle",
@@ -2632,7 +2646,17 @@
       "name": "Immolator",
       "cost": 20,
       "detachmentId": "forgefathers-seekers",
-      "description": "ADEPTUS ASTARTES model only. Add 1 to the Attacks characteristic of the bearer's unit's [TORRENT] weapons."
+      "description": "ADEPTUS ASTARTES model only. Add 1 to the Attacks characteristic of the bearer's unit's [TORRENT] weapons.",
+      "effect": {
+        "weapons": {
+          "has": [
+            "torrent"
+          ]
+        },
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "war-tempered-artifice",
@@ -4434,7 +4458,15 @@
           "id": "banner-of-macragge",
           "name": "Banner of Macragge",
           "description": "<ul><li>At the end of your Movement phase, if this unit is controlling an objective, that objective is secured.</li><li>(Once per battle, per army) When this unit is selected to fight, you can use this ability. If you do, this unit's melee attacks have +1 A and S.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "attacksMod": 1,
+              "strengthMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -5831,7 +5863,21 @@
           "id": "forgefather",
           "name": "Forgefather",
           "description": "In your Shooting phase, select one visible enemy unit within 24\" of this model. Friendly <span class=\"kwb\">ADEPTUS ASTARTES</span> units' [MELTA]/[TORRENT] attacks that target that enemy unit have +2 S.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresAttackerKeyword": "adeptus astartes",
+            "appliesToNearby": true,
+            "optIn": true,
+            "weapons": {
+              "has": [
+                "melta",
+                "torrent"
+              ]
+            },
+            "effects": {
+              "strengthMod": 2
+            }
+          }
         }
       ],
       "keywords": [
@@ -19081,7 +19127,37 @@
             "effects": {
               "sustainedHitsBonus": 1
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Thunder Hammer: +1 impactar (cargó)",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "thunder hammer"
+                  ]
+                },
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "Otras armas CaC: +1 D (cargó)",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "notNames": [
+                    "thunder hammer"
+                  ]
+                },
+                "effects": {
+                  "damageMod": 1
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -19289,7 +19365,19 @@
           "id": "overlapping-destruction",
           "name": "Overlapping Destruction",
           "description": "In your Shooting phase, you can select one enemy unit. This unit's Heavy Bolter weapons that target that enemy unit have [BLAST 1].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "heavy bolter"
+              ]
+            },
+            "effects": {
+              "cleaveBonus": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -20666,7 +20754,57 @@
           "id": "terminatus-assault",
           "name": "Terminatus Assault",
           "description": "If this unit made a charge move this turn, this unit's:<ul><li>Lightning Claws weapons have [SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li>Thunder Hammer weapons have [SUSTAINED HITS 1: MONSTER/VEHICLE].</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Lightning Claws: [SUSTAINED HITS 1] (cargó)",
+              "effect": {
+                "combatType": "melee",
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ],
+                "weapons": {
+                  "names": [
+                    "lightning claw"
+                  ]
+                },
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            },
+            {
+              "name": "Thunder Hammer vs Monster: [SUSTAINED HITS 1] (cargó)",
+              "effect": {
+                "combatType": "melee",
+                "requiresTargetKeyword": "monster",
+                "weapons": {
+                  "names": [
+                    "thunder hammer"
+                  ]
+                },
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            },
+            {
+              "name": "Thunder Hammer vs Vehicle: [SUSTAINED HITS 1] (cargó)",
+              "effect": {
+                "combatType": "melee",
+                "requiresTargetKeyword": "vehicle",
+                "weapons": {
+                  "names": [
+                    "thunder hammer"
+                  ]
+                },
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "storm-shield",
@@ -21839,7 +21977,14 @@
           "id": "sentinel-protocols-once-per-phase-per-unit",
           "name": "Sentinel Protocols (Once per phase, per unit)",
           "description": "You can target this unit with the Fire Overwatch stratagem, regardless of any other uses of that stratagem this phase. If you do:<ul><li>This unit's snap shooting attacks hit on unmodified hit rolls of 4+ until that stratagem is resolved.</li><li>That use does not prevent any uses of that stratagem on other units this phase.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "overwatchThreshold": 4
+            }
+          }
         }
       ],
       "keywords": [

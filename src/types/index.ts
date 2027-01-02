@@ -220,6 +220,8 @@ export interface CombatModifiers {
   devastatingWoundsBonus: boolean
   /** Every successful Wound roll is a Critical Wound. */
   successfulWoundsCritical: boolean
+  /** The weapon loses [BLAST]. */
+  noBlast: boolean
   /** [IGNORES COVER] granted by a rule: cancels the defender's cover (never a BS bonus). */
   ignoresCover: boolean
   /** Defender has the Benefit of Cover against ranged attacks: +1 to the attacker's BS
@@ -238,6 +240,8 @@ export interface WeaponFilter {
   has?: WeaponTrait[]
   /** The weapon has none of these abilities. */
   lacks?: WeaponTrait[]
+  /** None of these appears in the weapon's name. */
+  notNames?: string[]
 }
 export type WeaponTrait = 'torrent' | 'blast' | 'melta' | 'heavy' | 'rapidFire' | 'pistol' | 'psychic' | 'extraAttacks' | 'devastating' | 'assault'
 

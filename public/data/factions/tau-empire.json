@@ -6488,7 +6488,16 @@
           "id": "tidewall-cover",
           "name": "Tidewall Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this Fortification, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "transport",
@@ -6593,13 +6602,29 @@
           "id": "tidewall-cover",
           "name": "Tidewall Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "tidewall-defence-platform",
           "name": "Tidewall Defence Platform",
           "description": "If equipped with a Tidewall defence platform, this <span class=\"kwb\">FORTIFICATION</span> has a Wounds characteristic of 15.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "setWounds": 15
+            }
+          }
         },
         {
           "id": "transport",
@@ -6726,7 +6751,16 @@
           "id": "tidewall-cover",
           "name": "Tidewall Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "transport",
@@ -7522,7 +7556,21 @@
           "id": "titan-hunter",
           "name": "Titan Hunter",
           "description": "This model’s twin heavy rail cannon and seeker missiles have the [ANTI-TITANIC 3+] ability while targeting a unit within half range.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "requiresTargetKeyword": "titanic",
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "rail cannon",
+                "seeker"
+              ]
+            },
+            "effects": {
+              "woundCritThreshold": 3
+            }
+          }
         },
         {
           "id": "one-shot",

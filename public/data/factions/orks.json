@@ -577,7 +577,12 @@
               "strengthMod": 1
             },
             "requiresAttackerKeyword": "psyker",
-            "perModel": true
+            "perModel": true,
+            "weapons": {
+              "has": [
+                "psychic"
+              ]
+            }
           }
         }
       ]
@@ -659,7 +664,15 @@
       "type": "War Horde – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have <span class=\"kwb\">[RAPID FIRE 1]</span>, or: if that attack already has <span class=\"kwb\">[RAPID FIRE]</span>, +1 to the value of that <span class=\"kwb\">[RAPID FIRE]</span> (e.g. <span class=\"kwb\">[RAPID FIRE 1]</span> becomes <span class=\"kwb\">[RAPID FIRE 2]</span>)."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have <span class=\"kwb\">[RAPID FIRE 1]</span>, or: if that attack already has <span class=\"kwb\">[RAPID FIRE]</span>, +1 to the value of that <span class=\"kwb\">[RAPID FIRE]</span> (e.g. <span class=\"kwb\">[RAPID FIRE 1]</span> becomes <span class=\"kwb\">[RAPID FIRE 2]</span>).",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "unbridled-carnage",
@@ -1341,7 +1354,19 @@
       "upgrade": true,
       "detachmentId": "wreckas",
       "detachmentName": "Wreckas",
-      "description": "<span class=\"kwb\">FLASH GITZ</span> unit only. This unit's Snazzgun weapons have <span class=\"kwb\">[RAPID FIRE 1]</span>. (Upgrade.)"
+      "description": "<span class=\"kwb\">FLASH GITZ</span> unit only. This unit's Snazzgun weapons have <span class=\"kwb\">[RAPID FIRE 1]</span>. (Upgrade.)",
+      "effect": {
+        "combatType": "ranged",
+        "optIn": true,
+        "weapons": {
+          "names": [
+            "snazzgun"
+          ]
+        },
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "glory-hog",
@@ -1387,7 +1412,37 @@
       "upgrade": true,
       "detachmentId": "madcap-meks",
       "detachmentName": "Madcap Meks",
-      "description": "<span class=\"kwb\">BIG MEK WITH SHOKK ATTACK GUN</span> model only. In your Shooting phase, when this unit is selected to shoot, you can roll one D6: on a 1, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[TORRENT]</span>, and when this unit has shot, this model is destroyed; on a 2-5, this model's Shokk Attack Gun weapon has +1 A; on a 6, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[SUSTAINED HITS 2]</span>. (Upgrade.)"
+      "description": "<span class=\"kwb\">BIG MEK WITH SHOKK ATTACK GUN</span> model only. In your Shooting phase, when this unit is selected to shoot, you can roll one D6: on a 1, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[TORRENT]</span>, and when this unit has shot, this model is destroyed; on a 2-5, this model's Shokk Attack Gun weapon has +1 A; on a 6, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[SUSTAINED HITS 2]</span>. (Upgrade.)",
+      "options": [
+        {
+          "name": "+1 A (tirada 2-5)",
+          "effect": {
+            "combatType": "ranged",
+            "weapons": {
+              "names": [
+                "shokk attack gun"
+              ]
+            },
+            "effects": {
+              "attacksMod": 1
+            }
+          }
+        },
+        {
+          "name": "[SUSTAINED HITS 2] (tirada 6)",
+          "effect": {
+            "combatType": "ranged",
+            "weapons": {
+              "names": [
+                "shokk attack gun"
+              ]
+            },
+            "effects": {
+              "sustainedHitsBonus": 2
+            }
+          }
+        }
+      ]
     },
     {
       "id": "enhanced-runt-maw",
@@ -1457,7 +1512,16 @@
       "upgrade": true,
       "detachmentId": "kult-of-speed",
       "detachmentName": "Kult of Speed",
-      "description": "<span class=\"kwb\">SPEED FREEKS</span> unit only (excluding <span class=\"kwb\">AIRCRAFT</span> units). When an attack targets a unit that is not fully visible to the attacking model because of a model in this unit, the target has the benefit of cover against that attack. (Upgrade.)"
+      "description": "<span class=\"kwb\">SPEED FREEKS</span> unit only (excluding <span class=\"kwb\">AIRCRAFT</span> units). When an attack targets a unit that is not fully visible to the attacking model because of a model in this unit, the target has the benefit of cover against that attack. (Upgrade.)",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "benefitOfCover": true
+        }
+      }
     },
     {
       "id": "competitive-streak",
@@ -3361,7 +3425,22 @@
           "id": "blitz-dem-gitz",
           "name": "Blitz Dem Gitz!",
           "description": "In your Shooting phase, if this model's Blitzkannon targets a unit (excluding <span class=\"kwb\">MONSTER</span> and <span class=\"kwb\">VEHICLE</span> units), that weapon has +6 A.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "weapons": {
+              "names": [
+                "blitzkannon"
+              ]
+            },
+            "effects": {
+              "attacksMod": 6
+            }
+          }
         }
       ],
       "keywords": [
@@ -13328,7 +13407,16 @@
           "id": "ramshackle-cover",
           "name": "Ramshackle Cover",
           "description": "When an attack targets a unit that is not fully visible to the attacking model because of this unit, the target has the benefit of cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "transport",

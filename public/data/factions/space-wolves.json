@@ -919,7 +919,20 @@
           "id": "battle-lust",
           "name": "Battle-lust",
           "description": "Each time this model ends a Charge move, until the end of the turn, add 2 to the Attacks characteristic of this model’s Frostfang weapon.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true,
+            "weapons": {
+              "names": [
+                "frostfang"
+              ]
+            },
+            "effects": {
+              "attacksMod": 2
+            }
+          }
         },
         {
           "id": "transhuman-strategist",
@@ -8312,7 +8325,14 @@
           "id": "violent-fury",
           "name": "Violent Fury",
           "description": "If this model is equipped with two melee weapons, those weapon profiles have the [TWIN-LINKED] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "rerollAllWounds": true
+            }
+          }
         },
         {
           "id": "blizzard-shield",

@@ -31,7 +31,12 @@
             "effects": {
               "attacksMod": 1
             },
-            "combatType": "ranged"
+            "combatType": "ranged",
+            "weapons": {
+              "has": [
+                "rapidFire"
+              ]
+            }
           }
         },
         {
@@ -448,7 +453,12 @@
         },
         "combatType": "ranged",
         "isStratagem": true,
-        "cpCost": 2
+        "cpCost": 2,
+        "weapons": {
+          "names": [
+            "hot-shot"
+          ]
+        }
       }
     },
     {
@@ -516,7 +526,16 @@
       "type": "Combined Arms – Battle Tactic Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Astra Militarum Vehicle unit from your army.<br><br><b>EFFECT:</b> Until the end of the phase, each time a ranged attack is allocated to an <span class=\"kwb\">INFANTRY</span> model from your army, if that model is not fully visible to every model in the attacking unit because of your <span class=\"kwb\">VEHICLE</span>, that model has the Benefit of Cover against that attack."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Astra Militarum Vehicle unit from your army.<br><br><b>EFFECT:</b> Until the end of the phase, each time a ranged attack is allocated to an <span class=\"kwb\">INFANTRY</span> model from your army, if that model is not fully visible to every model in the attacking unit because of your <span class=\"kwb\">VEHICLE</span>, that model has the Benefit of Cover against that attack.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "benefitOfCover": true
+        }
+      }
     },
     {
       "id": "inspired-command",
@@ -997,7 +1016,15 @@
       "type": "Steel Hammer – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, just after an Astra Militarum Titanic unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> <span class=\"kwb\">TITANIC</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover."
+      "description": "<b>WHEN:</b> Your Shooting phase, just after an Astra Militarum Titanic unit from your army has shot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> <span class=\"kwb\">TITANIC</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit hit by one or more of those attacks. Until the end of the phase, that enemy unit cannot have the Benefit of Cover.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "adamantine-behemoth",
@@ -1222,7 +1249,15 @@
       "cost": 10,
       "detachmentId": "mechanised-assault",
       "detachmentName": "Mechanised Assault",
-      "description": "Astra Militarum Tech-Priest Enginseer model only. At the start of your Shooting phase, select one Transport from your army (excluding Aircraft and Titanic units) within 3\" of the bearer. Until the end of the phase, each time that <span class=\"kwb\">TRANSPORT</span> makes an attack, you can re-roll the Hit roll."
+      "description": "Astra Militarum Tech-Priest Enginseer model only. At the start of your Shooting phase, select one Transport from your army (excluding Aircraft and Titanic units) within 3\" of the bearer. Until the end of the phase, each time that <span class=\"kwb\">TRANSPORT</span> makes an attack, you can re-roll the Hit roll.",
+      "effect": {
+        "requiresAttackerKeyword": "transport",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "rerollAllHits": true
+        }
+      }
     },
     {
       "id": "drill-commander",
@@ -1320,7 +1355,12 @@
         },
         "combatType": "ranged",
         "bearerOnly": true,
-        "optIn": true
+        "optIn": true,
+        "weapons": {
+          "has": [
+            "pistol"
+          ]
+        }
       }
     },
     {
@@ -5414,7 +5454,16 @@
           "id": "rolling-fortress",
           "name": "Rolling Fortress",
           "description": "Each time a ranged attack is allocated to an <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> model from your army, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">BANEBLADE</span> model, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -9682,7 +9731,21 @@
           "id": "vengeance-for-the-omnissiah",
           "name": "Vengeance for the Omnissiah",
           "description": "If a friendly Astra Militarum Vehicle model is destroyed within 12\" of this model, until the end of the battle, this model’s Enginseer axe has an Attacks characteristic of 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true,
+            "weapons": {
+              "names": [
+                "enginseer axe",
+                "omnissian axe"
+              ]
+            },
+            "effects": {
+              "attacksMod": 3
+            }
+          }
         }
       ],
       "keywords": [
@@ -9904,7 +9967,15 @@
           "id": "slabshield",
           "name": "Slabshield",
           "description": "The bearer has a Wounds characteristic of 7.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "setWounds": 7
+            }
+          }
         },
         {
           "id": "loyal-protector",
@@ -13791,7 +13862,16 @@
           "id": "reinforced-cover",
           "name": "Reinforced Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "defence-line",
@@ -19131,7 +19211,12 @@
               "sustainedHitsBonus": 1
             },
             "combatType": "ranged",
-            "optIn": true
+            "optIn": true,
+            "weapons": {
+              "has": [
+                "heavy"
+              ]
+            }
           }
         }
       ],

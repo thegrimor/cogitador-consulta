@@ -930,7 +930,14 @@
       "cost": 5,
       "detachmentId": "ordo-malleus-daemon-hunters",
       "detachmentName": "Ordo Malleus Daemon Hunters",
-      "description": "INqUISITOR model only. Improve the bearer’s Leadership and Wounds characteristics by 1. Once per battle, at the start of any phase, you can select one friendly Battle-shocked unit within 12\" of the bearer. That unit is no longer Battle-shocked."
+      "description": "INqUISITOR model only. Improve the bearer’s Leadership and Wounds characteristics by 1. Once per battle, at the start of any phase, you can select one friendly Battle-shocked unit within 12\" of the bearer. That unit is no longer Battle-shocked.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "woundsMod": 1
+        }
+      }
     },
     {
       "id": "esoteric-explosives",
@@ -1773,7 +1780,20 @@
           "id": "psychic-assassin",
           "name": "Psychic Assassin",
           "description": "Each time you select a <span class=\"kwb\">PSYKER</span> unit as the target for this weapon, until those attacks are resolved, change the Attacks characteristic of this weapon to 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "requiresTargetKeyword": "psyker",
+            "bearerOnly": true,
+            "weapons": {
+              "names": [
+                "animus speculum"
+              ]
+            },
+            "effects": {
+              "attacksMod": 3
+            }
+          }
         },
         {
           "id": "shadow-assignment",
@@ -8644,7 +8664,21 @@
           "id": "tox-cycler",
           "name": "Tox-cycler",
           "description": "In your Shooting phase, after this unit has shot, if this model scored a hit with its Jindarii tox-cycler, until the end of the battle, add 2 to the Strength and Damage characteristics of that weapon (to a maximum Damage characteristic of 6). ",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "bearerOnly": true,
+            "weapons": {
+              "names": [
+                "tox-cycler"
+              ]
+            },
+            "effects": {
+              "strengthMod": 2,
+              "damageMod": 2
+            }
+          }
         },
         {
           "id": "strategic-commander",

@@ -1444,6 +1444,11 @@
                 "requiresTargetKeyword": "monster",
                 "effects": {
                   "hitMod": 1
+                },
+                "weapons": {
+                  "names": [
+                    "las-talon"
+                  ]
                 }
               }
             },
@@ -1454,6 +1459,11 @@
                 "requiresTargetKeyword": "vehicle",
                 "effects": {
                   "hitMod": 1
+                },
+                "weapons": {
+                  "names": [
+                    "las-talon"
+                  ]
                 }
               }
             }
@@ -1860,7 +1870,12 @@
             },
             "requiresTargetKeyword": "infantry",
             "combatType": "ranged",
-            "optIn": true
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "onslaught gatling"
+              ]
+            }
           }
         }
       ],
@@ -5002,7 +5017,54 @@
           "id": "pious-fervour",
           "name": "Pious Fervour",
           "description": "Each time this model’s unit is selected to fight, until the end of the phase, add 1 to the Attacks characteristic of this model’s master-crafted power weapon for each enemy unit within 6\" of this model (to a maximum of +3).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "1 unidad(es) enemiga(s) a 6\": +1 A",
+              "effect": {
+                "combatType": "melee",
+                "bearerOnly": true,
+                "weapons": {
+                  "names": [
+                    "master-crafted power"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "2 unidad(es) enemiga(s) a 6\": +2 A",
+              "effect": {
+                "combatType": "melee",
+                "bearerOnly": true,
+                "weapons": {
+                  "names": [
+                    "master-crafted power"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 2
+                }
+              }
+            },
+            {
+              "name": "3 unidad(es) enemiga(s) a 6\": +3 A",
+              "effect": {
+                "combatType": "melee",
+                "bearerOnly": true,
+                "weapons": {
+                  "names": [
+                    "master-crafted power"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 3
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [

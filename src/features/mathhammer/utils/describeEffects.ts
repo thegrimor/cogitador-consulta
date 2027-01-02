@@ -47,6 +47,7 @@ export function describeEffects(effects: Partial<CombatModifiers>, combatType?: 
   if (effects.sustainedHitsBonus)  parts.push(`[Sustained ${effects.sustainedHitsBonus}]`)
   if (effects.cleaveBonus)         parts.push(`[Cleave ${effects.cleaveBonus}]`)
   if (effects.devastatingWoundsBonus) parts.push('[Devastating Wounds]')
+  if (effects.noBlast) parts.push('Sin [BLAST]')
   if (effects.successfulWoundsCritical) parts.push('[Toda herida es crítica]')
   if (effects.apMod)               parts.push(`[${signed(effects.apMod)} PA]`)
   if (effects.saveMod)             parts.push(`[${signed(effects.saveMod)} Salv.]`)

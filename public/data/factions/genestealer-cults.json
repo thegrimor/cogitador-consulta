@@ -12031,7 +12031,16 @@
           "id": "reinforced-cover",
           "name": "Reinforced Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "defence-line",
@@ -12942,7 +12951,16 @@
           "id": "rolling-fortress",
           "name": "Rolling Fortress",
           "description": "Each time a ranged attack is allocated to an <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> model from your army, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">BANEBLADE</span> model, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -14745,7 +14763,12 @@
               "sustainedHitsBonus": 1
             },
             "combatType": "ranged",
-            "optIn": true
+            "optIn": true,
+            "weapons": {
+              "has": [
+                "heavy"
+              ]
+            }
           }
         }
       ],
