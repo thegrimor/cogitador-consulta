@@ -981,7 +981,18 @@
       "type": "Wreckas – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS TRANSPORT</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS TRANSPORT</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks with weapons selected for the Firing Deck ability have +1 to hit rolls."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS TRANSPORT</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS TRANSPORT</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks with weapons selected for the Firing Deck ability have +1 to hit rolls.",
+      "effect": {
+        "combatType": "ranged",
+        "weapons": {
+          "has": [
+            "firingDeck"
+          ]
+        },
+        "effects": {
+          "hitMod": 1
+        }
+      }
     },
     {
       "id": "grab-it",

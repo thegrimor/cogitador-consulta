@@ -349,6 +349,7 @@ const TRAITS: Record<WeaponTrait, (w: Weapon) => boolean> = {
   torrent: w => w.isTorrent, blast: w => w.isBlast, melta: w => w.isMelta, heavy: w => w.isHeavy,
   rapidFire: w => w.rapidFireValue !== '', pistol: w => w.isPistol, psychic: w => w.isPsychic,
   extraAttacks: w => w.isExtraAttacks, devastating: w => w.isDevastatingWounds, assault: w => w.isAssault,
+  firingDeck: w => !!w.deck,
 }
 
 export function weaponMatches(weapon: Weapon, f: WeaponFilter): boolean {

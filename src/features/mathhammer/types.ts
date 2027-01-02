@@ -53,6 +53,8 @@ export interface PanelSelection {
   datasheetId: string | null
   characterId: string | null
   enhancementId: string | null
+  /** Unidades embarcadas que prestan armas por Firing Deck. */
+  passengerIds?: string[]
 }
 
 export interface DamageBreakdown {

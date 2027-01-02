@@ -6,6 +6,8 @@ import { WeaponCard } from '../WeaponCard'
 import { AbilityList } from '../AbilityList'
 import { StratList } from '../StratList'
 import { ModifierPanel } from '../ModifierPanel'
+import { FiringDeck } from '../FiringDeck'
+import { firingDeckSlots } from '../../utils/firingDeck'
 import { deriveModifierRules, isRuleApplicable } from '../../utils/deriveRules'
 import { defaultWeaponQuantity } from '../../utils/defaults'
 import { parseBcpList } from '../../utils/parseBcpList'
@@ -143,12 +145,18 @@ export function UnitPanel({
 
   function defaultQtyFor(w: Weapon, owner: WeaponOwner): number {
     // Un personaje es una sola miniatura y lleva su propio equipo, no el de la unidad.
+    if (w.deck) {
+      const passenger = passengerSheet(w.deck.unitId)
+      const carried = passenger ? defaultWeaponQuantity(passenger, { ...w, name: w.deck.name }, passenger.modelCountMin || 1) : 1
+      return Math.max(1, Math.min(carried, Math.floor((deckSlots - deckUsed) / w.deck.cost)))
+    }
     const sheet = ownerSheet(owner)
     return sheet ? defaultWeaponQuantity(sheet, w, owner === 'char' ? 1 : sheet.modelCountMin || 1) : 1
   }
 
   /** The stepper must never clamp below what the sheet carries (e.g. a single model with two). */
   function maxQtyFor(w: Weapon, owner: WeaponOwner): number {
+    if (w.deck) return Math.max(1, getQty(w, owner) + Math.floor((deckSlots - deckUsed) / w.deck.cost))
     const sheet = ownerSheet(owner)
     if (!sheet) return 99
     return Math.max(sheet.modelCountMax, defaultQtyFor(w, owner), defaultWeaponQuantity(sheet, w, sheet.modelCountMax))
@@ -163,6 +171,14 @@ export function UnitPanel({
     const current = getQty(w, owner)
     const next = Math.max(1, Math.min(maxQty, current + delta))
     onQuantityChange(wKey(w, owner), next)
+  }
+
+  // Lo que queda libre de Firing Deck, en miniaturas de la unidad dueña del arma.
+  const deckSlots = selectedUnit ? firingDeckSlots(selectedUnit) : 0
+  const deckUsed = selectedWeapons.reduce((t, w) => t + (w.deck ? w.deck.cost * getQty(w, 'unit') : 0), 0)
+
+  function passengerSheet(id: string) {
+    return panel.passengers.find(p => p.id === id)
   }
 
   const attackerKeywords = useMemo(
@@ -187,10 +203,7 @@ export function UnitPanel({
     return [...baseRules, ...(extraRules ?? [])].filter(rule => isRuleApplicable(rule, own))
   }, [baseRules, extraRules, selectedUnit, isAttacker, selection, combatType, anySelectedHeavy, anySelectedLance, anySelectedTorrent, anySelectedIndirect, anySelectedPsychic, weaponAntiKeywords, defenderKeywords, attackerKeywords, selectedCharacter])
 
-  const halfRangeWeapons = useMemo(
-    () => selectedWeapons.filter(w => w.isMelta || w.rapidFireValue !== ''),
-    [selectedWeapons],
-  )
+  const halfRangeWeapons = selectedWeapons.filter(w => w.isMelta || w.rapidFireValue !== '')
 
   /** Which datasheet a selected weapon (from the flat `selectedWeapons` list) came from —
    * needed to reconstruct its wKey outside the unit/character render loops that know it directly. */
@@ -282,7 +295,7 @@ export function UnitPanel({
                   Sin armas registradas.
                 </p>
               ) : (
-                selectedUnit.weapons.map((w, i) => {
+                selectedUnit.weapons.filter(w => !w.deck).map((w, i) => {
                   const isSelected = selectedWeapons.includes(w)
                   const maxQty = maxQtyFor(w, 'unit')
                   const qty = getQty(w, 'unit')
@@ -314,6 +327,22 @@ export function UnitPanel({
                     </div>
                   )
                 })
+              )}
+
+              {deckSlots > 0 && (
+                <FiringDeck
+                  slots={deckSlots}
+                  used={deckUsed}
+                  weapons={selectedUnit.weapons.filter(w => w.deck)}
+                  passengers={panel.passengers}
+                  available={panel.availablePassengers}
+                  selected={selectedWeapons}
+                  quantity={w => getQty(w, 'unit')}
+                  onAdd={panel.addPassenger}
+                  onRemove={panel.removePassenger}
+                  onSelect={w => handleWeaponSelect(w, 'unit')}
+                  onAdjust={(w, delta) => adjustQty(w, 'unit', delta, maxQtyFor(w, 'unit'))}
+                />
               )}
 
               {/* Character weapons section */}
