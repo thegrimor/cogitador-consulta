@@ -6,14 +6,13 @@ export interface LineStepper {
   key: string
   label: string
   count: number
-  character: boolean
 }
 
 export interface AllocationProps {
   groups: GroupWithMods[]
   /** One stepper per kind of model, when the unit has more than one. */
   lines: LineStepper[]
-  onLineChange: (key: string, patch: Partial<Pick<ModelLine, 'count' | 'character'>>) => void
+  onLineChange: (key: string, patch: Partial<Pick<ModelLine, 'count'>>) => void
   /** The wargear rules that are on, with how many models carry each. */
   bearers: Array<{ id: string; label: string; count: number }>
   onBearersChange: (id: string, n: number) => void
@@ -54,13 +53,7 @@ export function AllocationPanel({ allocation, result, hasPrecision }: {
       {lines.length > 0 && <span className="text-xs font-display uppercase tracking-wide text-gold">Modelos en objetivo</span>}
       {lines.map(line => (
         <div key={line.key} className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <span className="block text-[10px] font-mono text-parchment">{line.label}</span>
-            <label className="flex items-center gap-1 text-[9px] font-mono text-parchment-dim">
-              <input type="checkbox" checked={line.character} onChange={e => allocation.onLineChange(line.key, { character: e.target.checked })} />
-              Personaje
-            </label>
-          </div>
+          <span className="min-w-0 text-[10px] font-mono text-parchment">{line.label}</span>
           <Stepper label={line.label} value={line.count} onChange={count => allocation.onLineChange(line.key, { count })} />
         </div>
       ))}

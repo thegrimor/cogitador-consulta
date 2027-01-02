@@ -1,0 +1,53 @@
+.dice-screen { height: 100dvh; }
+.dice-tray {
+  border: 1px solid var(--color-rim-bright);
+  background: color-mix(in srgb, var(--color-surface) 80%, #000);
+  box-shadow: inset 0 0 40px #000a;
+  padding: 16px 10px;
+}
+.die {
+  position: relative;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  flex: none;
+  padding: 6px;
+  border-radius: 20%;
+  animation: die-tumble 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.2) backwards;
+}
+.die i { place-self: center; width: 60%; aspect-ratio: 1; border-radius: 50%; }
+.die i.on { background: #fff4e0; }
+.die b {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font: 700 11px/16px monospace;
+  width: 16px;
+  border-radius: 50%;
+  text-align: center;
+  background: var(--color-gold-bright);
+  color: #000;
+}
+.die-attack { background: linear-gradient(145deg, #f0605a, #a81e1e); box-shadow: 0 4px 0 #5e0f0f, 0 7px 11px #000b; }
+.die-defend { background: linear-gradient(145deg, #3fc596, #08704f); box-shadow: 0 4px 0 #043a29, 0 7px 11px #000b; }
+.die-out { filter: grayscale(1) brightness(0.42); box-shadow: 0 2px 0 #222; }
+.die-crit { outline: 3px solid var(--color-gold-bright); outline-offset: 2px; }
+.die-hit { animation: die-shake 0.35s ease; }
+.wound-pip {
+  width: 10px;
+  height: 14px;
+  background: #0e9a6c;
+  clip-path: polygon(0 0, 100% 0, 100% 65%, 50% 100%, 0 65%);
+}
+.wound-pip.lost { background: #4a2222; }
+
+@keyframes die-tumble {
+  from { transform: translateY(-34px) rotate(-220deg) scale(0.7); opacity: 0; filter: blur(2px); }
+  70% { filter: blur(0); }
+}
+@keyframes die-shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .die, .die-hit { animation: none; }
+}

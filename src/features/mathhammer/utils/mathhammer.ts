@@ -551,6 +551,22 @@ export interface AttackOptions {
   extraAttacks?: string
 }
 
+export type Face = 'crit' | 'hit' | 'miss'
+
+/** What each face (1..6, index 0..5) of a hit or wound die does: what the dice simulation reads.
+ * `success` and `crit` are the chances before any re-roll and before `failed` (a face the target
+ * makes fail) is taken out. */
+function dieFaces(success: number, crit: number, failed: number = 0, critFails: boolean = false): Face[] {
+  const top = (chance: number, lost: boolean) => {
+    const count = Math.round(chance * 6) + (lost ? 1 : 0)
+    return (f: number) => f > 6 - count && !(lost && f === failed)
+  }
+  const inTop = (chance: number) => failed > 6 - Math.round(chance * 6) - 1
+  const isCrit = top(crit, critFails)
+  const isHit = top(success, !!failed && inTop(success))
+  return [1, 2, 3, 4, 5, 6].map(f => (isCrit(f) ? 'crit' : isHit(f) ? 'hit' : 'miss'))
+}
+
 /** The attack sequence of ONE copy of a weapon: what it can inflict and with what probability. */
 export function weaponAttack(
   weapon: Weapon,
@@ -612,6 +628,13 @@ export function weaponAttack(
     ? die(1, 0, false, false)
     : die(success, crit, canRerollHits && mods.rerollAllHits, canRerollHits && mods.rerollHitsOf1)
 
+  const failedFace = face && success < 1 && (7 - face) / 6 <= success + 1 / 6 + 1e-9 ? face : 0
+  const critFails = !!face && face >= critThreshold && canHit && !mods.successfulHitsCritical
+  const hitFaces = dieFaces(success, crit, failedFace, critFails)
+  if (mods.successfulHitsCritical) hitFaces.forEach((x, i) => { if (x === 'hit') hitFaces[i] = 'crit' })
+  /** Misses with a face up to this are re-rolled (6 = every miss). */
+  const hitRerollUpTo = !canRerollHits ? 0 : mods.rerollAllHits ? 6 : mods.rerollHitsOf1 ? 1 : 0
+
   const defKw = defenderKeywords.map(k => k.toLowerCase())
   const conditionMet = (c?: KeywordCondition) =>
     !c || ((!c.anyOf?.length || c.anyOf.some(k => defKw.includes(k))) && !(c.noneOf ?? []).some(k => defKw.includes(k)))
@@ -647,6 +670,9 @@ export function weaponAttack(
     rerollAllWounds,
     mods.rerollWoundsOf1And2 ? 2 : mods.rerollWoundsOf1,
   )
+
+  const woundFaces = dieFaces(woundDie.baseCrit + woundDie.baseHit, woundDie.baseCrit)
+  const woundRerollUpTo = rerollAllWounds ? 6 : mods.rerollWoundsOf1And2 ? 2 : mods.rerollWoundsOf1 ? 1 : 0
 
   const effectiveAP = Math.min(0, weapon.AP - mods.apMod) + mods.saveMod
     + (weapon.D.trim() === '1' ? mods.saveModDamage1 : 0)
@@ -685,7 +711,20 @@ export function weaponAttack(
     || pFailSave * worth(fnp) >= woundDie.hit * pFailSave * worth(fnp) + woundDie.crit * worth(mortalFnp) - 1e-12
     && pFailSave * worth(fnp) > 0)
 
+  /** The dice behind the Attacks and Damage characteristics, for rolling them one by one. */
+  const rolls = {
+    attacks: mods.attacksSet === null ? weapon.A : String(mods.attacksSet),
+    extraAttacks,
+    attacksMod: mods.attacksMod,
+    rerollAttacks: mods.attacksSet === null && mods.rerollAttacks,
+    damage: mods.damageSet === null ? weapon.D : String(mods.damageSet),
+    rerollAllDamage: mods.rerollAllDamage,
+    rerollDamageOf1: mods.rerollDamageOf1,
+    sixOneDamage: mods.sixOneDamage,
+  }
+
   return {
+    rolls, torrent: weapon.isTorrent, hitFaces, hitRerollUpTo, woundFaces, woundRerollUpTo,
     attacks, avgAttacks, blastBonus, cleaveBonus, hitDie, woundDie, autoWound, sustained, sustainedPmf, devastating,
     critOn, effectiveAP, pFailSave, pFailCrit, damage, damageAgain, dealt, meanDealt, fnp, mortalFnp,
     rerollOneHit: mods.rerollOneHit && canRerollHits,

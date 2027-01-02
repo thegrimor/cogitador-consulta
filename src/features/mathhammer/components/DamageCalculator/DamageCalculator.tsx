@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import { calculateDamage, getBlastBonusAttacks, effectiveInvSv, effectiveSv, DEFAULT_MODS } from '../../utils/mathhammer'
 import type { Weapon, ModelProfile, CombatType } from '@/types'
@@ -10,6 +11,7 @@ import { ResultSummary } from './ResultSummary'
 import { AllocationPanel } from './AllocationPanel'
 import type { AllocationProps } from './AllocationPanel'
 import { useAllocation } from '../../hooks/useAllocation'
+import { DiceSimulation, type SimulationSnapshot } from '../DiceSimulation'
 
 interface Props {
   weapons: Weapon[]
@@ -135,8 +137,10 @@ function CombatTypeSelector({
 /** Overwatch and the attacker/defender swap sit together as the calculator's action buttons —
  * Overwatch only when it applies to the current combat type, swap whenever a handler is given. */
 function ActionsRow({
-  onSwapSides, canOverwatch, onOverwatchToggle, overwatchActive, showOverwatch,
+  onSwapSides, canOverwatch, onOverwatchToggle, overwatchActive, showOverwatch, onSimulate, simulateDisabled,
 }: {
+  onSimulate?: () => void
+  simulateDisabled?: boolean
   onSwapSides?: () => void
   canOverwatch: boolean
   onOverwatchToggle?: () => void
@@ -146,13 +150,13 @@ function ActionsRow({
   const showOverwatchButton = canOverwatch && showOverwatch && onOverwatchToggle
   if (!onSwapSides && !showOverwatchButton) return null
   return (
-    <div className="flex items-center justify-center gap-2 flex-wrap">
+    <div className="flex items-stretch justify-center gap-1.5 flex-wrap">
       {onSwapSides && (
         <button
           onClick={onSwapSides}
           title="Intercambiar atacante y defensor"
           aria-label="Intercambiar atacante y defensor"
-          className="flex items-center gap-2 px-4 py-1.5 text-xs font-display uppercase tracking-wide border border-rim-bright text-parchment-dim hover:border-gold-bright hover:text-gold-bright transition-colors"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-display uppercase tracking-wide border border-rim-bright text-parchment-dim hover:border-gold-bright hover:text-gold-bright transition-colors"
         >
           <span className="text-[10px]">⇄</span>
           Intercambiar
@@ -161,7 +165,7 @@ function ActionsRow({
       {showOverwatchButton && (
         <button
           onClick={onOverwatchToggle}
-          className={`flex items-center gap-2 px-4 py-1.5 text-xs font-display uppercase tracking-wide border transition-colors ${
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-display uppercase tracking-wide border transition-colors ${
             overwatchActive
               ? 'border-crimson bg-crimson/20 text-crimson-bright'
               : 'border-rim-bright text-parchment-dim hover:border-crimson-dim hover:text-parchment'
@@ -170,6 +174,16 @@ function ActionsRow({
           <span className="text-[10px]">⚡</span>
           Overwatch
           {overwatchActive && <span className="font-mono normal-case tracking-normal text-[9px] text-crimson-bright ml-1">6+</span>}
+        </button>
+      )}
+      {onSimulate && (
+        <button
+          onClick={onSimulate}
+          disabled={simulateDisabled}
+          className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-display uppercase tracking-wide border border-crimson-bright text-crimson-bright hover:bg-crimson/20 transition-colors disabled:opacity-40"
+        >
+          <span aria-hidden className="text-sm leading-none">⚂</span>
+          Simular
         </button>
       )}
     </div>
@@ -330,6 +344,41 @@ export function DamageCalculator({
       mortals,
     }))
   const result = mixed ? allocated : single
+
+  // The dice screen is a history entry, so the phone's back gesture closes it. This component is
+  // mounted twice (mobile and desktop): only the one whose button was pressed shows it.
+  const simulationId = useId()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [simulation, setSimulation] = useState<SimulationSnapshot | null>(null)
+  const simulating = (location.state as { simulation?: string } | null)?.simulation === simulationId
+  const closeSimulation = () => navigate(-1)
+  function simulate() {
+    if (!defenderModel || !result) return
+    const request = mixed && allocated
+      ? {
+          ...allocationRequest(shots, groups, {
+            groups: mixed.groups, defenderKeywords, overwatch: overwatchActive, precision: mixed.precision, order: mixed.order, mortals,
+          }),
+          orders: allocated.orders,
+          mortalOrder: allocated.mortalOrder,
+        }
+      : {
+          weapons: groups.map(({ weapon, mods, qty, extraAttacks }) => ({ weapon, mods, qty, extraAttacks })),
+          groups: [{
+            id: 'all', label: defenderName, count: defenderModels, character: false, bodyguard: true,
+            T: defenderModel.T, W: Number(defenderModel.W) || 1, Sv: defenderModel.Sv, invSv: defenderModel.invSv,
+            invSvRangedOnly: defenderModel.invSvRangedOnly,
+          }],
+          mods: groups.map(g => [g.mods]),
+          defenderKeywords,
+          mortals,
+          orders: groups.map(() => ['all']),
+          mortalOrder: ['all'],
+        }
+    setSimulation({ request, kills: result.kills, damage: result.damage, attackerName, defenderName })
+    navigate(location.pathname + location.search, { state: { simulation: simulationId } })
+  }
   const computing = !!mixed && !allocated && weapons.length > 0 && !!defenderModel
   const allocationPanel = allocation && (
     <AllocationPanel
@@ -391,7 +440,10 @@ export function DamageCalculator({
         onOverwatchToggle={onOverwatchToggle}
         overwatchActive={overwatchActive}
         showOverwatch
+        onSimulate={simulate}
+        simulateDisabled={stale}
       />
+      {simulating && simulation && <DiceSimulation snapshot={simulation} onClose={closeSimulation} />}
 
       {/* Header */}
       <div className="text-center border-b border-rim-bright pb-3">
