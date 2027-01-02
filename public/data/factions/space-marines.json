@@ -1023,7 +1023,20 @@
       "type": "Tacticus Firestorm Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly engaged <b>TACTICUS</b> unit is selected to shoot.<br><br><b>TARGET:</b> That <b>TACTICUS</b> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks (excluding [BLAST] attacks) have:<ul><li>[CLOSE-QUARTERS].</li><li>[IGNORES COVER].</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly engaged <b>TACTICUS</b> unit is selected to shoot.<br><br><b>TARGET:</b> That <b>TACTICUS</b> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks (excluding [BLAST] attacks) have:<ul><li>[CLOSE-QUARTERS].</li><li>[IGNORES COVER].</li></ul>",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "weapons": {
+          "lacks": [
+            "blast"
+          ]
+        },
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "strike-from-the-shadows-phobos-shadow-force",
@@ -1051,7 +1064,22 @@
       "type": "Phobos Shadow Force – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "End of your Movement phase",
-      "description": "<b>WHEN:</b> End of your Movement phase.<br><br><b>TARGET:</b> One friendly unengaged <b>PHOBOS</b>/<b>SCOUT SQUAD</b> unit.<br><br><b>EFFECT:</b> If your unit is controlling an objective, that objective is snared. While an objective is snared, when an enemy unit ends a move within range of that objective, roll one D6:<ul><li>On a 2+, that enemy unit suffers D6 mortal wounds.</li><li>That objective is no longer snared.</li></ul>"
+      "description": "<b>WHEN:</b> End of your Movement phase.<br><br><b>TARGET:</b> One friendly unengaged <b>PHOBOS</b>/<b>SCOUT SQUAD</b> unit.<br><br><b>EFFECT:</b> If your unit is controlling an objective, that objective is snared. While an objective is snared, when an enemy unit ends a move within range of that objective, roll one D6:<ul><li>On a 2+, that enemy unit suffers D6 mortal wounds.</li><li>That objective is no longer snared.</li></ul>",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              2,
+              "D6"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "tactical-withdrawal-space-marines",
@@ -1145,7 +1173,23 @@
       "type": "Gravis Linebreaker Force – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <b>GRAVIS</b> unit ends a charge move.<br><br><b>TARGET:</b> That <b>GRAVIS</b> unit.<br><br><b>EFFECT:</b> When your unit ends a charge move, you can select one enemy unit engaged with your unit. If you do, roll one D6 for each model in your unit engaged with that enemy unit:<ul><li>For each 3+, that enemy unit suffers 1 mortal wound.</li></ul>"
+      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <b>GRAVIS</b> unit ends a charge move.<br><br><b>TARGET:</b> That <b>GRAVIS</b> unit.<br><br><b>EFFECT:</b> When your unit ends a charge move, you can select one enemy unit engaged with your unit. If you do, roll one D6 for each model in your unit engaged with that enemy unit:<ul><li>For each 3+, that enemy unit suffers 1 mortal wound.</li></ul>",
+      "effect": {
+        "mortals": {
+          "rolls": "models",
+          "table": [
+            [
+              3,
+              "1"
+            ]
+          ]
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "annihilating-force-gravis-siege-force",
@@ -1679,7 +1723,16 @@
       "type": "Forgefather's Seekers – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "WHEN: Your Shooting phase, when an engaged friendly ADEPTUS ASTARTES unit is selected to shoot. TARGET: That unit. EFFECT: Until the end of the phase, remove the [BLAST] ability from that unit's ranged attacks, and give them the [CLOSE-QUARTERS] ability and +1 Attacks."
+      "description": "WHEN: Your Shooting phase, when an engaged friendly ADEPTUS ASTARTES unit is selected to shoot. TARGET: That unit. EFFECT: Until the end of the phase, remove the [BLAST] ability from that unit's ranged attacks, and give them the [CLOSE-QUARTERS] ability and +1 Attacks.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "noBlast": true,
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "burning-vengeance",
@@ -1699,7 +1752,20 @@
       "type": "Forgefather's Seekers – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack. EFFECT: That unit's [TORRENT] weapons have +1 to their AP characteristic until the end of the phase."
+      "description": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack. EFFECT: That unit's [TORRENT] weapons have +1 to their AP characteristic until the end of the phase.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "weapons": {
+          "has": [
+            "torrent"
+          ]
+        },
+        "effects": {
+          "apMod": 1
+        }
+      }
     },
     {
       "id": "crucible-of-battle",
@@ -2005,7 +2071,23 @@
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "WHEN: Your Shooting phase, when a KILL TEAM unit is selected to shoot. EFFECT: That unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+].",
-      "detachmentId": "deathwatch-support"
+      "detachmentId": "deathwatch-support",
+      "effect": {
+        "combatType": "ranged",
+        "excludesTargetKeywords": [
+          "vehicle"
+        ],
+        "isStratagem": true,
+        "cpCost": 1,
+        "weapons": {
+          "lacks": [
+            "devastating"
+          ]
+        },
+        "effects": {
+          "woundCritThreshold": 4
+        }
+      }
     },
     {
       "id": "blackstar-extraction",
@@ -2140,7 +2222,22 @@
       "name": "Master-forged Firearms",
       "cost": 15,
       "detachmentId": "devastator-brethren",
-      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">INFANTRY</span>/<span class=\"kwb\">MOUNTED</span> model only. This model's ranged attacks (excluding [PSYCHIC] attacks) have +1 A, S, AP and D."
+      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">INFANTRY</span>/<span class=\"kwb\">MOUNTED</span> model only. This model's ranged attacks (excluding [PSYCHIC] attacks) have +1 A, S, AP and D.",
+      "effect": {
+        "combatType": "ranged",
+        "bearerOnly": true,
+        "weapons": {
+          "lacks": [
+            "psychic"
+          ]
+        },
+        "effects": {
+          "attacksMod": 1,
+          "strengthMod": 1,
+          "apMod": 1,
+          "damageMod": 1
+        }
+      }
     },
     {
       "id": "honour-of-vigilance",
@@ -2580,7 +2677,17 @@
       "name": "Immolator",
       "cost": 20,
       "detachmentId": "forgefathers-seekers",
-      "description": "ADEPTUS ASTARTES model only. Add 1 to the Attacks characteristic of the bearer's unit's [TORRENT] weapons."
+      "description": "ADEPTUS ASTARTES model only. Add 1 to the Attacks characteristic of the bearer's unit's [TORRENT] weapons.",
+      "effect": {
+        "weapons": {
+          "has": [
+            "torrent"
+          ]
+        },
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "war-tempered-artifice",
@@ -3234,7 +3341,26 @@
           "id": "telepathic-assault-psychic-level-1",
           "name": "Telepathic Assault (psychic level 1)",
           "description": "In your Shooting phase, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do:<ul><li>On a 1, this unit is battle-shocked.</li><li>Select one visible enemy unit within 24\" of this unit. That enemy unit suffers 2D3 mortal wounds.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Tirada psíquica superada: 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -4382,7 +4508,15 @@
           "id": "banner-of-macragge",
           "name": "Banner of Macragge",
           "description": "<ul><li>At the end of your Movement phase, if this unit is controlling an objective, that objective is secured.</li><li>(Once per battle, per army) When this unit is selected to fight, you can use this ability. If you do, this unit's melee attacks have +1 A and S.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "attacksMod": 1,
+              "strengthMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -5779,7 +5913,21 @@
           "id": "forgefather",
           "name": "Forgefather",
           "description": "In your Shooting phase, select one visible enemy unit within 24\" of this model. Friendly <span class=\"kwb\">ADEPTUS ASTARTES</span> units' [MELTA]/[TORRENT] attacks that target that enemy unit have +2 S.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresAttackerKeyword": "adeptus astartes",
+            "appliesToNearby": true,
+            "optIn": true,
+            "weapons": {
+              "has": [
+                "melta",
+                "torrent"
+              ]
+            },
+            "effects": {
+              "strengthMod": 2
+            }
+          }
         }
       ],
       "keywords": [
@@ -15208,7 +15356,21 @@
           "id": "hammer-of-wrath",
           "name": "Hammer of Wrath",
           "description": "When this unit ends a charge move, you can select one enemy unit engaged with this unit. For each model in this unit engaged with that enemy unit, roll one D6:<ul><li>On a 4+, that enemy unit suffers 1 mortal wound.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -17855,7 +18017,47 @@
           "id": "haywire-mine-once-per-battle-per-unit",
           "name": "Haywire Mine (Once per battle, per unit)",
           "description": "In your Shooting phase, you can select one visible enemy unit within 6\" of this unit and roll one D6. On a 2+:<ul><li>That enemy unit suffers D3 mortal wounds.</li><li><u>Or:</u> If that enemy unit is a <span class=\"kwb\">VEHICLE</span> unit, that enemy unit suffers 2D3 mortal wounds.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "No Vehicle: 2+ D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true,
+                "excludesTargetKeywords": [
+                  "vehicle"
+                ]
+              }
+            },
+            {
+              "name": "Vehicle: 2+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -19029,7 +19231,37 @@
             "effects": {
               "sustainedHitsBonus": 1
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Thunder Hammer: +1 impactar (cargó)",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "thunder hammer"
+                  ]
+                },
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "Otras armas CaC: +1 D (cargó)",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "notNames": [
+                    "thunder hammer"
+                  ]
+                },
+                "effects": {
+                  "damageMod": 1
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -19237,7 +19469,19 @@
           "id": "overlapping-destruction",
           "name": "Overlapping Destruction",
           "description": "In your Shooting phase, you can select one enemy unit. This unit's Heavy Bolter weapons that target that enemy unit have [BLAST 1].",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "heavy bolter"
+              ]
+            },
+            "effects": {
+              "cleaveBonus": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -20614,13 +20858,71 @@
           "id": "terminatus-assault",
           "name": "Terminatus Assault",
           "description": "If this unit made a charge move this turn, this unit's:<ul><li>Lightning Claws weapons have [SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li>Thunder Hammer weapons have [SUSTAINED HITS 1: MONSTER/VEHICLE].</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Lightning Claws: [SUSTAINED HITS 1] (cargó)",
+              "effect": {
+                "combatType": "melee",
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ],
+                "weapons": {
+                  "names": [
+                    "lightning claw"
+                  ]
+                },
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            },
+            {
+              "name": "Thunder Hammer vs Monster: [SUSTAINED HITS 1] (cargó)",
+              "effect": {
+                "combatType": "melee",
+                "requiresTargetKeyword": "monster",
+                "weapons": {
+                  "names": [
+                    "thunder hammer"
+                  ]
+                },
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            },
+            {
+              "name": "Thunder Hammer vs Vehicle: [SUSTAINED HITS 1] (cargó)",
+              "effect": {
+                "combatType": "melee",
+                "requiresTargetKeyword": "vehicle",
+                "weapons": {
+                  "names": [
+                    "thunder hammer"
+                  ]
+                },
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "storm-shield",
           "name": "Storm Shield",
           "description": "This model has +1 W.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "woundsMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -21779,7 +22081,14 @@
           "id": "sentinel-protocols-once-per-phase-per-unit",
           "name": "Sentinel Protocols (Once per phase, per unit)",
           "description": "You can target this unit with the Fire Overwatch stratagem, regardless of any other uses of that stratagem this phase. If you do:<ul><li>This unit's snap shooting attacks hit on unmodified hit rolls of 4+ until that stratagem is resolved.</li><li>That use does not prevent any uses of that stratagem on other units this phase.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "overwatchThreshold": 4
+            }
+          }
         }
       ],
       "keywords": [

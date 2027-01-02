@@ -476,7 +476,25 @@
       "type": "Covenite Coterie – Epic Deed Stratagem",
       "turn": "Either player’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase, just after a Haemonculus Covens unit from your army has fought.<br><br><b>TARGET:</b> That <span class=\"kwb\">HAEMONCULUS</span> <span class=\"kwb\">COVENS</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit (excluding <span class=\"kwb\">VEHICLES</span>) hit by one or more of your unit’s attacks this phase. Until the end of the battle, that enemy unit is poisoned. At the start of each Command phase, roll one D6 for each poisoned unit on the battlefield: on a 4+, that unit suffers D3 mortal wounds."
+      "description": "<b>WHEN:</b> Fight phase, just after a Haemonculus Covens unit from your army has fought.<br><br><b>TARGET:</b> That <span class=\"kwb\">HAEMONCULUS</span> <span class=\"kwb\">COVENS</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit (excluding <span class=\"kwb\">VEHICLES</span>) hit by one or more of your unit’s attacks this phase. Until the end of the battle, that enemy unit is poisoned. At the start of each Command phase, roll one D6 for each poisoned unit on the battlefield: on a 4+, that unit suffers D3 mortal wounds.",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              4,
+              "D3"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "excludesTargetKeywords": [
+          "vehicle"
+        ],
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "symphony-of-suffering",
@@ -643,7 +661,20 @@
         },
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 1 Pain token: +1 herir además",
+          "effect": {
+            "effects": {
+              "hitMod": 1,
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "fighting-shadows",
@@ -834,7 +865,47 @@
       "type": "Skysplinter Assault – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase, just after a Drukhari Transport from your army has selected its targets.<br><br><b>TARGET:</b> That <span class=\"kwb\">TRANSPORT</span>.<br><br><b>EFFECT:</b> After your <span class=\"kwb\">TRANSPORT</span> has fought, select one enemy unit that was the target of one or more of those attacks and roll one D6 for each model embarked within your <span class=\"kwb\">TRANSPORT</span>, adding 1 to the result if that embarked model is a Wracks model: for each 5+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds)."
+      "description": "<b>WHEN:</b> Fight phase, just after a Drukhari Transport from your army has selected its targets.<br><br><b>TARGET:</b> That <span class=\"kwb\">TRANSPORT</span>.<br><br><b>EFFECT:</b> After your <span class=\"kwb\">TRANSPORT</span> has fought, select one enemy unit that was the target of one or more of those attacks and roll one D6 for each model embarked within your <span class=\"kwb\">TRANSPORT</span>, adding 1 to the result if that embarked model is a Wracks model: for each 5+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds).",
+      "options": [
+        {
+          "name": "Por miniatura embarcada: 5+",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  5,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Wracks embarcados: 4+",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "swooping-mockery",
@@ -1012,7 +1083,49 @@
       "type": "Exhibition of Slaughter – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <span class=\"kwb\">WYCH CULT</span> unit ends a charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">WYCH CULT</span> unit.<br><br><b>EFFECT:</b> Select one enemy <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit engaged with your unit and roll six D6:<ul><li>For each 4+, that enemy unit suffers 1 mortal wound.</li></ul>"
+      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <span class=\"kwb\">WYCH CULT</span> unit ends a charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">WYCH CULT</span> unit.<br><br><b>EFFECT:</b> Select one enemy <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit engaged with your unit and roll six D6:<ul><li>For each 4+, that enemy unit suffers 1 mortal wound.</li></ul>",
+      "options": [
+        {
+          "name": "Dardos vs Monster",
+          "effect": {
+            "mortals": {
+              "rolls": 6,
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "requiresTargetKeyword": "monster",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Dardos vs Vehicle",
+          "effect": {
+            "mortals": {
+              "rolls": 6,
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "requiresTargetKeyword": "vehicle",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "prioritised-victim",
@@ -1328,7 +1441,20 @@
           "toughnessMod": 1
         },
         "target": "defender"
-      }
+      },
+      "options": [
+        {
+          "name": "Portador: +1 H",
+          "effect": {
+            "target": "defender",
+            "bearerOnly": true,
+            "effects": {
+              "woundsMod": 1
+            }
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "spiteful-raider",
@@ -2001,7 +2127,19 @@
           "id": "thrilling-spectacle",
           "name": "Thrilling Spectacle",
           "description": "Once per battle, at the start of the Fight phase, this model can use this ability. If it does, until the end of the phase, this model has a 3+ invulnerable save and change the Attacks characteristic of melee weapons equipped by this model to 12.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Salvación invulnerable 3+ (una vez por batalla)",
+              "effect": {
+                "target": "defender",
+                "optIn": true,
+                "effects": {
+                  "invulnerableSave": 3
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -2363,7 +2501,20 @@
             },
             "optIn": true,
             "bearerOnly": true
-          }
+          },
+          "options": [
+            {
+              "name": "Objetivo bajo mitad (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "rerollAllHits": true,
+                  "rerollAllWounds": true
+                },
+                "optIn": true,
+                "bearerOnly": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -3101,7 +3252,25 @@
           "id": "incubi-shrine-token",
           "name": "Incubi Shrine Token",
           "description": "Once per battle for each Incubi Shrine token this unit has, you can change the result of one Hit roll or one Wound roll made for a Klaivex or Incubi model in this unit to an unmodified 6.<br><br><b>Designer's Note:</b> <i>Place an Incubi Shrine token next to the unit for each Incubi Shrine token it has, removing one each time this ability is used.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -3544,7 +3713,27 @@
           "id": "experimental-enhancements-pain",
           "name": "Experimental Enhancements (Pain)",
           "description": "In the Fight phase, when you select this unit to fight, you can spend 1 Pain token to Empower this unit. Each time you do, select one of the following to apply to this unit until the end of the phase:<br><ul><li>Melee weapons equipped by non-<span class=\"kwb\">CHARACTER</span> models in this unit have an Attacks characteristic of 3.</li><li>Melee weapons equipped by non-<span class=\"kwb\">CHARACTER</span> models in this unit have an Attacks characteristic of 4 and the [HAZARDOUS] ability.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Ataques 3",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "attacksSet": 3
+                }
+              }
+            },
+            {
+              "name": "Ataques 4",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "attacksSet": 4
+                }
+              }
+            }
+          ]
         },
         {
           "id": "torturers-craft",
@@ -3767,7 +3956,174 @@
           "id": "visions-of-butchery",
           "name": "Visions of Butchery",
           "description": "While one or more Wracks units are embarked within this model, for each <span class=\"kwb\">WRACKS</span> model embarked within this model, add 1 to the Attacks characteristic of this model’s bladevanes and chainsnares.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "1 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "2 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 2
+                }
+              }
+            },
+            {
+              "name": "3 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 3
+                }
+              }
+            },
+            {
+              "name": "4 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 4
+                }
+              }
+            },
+            {
+              "name": "5 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 5
+                }
+              }
+            },
+            {
+              "name": "6 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 6
+                }
+              }
+            },
+            {
+              "name": "7 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 7
+                }
+              }
+            },
+            {
+              "name": "8 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 8
+                }
+              }
+            },
+            {
+              "name": "9 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 9
+                }
+              }
+            },
+            {
+              "name": "10 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 10
+                }
+              }
+            },
+            {
+              "name": "11 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 11
+                }
+              }
+            }
+          ]
         },
         {
           "id": "aethersails",
@@ -4190,7 +4546,24 @@
           "id": "eviscerating-fly-by",
           "name": "Eviscerating Fly-by",
           "description": "Each time this unit ends a Normal or Advance move, you can select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) that it moved over during that move, then roll one D6 for each model in this unit: for each 4+, that enemy unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true,
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
+          }
         },
         {
           "id": "cluster-caltrops",
@@ -4964,7 +5337,20 @@
           "id": "void-mine",
           "name": "Void Mine",
           "description": "At the end of your opponent’s Fight phase, select one visible enemy model (excluding Lone Operative units) within 24\" of this unit, and roll one D6 for each enemy unit within D6\" of that model:<ul><li>For each 4+, that enemy unit suffers D6 mortal wounds.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  4,
+                  "D6"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -5624,7 +6010,19 @@
           "id": "devoted-to-pain",
           "name": "Devoted to Pain",
           "description": "If a model in this unit is equipped with 2 macro-scalpels, those weapons have the [TWIN-LINKED] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "macro-scalpel"
+              ]
+            },
+            "effects": {
+              "rerollAllWounds": true
+            }
+          }
         },
         {
           "id": "torture-device",
@@ -10100,7 +10498,17 @@
           "id": "hallucinogen-grenades",
           "name": "Hallucinogen Grenades",
           "description": "At the start of your opponent’s Shooting phase, this unit can use this ability. If it does, select one Aeldari Infantry unit from your army visible to and within 36\" of this unit: until the end of the phase, that unit has the Stealth ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "requiresAttackerKeyword": "infantry",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "stealth": true
+            }
+          }
         }
       ],
       "keywords": [

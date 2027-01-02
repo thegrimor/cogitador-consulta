@@ -245,7 +245,7 @@ those changes loadouts and weapon-option rules, so saved lists' picks need check
   plasma cannon is 0 pts, which is what the data already had. Re-check all of this against the MFM
   once it publishes.
 - **Lion El'Jonson re-stated from Wahapedia 11th ed (2026-12-17):** InSv 4+ (was 3) with the once-per-battle 3+ in
-  The Emperor's Shield (text only, not modelled), Martial Exemplar / No Hiding From the Watchers apply to ADEPTUS ASTARTES
+  The Emperor's Shield (an option in Mathhammer), Martial Exemplar / No Hiding From the Watchers apply to ADEPTUS ASTARTES
   (not just DARK ANGELS), Master Strategist text corrected, the invented "The Watchers" ability removed, and the army
   rules Combat Doctrines / Transhuman Strategist added. **`public/data/pdf/dark-angels.pdf` was deliberately not used:**
   it is Faction Pack v1.1 of 22 July 2026, superseded: the Warhammer Community page now lists v1.3 of 30 September
@@ -1346,6 +1346,8 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 
 - `utils/mathhammer.ts` `weaponAttack` / `copyOutcome` — the attack sequence of one weapon copy (hit and wound dice, re-rolls, Lethal/Sustained/Devastating); shared by the per-weapon table (`calculateDamage`, **gross** damage: overkill not discarded) and by
 - `utils/distribution.ts` `damageDistribution` — walks the defender's state: excess damage of an attack is lost, the wounded model keeps taking damage, Devastating mortals go after the normal damage and reach one model each. Weapons resolve in list order. "Re-roll one Damage roll" is pooled as one per copy of the group.
+- A rule of one weapon tied to the target goes in that weapon's `rules.keywordConditions` (applied by itself, no toggle):
+  `successfulWoundsCritical` makes every successful Wound roll critical (the Red Terror's Swallow Whole).
 - Rules that look optional are decisions taken once per weapon: [LETHAL HITS] rolls to wound instead when Devastating makes that better; a die is never re-rolled twice ; the same weapon ability from two sources does not stack (`max`) — both confirmed by the user, neither is in `core-rules.json`; snap shooting (overwatch) allows no Hit re-rolls.
 - **Damage allocation** (`utils/allocation.ts`, `utils/defenderGroups.ts`, core rules 05.02.01/05.03/06.02/24.28):
   whenever the defender has more than one kind of model (model lines, attached character, wargear bearers) the damage
@@ -1365,7 +1367,7 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 - **[CLOSE-QUARTERS] / [PISTOL]** (`utils/closeQuarters.ts`, `legalShots`, used by the page and the chat): outside
   MONSTER/VEHICLE each model fires its pistols or its other ranged weapons, so the two kinds share the unit's
   models; what the player picked last wins and the other kind keeps the models left over.
-- **Not modelled**: returning fire, Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, a second attached defender unit (leader and support at once).
+- **Not modelled**: wounds the attacker takes back (self-inflicted tests, Hazardous), weapons fired through Firing Deck (the two cards that buff them), attacks redirected to another unit (Mortal Thralls), Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, a second attached defender unit (leader and support at once).
 - Tests: `npm run mh-test` (`scripts/mathhammer/`).
 
 - `types.ts` — `CombatModifiers` (every numeric/boolean modifier a rule can apply), `ModifierRule` (a single rule's targeting conditions + effects, keyed by faction/detachment/enhancement/datasheet/leader/keyword), `DamageBreakdown` (per-weapon calculation output).
@@ -1373,7 +1375,7 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 - `utils/mathhammer.ts` — the core probability math (see above).
   `feelNoPainMortalThreshold` (CombatModifiers) is a Feel No Pain that only covers mortal wounds — the calculator applies it to the Devastating Wounds share of failed saves (best of it and `feelNoPainThreshold`); Custodes' Aegis of the Emperor uses it. Use it for "FNP x+ against mortal wounds" instead of `feelNoPainThreshold`, which hits all damage.
   `isRuleApplicable` lowercases both sides of the `requiresAttackerKeyword` check: `UnitPanel` passes lowercased keywords but `MathhammerPage` passed them in original case, so a rule showed as a toggle yet was silently dropped at calculation time (found with Cawl's Shroudpsalm aura, 2026-10-06). Verify a new `requiresAttackerKeyword` rule changes the damage figure, not just that its button appears.
-- `components/`: `UnitSelector` (pick attacker/defender), `UnitPanel`, `ModifierPanel` (toggle applicable rules/stratagems; each card shows the concrete effect from `utils/describeEffects.ts` up front, the full rule behind "Ver regla"), `DamageCalculator` + `ResultSummary` (the answer first: likely range from `utils/summary.ts`, one bar chart, who is left per kind of model; settings and per-weapon detail folded), plus `StatsBar`/`WeaponCard`/`AbilityList`/`StratList` variants local to this feature.
+- `components/`: `UnitSelector` (pick attacker/defender), `UnitPanel`, `ModifierPanel` (toggle applicable rules/stratagems; each card shows the concrete effect from `utils/describeEffects.ts` up front, the full rule behind "Ver regla"), `DamageCalculator` + `ResultSummary` (the answer first: likely range from `utils/summary.ts`, one bar chart with a bar per target model (chance that at least that many die), who is left per kind of model; settings and per-weapon detail folded), plus `StatsBar`/`WeaponCard`/`AbilityList`/`StratList` variants local to this feature.
 - `hooks/usePanelState.ts` — panel selection state, synced to the `?faction=&datasheet=&detachments=&character=&roster=` query params via `mathhammerAttackerPath`.
 - **Default-active own abilities** (`MathhammerPage.tsx`): a selected unit's or attached
   character's own (non-`isOption`) ability rules — `ModifierRule.datasheetId`/`leaderDatasheetId`
@@ -1585,8 +1587,26 @@ value look plausible."
   wording says "until the end of the turn" (rather than "until the end of the phase") carries over
   into whichever phase comes next before that turn ends, so a `combatType` restricting it to only
   the triggering phase's attack type is usually wrong.
+- **`weapons` (`WeaponFilter`)** limits a rule to some weapons: `names`/`notNames` (name fragments), `has`/`lacks`
+  (traits such as `torrent`, `melta`, `psychic`). Applied per weapon (`modsForWeapon`). Use it instead of giving the
+  bonus to every weapon.
+- **`mortals` (`MortalWounds`)**: mortal wounds inflicted apart from the attacks ("roll six D6: for each 4+…",
+  charge impacts, mines). `{rolls: N | 'models' | 'targetModels', table: [[lowest roll, '1'|'D3'|…]], max?}`, with
+  `effects: {}` if the rule does nothing else; `optIn`, or an `options[]` entry per variant. Added after the weapons
+  (`utils/mortals.ts`, both damage paths), stopped by Feel No Pain, carried over between models. Only wounds on
+  the enemy: self-inflicted tests, Deadly Demise and on-save reactions are not modelled.
 - **Rule ids in Mathhammer**: stratagem rules are `strat:<id>`; any other two different rules sharing an id get an
   `@source` suffix on the later one (`withDistinctIds`, `deriveRules.ts`).
+- **Dice and characteristic mechanics** (all `CombatModifiers`): `sixOneHit`/`sixOneWound`/`sixOneDamage` ("change one
+  roll to an unmodified 6": `volleyGroups` gives it to a single copy of the hardest-hitting weapon; a save changed to 6
+  is a defender `zeroOneDamage: 'highestSave'`), `oneWeaponAttacks` (same split, "one ranged weapon gets [RAPID FIRE 1]"),
+  `critWoundApMod`/`critWoundAp` (AP on Critical Wounds; their saves are a separate pool), `mortalPerWound` (counted per
+  successful wound and added to the mortals pool, independent of what those wounds did), `rerollWoundsOf1And2`,
+  `hitFailUpTo`/`hitFailFace` (defender), `successfulHitsCritical`, `attacksSet`/`damageSet`/`bsWsSet` (characteristic
+  becomes a value), `rerollAttacks`, and `noBlast` also as a defender rule. Counts the app cannot know (models embarked,
+  mortals suffered, saves made) are one `options[]` entry per number.
+- **`Enhancement.grantsWeapon`**: the weapon an enhancement gives (a full weapon row, read only by Mathhammer;
+  `utils/grantedWeapon.ts` adds it to the attached character, else to the unit).
 - **`optIn: true`** on a `CombatEffect`: conditional (once per battle, needs a roll, distance or state) or only some
   models/optional wargear. It is offered but never turned on by itself. Options never turn on by themselves unless
   `always: true`.

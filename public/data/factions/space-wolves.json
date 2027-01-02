@@ -163,7 +163,11 @@
                 "combatType": "ranged",
                 "effects": {
                   "rerollHitsOf1": true
-                }
+                },
+                "excludesAttackerKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
               }
             },
             {
@@ -171,7 +175,11 @@
               "effect": {
                 "effects": {
                   "sustainedHitsBonus": 1
-                }
+                },
+                "excludesAttackerKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
               }
             }
           ]
@@ -278,7 +286,14 @@
       "turn": "Your turn",
       "phase": "Shooting or Fight phase",
       "description": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack. EFFECT: That unit's attacks can re-roll Wound rolls of 1 and 2.",
-      "detachmentId": "saga-of-the-great-wolf"
+      "detachmentId": "saga-of-the-great-wolf",
+      "effect": {
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "rerollWoundsOf1And2": true
+        }
+      }
     },
     {
       "id": "wolf-totems-saga-of-the-great-wolf",
@@ -352,7 +367,20 @@
         "effects": {
           "strengthMod": 1
         }
-      }
+      },
+      "options": [
+        {
+          "name": "+2 H",
+          "effect": {
+            "target": "defender",
+            "bearerOnly": true,
+            "effects": {
+              "woundsMod": 2
+            }
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "preyslayer",
@@ -898,7 +926,20 @@
           "id": "battle-lust",
           "name": "Battle-lust",
           "description": "Each time this model ends a Charge move, until the end of the turn, add 2 to the Attacks characteristic of this model’s Frostfang weapon.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true,
+            "weapons": {
+              "names": [
+                "frostfang"
+              ]
+            },
+            "effects": {
+              "attacksMod": 2
+            }
+          }
         },
         {
           "id": "transhuman-strategist",
@@ -3281,7 +3322,16 @@
           "id": "gift-of-the-iron-wolf",
           "name": "Gift of the Iron Wolf",
           "description": "In your Command phase, you can select one friendly Adeptus Astartes Vehicle model within 3\" of this model. That model regains up to D3 lost wounds and, until the start of your next Command phase, select one ranged weapon equipped by that model to have the [RAPID FIRE 1] ability. Each model can only be selected for this ability or the Blessing of the Omnissiah ability once per turn.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "vehicle",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "oneWeaponAttacks": 1
+            }
+          }
         },
         {
           "id": "judgement-of-the-omnissiah",
@@ -6911,7 +6961,15 @@
           "id": "storm-shield",
           "name": "Storm Shield",
           "description": "The bearer has a Wounds characteristic of 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "setWounds": 6
+            }
+          }
         }
       ],
       "keywords": [
@@ -8283,7 +8341,14 @@
           "id": "violent-fury",
           "name": "Violent Fury",
           "description": "If this model is equipped with two melee weapons, those weapon profiles have the [TWIN-LINKED] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "rerollAllWounds": true
+            }
+          }
         },
         {
           "id": "blizzard-shield",
@@ -8781,7 +8846,45 @@
           "id": "haywire-mine",
           "name": "Haywire Mine",
           "description": "Once per battle, at the start of any phase, you can select one enemy unit within 3\" of the bearer and roll one D6: on a 2+, that enemy unit suffers D3 mortal wounds, or 2D3 mortal wounds instead if it is a <span class=\"kwb\">VEHICLE</span> unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "No Vehicle: 2+ D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "excludesTargetKeywords": [
+                  "vehicle"
+                ]
+              }
+            },
+            {
+              "name": "Vehicle: 2+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ],
       "keywords": [

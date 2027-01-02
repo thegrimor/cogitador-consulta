@@ -340,7 +340,24 @@
       "type": "Death Lord’s Chosen – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your Charge phase, just after a Terminator unit from your army ends a Charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">TERMINATOR</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit within Engagement Range of your unit, then roll one D6 for each model in your unit that is within Engagement Range of that enemy unit: for each 2+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds)."
+      "description": "<b>WHEN:</b> Your Charge phase, just after a Terminator unit from your army ends a Charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">TERMINATOR</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit within Engagement Range of your unit, then roll one D6 for each model in your unit that is within Engagement Range of that enemy unit: for each 2+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds).",
+      "effect": {
+        "mortals": {
+          "rolls": "models",
+          "table": [
+            [
+              2,
+              "1"
+            ]
+          ],
+          "max": 6
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "droning-horror",
@@ -359,7 +376,22 @@
         "isStratagem": true,
         "cpCost": 1,
         "requiresAttackerKeyword": "plague marines"
-      }
+      },
+      "options": [
+        {
+          "name": "A media distancia (herir 1 además)",
+          "effect": {
+            "effects": {
+              "rerollHitsOf1": true,
+              "rerollWoundsOf1": true
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresAttackerKeyword": "plague marines"
+          }
+        }
+      ]
     },
     {
       "id": "nauseating-paroxysms",
@@ -706,7 +738,30 @@
       "type": "Contagion Engines – Strategic Ploy Stratagem",
       "turn": "Opponent's turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your opponent's Movement phase, when an enemy unit is selected to make a fall-back move, if that enemy unit is engaged with a friendly <span class=\"kwb\">CONTAGION ENGINE</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">CONTAGION ENGINE</span> unit.<br><br><b>EFFECT:</b> When an enemy unit engaged with your unit is selected to make a fall-back move, roll one D6:<br><ul><li>On a 1, that enemy unit suffers 1 mortal wound.</li><li>On a 2-5, that enemy unit suffers D3 mortal wounds.</li><li>On a 6, that enemy unit suffers 3 mortal wounds.</li></ul>"
+      "description": "<b>WHEN:</b> Your opponent's Movement phase, when an enemy unit is selected to make a fall-back move, if that enemy unit is engaged with a friendly <span class=\"kwb\">CONTAGION ENGINE</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">CONTAGION ENGINE</span> unit.<br><br><b>EFFECT:</b> When an enemy unit engaged with your unit is selected to make a fall-back move, roll one D6:<br><ul><li>On a 1, that enemy unit suffers 1 mortal wound.</li><li>On a 2-5, that enemy unit suffers D3 mortal wounds.</li><li>On a 6, that enemy unit suffers 3 mortal wounds.</li></ul>",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              1,
+              "1"
+            ],
+            [
+              2,
+              "D3"
+            ],
+            [
+              6,
+              "3"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "territorial-infection",
@@ -2529,7 +2584,63 @@
           "id": "metalophagic-infection",
           "name": "Metalophagic Infection",
           "description": "In your Shooting phase, after this model has shot, select one enemy <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit hit by one or more of those attacks. Roll one D6, adding 1 to the result if that unit is Afflicted; on a 5+, that unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "vs Monster: 5+ D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      5,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true,
+                "requiresTargetKeyword": "monster"
+              }
+            },
+            {
+              "name": "vs Vehicle: 5+ D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      5,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            },
+            {
+              "name": "Afligido (+1): 4+",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      4,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -2898,7 +3009,25 @@
           "id": "eater-plague-psychic",
           "name": "Eater Plague (Psychic)",
           "description": "In your Shooting phase, you can select one enemy unit within 18\" of and visible to this <span class=\"kwb\">PSYKER</span> (excluding units with the Lone Operative ability that are not part of an Attached unit and are not within 12\" of this <span class=\"kwb\">PSYKER</span>) and roll one D6: on a 1, this <span class=\"kwb\">PSYKER</span>’s unit suffers D3 mortal wounds; on a 2-5, that enemy unit suffers D6 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D6"
+                ],
+                [
+                  6,
+                  "D3+3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true
+          }
         },
         {
           "id": "strategic-commander",
@@ -5506,7 +5635,43 @@
           "id": "spore-laced-shock-waves",
           "name": "Spore-laced Shock Waves",
           "description": "In your Shooting phase, each time you select a target for this model’s Plagueburst mortar, roll one D6 for the target unit and every other enemy unit within 3\" of the target unit, adding 1 to that roll if the unit being rolled for is Afflicted. On a 6+, the unit being rolled for is struck by spores; after resolving all of this model’s attacks against the target unit, each unit struck by spores suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "6+: D3 mortales",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      6,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "Afligido: 5+",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      5,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -5728,7 +5893,41 @@
           "id": "host-of-plagues",
           "name": "Host of Plagues",
           "description": "At the end of your Movement phase, roll one D6 for each enemy unit within 6\" of this model, adding 1 to the result if that enemy unit is Afflicted: on a 3+, that enemy unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "3+: D3 mortales",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      3,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true
+              }
+            },
+            {
+              "name": "Afligido: 2+",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true
+              }
+            }
+          ]
         },
         {
           "id": "diseased-influence",
@@ -5942,7 +6141,26 @@
             "effects": {
               "rerollHitsOf1": true
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Armas Blast: repetir impactar",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "death guard",
+                "appliesToNearby": true,
+                "optIn": true,
+                "weapons": {
+                  "has": [
+                    "blast"
+                  ]
+                },
+                "effects": {
+                  "rerollAllHits": true
+                }
+              }
+            }
+          ]
         },
         {
           "id": "strategic-commander",
@@ -6356,7 +6574,16 @@
           "id": "diseased-cover",
           "name": "Diseased Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to the attacking unit because of this Fortification, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "fortification",

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { RuleHtml } from '@/shared/components/RuleHtml'
 import type { ModifierRule } from '../../types'
-import { describeEffects } from '../../utils/describeEffects'
+import { describeRule } from '../../utils/describeEffects'
 
 interface Props {
   rules: ModifierRule[]
@@ -27,7 +27,7 @@ function RuleButton({
       : null
   // What the rule does, up front: the name and the card's flavour don't say it, and the options of
   // one ability (e.g. the Ka'tah stances) share the same `description`.
-  const effect = describeEffects(rule.effects, rule.combatType)
+  const effect = describeRule(rule)
 
   return (
     <div

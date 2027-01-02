@@ -394,7 +394,47 @@
       "type": "Biosanctic Broodsurge – Epic Deed Stratagem",
       "turn": "Either player’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase, just after an enemy unit destroys a Genestealer Cults Character model from your army.<br><br><b>TARGET:</b> That destroyed <span class=\"kwb\">CHARACTER</span> model. You can use this Stratagem on that model even though it was just destroyed.<br><br><b>EFFECT:</b> Roll one D6: on a 2+, that enemy unit suffers D3 mortal wounds. If that Character model is an Abominant or Patriarch, that enemy unit suffers 2D3 mortal wounds instead."
+      "description": "<b>WHEN:</b> Fight phase, just after an enemy unit destroys a Genestealer Cults Character model from your army.<br><br><b>TARGET:</b> That destroyed <span class=\"kwb\">CHARACTER</span> model. You can use this Stratagem on that model even though it was just destroyed.<br><br><b>EFFECT:</b> Roll one D6: on a 2+, that enemy unit suffers D3 mortal wounds. If that Character model is an Abominant or Patriarch, that enemy unit suffers 2D3 mortal wounds instead.",
+      "options": [
+        {
+          "name": "Personaje destruido: 2+ D3",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Abominant o Patriarch: 2D3",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "2D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "bio-horror-revelation",
@@ -658,7 +698,27 @@
       "type": "Host of Ascension – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your opponent’s Charge phase, just after an enemy unit declares a charge.<br><br><b>TARGET:</b> One Genestealer Cults Infantry unit from your army that was selected as a target of that charge.<br><br><b>EFFECT:</b> Roll one D6: on a 2-4, that enemy unit suffers D3 mortal wounds; on a 5+, that enemy unit suffers 3 mortal wounds."
+      "description": "<b>WHEN:</b> Your opponent’s Charge phase, just after an enemy unit declares a charge.<br><br><b>TARGET:</b> One Genestealer Cults Infantry unit from your army that was selected as a target of that charge.<br><br><b>EFFECT:</b> Roll one D6: on a 2-4, that enemy unit suffers D3 mortal wounds; on a 5+, that enemy unit suffers 3 mortal wounds.",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              2,
+              "D3"
+            ],
+            [
+              5,
+              "3"
+            ]
+          ]
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "devoted-crew",
@@ -5084,7 +5144,14 @@
           "id": "spotter",
           "name": "Spotter",
           "description": "The bearer’s ranged weapons have a Ballistic Skill characteristic of 3+. In your Shooting phase, when this unit is selected to shoot, select up to one enemy unit within 24\" of this unit. That enemy unit has +6\" detection range until this unit has shot.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "bsWsSet": 3
+            }
+          }
         },
         {
           "id": "survey-augur",
@@ -5372,7 +5439,21 @@
           "id": "demolition-run",
           "name": "Demolition Run",
           "description": "Once per turn, in your Movement phase, when this unit ends a Normal, Advance or Fall Back move, you can select one enemy unit within 6\" of and visible to this unit and roll one D6 for each <span class=\"kwb\">ATALAN</span> <span class=\"kwb\">JACKALS</span> model in this unit: for each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ],
+              "max": 6
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -5618,7 +5699,20 @@
           "id": "planted-explosives",
           "name": "Planted Explosives",
           "description": "Once per battle, when an enemy unit ends a Normal, Advance or Fall Back move within 8” of this model, this model can use its Reductus mine. If it does, roll one D6: on a 2+, that enemy unit suffers D3+3 mortal wounds. Only one model from your army with this ability can use it in the same battle round.<br><br><b>Designer’s Note:</b> <i>Place a Reductus Mine token next to the model, removing it once this ability has been used.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3+3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "one-shot",
@@ -7195,7 +7289,24 @@
           "id": "terror-from-the-deep",
           "name": "Terror From The Deep",
           "description": "Each time this model is set up on the battlefield using the Deep Strike ability, roll one D6 for each enemy unit within 12\" of this model: on a 2-4, that unit suffers D3 mortal wounds; on a 5+, that unit suffers 3 mortal wounds and must take a Battle-shock test.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3"
+                ],
+                [
+                  5,
+                  "3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -12031,7 +12142,16 @@
           "id": "reinforced-cover",
           "name": "Reinforced Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "defence-line",
@@ -12942,7 +13062,16 @@
           "id": "rolling-fortress",
           "name": "Rolling Fortress",
           "description": "Each time a ranged attack is allocated to an <span class=\"kwb\">ASTRA</span> <span class=\"kwb\">MILITARUM</span> model from your army, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">BANEBLADE</span> model, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -14745,7 +14874,12 @@
               "sustainedHitsBonus": 1
             },
             "combatType": "ranged",
-            "optIn": true
+            "optIn": true,
+            "weapons": {
+              "has": [
+                "heavy"
+              ]
+            }
           }
         }
       ],
@@ -15785,7 +15919,45 @@
           "id": "melta-mine",
           "name": "Melta Mine",
           "description": "Once per battle, at the start of any phase, you can select one enemy unit within 3\" of the bearer and roll one D6: on a 2+, that enemy unit suffers D3 mortal wounds, or 2D3 mortal wounds instead if it is a <span class=\"kwb\">VEHICLE</span> unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Melta Mine (no Vehicle): 2+ D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "excludesTargetKeywords": [
+                  "vehicle"
+                ]
+              }
+            },
+            {
+              "name": "Melta Mine vs Vehicle: 2+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -16111,7 +16283,66 @@
           "id": "remote-mine",
           "name": "Remote Mine",
           "description": "Once per battle, at the start of your Shooting phase, you can select one enemy unit within 9\" of and visible to the bearer and roll one D6: on a 3+, that enemy unit suffers D3 mortal wounds, or 2D3 mortal wounds instead if it is a <span class=\"kwb\">VEHICLE</span> or <span class=\"kwb\">FORTIFICATIONS</span> unit.<br><br><b>Designer’s Note:</b> <i>Place a Remote Mine token next to the unit, removing it once this ability has been used.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Remote Mine: 3+ D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      3,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true,
+                "excludesTargetKeywords": [
+                  "vehicle",
+                  "fortification"
+                ]
+              }
+            },
+            {
+              "name": "Remote Mine vs Vehicle: 3+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      3,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            },
+            {
+              "name": "Remote Mine vs Fortification: 3+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      3,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true,
+                "requiresTargetKeyword": "fortification"
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -19423,7 +19654,41 @@
           "id": "titan-killer",
           "name": "Titan-killer",
           "description": "Each time this model makes a ranged attack with its volcano cannon that targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, that attack has the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Volcano cannon vs Monster",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "weapons": {
+                  "names": [
+                    "volcano"
+                  ]
+                },
+                "effects": {
+                  "devastatingWoundsBonus": true
+                }
+              },
+              "always": true
+            },
+            {
+              "name": "Volcano cannon vs Vehicle",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "weapons": {
+                  "names": [
+                    "volcano"
+                  ]
+                },
+                "effects": {
+                  "devastatingWoundsBonus": true
+                }
+              },
+              "always": true
+            }
+          ]
         }
       ],
       "keywords": [
@@ -19824,7 +20089,21 @@
           "id": "concussive-wave",
           "name": "Concussive Wave",
           "description": "In your Shooting phase, just after selecting a target for this model’s Stormsword siege cannon, roll one D6 for the target unit and every other unit within 3\" of that unit: on a 5+, the unit being rolled for is struck by a concussive wave. After this model has finished making its attacks against that target unit this phase, each unit struck by a concussive wave suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  5,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -20129,7 +20408,24 @@
           "id": "demolition-charges",
           "name": "Demolition Charges",
           "description": "Each time this model or an enemy unit ends a move, if this model is within 3\" of one or more enemy units, select one of those enemy units. This model is destroyed, but instead of rolling for its Deadly Demise ability, roll one D6: on a 2-5, that enemy unit suffers D3 mortal wounds; on a 6, that enemy unit suffers D6 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3"
+                ],
+                [
+                  6,
+                  "D6"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "unstable-payload",
@@ -20812,7 +21108,10 @@
           "rules": {
             "isDevastatingWounds": true,
             "isPrecision": true,
-            "isExtraAttacks": true
+            "isExtraAttacks": true,
+            "keywordConditions": {
+              "successfulWoundsCritical": { "anyOf": ["infantry", "mounted", "beasts"] }
+            }
           }
         },
         {

@@ -1032,7 +1032,19 @@
           "hitMod": 1
         },
         "optIn": true
-      }
+      },
+      "options": [
+        {
+          "name": "Objetivo bajo mitad (impactar y herir)",
+          "effect": {
+            "effects": {
+              "hitMod": 1,
+              "woundMod": 1
+            },
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "tears-of-the-phoenix",
@@ -1143,7 +1155,26 @@
       "cost": 15,
       "detachmentId": "coterie-of-the-conceited",
       "detachmentName": "Coterie of the Conceited",
-      "description": "Emperor’s Children model only. At the start of your Shooting phase, select one enemy unit within 12\" of and visible to the bearer. That unit must take a Leadership test, subtracting 2 from the result if it is Battle-shocked: if failed, that enemy unit suffers 3 mortal wounds."
+      "description": "Emperor’s Children model only. At the start of your Shooting phase, select one enemy unit within 12\" of and visible to the bearer. That unit must take a Leadership test, subtracting 2 from the result if it is Battle-shocked: if failed, that enemy unit suffers 3 mortal wounds.",
+      "options": [
+        {
+          "name": "Liderazgo fallado: 3 mortales",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  1,
+                  "3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "proud-and-vainglorious",
@@ -1220,7 +1251,34 @@
       "cost": 30,
       "detachmentId": "coterie-of-the-conceited",
       "detachmentName": "Coterie of the Conceited",
-      "description": "Emperor’s Children model only. Once per turn, just after making a Hit roll, a Wound roll or a saving throw for a model in the bearer’s unit, if the bearer is not Battle-shocked, it can use this Enhancement. If it does, treat the result as an unmodified roll of 6 instead."
+      "description": "Emperor’s Children model only. Once per turn, just after making a Hit roll, a Wound roll or a saving throw for a model in the bearer’s unit, if the bearer is not Battle-shocked, it can use this Enhancement. If it does, treat the result as an unmodified roll of 6 instead.",
+      "options": [
+        {
+          "name": "Impacto → 6",
+          "effect": {
+            "effects": {
+              "sixOneHit": true
+            }
+          }
+        },
+        {
+          "name": "Herida → 6",
+          "effect": {
+            "effects": {
+              "sixOneWound": true
+            }
+          }
+        },
+        {
+          "name": "Salvación → 6",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "zeroOneDamage": "highestSave"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "loathsome-dexterity",
@@ -1473,7 +1531,20 @@
           "id": "daemonic-poisons",
           "name": "Daemonic Poisons",
           "description": "In your Shooting phase and the Fight phase, after this model has finished making its attacks, select one enemy unit hit by one or more of those attacks. Until the end of the battle, that enemy unit is poisoned. At the start of each player’s Command phase, roll one D6 for each poisoned enemy unit on the battlefield: on a 4+,that enemy unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  4,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "daemon-primarch-of-slaanesh",
@@ -3434,7 +3505,22 @@
           "id": "doom-siren",
           "name": "Doom Siren",
           "description": "In your Shooting phase, after this model’s unit has shot, select one enemy <span class=\"kwb\">INFANTRY</span> unit hit by one or more of those attacks and roll three D6: for each 4+, that enemy unit suffers 1 mortal wound. If an enemy unit suffers one or more mortal wounds as a result of this ability, it must take a Battle-shock test.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 3,
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true,
+            "requiresTargetKeyword": "infantry"
+          }
         }
       ],
       "keywords": [
@@ -4091,7 +4177,22 @@
           "id": "daemonic-destruction",
           "name": "Daemonic Destruction",
           "description": "Each time this model ends a Charge move, select one enemy unit within Engagement Range of it and roll one D6 for each of this model’s remaining wounds: for each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ],
+              "max": 6
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         },
         {
           "id": "stimulated-by-pain",
@@ -4807,7 +4908,19 @@
               "hitMod": 1
             },
             "optIn": true
-          }
+          },
+          "options": [
+            {
+              "name": "Bajo mitad (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                },
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -4988,7 +5101,42 @@
           "id": "airborne-predator",
           "name": "Airborne Predator",
           "description": "Each time this model ends a Normal move, you can select one enemy unit that it moved over during that move and roll two D6, adding 1 to each result if that enemy unit can <span class=\"kwb\">FLY</span>: for each 4+, that enemy unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "4+: D3 mortales",
+              "effect": {
+                "mortals": {
+                  "rolls": 2,
+                  "table": [
+                    [
+                      4,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true
+              }
+            },
+            {
+              "name": "Objetivo Fly (+1)",
+              "effect": {
+                "mortals": {
+                  "rolls": 2,
+                  "table": [
+                    [
+                      3,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "requiresTargetKeyword": "fly"
+              }
+            }
+          ]
         }
       ],
       "keywords": [

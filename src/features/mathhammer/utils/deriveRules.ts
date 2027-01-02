@@ -41,6 +41,8 @@ function effectToRule(
     othersOnly: effect.othersOnly,
     onMarkedEnemy: effect.onMarkedEnemy,
     bearerOnly: effect.bearerOnly,
+    weapons: effect.weapons,
+    mortals: effect.mortals,
     perModel: effect.perModel,
     optIn: effect.optIn,
     effects: effect.effects,

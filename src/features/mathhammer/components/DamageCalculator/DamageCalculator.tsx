@@ -4,6 +4,7 @@ import { calculateDamage, getBlastBonusAttacks, effectiveInvSv, effectiveSv, DEF
 import type { Weapon, ModelProfile, CombatType } from '@/types'
 import type { CombatModifiers } from '../../types'
 import { damageDistribution } from '../../utils/distribution'
+import type { MortalPmf } from '../../utils/mortals'
 import { volleyGroups, allocationRequest, meltaDamage, rapidFireAttacks, type VolleyShot } from '../../utils/matchup'
 import { ResultSummary } from './ResultSummary'
 import { AllocationPanel } from './AllocationPanel'
@@ -43,6 +44,8 @@ interface Props {
   onDefenderModelsChange: (n: number) => void
   /** The defender as the kinds of model damage is allocated to. */
   allocation?: AllocationProps
+  /** Mortal wounds the active rules inflict, given what is being fired. */
+  mortalsFor?: (shots: VolleyShot[]) => MortalPmf | null
 }
 
 function Row({ label, value, detail, highlight }: { label: string; value: string; detail?: string; highlight?: boolean }) {
@@ -268,7 +271,7 @@ export function DamageCalculator({
   weapons, weaponQuantities = {}, defenderModel, defenderKeywords = [], attackerName, defenderName, mods,
   leaderMods, leaderWeapons, combatType, onCombatTypeChange,
   unitMin, unitMax, defenderMin, defenderMax, meltaActiveKeys = [], rapidFireActiveKeys = [], overwatchActive = false, onOverwatchToggle,
-  onSwapSides, defenderModels, onDefenderModelsChange, allocation,
+  onSwapSides, defenderModels, onDefenderModelsChange, allocation, mortalsFor,
 }: Props) {
   function modsFor(w: Weapon): CombatModifiers {
     return leaderMods && leaderWeapons?.includes(w) ? leaderMods : mods
@@ -308,11 +311,12 @@ export function DamageCalculator({
   const groups = volleyGroups(shots, mods, leaderMods ?? mods, overwatchActive)
   // The props are new objects on every render: recompute only when their content changes.
   const mixed = allocation && allocation.groups.length > 1 ? allocation : null
-  const inputKey = defenderModel ? JSON.stringify([groups, defenderModel, defenderModels, defenderKeywords,
+  const mortals = mortalsFor?.(shots) ?? null
+  const inputKey = defenderModel ? JSON.stringify([groups, mortals, defenderModel, defenderModels, defenderKeywords,
     mixed && [mixed.groups, mixed.order, mixed.precision, overwatchActive, weapons.map(w => !!leaderWeapons?.includes(w))]]) : ''
   const single = useMemo(
     () => !mixed && defenderModel && groups.length > 0
-      ? damageDistribution(groups, defenderModel, defenderModels, { defenderKeywords })
+      ? damageDistribution(groups, defenderModel, defenderModels, { defenderKeywords, mortals })
       : null,
     [inputKey], // eslint-disable-line react-hooks/exhaustive-deps
   )
@@ -323,6 +327,7 @@ export function DamageCalculator({
       overwatch: overwatchActive,
       precision: mixed!.precision,
       order: mixed!.order,
+      mortals,
     }))
   const result = mixed ? allocated : single
   const computing = !!mixed && !allocated && weapons.length > 0 && !!defenderModel

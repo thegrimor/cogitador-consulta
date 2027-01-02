@@ -78,7 +78,20 @@
             },
             "combatType": "ranged",
             "requiresAttackerKeyword": "battlesuit"
-          }
+          },
+          "options": [
+            {
+              "name": "A 8\": +1 FP además",
+              "effect": {
+                "effects": {
+                  "strengthMod": 1,
+                  "apMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "battlesuit"
+              }
+            }
+          ]
         }
       ],
       "exclusivityTag": "UNIQUE BATTLESUIT"
@@ -99,7 +112,19 @@
               "hitMod": 1
             },
             "requiresAttackerKeyword": "kroot"
-          }
+          },
+          "options": [
+            {
+              "name": "Objetivo bajo mitad (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                },
+                "requiresAttackerKeyword": "kroot"
+              }
+            }
+          ]
         },
         {
           "id": "skirmish-fighters",
@@ -573,7 +598,22 @@
       "type": "Retaliation Cadre – Epic Deed Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Any phase, just after a T’au Empire Battlesuit model from your army is destroyed.<br><br><b>TARGET:</b> That destroyed model’s unit. You can use this Stratagem on that unit even if that unit was just destroyed.<br><br><b>EFFECT:</b> Before removing your model from play, if it has the Deadly Demise ability, do not roll for that ability; instead, you can choose whether the result of that roll is a 1 or a 6. If your model does not have the Deadly Demise ability, roll one D6 for each unit within 6\" of it: on a 4+, that unit suffers D3 mortal wounds."
+      "description": "<b>WHEN:</b> Any phase, just after a T’au Empire Battlesuit model from your army is destroyed.<br><br><b>TARGET:</b> That destroyed model’s unit. You can use this Stratagem on that unit even if that unit was just destroyed.<br><br><b>EFFECT:</b> Before removing your model from play, if it has the Deadly Demise ability, do not roll for that ability; instead, you can choose whether the result of that roll is a 1 or a 6. If your model does not have the Deadly Demise ability, roll one D6 for each unit within 6\" of it: on a 4+, that unit suffers D3 mortal wounds.",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              4,
+              "D3"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 2
+      }
     },
     {
       "id": "the-shortened-blade",
@@ -603,7 +643,23 @@
       "type": "Retaliation Cadre – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your opponent’s Charge phase, just after an enemy unit has declared a charge.<br><br><b>TARGET:</b> One T’au Empire Battlesuit unit from your army that was selected as a target of that charge.<br><br><b>EFFECT:</b> That enemy unit must immediately take a Battle-shock test and you must roll one D6 for each model in that enemy unit: for each 6, that enemy unit suffers 1 mortal wound."
+      "description": "<b>WHEN:</b> Your opponent’s Charge phase, just after an enemy unit has declared a charge.<br><br><b>TARGET:</b> One T’au Empire Battlesuit unit from your army that was selected as a target of that charge.<br><br><b>EFFECT:</b> That enemy unit must immediately take a Battle-shock test and you must roll one D6 for each model in that enemy unit: for each 6, that enemy unit suffers 1 mortal wound.",
+      "effect": {
+        "mortals": {
+          "rolls": "targetModels",
+          "table": [
+            [
+              6,
+              "1"
+            ]
+          ]
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "stimm-injectors",
@@ -702,7 +758,20 @@
       "cost": 20,
       "detachmentId": "retaliation-cadre",
       "detachmentName": "Retaliation Cadre",
-      "description": "T’au Empire Battlesuit model only. The bearer has the Grenades keyword, and each time the bearer ends a Normal move, you can select one enemy unit that it moved over during that move. If you do, roll six D6: for each 4+, that enemy unit suffers 1 mortal wound."
+      "description": "T’au Empire Battlesuit model only. The bearer has the Grenades keyword, and each time the bearer ends a Normal move, you can select one enemy unit that it moved over during that move. If you do, roll six D6: for each 4+, that enemy unit suffers 1 mortal wound.",
+      "effect": {
+        "mortals": {
+          "rolls": 6,
+          "table": [
+            [
+              4,
+              "1"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true
+      }
     },
     {
       "id": "student-of-kauyon",
@@ -718,7 +787,14 @@
       "cost": 30,
       "detachmentId": "montka",
       "detachmentName": "Mont’ka",
-      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [SUSTAINED HITS 1] ability while targeting their Spotted unit."
+      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [SUSTAINED HITS 1] ability while targeting their Spotted unit.",
+      "effect": {
+        "combatType": "ranged",
+        "optIn": true,
+        "effects": {
+          "sustainedHitsBonus": 1
+        }
+      }
     },
     {
       "id": "exemplar-of-the-kauyon",
@@ -767,7 +843,20 @@
         },
         "combatType": "ranged",
         "bearerOnly": true
-      }
+      },
+      "options": [
+        {
+          "name": "Desde la ronda 3: +1 herir además",
+          "effect": {
+            "effects": {
+              "hitMod": 1,
+              "woundMod": 1
+            },
+            "combatType": "ranged",
+            "bearerOnly": true
+          }
+        }
+      ]
     },
     {
       "id": "prototype-weapon-system",
@@ -895,7 +984,14 @@
       "cost": 30,
       "detachmentId": "kauyon",
       "detachmentName": "Kauyon",
-      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [LETHAL HITS] ability while targeting their Spotted unit."
+      "description": "<span class=\"kwb\">T’AU</span> <span class=\"kwb\">EMPIRE</span> model only (excluding <span class=\"kwb\">KROOT</span> <span class=\"kwb\">SHAPER</span> models). While the bearer is leading a unit, each time that unit is an Observer unit, until the end of the phase, ranged weapons equipped by models in a Guided unit have the [LETHAL HITS] ability while targeting their Spotted unit.",
+      "effect": {
+        "combatType": "ranged",
+        "optIn": true,
+        "effects": {
+          "lethalHitsBonus": true
+        }
+      }
     },
     {
       "id": "strike-swiftly",
@@ -1495,7 +1591,14 @@
           "id": "crack-shot",
           "name": "Crack Shot",
           "description": "Each time this model makes a ranged attack, on a Critical Wound, that attack has an Armour Penetration characteristic of -3.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "bearerOnly": true,
+            "effects": {
+              "critWoundAp": -3
+            }
+          }
         }
       ],
       "keywords": [
@@ -4859,7 +4962,20 @@
           "id": "pulse-bombs",
           "name": "Pulse Bombs",
           "description": "At the end of your opponent’s Fight phase, select one visible enemy unit (excluding Lone Operative units) within 24\" of this unit, and roll six D6 for that unit: For each 4+, that unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 6,
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "one-shot",
@@ -6450,7 +6566,16 @@
           "id": "tidewall-cover",
           "name": "Tidewall Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this Fortification, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "transport",
@@ -6555,13 +6680,29 @@
           "id": "tidewall-cover",
           "name": "Tidewall Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "tidewall-defence-platform",
           "name": "Tidewall Defence Platform",
           "description": "If equipped with a Tidewall defence platform, this <span class=\"kwb\">FORTIFICATION</span> has a Wounds characteristic of 15.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "effects": {
+              "setWounds": 15
+            }
+          }
         },
         {
           "id": "transport",
@@ -6688,7 +6829,16 @@
           "id": "tidewall-cover",
           "name": "Tidewall Cover",
           "description": "Each time a ranged attack is allocated to a model, if that model is not fully visible to every model in the attacking unit because of this <span class=\"kwb\">FORTIFICATION</span>, that model has the Benefit of Cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "transport",
@@ -7484,7 +7634,21 @@
           "id": "titan-hunter",
           "name": "Titan Hunter",
           "description": "This model’s twin heavy rail cannon and seeker missiles have the [ANTI-TITANIC 3+] ability while targeting a unit within half range.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "requiresTargetKeyword": "titanic",
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "rail cannon",
+                "seeker"
+              ]
+            },
+            "effects": {
+              "woundCritThreshold": 3
+            }
+          }
         },
         {
           "id": "one-shot",
@@ -9910,7 +10074,21 @@
           "id": "kroot-linebreakers",
           "name": "Kroot Linebreakers",
           "description": "Each time this unit ends a Charge move, select one enemy unit within Engagement Range of it, then roll one D6 for each model in this unit that is within Engagement Range of that enemy unit: for each 4+, that enemy unit suffers D3 mortal wounds. If one or more enemy models are destroyed as a result of these mortal wounds, that enemy unit must take a Battle-shock test.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         }
       ],
       "keywords": [

@@ -1,4 +1,5 @@
-import type { CombatModifiers, CombatType } from '@/types'
+import type { CombatModifiers, CombatType, WeaponTrait } from '@/types'
+import type { ModifierRule } from '../types'
 
 function signed(n: number): string {
   return n > 0 ? `+${n}` : `${n}`
@@ -47,6 +48,8 @@ export function describeEffects(effects: Partial<CombatModifiers>, combatType?: 
   if (effects.sustainedHitsBonus)  parts.push(`[Sustained ${effects.sustainedHitsBonus}]`)
   if (effects.cleaveBonus)         parts.push(`[Cleave ${effects.cleaveBonus}]`)
   if (effects.devastatingWoundsBonus) parts.push('[Devastating Wounds]')
+  if (effects.noBlast) parts.push('Sin [BLAST]')
+  if (effects.successfulWoundsCritical) parts.push('[Toda herida es crítica]')
   if (effects.apMod)               parts.push(`[${signed(effects.apMod)} PA]`)
   if (effects.saveMod)             parts.push(`[${signed(effects.saveMod)} Salv.]`)
   if (effects.attacksMod)          parts.push(`[${signed(effects.attacksMod)}A]`)
@@ -72,7 +75,47 @@ export function describeEffects(effects: Partial<CombatModifiers>, combatType?: 
   if (effects.woundCritThreshold !== undefined && effects.woundCritThreshold !== 6)
     parts.push(`[Crítico herir ${effects.woundCritThreshold}+]`)
 
+  if (effects.mortalPerWound)      parts.push('[+1 herida mortal por herida]')
+  if (effects.sixOneHit)           parts.push('[Un impacto pasa a 6]')
+  if (effects.sixOneWound)         parts.push('[Una herida pasa a 6]')
+  if (effects.sixOneDamage)        parts.push('[Un daño pasa a 6]')
+  if (effects.oneWeaponAttacks)    parts.push(`[${signed(effects.oneWeaponAttacks)}A a un arma]`)
+  if (effects.critWoundApMod)      parts.push(`[+${effects.critWoundApMod} PA en heridas críticas]`)
+  if (effects.critWoundAp != null) parts.push(`[PA ${effects.critWoundAp} en heridas críticas]`)
+  if (effects.rerollWoundsOf1And2) parts.push('[RR heridas 1 y 2]')
+  if (effects.hitFailUpTo)         parts.push(`[Impactos 1-${effects.hitFailUpTo} fallan]`)
+  if (effects.hitFailFace)         parts.push(`[Impactos de ${effects.hitFailFace} fallan]`)
+  if (effects.successfulHitsCritical) parts.push('[Todo impacto es crítico]')
+  if (effects.attacksSet != null)  parts.push(`[Ataques ${effects.attacksSet}]`)
+  if (effects.damageSet != null)   parts.push(`[Daño ${effects.damageSet}]`)
+  if (effects.bsWsSet != null)     parts.push(`[BS/WS ${effects.bsWsSet}+]`)
+  if (effects.rerollAttacks)       parts.push('[RR tirada de Ataques]')
   if (parts.length === 0) return ''
   const suffix = combatType === 'melee' ? ' (CaC)' : combatType === 'ranged' ? ' (Disparo)' : ''
   return parts.join(' ') + suffix
+}
+
+const ROLLS = { models: 'un D6 por miniatura propia', targetModels: 'un D6 por miniatura del objetivo' }
+const TRAIT_NAMES: Record<WeaponTrait, string> = {
+  torrent: 'Torrent', blast: 'Blast', melta: 'Melta', heavy: 'Heavy', rapidFire: 'Rapid Fire', pistol: 'Pistol',
+  psychic: 'psíquicas', extraAttacks: 'Extra Attacks', devastating: 'Devastating Wounds', assault: 'Assault',
+}
+
+/** The effect line of a rule, with the weapons it reaches and the mortal wounds it inflicts. */
+export function describeRule(rule: ModifierRule): string {
+  const parts = [describeEffects(rule.effects, rule.combatType)]
+  const m = rule.mortals
+  if (m) {
+    const dice = typeof m.rolls === 'number' ? `${m.rolls}D6` : ROLLS[m.rolls]
+    const table = m.table.map(([min, dmg]) => `${min}+: ${dmg}`).join(', ')
+    parts.push(`[Heridas mortales, ${dice}, ${table}${m.max ? `, máx. ${m.max}` : ''}]`)
+  }
+  const w = rule.weapons
+  if (w) {
+    const only = [...(w.names ?? []), ...(w.has ?? []).map(t => TRAIT_NAMES[t])].join(' / ')
+    const except = [...(w.notNames ?? []), ...(w.lacks ?? []).map(t => TRAIT_NAMES[t])].join(' / ')
+    if (only) parts.push(`solo armas: ${only}`)
+    if (except) parts.push(`menos: ${except}`)
+  }
+  return parts.filter(Boolean).join(' · ')
 }

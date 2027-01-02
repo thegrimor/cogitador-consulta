@@ -1,4 +1,4 @@
-import type { CombatType, CombatModifiers } from '@/types'
+import type { CombatType, CombatModifiers, WeaponFilter, MortalWounds } from '@/types'
 
 // CombatModifiers now lives in @/types (it's stored directly on abilities/stratagems/
 // enhancements as part of CombatEffect, not just used within mathhammer) — re-exported here
@@ -6,6 +6,9 @@ import type { CombatType, CombatModifiers } from '@/types'
 export type { CombatModifiers }
 
 export interface ModifierRule {
+  mortals?: MortalWounds
+  /** Only these weapons get the effects. */
+  weapons?: WeaponFilter
   id: string
   label: string
   description?: string

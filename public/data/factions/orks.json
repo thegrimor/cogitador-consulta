@@ -577,8 +577,75 @@
               "strengthMod": 1
             },
             "requiresAttackerKeyword": "psyker",
-            "perModel": true
-          }
+            "perModel": true,
+            "weapons": {
+              "has": [
+                "psychic"
+              ]
+            }
+          },
+          "options": [
+            {
+              "name": "5+ miniaturas",
+              "effect": {
+                "requiresAttackerKeyword": "psyker",
+                "perModel": true,
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
+                },
+                "effects": {
+                  "strengthMod": 1
+                }
+              }
+            },
+            {
+              "name": "10+ miniaturas",
+              "effect": {
+                "requiresAttackerKeyword": "psyker",
+                "perModel": true,
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
+                },
+                "effects": {
+                  "strengthMod": 2
+                }
+              }
+            },
+            {
+              "name": "15+ miniaturas",
+              "effect": {
+                "requiresAttackerKeyword": "psyker",
+                "perModel": true,
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
+                },
+                "effects": {
+                  "strengthMod": 3
+                }
+              }
+            },
+            {
+              "name": "20+ miniaturas",
+              "effect": {
+                "requiresAttackerKeyword": "psyker",
+                "perModel": true,
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
+                },
+                "effects": {
+                  "strengthMod": 4
+                }
+              }
+            }
+          ]
         }
       ]
     }
@@ -659,7 +726,15 @@
       "type": "War Horde – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have <span class=\"kwb\">[RAPID FIRE 1]</span>, or: if that attack already has <span class=\"kwb\">[RAPID FIRE]</span>, +1 to the value of that <span class=\"kwb\">[RAPID FIRE]</span> (e.g. <span class=\"kwb\">[RAPID FIRE 1]</span> becomes <span class=\"kwb\">[RAPID FIRE 2]</span>)."
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly <span class=\"kwb\">ORKS</span> unit is selected to shoot.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS</span> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks have <span class=\"kwb\">[RAPID FIRE 1]</span>, or: if that attack already has <span class=\"kwb\">[RAPID FIRE]</span>, +1 to the value of that <span class=\"kwb\">[RAPID FIRE]</span> (e.g. <span class=\"kwb\">[RAPID FIRE 1]</span> becomes <span class=\"kwb\">[RAPID FIRE 2]</span>).",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "unbridled-carnage",
@@ -1101,7 +1176,16 @@
       "type": "Kult of Speed – Battle Tactic Stratagem",
       "turn": "Opponent's turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">SPEED FREEKS</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">SPEED FREEKS</span> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit fail on an unmodified hit roll of 1-3."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">SPEED FREEKS</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">SPEED FREEKS</span> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit fail on an unmodified hit roll of 1-3.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "hitFailUpTo": 3
+        }
+      }
     },
     {
       "id": "flyin-headbutt",
@@ -1111,7 +1195,22 @@
       "type": "Flyboyz – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Any phase, when a friendly <span class=\"kwb\">ORKS AIRCRAFT</span> unit is destroyed, before rolling for any Deadly Demise.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS</span> unit.<br><br><b>EFFECT:</b> Your unit does not have the Deadly Demise ability. Select one enemy unit within 12\" of your unit and roll eight D6: for each 4+, that enemy unit suffers 1 mortal wound. Then remove your unit from the battlefield."
+      "description": "<b>WHEN:</b> Any phase, when a friendly <span class=\"kwb\">ORKS AIRCRAFT</span> unit is destroyed, before rolling for any Deadly Demise.<br><br><b>TARGET:</b> That <span class=\"kwb\">ORKS</span> unit.<br><br><b>EFFECT:</b> Your unit does not have the Deadly Demise ability. Select one enemy unit within 12\" of your unit and roll eight D6: for each 4+, that enemy unit suffers 1 mortal wound. Then remove your unit from the battlefield.",
+      "effect": {
+        "mortals": {
+          "rolls": 8,
+          "table": [
+            [
+              4,
+              "1"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "long-uncontrolled-bursts",
@@ -1305,7 +1404,15 @@
       "cost": 20,
       "detachmentId": "taktikal-brigade",
       "detachmentName": "Taktikal Brigade",
-      "description": "<span class=\"kwb\">BIG MEK/WARBOSS INFANTRY</span> model only. While this model is part of an attached unit, this model has Infiltrators and Stealth."
+      "description": "<span class=\"kwb\">BIG MEK/WARBOSS INFANTRY</span> model only. While this model is part of an attached unit, this model has Infiltrators and Stealth.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "optIn": true,
+        "effects": {
+          "stealth": true
+        }
+      }
     },
     {
       "id": "throat-slittas",
@@ -1341,7 +1448,19 @@
       "upgrade": true,
       "detachmentId": "wreckas",
       "detachmentName": "Wreckas",
-      "description": "<span class=\"kwb\">FLASH GITZ</span> unit only. This unit's Snazzgun weapons have <span class=\"kwb\">[RAPID FIRE 1]</span>. (Upgrade.)"
+      "description": "<span class=\"kwb\">FLASH GITZ</span> unit only. This unit's Snazzgun weapons have <span class=\"kwb\">[RAPID FIRE 1]</span>. (Upgrade.)",
+      "effect": {
+        "combatType": "ranged",
+        "optIn": true,
+        "weapons": {
+          "names": [
+            "snazzgun"
+          ]
+        },
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "glory-hog",
@@ -1387,7 +1506,37 @@
       "upgrade": true,
       "detachmentId": "madcap-meks",
       "detachmentName": "Madcap Meks",
-      "description": "<span class=\"kwb\">BIG MEK WITH SHOKK ATTACK GUN</span> model only. In your Shooting phase, when this unit is selected to shoot, you can roll one D6: on a 1, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[TORRENT]</span>, and when this unit has shot, this model is destroyed; on a 2-5, this model's Shokk Attack Gun weapon has +1 A; on a 6, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[SUSTAINED HITS 2]</span>. (Upgrade.)"
+      "description": "<span class=\"kwb\">BIG MEK WITH SHOKK ATTACK GUN</span> model only. In your Shooting phase, when this unit is selected to shoot, you can roll one D6: on a 1, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[TORRENT]</span>, and when this unit has shot, this model is destroyed; on a 2-5, this model's Shokk Attack Gun weapon has +1 A; on a 6, this model's Shokk Attack Gun weapon has <span class=\"kwb\">[SUSTAINED HITS 2]</span>. (Upgrade.)",
+      "options": [
+        {
+          "name": "+1 A (tirada 2-5)",
+          "effect": {
+            "combatType": "ranged",
+            "weapons": {
+              "names": [
+                "shokk attack gun"
+              ]
+            },
+            "effects": {
+              "attacksMod": 1
+            }
+          }
+        },
+        {
+          "name": "[SUSTAINED HITS 2] (tirada 6)",
+          "effect": {
+            "combatType": "ranged",
+            "weapons": {
+              "names": [
+                "shokk attack gun"
+              ]
+            },
+            "effects": {
+              "sustainedHitsBonus": 2
+            }
+          }
+        }
+      ]
     },
     {
       "id": "enhanced-runt-maw",
@@ -1457,7 +1606,16 @@
       "upgrade": true,
       "detachmentId": "kult-of-speed",
       "detachmentName": "Kult of Speed",
-      "description": "<span class=\"kwb\">SPEED FREEKS</span> unit only (excluding <span class=\"kwb\">AIRCRAFT</span> units). When an attack targets a unit that is not fully visible to the attacking model because of a model in this unit, the target has the benefit of cover against that attack. (Upgrade.)"
+      "description": "<span class=\"kwb\">SPEED FREEKS</span> unit only (excluding <span class=\"kwb\">AIRCRAFT</span> units). When an attack targets a unit that is not fully visible to the attacking model because of a model in this unit, the target has the benefit of cover against that attack. (Upgrade.)",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "benefitOfCover": true
+        }
+      }
     },
     {
       "id": "competitive-streak",
@@ -1521,7 +1679,31 @@
       "cost": 20,
       "detachmentId": "brute-bosses",
       "detachmentName": "Brute Bosses",
-      "description": "<span class=\"kwb\">WARBOSS</span> model only. This model has the following weapon – Da Gobshot Thunderbuss <span class=\"kwb\">[LETHAL HITS: non-MONSTER/VEHICLE, RAPID FIRE 6]</span>: Range 24\", A6, BS4+, S7, AP-2, D2."
+      "description": "<span class=\"kwb\">WARBOSS</span> model only. This model has the following weapon – Da Gobshot Thunderbuss <span class=\"kwb\">[LETHAL HITS: non-MONSTER/VEHICLE, RAPID FIRE 6]</span>: Range 24\", A6, BS4+, S7, AP-2, D2.",
+      "grantsWeapon": {
+        "line": 90,
+        "name": "Da Gobshot Thunderbuss",
+        "description": "lethal hits: non-monster/vehicle, rapid fire 6",
+        "range": "24",
+        "type": "Ranged",
+        "A": "6",
+        "bsWs": "4",
+        "S": 7,
+        "AP": -2,
+        "D": "2",
+        "rules": {
+          "isLethalHits": true,
+          "rapidFireValue": 6,
+          "keywordConditions": {
+            "lethalHits": {
+              "noneOf": [
+                "monster",
+                "vehicle"
+              ]
+            }
+          }
+        }
+      }
     },
     {
       "id": "surly-as-a-squiggoth",
@@ -1552,7 +1734,25 @@
       "cost": 10,
       "detachmentId": "wurrband",
       "detachmentName": "Wurrband",
-      "description": "<span class=\"kwb\">ORKS PSYKER</span> model only. This model has the following weapon – Da Krunch <span class=\"kwb\">[BLAST 3, HAZARDOUS, LETHAL HITS, PSYCHIC]</span>: Range 24\", A3, BS4+, S5, AP-1, D1."
+      "description": "<span class=\"kwb\">ORKS PSYKER</span> model only. This model has the following weapon – Da Krunch <span class=\"kwb\">[BLAST 3, HAZARDOUS, LETHAL HITS, PSYCHIC]</span>: Range 24\", A3, BS4+, S5, AP-1, D1.",
+      "grantsWeapon": {
+        "line": 90,
+        "name": "Da Krunch",
+        "description": "blast 3, hazardous, lethal hits, psychic",
+        "range": "24",
+        "type": "Ranged",
+        "A": "3",
+        "bsWs": "4",
+        "S": 5,
+        "AP": -1,
+        "D": "1",
+        "rules": {
+          "isBlast": true,
+          "isHazardous": true,
+          "isLethalHits": true,
+          "isPsychic": true
+        }
+      }
     },
     {
       "id": "eadbanger",
@@ -1560,7 +1760,24 @@
       "cost": 15,
       "detachmentId": "wurrband",
       "detachmentName": "Wurrband",
-      "description": "<span class=\"kwb\">ORKS PSYKER</span> model only. This model has the following weapon – 'Eadbanger <span class=\"kwb\">[HAZARDOUS, PRECISION, PSYCHIC]</span>: Range 24\", A2, BS4+, S6, AP-3, D3."
+      "description": "<span class=\"kwb\">ORKS PSYKER</span> model only. This model has the following weapon – 'Eadbanger <span class=\"kwb\">[HAZARDOUS, PRECISION, PSYCHIC]</span>: Range 24\", A2, BS4+, S6, AP-3, D3.",
+      "grantsWeapon": {
+        "line": 90,
+        "name": "'Eadbanger",
+        "description": "hazardous, precision, psychic",
+        "range": "24",
+        "type": "Ranged",
+        "A": "2",
+        "bsWs": "4",
+        "S": 6,
+        "AP": -3,
+        "D": "D3",
+        "rules": {
+          "isHazardous": true,
+          "isPrecision": true,
+          "isPsychic": true
+        }
+      }
     },
     {
       "id": "warphead",
@@ -2437,7 +2654,21 @@
           "id": "krushin-impetus",
           "name": "Krushin' Impetus",
           "description": "When this unit ends a charge move, select one enemy unit engaged with this unit and roll one D6 for each model engaged with that enemy unit: for each 3+, that enemy unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  3,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         },
         {
           "id": "intimidating-motivation",
@@ -2640,7 +2871,19 @@
             },
             "combatType": "ranged",
             "bearerOnly": true
-          }
+          },
+          "options": [
+            {
+              "name": "Enfurecido: [SUSTAINED HITS 1]",
+              "effect": {
+                "combatType": "ranged",
+                "bearerOnly": true,
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "shokk-boosta",
@@ -2942,7 +3185,19 @@
             },
             "combatType": "ranged",
             "bearerOnly": true
-          }
+          },
+          "options": [
+            {
+              "name": "Enfurecido: [SUSTAINED HITS 1]",
+              "effect": {
+                "combatType": "ranged",
+                "bearerOnly": true,
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "kustom-force-field",
@@ -3125,7 +3380,19 @@
             },
             "combatType": "ranged",
             "bearerOnly": true
-          }
+          },
+          "options": [
+            {
+              "name": "Enfurecido: [SUSTAINED HITS 1]",
+              "effect": {
+                "combatType": "ranged",
+                "bearerOnly": true,
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "support-shokka",
@@ -3325,7 +3592,22 @@
           "id": "blitz-dem-gitz",
           "name": "Blitz Dem Gitz!",
           "description": "In your Shooting phase, if this model's Blitzkannon targets a unit (excluding <span class=\"kwb\">MONSTER</span> and <span class=\"kwb\">VEHICLE</span> units), that weapon has +6 A.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ],
+            "weapons": {
+              "names": [
+                "blitzkannon"
+              ]
+            },
+            "effects": {
+              "attacksMod": 6
+            }
+          }
         }
       ],
       "keywords": [
@@ -3492,7 +3774,15 @@
           "id": "clever-know-wotz",
           "name": "Clever Know-wotz",
           "description": "In your Movement phase, at the start or end of this unit's move, you can select one friendly <span class=\"kwb\">ORKS VEHICLE</span> model (excluding <span class=\"kwb\">AIRCRAFT</span> and <span class=\"kwb\">TITANIC</span> models) within 3\" of this unit. That model heals D3 wounds and that model's attacks have +1 to hit rolls until the start of your next Movement phase.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresAttackerKeyword": "vehicle",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -4078,7 +4368,26 @@
             "effects": {
               "invulnerableSave": 5
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Scavenged Shivs: +1 A, +1 WS, +1 F",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "scavenged shiv"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 1,
+                  "wsMod": -1,
+                  "strengthMod": 1
+                }
+              },
+              "always": true
+            }
+          ]
         }
       ],
       "keywords": [
@@ -7820,7 +8129,20 @@
           "id": "bomb-squig",
           "name": "Bomb Squig",
           "description": "(Once per battle, per unit): In your Movement phase, when this unit ends a normal move, you can select one visible enemy unit within 12\" of this unit and roll one D6: on a 3+, that enemy unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  3,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -8515,7 +8837,20 @@
           "id": "bomb-squigs",
           "name": "Bomb Squigs",
           "description": "(Once per turn, twice per battle, per unit): In your Movement phase, when this unit ends a normal move, you can select one visible enemy unit within 12\" of this unit and roll one D6: on a 3+, that enemy unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  3,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "trophy-hunters",
@@ -9017,7 +9352,20 @@
           "id": "bomb-squigs",
           "name": "Bomb Squigs",
           "description": "(Once per turn, twice per battle, per unit): In your Movement phase, when this unit ends a normal move, you can select one visible enemy unit within 12\" of this unit and roll one D6: on a 3+, that enemy unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  3,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "pulsa-rokkit",
@@ -10462,7 +10810,20 @@
           "id": "bomb-squig",
           "name": "Bomb Squig",
           "description": "(Once per battle, per unit): In your Movement phase, when this unit ends a normal move, you can select one visible enemy unit within 12\" of this unit and roll one D6: on a 3+, that enemy unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  3,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "brutal-impact",
@@ -11545,7 +11906,152 @@
           "id": "fully-loaded-butchery",
           "name": "Fully Loaded Butchery",
           "description": "This unit's Butcha Boyz weapon has +2 A for each model embarked within this unit (to a maximum of +22 A).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "1 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 2
+                }
+              }
+            },
+            {
+              "name": "2 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 4
+                }
+              }
+            },
+            {
+              "name": "3 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 6
+                }
+              }
+            },
+            {
+              "name": "4 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 8
+                }
+              }
+            },
+            {
+              "name": "5 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 10
+                }
+              }
+            },
+            {
+              "name": "6 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 12
+                }
+              }
+            },
+            {
+              "name": "7 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 14
+                }
+              }
+            },
+            {
+              "name": "8 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 16
+                }
+              }
+            },
+            {
+              "name": "9 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 18
+                }
+              }
+            },
+            {
+              "name": "10 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 20
+                }
+              }
+            },
+            {
+              "name": "11 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 22
+                }
+              }
+            }
+          ]
         },
         {
           "id": "tramplasquig-charge",
@@ -12028,7 +12534,13 @@
           "id": "spiteful-power-trip",
           "name": "Spiteful Power Trip",
           "description": "This unit's attacks that target a unit that has no models with a Toughness characteristic of 7+ have +1 to hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "optIn": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -13253,13 +13765,30 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is engaged with only <span class=\"kwb\">FORTIFICATION</span> units: that enemy unit can be selected as a target of ranged attacks; when shooting that enemy unit, those ranged attacks have -1 to hit rolls (excluding <span class=\"kwb\">[CLOSE-QUARTERS]</span> attacks); when that enemy unit is selected to make a fall-back move, if it is only engaged with <span class=\"kwb\">FORTIFICATION</span> units and is not battle-shocked, hazard rolls made for it are automatically passed.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "onMarkedEnemy": true,
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "ramshackle-cover",
           "name": "Ramshackle Cover",
           "description": "When an attack targets a unit that is not fully visible to the attacking model because of this unit, the target has the benefit of cover against that attack.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "benefitOfCover": true
+            }
+          }
         },
         {
           "id": "transport",
@@ -13443,7 +13972,28 @@
           "id": "boom-bomb",
           "name": "Boom Bomb",
           "description": "At the end of your opponent's Fight phase, select one visible enemy unit (excluding Lone Operative units) within 24\" of this unit and roll one D6 for that unit: on a 1-3, that unit suffers D3 mortal wounds; on a 4-5, that unit suffers 3 mortal wounds; on a 6, that unit suffers D3+3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  1,
+                  "D3"
+                ],
+                [
+                  4,
+                  "3"
+                ],
+                [
+                  6,
+                  "D3+3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -13822,7 +14372,29 @@
               "monster",
               "vehicle"
             ]
-          }
+          },
+          "options": [
+            {
+              "name": "Heridas mortales",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
+          ]
         }
       ],
       "keywords": [

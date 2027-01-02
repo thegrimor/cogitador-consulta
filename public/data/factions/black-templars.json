@@ -153,7 +153,24 @@
       "type": "Marshal's Household – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <span class=\"kwb\">SWORD BRETHREN SQUAD</span> unit ends a Charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">SWORD BRETHREN SQUAD</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit engaged with your unit. Roll one D6 for each model in your unit engaged with that enemy unit: for each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds)."
+      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <span class=\"kwb\">SWORD BRETHREN SQUAD</span> unit ends a Charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">SWORD BRETHREN SQUAD</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit engaged with your unit. Roll one D6 for each model in your unit engaged with that enemy unit: for each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds).",
+      "effect": {
+        "mortals": {
+          "rolls": "models",
+          "table": [
+            [
+              4,
+              "1"
+            ]
+          ],
+          "max": 6
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "unsparing-execution",
@@ -1444,6 +1461,11 @@
                 "requiresTargetKeyword": "monster",
                 "effects": {
                   "hitMod": 1
+                },
+                "weapons": {
+                  "names": [
+                    "las-talon"
+                  ]
                 }
               }
             },
@@ -1454,6 +1476,11 @@
                 "requiresTargetKeyword": "vehicle",
                 "effects": {
                   "hitMod": 1
+                },
+                "weapons": {
+                  "names": [
+                    "las-talon"
+                  ]
                 }
               }
             }
@@ -1860,7 +1887,12 @@
             },
             "requiresTargetKeyword": "infantry",
             "combatType": "ranged",
-            "optIn": true
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "onslaught gatling"
+              ]
+            }
           }
         }
       ],
@@ -4137,7 +4169,59 @@
           "id": "high-marshal",
           "name": "High Marshal",
           "description": "At the start of the Fight phase, select one enemy unit within Engagement Range of this model’s unit and roll one D6, adding 1 to the result for every five models in this model’s unit: on a 2-3, that enemy unit suffers D3 mortal wounds; on a 4-5, that enemy unit suffers 3 mortal wounds; on a 6+, that enemy unit suffers D3+3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Al empezar Fight",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ],
+                    [
+                      4,
+                      "3"
+                    ],
+                    [
+                      6,
+                      "D3+3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true
+              }
+            },
+            {
+              "name": "Con +1 (5-9 miniaturas)",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      1,
+                      "D3"
+                    ],
+                    [
+                      3,
+                      "3"
+                    ],
+                    [
+                      5,
+                      "D3+3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -5002,7 +5086,54 @@
           "id": "pious-fervour",
           "name": "Pious Fervour",
           "description": "Each time this model’s unit is selected to fight, until the end of the phase, add 1 to the Attacks characteristic of this model’s master-crafted power weapon for each enemy unit within 6\" of this model (to a maximum of +3).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "1 unidad(es) enemiga(s) a 6\": +1 A",
+              "effect": {
+                "combatType": "melee",
+                "bearerOnly": true,
+                "weapons": {
+                  "names": [
+                    "master-crafted power"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "2 unidad(es) enemiga(s) a 6\": +2 A",
+              "effect": {
+                "combatType": "melee",
+                "bearerOnly": true,
+                "weapons": {
+                  "names": [
+                    "master-crafted power"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 2
+                }
+              }
+            },
+            {
+              "name": "3 unidad(es) enemiga(s) a 6\": +3 A",
+              "effect": {
+                "combatType": "melee",
+                "bearerOnly": true,
+                "weapons": {
+                  "names": [
+                    "master-crafted power"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 3
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [

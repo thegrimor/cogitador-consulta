@@ -6,6 +6,8 @@ import { deriveModifierRules, deriveDebuffRules } from './deriveRules'
 import { damageDistribution } from './distribution'
 import { allocationDistribution } from './allocation'
 import { defenderGroups, modelLines } from './defenderGroups'
+import { mortalWounds, unitModels } from './mortals'
+import { withGrantedWeapon } from './grantedWeapon'
 import { scopeRules, attackerModifiers, frontTarget, volleyGroups, allocationRequest } from './matchup'
 import { autoIds, hasAbilityNamed } from './defaults'
 import { legalShots } from './closeQuarters'
@@ -151,9 +153,10 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
 
   // Armas
   const matched = new Set<string>()
+  const granting = gameData.enhancements.find(e => e.id === enhancementId)
   const candidates = [
-    ...weaponsFor(attacker.unit, attackerModels, combatType, attacker.weapons, false, matched),
-    ...(character ? weaponsFor(character, 1, combatType, attacker.weapons, true, matched) : []),
+    ...weaponsFor(withGrantedWeapon(attacker.unit, character ? null : granting), attackerModels, combatType, attacker.weapons, false, matched),
+    ...(character ? weaponsFor(withGrantedWeapon(character, granting), 1, combatType, attacker.weapons, true, matched) : []),
   ]
   for (const req of attacker.weapons ?? []) {
     if (!matched.has(req.name)) {
@@ -211,7 +214,8 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
   const shot = (c: Candidate) => ({ ...c, melta: request.halfRange, rapidFire: request.halfRange })
 
   const scored = candidates.map(c => {
-    const [volley] = volleyGroups([shot(c)], front.mods, front.leaderMods, overwatch)
+    // The last group is the one without what only a single copy gets.
+    const volley = volleyGroups([shot(c)], front.mods, front.leaderMods, overwatch).at(-1)!
     return { ...c, calc: calculateDamage(c.weapon, model, volley.mods, defenderKeywords, targets, volley.extraAttacks) }
   })
 
@@ -231,12 +235,14 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
   // La distribución exacta, con el reparto de daño si el objetivo tiene más de un tipo de miniatura.
   const shots = chosen.map(shot)
   const volley = volleyGroups(shots, front.mods, front.leaderMods, overwatch)
+  const mortals = mortalWounds([...attackerIds], attackerScope,
+    unitModels(attacker.unit, chosen.filter(c => !c.fromCharacter).map(c => c.count)), targets)
   let distribution
   if (groups.length > 1) {
-    const { mods: table, ...rest } = allocationRequest(shots, volley, { groups, defenderKeywords, overwatch, precision: false, order: null })
+    const { mods: table, ...rest } = allocationRequest(shots, volley, { groups, defenderKeywords, overwatch, precision: false, order: null, mortals })
     distribution = allocationDistribution({ ...rest, modsFor: (w, g) => table[w][g] })
   } else {
-    distribution = damageDistribution(volley, model, targets, { defenderKeywords })
+    distribution = damageDistribution(volley, model, targets, { defenderKeywords, mortals })
   }
   /** El menor daño que se alcanza con probabilidad `q`. */
   const percentile = (q: number) => {

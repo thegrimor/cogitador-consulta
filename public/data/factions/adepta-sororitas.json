@@ -23,11 +23,27 @@
           "id": "the-blood-of-martyrs",
           "name": "The Blood of Martyrs",
           "description": "Each time an <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model from your army makes an attack, add 1 to the Hit roll if that model’s unit is below its Starting Strength, and add 1 to the Wound roll as well if that model’s unit is Below Half-strength.",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Bajo Fuerza Inicial (+1 impactar)",
+              "effect": {
+                "requiresAttackerKeyword": "adepta sororitas",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "Bajo Mitad de Fuerza (+1 impactar y +1 herir)",
+              "effect": {
+                "requiresAttackerKeyword": "adepta sororitas",
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                }
+              }
             }
-          }
+          ]
         }
       ]
     },
@@ -565,7 +581,21 @@
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 0
-      }
+      },
+      "options": [
+        {
+          "name": "Bajo Mitad (impactar y herir)",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true,
+              "rerollAllWounds": true
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 0
+          }
+        }
+      ]
     },
     {
       "id": "divine-intervention",
@@ -1005,11 +1035,33 @@
       "detachmentName": "Bringers of Flame",
       "description": "<span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model only. While the bearer is leading a unit, add 1 to the Attacks characteristic of Torrent weapons equipped by models in that unit, and all other ranged weapons equipped by models in that unit have the [SUSTAINED HITS 1] ability.",
       "effect": {
+        "combatType": "ranged",
+        "weapons": {
+          "lacks": [
+            "torrent"
+          ]
+        },
         "effects": {
           "sustainedHitsBonus": 1
-        },
-        "combatType": "ranged"
-      }
+        }
+      },
+      "options": [
+        {
+          "name": "+1 A armas Torrent",
+          "effect": {
+            "combatType": "ranged",
+            "weapons": {
+              "has": [
+                "torrent"
+              ]
+            },
+            "effects": {
+              "attacksMod": 1
+            }
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "eyes-of-the-oracle",
@@ -1212,7 +1264,19 @@
           "id": "extremis-trigger-word",
           "name": "Extremis Trigger Word",
           "description": "Each time this unit is selected to fight, you can choose to invoke its extremis trigger word. If you do, then until the end of the phase, arco-flails equipped by models in this unit have an Attacks characteristic of 6 and the [HAZARDOUS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "arco-flails"
+              ]
+            },
+            "effects": {
+              "attacksMod": 2
+            }
+          }
         }
       ],
       "keywords": [
@@ -6145,7 +6209,15 @@
           "id": "rapturous-blows",
           "name": "Rapturous Blows",
           "description": "Each time this model’s unit is selected to fight, you can discard 1 Miracle dice. If you do, then until the end of the phase, each time a melee attack made by this model scores a wound, the target of that attack suffers 1 mortal wound in addition to any normal damage.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true,
+            "effects": {
+              "mortalPerWound": true
+            }
+          }
         }
       ],
       "keywords": [
@@ -8099,7 +8171,26 @@
           "id": "holy-judgement",
           "name": "Holy Judgement",
           "description": "At the start of your Shooting phase, select one enemy unit within 12\" of and visible to this unit's Ephrael Stern model. That unit must take a Battle-shock test, subtracting 2 from the result if it is a <span class=\"kwb\">CHAOS</span> unit. If the test is failed, that enemy unit suffers 3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Chequeo fallado: 3 mortales",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      1,
+                      "3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            }
+          ]
         },
         {
           "id": "mysterious-saviours",

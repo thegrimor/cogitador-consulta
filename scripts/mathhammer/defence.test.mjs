@@ -123,7 +123,7 @@ test('[SUSTAINED HITS D3] rolls the dice per critical, not a flat 2', () => {
 test('effects only carry keys the engine reads', () => {
   const EFFECT = new Set(['combatType', 'target', 'requiresAntiKeyword', 'requiresTargetKeyword',
     'excludesTargetKeywords', 'requiresAttackerKeyword', 'bearerOnly', 'perModel', 'isStratagem', 'cpCost',
-    'excludesAttackerKeywords', 'characterAlone', 'othersOnly', 'bearerModel', 'onMarkedEnemy', 'appliesToNearby', 'optIn', 'effects'])
+    'excludesAttackerKeywords', 'characterAlone', 'othersOnly', 'bearerModel', 'onMarkedEnemy', 'appliesToNearby', 'optIn', 'effects', 'weapons', 'mortals'])
   const MODS = new Set(Object.keys(E.DEFAULT_MODS))
   const bad = []
   const check = (effect, where) => {

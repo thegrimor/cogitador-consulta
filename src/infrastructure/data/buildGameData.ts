@@ -112,7 +112,10 @@ export function buildGameData(
       for (const da of det.abilities) detachmentAbilities.push({ ...da, detachmentId: det.id })
     }
     for (const s of fj.stratagems) stratagems.push({ ...s, factionId: fj.id })
-    for (const e of fj.enhancements) enhancements.push({ ...e, factionId: fj.id })
+    for (const e of fj.enhancements) {
+      const grantsWeapon = e.grantsWeapon && reconstructWeapon(e.grantsWeapon as unknown as WeaponJson)
+      enhancements.push({ ...e, grantsWeapon, factionId: fj.id })
+    }
 
     for (const dsj of fj.datasheets) {
       const unitSlots = parseUnitSlots(dsj.unitComposition)

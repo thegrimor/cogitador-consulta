@@ -9,7 +9,8 @@
  * group is current, so the dice are walked face band by face band.
  */
 import type { CombatModifiers } from '../types'
-import { copyOutcome, weaponAttack } from './mathhammer'
+import { copyOutcome, weaponAttack, woundCount } from './mathhammer'
+import { addMortals, type MortalPmf } from './mortals'
 import type { WeaponAttack } from './mathhammer'
 import { repeat } from './distribution'
 import type { DamageDistribution, Packets, WeaponGroup } from './distribution'
@@ -62,6 +63,8 @@ export interface AllocationInput {
   /** Every modifier that applies to weapon `w` when its attacks are allocated to group `g`. */
   modsFor: (w: number, g: number) => CombatModifiers
   defenderKeywords?: string[]
+  /** Mortal wounds inflicted by rules, after the attacks. */
+  mortals?: MortalPmf | null
   /** A fixed order (group ids) instead of the best one. */
   order?: string[] | null
 }
@@ -79,8 +82,8 @@ function binomial(n: number, q: number): number[] {
 }
 
 /** Lowest die that saves (7 = never). */
-function saveThreshold(a: WeaponAttack): number {
-  return Math.round(a.pFailSave * 6) + 1
+function saveThreshold(pFail: number): number {
+  return Math.round(pFail * 6) + 1
 }
 
 /** With more than three kinds of model only the first two places are searched (the ones that
@@ -197,8 +200,11 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
       const first = picked === '' ? null : Number(picked)
       const lead = attackOn(w, g, T)
       const attacks = groups.map((_, i) => attackOn(w, i, T))
+      // Saves come later: every wound is counted, apart those whose AP is better on some group.
+      const separateCrits = attacks.some(x => x.pFailCrit !== x.pFailSave)
       const one = memo(shared.packets, `${w}|${T}|${g}`, () =>
-        new Map(copyOutcome({ ...lead, pFailSave: 1 }).packets.map(([a, b, p]) => [a * 4096 + b, p])))
+        new Map(copyOutcome({ ...lead, pFailSave: 1, pFailCrit: 1, separateCrits }).packets
+          .map(([a, b, p, c]) => [(c * 4096 + a) * 4096 + b, p])))
       const hasMortals = [...one.keys()].some(k => k % 4096 > 0)
       // Copy by copy is exact for one group; with several it would break lowest-to-highest
       // across the pool, so the re-rolls are pooled there.
@@ -225,11 +231,32 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
     dist = best!
   })
 
+  let mortals = input.mortals ?? null
+  weapons.forEach((entry, w) => {
+    const g = Math.max(0, groups.findIndex(x => x.bodyguard))
+    const a = entry.qty >= 1 ? attackOn(w, g, groups[g].T) : null
+    if (a?.mortalPerWound) mortals = addMortals(mortals, woundCount(a, entry.qty))
+  })
+  if (mortals && weapons.length) {
+    const one = { value: 1, p: 1, fresh: false }
+    const T = (s: number) => toughness(s) || groups[0].T
+    const attacks = groups.map((_, g): WeaponAttack => (
+      { ...attackOn(0, g, T(0)), dealt: () => 1, damage: { rolls: [one], base: [one] }, damageAgain: [one], zeroOneDamage: null }))
+    const packets: Packets = new Map(mortals)
+    let best: Dist | null = null, bestScore: number[] = []
+    for (const order of candidates) {
+      const after = pool(dist, packets, attacks, 0, 0, order, null)
+      const mine = score(after)
+      if (best === null || compare(mine, bestScore) < 0) { best = after; bestScore = mine }
+    }
+    dist = best!
+  }
+
   /** One pool of wounds (normal dice not yet saved, mortal wounds) against the unit. */
   function pool(from: Dist, packets: Packets, attacks: WeaponAttack[], rerolls: number, w: number, order: number[], first: number | null): Dist {
     const block = states * 2
-    const thresholds = attacks.map(saveThreshold)
-    const cuts = [...new Set([1, 7, ...thresholds.map(t => Math.max(2, Math.min(7, t)))])].sort((a, b) => a - b)
+    const normal = attacks.map(a => saveThreshold(a.pFailSave))
+    const critical = attacks.map(a => saveThreshold(a.pFailCrit))
     const cache = new Map<string, Array<[number, number]>>()
 
     /** Where one failed save (or mortal wound) takes a state. */
@@ -271,7 +298,7 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
       }
       for (const roll of a.damage.rolls) {
         if (budget > 0 && roll.fresh && expected(roll.value) < worth - 1e-12) {
-          for (const again of a.damage.base) inflict(again.value, roll.p * again.p, budget - 1)
+          for (const again of a.damageAgain) inflict(again.value, roll.p * again.p, budget - 1)
         } else {
           inflict(roll.value, roll.p, budget)
         }
@@ -286,21 +313,10 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
       return out
     }
 
-    // Group the pools by how many mortal wounds wait for the end.
-    const byMortal = new Map<number, Array<[number, number]>>()
-    for (const [k, p] of packets) {
-      if (p < 1e-9) continue
-      const m = k % 4096
-      if (!byMortal.has(m)) byMortal.set(m, [])
-      byMortal.get(m)!.push([Math.floor(k / 4096), p])
-    }
-    const result: Dist = new Map()
-    for (const [mortals, list] of byMortal) {
-      const most = Math.max(...list.map(([d]) => d))
-      let layers: Dist[] = Array.from({ length: most + 1 }, () => new Map())
-      for (const [dice, p] of list) {
-        for (const [k, q] of from) add(layers[dice], k + block * rerolls, p * q)
-      }
+    /** Saves of `layers[r]` states with r dice left, from the lowest die up. */
+    const saves = (layers: Dist[], thresholds: number[]): Dist => {
+      const most = layers.length - 1
+      const cuts = [...new Set([1, 7, ...thresholds.map(t => Math.max(2, Math.min(7, t)))])].sort((a, b) => a - b)
       for (let c = 0; c + 1 < cuts.length; c++) {
         const lo = cuts[c], hi = cuts[c + 1]
         const q = (hi - lo) / (7 - lo)
@@ -324,7 +340,27 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
         }
         layers = after
       }
-      let d = layers[0]
+      return layers[0]
+    }
+
+    // Group the pools by what waits for later: mortal wounds and the dice with their own AP.
+    const later = new Map<number, Array<[number, number]>>()
+    for (const [k, p] of packets) {
+      if (p < 1e-9) continue
+      const id = Math.floor(k / 16777216) * 4096 + (k % 4096)
+      if (!later.has(id)) later.set(id, [])
+      later.get(id)!.push([Math.floor(k / 4096) % 4096, p])
+    }
+    const result: Dist = new Map()
+    for (const [id, list] of later) {
+      const crits = Math.floor(id / 4096), mortals = id % 4096
+      const most = Math.max(...list.map(([d]) => d))
+      const layers: Dist[] = Array.from({ length: most + 1 }, () => new Map())
+      for (const [dice, p] of list) {
+        for (const [k, q] of from) add(layers[dice], k + block * rerolls, p * q)
+      }
+      let d = saves(layers, normal)
+      if (crits) d = saves(Array.from({ length: crits + 1 }, (_, r) => (r === crits ? d : new Map())), critical)
       for (let m = 0; m < mortals; m++) d = step(d, true)
       for (const [k, p] of d) add(result, k % block, p)
     }

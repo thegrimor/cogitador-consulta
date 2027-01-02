@@ -8,8 +8,9 @@
  */
 import type { ModelProfile, Weapon } from '@/types'
 import type { CombatModifiers } from '../types'
-import { copyOutcome, weaponAttack } from './mathhammer'
+import { copyOutcome, weaponAttack, woundCount } from './mathhammer'
 import type { AttackOptions, WeaponAttack } from './mathhammer'
+import { addMortals, type MortalPmf } from './mortals'
 
 export interface WeaponGroup {
   weapon: Weapon
@@ -106,7 +107,7 @@ function packetStep(a: WeaponAttack, fnp: number, models: number, wounds: number
       }
       for (const roll of a.damage.rolls) {
         if (budgets > 0 && budget > 0 && roll.fresh && expected(roll.value, left) < rerollWorth[left] - 1e-12) {
-          for (const again of a.damage.base) inflict(again.value, p * roll.p * again.p, budget - 1)
+          for (const again of a.damageAgain) inflict(again.value, p * roll.p * again.p, budget - 1)
         } else {
           inflict(roll.value, p * roll.p, budget)
         }
@@ -120,7 +121,7 @@ export function damageDistribution(
   groups: WeaponGroup[],
   defender: ModelProfile,
   models: number,
-  options: Omit<AttackOptions, 'extraAttacks' | 'targetModels'> = {},
+  options: Omit<AttackOptions, 'extraAttacks' | 'targetModels'> & { mortals?: MortalPmf | null } = {},
 ): DamageDistribution {
   const M = Math.max(1, models)
   const W = Math.max(1, Number(defender.W) || 1)
@@ -184,6 +185,16 @@ export function damageDistribution(
     } else {
       state = resolve(a, state, repeat(one, g.qty), a.rerollOneDamage ? g.qty : 0, hardest[index])
     }
+  }
+
+  // Mortal wounds from rules, after the attacks. Each is one point of damage and carries over.
+  // "1 mortal wound per successful wound" is counted apart from what those wounds do.
+  let mortals = options.mortals ?? null
+  for (const { g, a } of attacks) if (a.mortalPerWound) mortals = addMortals(mortals, woundCount(a, g.qty))
+  if (mortals && attacks.length) {
+    const one = { value: 1, p: 1, fresh: false }
+    const single: WeaponAttack = { ...attacks[0].a, dealt: () => 1, damage: { rolls: [one], base: [one] }, zeroOneDamage: null }
+    state = resolve(single, state, new Map(mortals), 0, 0)
   }
 
   // Pruned tails lose a negligible amount of probability; renormalise.
