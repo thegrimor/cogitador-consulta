@@ -261,7 +261,20 @@
               "strengthMod": 2
             },
             "requiresAttackerKeyword": "destroyer cult"
-          }
+          },
+          "options": [
+            {
+              "name": "Necrons (no Destroyer Cult) tras destruir: +2 F",
+              "effect": {
+                "excludesAttackerKeywords": [
+                  "destroyer cult"
+                ],
+                "effects": {
+                  "strengthMod": 2
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -400,7 +413,20 @@
         },
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Objetivo bajo mitad (impactar y herir)",
+          "effect": {
+            "effects": {
+              "hitMod": 1,
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "pitiless-hunters-necrons",
@@ -958,7 +984,20 @@
         },
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Objetivo unravelling (herir 1 además)",
+          "effect": {
+            "effects": {
+              "rerollHitsOf1": true,
+              "rerollWoundsOf1": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "mass-transmogrification",
@@ -1463,7 +1502,22 @@
         "effects": {
           "hitMod": -1
         }
-      }
+      },
+      "options": [
+        {
+          "name": "Liderazgo fallado: -1 impactar y -1 herir",
+          "effect": {
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "vehicle",
+            "optIn": true,
+            "onMarkedEnemy": true,
+            "effects": {
+              "hitMod": -1,
+              "woundMod": -1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "warrior-noble",
@@ -2209,7 +2263,20 @@
           "id": "the-stars-are-right",
           "name": "The Stars Are Right",
           "description": "Once per battle, at the start of the Fight phase, this model can use this ability. If it does, until the end of the phase, triple the Attacks and Strength characteristics of this model’s Staff of Tomorrow and every successful Wound roll made for this model’s attacks scores a Critical Wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true,
+            "weapons": {
+              "names": [
+                "staff of tomorrow"
+              ]
+            },
+            "effects": {
+              "successfulWoundsCritical": true
+            }
+          }
         }
       ],
       "keywords": [

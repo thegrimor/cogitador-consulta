@@ -1023,7 +1023,20 @@
       "type": "Tacticus Firestorm Force – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly engaged <b>TACTICUS</b> unit is selected to shoot.<br><br><b>TARGET:</b> That <b>TACTICUS</b> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks (excluding [BLAST] attacks) have:<ul><li>[CLOSE-QUARTERS].</li><li>[IGNORES COVER].</li></ul>"
+      "description": "<b>WHEN:</b> Your Shooting phase, when a friendly engaged <b>TACTICUS</b> unit is selected to shoot.<br><br><b>TARGET:</b> That <b>TACTICUS</b> unit.<br><br><b>EFFECT:</b> Your unit's ranged attacks (excluding [BLAST] attacks) have:<ul><li>[CLOSE-QUARTERS].</li><li>[IGNORES COVER].</li></ul>",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "weapons": {
+          "lacks": [
+            "blast"
+          ]
+        },
+        "effects": {
+          "ignoresCover": true
+        }
+      }
     },
     {
       "id": "strike-from-the-shadows-phobos-shadow-force",
@@ -1679,7 +1692,15 @@
       "type": "Forgefather's Seekers – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "WHEN: Your Shooting phase, when an engaged friendly ADEPTUS ASTARTES unit is selected to shoot. TARGET: That unit. EFFECT: Until the end of the phase, remove the [BLAST] ability from that unit's ranged attacks, and give them the [CLOSE-QUARTERS] ability and +1 Attacks."
+      "description": "WHEN: Your Shooting phase, when an engaged friendly ADEPTUS ASTARTES unit is selected to shoot. TARGET: That unit. EFFECT: Until the end of the phase, remove the [BLAST] ability from that unit's ranged attacks, and give them the [CLOSE-QUARTERS] ability and +1 Attacks.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "attacksMod": 1
+        }
+      }
     },
     {
       "id": "burning-vengeance",
@@ -2005,7 +2026,23 @@
       "turn": "Your turn",
       "phase": "Shooting phase",
       "description": "WHEN: Your Shooting phase, when a KILL TEAM unit is selected to shoot. EFFECT: That unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+].",
-      "detachmentId": "deathwatch-support"
+      "detachmentId": "deathwatch-support",
+      "effect": {
+        "combatType": "ranged",
+        "excludesTargetKeywords": [
+          "vehicle"
+        ],
+        "isStratagem": true,
+        "cpCost": 1,
+        "weapons": {
+          "lacks": [
+            "devastating"
+          ]
+        },
+        "effects": {
+          "woundCritThreshold": 4
+        }
+      }
     },
     {
       "id": "blackstar-extraction",
@@ -2140,7 +2177,22 @@
       "name": "Master-forged Firearms",
       "cost": 15,
       "detachmentId": "devastator-brethren",
-      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">INFANTRY</span>/<span class=\"kwb\">MOUNTED</span> model only. This model's ranged attacks (excluding [PSYCHIC] attacks) have +1 A, S, AP and D."
+      "description": "<span class=\"kwb\">ADEPTUS</span> <span class=\"kwb\">ASTARTES</span> <span class=\"kwb\">INFANTRY</span>/<span class=\"kwb\">MOUNTED</span> model only. This model's ranged attacks (excluding [PSYCHIC] attacks) have +1 A, S, AP and D.",
+      "effect": {
+        "combatType": "ranged",
+        "bearerOnly": true,
+        "weapons": {
+          "lacks": [
+            "psychic"
+          ]
+        },
+        "effects": {
+          "attacksMod": 1,
+          "strengthMod": 1,
+          "apMod": 1,
+          "damageMod": 1
+        }
+      }
     },
     {
       "id": "honour-of-vigilance",
@@ -20620,7 +20672,15 @@
           "id": "storm-shield",
           "name": "Storm Shield",
           "description": "This model has +1 W.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "woundsMod": 1
+            }
+          }
         }
       ],
       "keywords": [

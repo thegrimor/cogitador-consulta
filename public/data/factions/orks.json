@@ -2640,7 +2640,19 @@
             },
             "combatType": "ranged",
             "bearerOnly": true
-          }
+          },
+          "options": [
+            {
+              "name": "Enfurecido: [SUSTAINED HITS 1]",
+              "effect": {
+                "combatType": "ranged",
+                "bearerOnly": true,
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "shokk-boosta",
@@ -2942,7 +2954,19 @@
             },
             "combatType": "ranged",
             "bearerOnly": true
-          }
+          },
+          "options": [
+            {
+              "name": "Enfurecido: [SUSTAINED HITS 1]",
+              "effect": {
+                "combatType": "ranged",
+                "bearerOnly": true,
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "kustom-force-field",
@@ -3125,7 +3149,19 @@
             },
             "combatType": "ranged",
             "bearerOnly": true
-          }
+          },
+          "options": [
+            {
+              "name": "Enfurecido: [SUSTAINED HITS 1]",
+              "effect": {
+                "combatType": "ranged",
+                "bearerOnly": true,
+                "effects": {
+                  "sustainedHitsBonus": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "support-shokka",
@@ -3492,7 +3528,15 @@
           "id": "clever-know-wotz",
           "name": "Clever Know-wotz",
           "description": "In your Movement phase, at the start or end of this unit's move, you can select one friendly <span class=\"kwb\">ORKS VEHICLE</span> model (excluding <span class=\"kwb\">AIRCRAFT</span> and <span class=\"kwb\">TITANIC</span> models) within 3\" of this unit. That model heals D3 wounds and that model's attacks have +1 to hit rolls until the start of your next Movement phase.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "requiresAttackerKeyword": "vehicle",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         }
       ],
       "keywords": [
@@ -4078,7 +4122,26 @@
             "effects": {
               "invulnerableSave": 5
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Scavenged Shivs: +1 A, +1 WS, +1 F",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "scavenged shiv"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 1,
+                  "wsMod": -1,
+                  "strengthMod": 1
+                }
+              },
+              "always": true
+            }
+          ]
         }
       ],
       "keywords": [
@@ -12028,7 +12091,13 @@
           "id": "spiteful-power-trip",
           "name": "Spiteful Power Trip",
           "description": "This unit's attacks that target a unit that has no models with a Toughness characteristic of 7+ have +1 to hit rolls.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "optIn": true,
+            "effects": {
+              "hitMod": 1
+            }
+          }
         }
       ],
       "keywords": [

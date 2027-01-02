@@ -78,7 +78,20 @@
             },
             "combatType": "ranged",
             "requiresAttackerKeyword": "battlesuit"
-          }
+          },
+          "options": [
+            {
+              "name": "A 8\": +1 FP además",
+              "effect": {
+                "effects": {
+                  "strengthMod": 1,
+                  "apMod": 1
+                },
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "battlesuit"
+              }
+            }
+          ]
         }
       ],
       "exclusivityTag": "UNIQUE BATTLESUIT"
@@ -99,7 +112,19 @@
               "hitMod": 1
             },
             "requiresAttackerKeyword": "kroot"
-          }
+          },
+          "options": [
+            {
+              "name": "Objetivo bajo mitad (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                },
+                "requiresAttackerKeyword": "kroot"
+              }
+            }
+          ]
         },
         {
           "id": "skirmish-fighters",
@@ -767,7 +792,20 @@
         },
         "combatType": "ranged",
         "bearerOnly": true
-      }
+      },
+      "options": [
+        {
+          "name": "Desde la ronda 3: +1 herir además",
+          "effect": {
+            "effects": {
+              "hitMod": 1,
+              "woundMod": 1
+            },
+            "combatType": "ranged",
+            "bearerOnly": true
+          }
+        }
+      ]
     },
     {
       "id": "prototype-weapon-system",

@@ -1218,10 +1218,16 @@
           "effect": {
             "combatType": "ranged",
             "effects": {
-              "woundMod": 1
+              "woundMod": 1,
+              "successfulWoundsCritical": true
             },
             "bearerOnly": true,
-            "optIn": true
+            "optIn": true,
+            "weapons": {
+              "names": [
+                "exitus rifle"
+              ]
+            }
           }
         },
         {

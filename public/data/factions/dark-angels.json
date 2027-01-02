@@ -5570,7 +5570,20 @@
             },
             "target": "defender",
             "bearerOnly": true
-          }
+          },
+          "options": [
+            {
+              "name": "Salvación invulnerable 3+ (una vez por batalla)",
+              "effect": {
+                "target": "defender",
+                "optIn": true,
+                "bearerOnly": true,
+                "effects": {
+                  "invulnerableSave": 3
+                }
+              }
+            }
+          ]
         },
         {
           "id": "dark-angels-bodyguard",

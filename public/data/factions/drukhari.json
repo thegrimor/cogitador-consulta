@@ -643,7 +643,20 @@
         },
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Gastando 1 Pain token: +1 herir además",
+          "effect": {
+            "effects": {
+              "hitMod": 1,
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "fighting-shadows",
@@ -1328,7 +1341,20 @@
           "toughnessMod": 1
         },
         "target": "defender"
-      }
+      },
+      "options": [
+        {
+          "name": "Portador: +1 H",
+          "effect": {
+            "target": "defender",
+            "bearerOnly": true,
+            "effects": {
+              "woundsMod": 1
+            }
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "spiteful-raider",
@@ -2001,7 +2027,19 @@
           "id": "thrilling-spectacle",
           "name": "Thrilling Spectacle",
           "description": "Once per battle, at the start of the Fight phase, this model can use this ability. If it does, until the end of the phase, this model has a 3+ invulnerable save and change the Attacks characteristic of melee weapons equipped by this model to 12.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Salvación invulnerable 3+ (una vez por batalla)",
+              "effect": {
+                "target": "defender",
+                "optIn": true,
+                "effects": {
+                  "invulnerableSave": 3
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -2363,7 +2401,20 @@
             },
             "optIn": true,
             "bearerOnly": true
-          }
+          },
+          "options": [
+            {
+              "name": "Objetivo bajo mitad (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "rerollAllHits": true,
+                  "rerollAllWounds": true
+                },
+                "optIn": true,
+                "bearerOnly": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [

@@ -5321,7 +5321,21 @@
             "effects": {
               "feelNoPainPsychicThreshold": 3
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Psychic Null (a 6\" de Anathema Psykana): FNP 5+ psíquico",
+              "effect": {
+                "target": "defender",
+                "requiresAttackerKeyword": "adeptus custodes",
+                "appliesToNearby": true,
+                "optIn": true,
+                "effects": {
+                  "feelNoPainPsychicThreshold": 5
+                }
+              }
+            }
+          ]
         },
         {
           "id": "seekers-instincts",
@@ -5450,7 +5464,21 @@
             "effects": {
               "feelNoPainPsychicThreshold": 3
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Psychic Null (a 6\" de Anathema Psykana): FNP 5+ psíquico",
+              "effect": {
+                "target": "defender",
+                "requiresAttackerKeyword": "adeptus custodes",
+                "appliesToNearby": true,
+                "optIn": true,
+                "effects": {
+                  "feelNoPainPsychicThreshold": 5
+                }
+              }
+            }
+          ]
         },
         {
           "id": "purity-of-execution",
@@ -5576,7 +5604,21 @@
             "effects": {
               "feelNoPainPsychicThreshold": 3
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Psychic Null (a 6\" de Anathema Psykana): FNP 5+ psíquico",
+              "effect": {
+                "target": "defender",
+                "requiresAttackerKeyword": "adeptus custodes",
+                "appliesToNearby": true,
+                "optIn": true,
+                "effects": {
+                  "feelNoPainPsychicThreshold": 5
+                }
+              }
+            }
+          ]
         },
         {
           "id": "deft-parry",
@@ -5720,7 +5762,21 @@
             "effects": {
               "feelNoPainPsychicThreshold": 3
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Psychic Null (a 6\" de Anathema Psykana): FNP 5+ psíquico",
+              "effect": {
+                "target": "defender",
+                "requiresAttackerKeyword": "adeptus custodes",
+                "appliesToNearby": true,
+                "optIn": true,
+                "effects": {
+                  "feelNoPainPsychicThreshold": 5
+                }
+              }
+            }
+          ]
         },
         {
           "id": "sanctified-flames",
@@ -5874,7 +5930,21 @@
             "effects": {
               "feelNoPainPsychicThreshold": 3
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Psychic Null (a 6\" de Anathema Psykana): FNP 5+ psíquico",
+              "effect": {
+                "target": "defender",
+                "requiresAttackerKeyword": "adeptus custodes",
+                "appliesToNearby": true,
+                "optIn": true,
+                "effects": {
+                  "feelNoPainPsychicThreshold": 5
+                }
+              }
+            }
+          ]
         },
         {
           "id": "assault-vehicle",

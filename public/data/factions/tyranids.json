@@ -92,7 +92,20 @@
             },
             "requiresAttackerKeyword": "monster",
             "perModel": true
-          }
+          },
+          "options": [
+            {
+              "name": "Bajo mitad (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                },
+                "requiresAttackerKeyword": "monster",
+                "perModel": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -466,7 +479,23 @@
         "cpCost": 1,
         "target": "defender",
         "requiresTargetKeyword": "monster"
-      }
+      },
+      "options": [
+        {
+          "name": "Chequeo fallado: -1 herir además",
+          "effect": {
+            "effects": {
+              "hitMod": -1,
+              "woundMod": -1
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1,
+            "target": "defender",
+            "requiresTargetKeyword": "monster"
+          }
+        }
+      ]
     },
     {
       "id": "swarm-guided-salvoes",
@@ -810,7 +839,21 @@
         "isStratagem": true,
         "cpCost": 1,
         "requiresAttackerKeyword": "endless multitude"
-      }
+      },
+      "options": [
+        {
+          "name": "15+ miniaturas: crítico a 5+ además",
+          "effect": {
+            "effects": {
+              "sustainedHitsBonus": 1,
+              "critThreshold": 5
+            },
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresAttackerKeyword": "endless multitude"
+          }
+        }
+      ]
     },
     {
       "id": "preservation-imperative",
@@ -868,7 +911,21 @@
         "isStratagem": true,
         "cpCost": 1,
         "requiresAttackerKeyword": "vanguard invader"
-      }
+      },
+      "options": [
+        {
+          "name": "Battle-shock fallado: +1 herir además",
+          "effect": {
+            "effects": {
+              "hitMod": 1,
+              "woundMod": 1
+            },
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresAttackerKeyword": "vanguard invader"
+          }
+        }
+      ]
     },
     {
       "id": "unseen-lurkers",
@@ -2620,7 +2677,18 @@
             "effects": {
               "rerollHitsOf1": true
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Objetivo en un objetivo (herir 1 además)",
+              "effect": {
+                "effects": {
+                  "rerollHitsOf1": true,
+                  "rerollWoundsOf1": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -3797,7 +3865,20 @@
             "effects": {
               "hitMod": -1
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Bajo mitad: -1 impactar y -1 herir",
+              "effect": {
+                "optIn": true,
+                "onMarkedEnemy": true,
+                "effects": {
+                  "hitMod": -1,
+                  "woundMod": -1
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -8295,7 +8376,18 @@
             "effects": {
               "hitMod": 1
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Objetivo Battle-shocked (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "psychic-terror-psychic",
@@ -8522,7 +8614,20 @@
             },
             "combatType": "melee",
             "optIn": true
-          }
+          },
+          "options": [
+            {
+              "name": "Objetivo bajo mitad (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                },
+                "combatType": "melee",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [

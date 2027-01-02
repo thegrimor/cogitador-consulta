@@ -359,7 +359,22 @@
         "isStratagem": true,
         "cpCost": 1,
         "requiresAttackerKeyword": "plague marines"
-      }
+      },
+      "options": [
+        {
+          "name": "A media distancia (herir 1 además)",
+          "effect": {
+            "effects": {
+              "rerollHitsOf1": true,
+              "rerollWoundsOf1": true
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1,
+            "requiresAttackerKeyword": "plague marines"
+          }
+        }
+      ]
     },
     {
       "id": "nauseating-paroxysms",
@@ -5942,7 +5957,26 @@
             "effects": {
               "rerollHitsOf1": true
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Armas Blast: repetir impactar",
+              "effect": {
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "death guard",
+                "appliesToNearby": true,
+                "optIn": true,
+                "weapons": {
+                  "has": [
+                    "blast"
+                  ]
+                },
+                "effects": {
+                  "rerollAllHits": true
+                }
+              }
+            }
+          ]
         },
         {
           "id": "strategic-commander",

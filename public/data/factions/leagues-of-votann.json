@@ -1381,7 +1381,14 @@
       "cost": 10,
       "detachmentId": "hearthband",
       "detachmentName": "Hearthband",
-      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. Add 2 to the bearer’s Wounds characteristic."
+      "description": "<span class=\"kwb\">LEAGUES</span> <span class=\"kwb2\">OF</span> <span class=\"kwb\">VOTANN</span> model only. Add 2 to the bearer’s Wounds characteristic.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "woundsMod": 2
+        }
+      }
     },
     {
       "id": "nomad-strategist",
@@ -1510,7 +1517,14 @@
       "cost": 10,
       "detachmentId": "hearthguard-covenant",
       "detachmentName": "Hearthguard Covenant",
-      "description": "<span class=\"kwb\">KÂHL</span> model only. This model has +2 W."
+      "description": "<span class=\"kwb\">KÂHL</span> model only. This model has +2 W.",
+      "effect": {
+        "target": "defender",
+        "bearerOnly": true,
+        "effects": {
+          "woundsMod": 2
+        }
+      }
     }
   ],
   "datasheets": [

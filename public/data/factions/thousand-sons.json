@@ -70,6 +70,11 @@
                 "requiresAttackerKeyword": "thousand sons",
                 "effects": {
                   "rerollWoundsOf1": true
+                },
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
                 }
               }
             },
@@ -79,6 +84,11 @@
                 "requiresAttackerKeyword": "thousand sons",
                 "effects": {
                   "woundMod": 1
+                },
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
                 }
               }
             }
@@ -107,6 +117,11 @@
                 "requiresAttackerKeyword": "thousand sons",
                 "effects": {
                   "woundMod": 1
+                },
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
                 }
               }
             },
@@ -116,6 +131,11 @@
                 "requiresAttackerKeyword": "thousand sons",
                 "effects": {
                   "devastatingWoundsBonus": true
+                },
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
                 }
               }
             }
@@ -537,8 +557,7 @@
         "target": "defender",
         "isStratagem": true,
         "cpCost": 1,
-        "requiresTargetKeyword": "rubric marines",
-        "combatType": "melee"
+        "requiresTargetKeyword": "rubric marines"
       }
     },
     {
@@ -7500,7 +7519,51 @@
           "id": "master-of-magicks-psychic",
           "name": "Master of Magicks (Psychic)",
           "description": "In your Shooting phase, select one of the following abilities: [IGNORES COVER]; [LETHAL HITS]; [SUSTAINED HITS D3]. Until the end of the phase, this model’s Bolt of Change has that ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "[IGNORES COVER]",
+              "effect": {
+                "combatType": "ranged",
+                "weapons": {
+                  "names": [
+                    "bolt of change"
+                  ]
+                },
+                "effects": {
+                  "ignoresCover": true
+                }
+              }
+            },
+            {
+              "name": "[LETHAL HITS]",
+              "effect": {
+                "combatType": "ranged",
+                "weapons": {
+                  "names": [
+                    "bolt of change"
+                  ]
+                },
+                "effects": {
+                  "lethalHitsBonus": true
+                }
+              }
+            },
+            {
+              "name": "[SUSTAINED HITS D3] (media 2)",
+              "effect": {
+                "combatType": "ranged",
+                "weapons": {
+                  "names": [
+                    "bolt of change"
+                  ]
+                },
+                "effects": {
+                  "sustainedHitsBonus": 2
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [

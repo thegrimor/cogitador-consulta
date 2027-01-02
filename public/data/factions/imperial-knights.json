@@ -5115,7 +5115,12 @@
                 "effects": {
                   "attacksMod": 1
                 },
-                "combatType": "melee"
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "strike"
+                  ]
+                }
               }
             },
             {
@@ -5124,7 +5129,12 @@
                 "effects": {
                   "attacksMod": 2
                 },
-                "combatType": "melee"
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "sweep"
+                  ]
+                }
               }
             }
           ]
@@ -7222,13 +7232,21 @@
           "type": "Faction",
           "options": [
             {
-              "name": "Protector Imperative — +1 BS, [HEAVY] (disparo)",
+              "name": "Protector Imperative — +1 BS (disparo)",
               "effect": {
+                "combatType": "ranged",
                 "effects": {
-                  "bsMod": -1,
+                  "bsMod": -1
+                }
+              }
+            },
+            {
+              "name": "Protector Imperative — [HEAVY], sin moverse (disparo)",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
                   "hitMod": 1
-                },
-                "combatType": "ranged"
+                }
               }
             },
             {
@@ -7447,13 +7465,21 @@
           "type": "Faction",
           "options": [
             {
-              "name": "Protector Imperative — +1 BS, [HEAVY] (disparo)",
+              "name": "Protector Imperative — +1 BS (disparo)",
               "effect": {
+                "combatType": "ranged",
                 "effects": {
-                  "bsMod": -1,
+                  "bsMod": -1
+                }
+              }
+            },
+            {
+              "name": "Protector Imperative — [HEAVY], sin moverse (disparo)",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
                   "hitMod": 1
-                },
-                "combatType": "ranged"
+                }
               }
             },
             {
@@ -7637,13 +7663,21 @@
           "type": "Faction",
           "options": [
             {
-              "name": "Protector Imperative — +1 BS, [HEAVY] (disparo)",
+              "name": "Protector Imperative — +1 BS (disparo)",
               "effect": {
+                "combatType": "ranged",
                 "effects": {
-                  "bsMod": -1,
+                  "bsMod": -1
+                }
+              }
+            },
+            {
+              "name": "Protector Imperative — [HEAVY], sin moverse (disparo)",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
                   "hitMod": 1
-                },
-                "combatType": "ranged"
+                }
               }
             },
             {
@@ -7898,13 +7932,21 @@
           "type": "Faction",
           "options": [
             {
-              "name": "Protector Imperative — +1 BS, [HEAVY] (disparo)",
+              "name": "Protector Imperative — +1 BS (disparo)",
               "effect": {
+                "combatType": "ranged",
                 "effects": {
-                  "bsMod": -1,
+                  "bsMod": -1
+                }
+              }
+            },
+            {
+              "name": "Protector Imperative — [HEAVY], sin moverse (disparo)",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
                   "hitMod": 1
-                },
-                "combatType": "ranged"
+                }
               }
             },
             {
@@ -8206,13 +8248,21 @@
           "type": "Faction",
           "options": [
             {
-              "name": "Protector Imperative — +1 BS, [HEAVY] (disparo)",
+              "name": "Protector Imperative — +1 BS (disparo)",
               "effect": {
+                "combatType": "ranged",
                 "effects": {
-                  "bsMod": -1,
+                  "bsMod": -1
+                }
+              }
+            },
+            {
+              "name": "Protector Imperative — [HEAVY], sin moverse (disparo)",
+              "effect": {
+                "combatType": "ranged",
+                "effects": {
                   "hitMod": 1
-                },
-                "combatType": "ranged"
+                }
               }
             },
             {

@@ -6521,7 +6521,41 @@
           "id": "titan-killer",
           "name": "Titan-killer",
           "description": "Each time this model makes a ranged attack with its volcano cannon that targets a <span class=\"kwb\">MONSTER</span> or <span class=\"kwb\">VEHICLE</span> unit, that attack has the [DEVASTATING WOUNDS] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Volcano cannon vs Monster",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "monster",
+                "weapons": {
+                  "names": [
+                    "volcano"
+                  ]
+                },
+                "effects": {
+                  "devastatingWoundsBonus": true
+                }
+              },
+              "always": true
+            },
+            {
+              "name": "Volcano cannon vs Vehicle",
+              "effect": {
+                "combatType": "ranged",
+                "requiresTargetKeyword": "vehicle",
+                "weapons": {
+                  "names": [
+                    "volcano"
+                  ]
+                },
+                "effects": {
+                  "devastatingWoundsBonus": true
+                }
+              },
+              "always": true
+            }
+          ]
         }
       ],
       "keywords": [

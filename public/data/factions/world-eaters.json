@@ -3112,7 +3112,25 @@
               "monster",
               "vehicle"
             ]
-          }
+          },
+          "options": [
+            {
+              "name": "Objetivo bajo mitad (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                },
+                "combatType": "melee",
+                "requiresAttackerKeyword": "world eaters",
+                "appliesToNearby": true,
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -4800,7 +4818,20 @@
             },
             "combatType": "melee",
             "optIn": true
-          }
+          },
+          "options": [
+            {
+              "name": "Objetivo bajo mitad (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                },
+                "combatType": "melee",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [

@@ -138,6 +138,8 @@ export type CombatType = 'ranged' | 'melee' | 'any'
  * field is additive/absolute per its own semantics; see mathhammer/utils/mathhammer.ts for how
  * they're combined and applied. */
 export interface CombatModifiers {
+  /** Effects that reach only some weapons: applied weapon by weapon. Left out when there are none. */
+  weaponRules?: { weapons: WeaponFilter; effects: Partial<CombatModifiers> }[]
   hitMod: number
   bsMod: number
   wsMod: number
@@ -216,6 +218,8 @@ export interface CombatModifiers {
   zeroOneDamage: 'firstSave' | 'highestSave' | 'highestAny' | null
   woundCritThreshold: number
   devastatingWoundsBonus: boolean
+  /** Every successful Wound roll is a Critical Wound. */
+  successfulWoundsCritical: boolean
   /** [IGNORES COVER] granted by a rule: cancels the defender's cover (never a BS bonus). */
   ignoresCover: boolean
   /** Defender has the Benefit of Cover against ranged attacks: +1 to the attacker's BS
@@ -226,7 +230,20 @@ export interface CombatModifiers {
 }
 
 /** A combat-math effect embedded directly on the ability/stratagem/enhancement it belongs to. */
+/** Which of the attacker's weapons a rule reaches, when not all of them ("melta weapons only"). */
+export interface WeaponFilter {
+  /** Any of these appears in the weapon's name (lower case). */
+  names?: string[]
+  /** The weapon has any of these abilities. */
+  has?: WeaponTrait[]
+  /** The weapon has none of these abilities. */
+  lacks?: WeaponTrait[]
+}
+export type WeaponTrait = 'torrent' | 'blast' | 'melta' | 'heavy' | 'rapidFire' | 'pistol' | 'psychic' | 'extraAttacks' | 'devastating' | 'assault'
+
 export interface CombatEffect {
+  /** Only these weapons get the effects; attacker side only. */
+  weapons?: WeaponFilter
   combatType?: CombatType
   target?: 'attacker' | 'defender'
   requiresAntiKeyword?: string

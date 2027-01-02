@@ -124,7 +124,10 @@
           "effect": {
             "effects": {
               "rerollAllHits": true
-            }
+            },
+            "excludesAttackerKeywords": [
+              "damned"
+            ]
           }
         }
       ]
@@ -645,7 +648,21 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Pacto superado: +1 F además",
+          "effect": {
+            "effects": {
+              "apMod": 1,
+              "strengthMod": 1
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "chosen-for-glory",
@@ -662,7 +679,20 @@
         },
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Pacto superado: repetir heridas además",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true,
+              "rerollAllWounds": true
+            },
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "infernal-sacrifice",
@@ -680,7 +710,21 @@
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Pacto superado: +1 F además",
+          "effect": {
+            "effects": {
+              "attacksMod": 1,
+              "strengthMod": 1
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "mortal-thralls",
@@ -920,7 +964,21 @@
         "combatType": "ranged",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Objetivo bajo mitad (impactar y herir)",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true,
+              "rerollAllWounds": true
+            },
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "from-all-sides",
@@ -1065,7 +1123,21 @@
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 1
-      }
+      },
+      "options": [
+        {
+          "name": "Bajo mitad (impactar y herir)",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true,
+              "rerollAllWounds": true
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "point-blank-destruction",
@@ -1161,6 +1233,22 @@
             "target": "defender",
             "isStratagem": true,
             "cpCost": 1
+          }
+        },
+        {
+          "name": "+1 A armas Rapid Fire",
+          "effect": {
+            "combatType": "ranged",
+            "isStratagem": true,
+            "cpCost": 1,
+            "weapons": {
+              "has": [
+                "rapidFire"
+              ]
+            },
+            "effects": {
+              "attacksMod": 1
+            }
           }
         }
       ]
@@ -1335,14 +1423,16 @@
       },
       "options": [
         {
-          "name": "+1 T (defensa)",
+          "name": "+1 R y +1 H (defensa)",
           "effect": {
             "target": "defender",
-            "effects": {
-              "toughnessMod": 1
-            },
+            "bearerOnly": true,
             "isStratagem": true,
-            "cpCost": 1
+            "cpCost": 1,
+            "effects": {
+              "toughnessMod": 1,
+              "woundsMod": 1
+            }
           }
         }
       ]
@@ -1752,8 +1842,7 @@
         },
         "target": "defender",
         "isStratagem": true,
-        "cpCost": 2,
-        "combatType": "melee"
+        "cpCost": 2
       }
     },
     {
@@ -2088,12 +2177,12 @@
       "detachmentName": "Creations of Bile",
       "description": "Chaos Lord model only. Add 1 to the bearer’s Wounds characteristic and the bearer has the Feel No Pain 5+ ability.",
       "effect": {
-        "effects": {
-          "feelNoPainThreshold": 5
-        },
         "target": "defender",
         "bearerOnly": true,
-        "optIn": true
+        "effects": {
+          "feelNoPainThreshold": 5,
+          "woundsMod": 1
+        }
       }
     },
     {
@@ -2520,7 +2609,18 @@
           "apMod": 1
         },
         "bearerOnly": true
-      }
+      },
+      "options": [
+        {
+          "name": "Desplegada desde reservas: +1 D",
+          "effect": {
+            "bearerOnly": true,
+            "effects": {
+              "damageMod": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "infernal-avatar",
@@ -2725,7 +2825,10 @@
             "effects": {
               "rerollAllHits": true
             },
-            "appliesToNearby": true
+            "appliesToNearby": true,
+            "excludesAttackerKeywords": [
+              "damned"
+            ]
           }
         },
         {
@@ -2742,7 +2845,10 @@
                 "appliesToNearby": true,
                 "effects": {
                   "invulnerableSave": 4
-                }
+                },
+                "excludesAttackerKeywords": [
+                  "damned"
+                ]
               },
               "always": true
             },
@@ -2754,7 +2860,10 @@
                 "appliesToNearby": true,
                 "effects": {
                   "invulnerableSave": 4
-                }
+                },
+                "excludesAttackerKeywords": [
+                  "damned"
+                ]
               },
               "always": true
             }
@@ -3469,7 +3578,19 @@
             },
             "combatType": "melee",
             "optIn": true
-          }
+          },
+          "options": [
+            {
+              "name": "+1 R a los Bodyguard",
+              "effect": {
+                "target": "defender",
+                "optIn": true,
+                "effects": {
+                  "toughnessMod": 1
+                }
+              }
+            }
+          ]
         },
         {
           "id": "surgeon-acolyte",
@@ -12026,8 +12147,7 @@
             },
             "requiresTargetKeyword": "vehicle",
             "appliesToNearby": true,
-            "optIn": true,
-            "combatType": "ranged"
+            "optIn": true
           }
         },
         {

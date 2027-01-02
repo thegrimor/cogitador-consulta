@@ -906,7 +906,19 @@
         },
         "combatType": "melee",
         "bearerOnly": true
-      }
+      },
+      "options": [
+        {
+          "name": "Con Diabolic Power: [LANCE] (cargó)",
+          "effect": {
+            "combatType": "melee",
+            "bearerOnly": true,
+            "effects": {
+              "woundMod": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "throne-mechanicum-of-skulls",
@@ -3914,7 +3926,6 @@
             {
               "name": "vs Monster",
               "effect": {
-                "combatType": "ranged",
                 "requiresTargetKeyword": "monster",
                 "effects": {
                   "ignoreBsWsPenalties": true,
@@ -3927,7 +3938,6 @@
             {
               "name": "vs Vehicle",
               "effect": {
-                "combatType": "ranged",
                 "requiresTargetKeyword": "vehicle",
                 "effects": {
                   "ignoreBsWsPenalties": true,

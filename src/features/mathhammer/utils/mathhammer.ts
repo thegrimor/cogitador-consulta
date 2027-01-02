@@ -1,4 +1,4 @@
-import type { Weapon, ModelProfile, Datasheet, KeywordCondition } from '@/types'
+import type { Weapon, ModelProfile, Datasheet, KeywordCondition, WeaponFilter, WeaponTrait } from '@/types'
 import type { DamageBreakdown, CombatModifiers, ModifierRule } from '../types'
 
 const FNP_ABILITY_RE = /^Feel No Pain\s*(\d)\+$/i
@@ -215,6 +215,7 @@ export const DEFAULT_MODS: CombatModifiers = {
   psychicWoundMod: 0,
   woundCritThreshold: 7,
   devastatingWoundsBonus: false,
+  successfulWoundsCritical: false,
   ignoresCover: false,
   benefitOfCover: false,
   stealth: false,
@@ -252,6 +253,7 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
   if (e.rerollAllDamage)     result.rerollAllDamage      = true
   if (e.lethalHitsBonus)     result.lethalHitsBonus      = true
   if (e.devastatingWoundsBonus) result.devastatingWoundsBonus = true
+  if (e.successfulWoundsCritical) result.successfulWoundsCritical = true
   if (e.ignoresCover)        result.ignoresCover         = true
   if (e.benefitOfCover)      result.benefitOfCover       = true
   if (e.stealth)             result.stealth              = true
@@ -304,8 +306,31 @@ export function resolveModifiers(activeIds: string[], rules: ModifierRule[]): Co
   const result = { ...DEFAULT_MODS }
   for (const id of new Set(activeIds)) {
     const rule = rules.find(r => r.id === id)
-    if (rule) applyEffects(result, rule.effects)
+    if (!rule) continue
+    if (rule.weapons) result.weaponRules = [...(result.weaponRules ?? []), { weapons: rule.weapons, effects: rule.effects }]
+    else applyEffects(result, rule.effects)
   }
+  return result
+}
+
+const TRAITS: Record<WeaponTrait, (w: Weapon) => boolean> = {
+  torrent: w => w.isTorrent, blast: w => w.isBlast, melta: w => w.isMelta, heavy: w => w.isHeavy,
+  rapidFire: w => w.rapidFireValue !== '', pistol: w => w.isPistol, psychic: w => w.isPsychic,
+  extraAttacks: w => w.isExtraAttacks, devastating: w => w.isDevastatingWounds, assault: w => w.isAssault,
+}
+
+export function weaponMatches(weapon: Weapon, f: WeaponFilter): boolean {
+  const name = weapon.name.toLowerCase()
+  if (f.names && !f.names.some(n => name.includes(n))) return false
+  if (f.has && !f.has.some(t => TRAITS[t](weapon))) return false
+  return !f.lacks?.some(t => TRAITS[t](weapon))
+}
+
+/** `mods` with the effects that reach this weapon in particular. */
+export function modsForWeapon(mods: CombatModifiers, weapon: Weapon): CombatModifiers {
+  if (!mods.weaponRules) return mods
+  const result = { ...mods, weaponRules: undefined }
+  for (const rule of mods.weaponRules) if (weaponMatches(weapon, rule.weapons)) applyEffects(result, rule.effects)
   return result
 }
 
@@ -314,6 +339,7 @@ export function resolveModifiers(activeIds: string[], rules: ModifierRule[]): Co
 export function combineAttackerMods(a: CombatModifiers, b: CombatModifiers): CombatModifiers {
   const result = { ...a }
   applyEffects(result, b)
+  if (b.weaponRules) result.weaponRules = [...(a.weaponRules ?? []), ...b.weaponRules]
   return result
 }
 
@@ -334,7 +360,9 @@ export function mergeMods(
   const sum = (k: Numeric, ignore: boolean, penalty: 1 | -1, from = sources) =>
     from.reduce((total, x) => total + (ignore && x[k] * penalty > 0 ? 0 : x[k]), 0)
 
+  const weaponRules = [...(base.weaponRules ?? []), ...(attackerRuleMods.weaponRules ?? [])]
   return {
+    ...(weaponRules.length ? { weaponRules } : {}),
     hitMod:             sum('hitMod', flag('ignoreHitPenalties'), -1),
     bsMod:              sum('bsMod', flag('ignoreBsWsPenalties'), 1),
     wsMod:              sum('wsMod', flag('ignoreBsWsPenalties'), 1),
@@ -372,6 +400,7 @@ export function mergeMods(
     rerollAllDamage:    base.rerollAllDamage    || attackerRuleMods.rerollAllDamage,
     lethalHitsBonus:    base.lethalHitsBonus    || attackerRuleMods.lethalHitsBonus,
     devastatingWoundsBonus: base.devastatingWoundsBonus || attackerRuleMods.devastatingWoundsBonus,
+    successfulWoundsCritical: base.successfulWoundsCritical || attackerRuleMods.successfulWoundsCritical,
     sustainedHitsBonus: Math.max(base.sustainedHitsBonus, attackerRuleMods.sustainedHitsBonus),
     cleaveBonus:        Math.max(base.cleaveBonus, attackerRuleMods.cleaveBonus),
     ignoresCover:       base.ignoresCover       || attackerRuleMods.ignoresCover,
@@ -477,9 +506,10 @@ export interface AttackOptions {
 export function weaponAttack(
   weapon: Weapon,
   defenderModel: ModelProfile,
-  mods: CombatModifiers = DEFAULT_MODS,
+  general: CombatModifiers = DEFAULT_MODS,
   { defenderKeywords = [], targetModels = 0, extraAttacks = '' }: AttackOptions = {},
 ) {
+  const mods = modsForWeapon(general, weapon)
   const blastBonus = weapon.isBlast ? getBlastBonusAttacks(targetModels) * (weapon.blastValue || 1) : 0
   // The same ability from two sources does not add up (confirmed by the user, not in core-rules): the best one applies.
   const cleaveTotal = Math.max(weapon.cleaveValue, mods.cleaveBonus)
@@ -545,7 +575,8 @@ export function weaponAttack(
     ...mods, rerollAllWounds: false, rerollWoundsOf1: false,
     woundMod: mods.woundMod + (weapon.isPsychic ? mods.psychicWoundMod : 0),
   })
-  const allCritical = !!cond?.successfulWoundsCritical && conditionMet(cond.successfulWoundsCritical)
+  const allCritical = mods.successfulWoundsCritical
+    || !!cond?.successfulWoundsCritical && conditionMet(cond.successfulWoundsCritical)
   if (allCritical) critOn = Math.min(critOn, 6)
   const woundDie = die(
     woundSuccess,

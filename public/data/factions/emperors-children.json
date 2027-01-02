@@ -1032,7 +1032,19 @@
           "hitMod": 1
         },
         "optIn": true
-      }
+      },
+      "options": [
+        {
+          "name": "Objetivo bajo mitad (impactar y herir)",
+          "effect": {
+            "effects": {
+              "hitMod": 1,
+              "woundMod": 1
+            },
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "tears-of-the-phoenix",
@@ -4807,7 +4819,19 @@
               "hitMod": 1
             },
             "optIn": true
-          }
+          },
+          "options": [
+            {
+              "name": "Bajo mitad (impactar y herir)",
+              "effect": {
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                },
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [

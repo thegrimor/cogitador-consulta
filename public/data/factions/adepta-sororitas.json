@@ -23,11 +23,27 @@
           "id": "the-blood-of-martyrs",
           "name": "The Blood of Martyrs",
           "description": "Each time an <span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model from your army makes an attack, add 1 to the Hit roll if that model’s unit is below its Starting Strength, and add 1 to the Wound roll as well if that model’s unit is Below Half-strength.",
-          "effect": {
-            "effects": {
-              "hitMod": 1
+          "options": [
+            {
+              "name": "Bajo Fuerza Inicial (+1 impactar)",
+              "effect": {
+                "requiresAttackerKeyword": "adepta sororitas",
+                "effects": {
+                  "hitMod": 1
+                }
+              }
+            },
+            {
+              "name": "Bajo Mitad de Fuerza (+1 impactar y +1 herir)",
+              "effect": {
+                "requiresAttackerKeyword": "adepta sororitas",
+                "effects": {
+                  "hitMod": 1,
+                  "woundMod": 1
+                }
+              }
             }
-          }
+          ]
         }
       ]
     },
@@ -565,7 +581,21 @@
         "combatType": "melee",
         "isStratagem": true,
         "cpCost": 0
-      }
+      },
+      "options": [
+        {
+          "name": "Bajo Mitad (impactar y herir)",
+          "effect": {
+            "effects": {
+              "rerollAllHits": true,
+              "rerollAllWounds": true
+            },
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 0
+          }
+        }
+      ]
     },
     {
       "id": "divine-intervention",
@@ -1005,11 +1035,33 @@
       "detachmentName": "Bringers of Flame",
       "description": "<span class=\"kwb\">ADEPTA</span> <span class=\"kwb\">SORORITAS</span> model only. While the bearer is leading a unit, add 1 to the Attacks characteristic of Torrent weapons equipped by models in that unit, and all other ranged weapons equipped by models in that unit have the [SUSTAINED HITS 1] ability.",
       "effect": {
+        "combatType": "ranged",
+        "weapons": {
+          "lacks": [
+            "torrent"
+          ]
+        },
         "effects": {
           "sustainedHitsBonus": 1
-        },
-        "combatType": "ranged"
-      }
+        }
+      },
+      "options": [
+        {
+          "name": "+1 A armas Torrent",
+          "effect": {
+            "combatType": "ranged",
+            "weapons": {
+              "has": [
+                "torrent"
+              ]
+            },
+            "effects": {
+              "attacksMod": 1
+            }
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "eyes-of-the-oracle",

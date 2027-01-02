@@ -163,7 +163,11 @@
                 "combatType": "ranged",
                 "effects": {
                   "rerollHitsOf1": true
-                }
+                },
+                "excludesAttackerKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
               }
             },
             {
@@ -171,7 +175,11 @@
               "effect": {
                 "effects": {
                   "sustainedHitsBonus": 1
-                }
+                },
+                "excludesAttackerKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
               }
             }
           ]
@@ -352,7 +360,20 @@
         "effects": {
           "strengthMod": 1
         }
-      }
+      },
+      "options": [
+        {
+          "name": "+2 H",
+          "effect": {
+            "target": "defender",
+            "bearerOnly": true,
+            "effects": {
+              "woundsMod": 2
+            }
+          },
+          "always": true
+        }
+      ]
     },
     {
       "id": "preyslayer",
@@ -6911,7 +6932,15 @@
           "id": "storm-shield",
           "name": "Storm Shield",
           "description": "The bearer has a Wounds characteristic of 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "target": "defender",
+            "optIn": true,
+            "bearerModel": true,
+            "effects": {
+              "setWounds": 6
+            }
+          }
         }
       ],
       "keywords": [
