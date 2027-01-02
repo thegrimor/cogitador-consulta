@@ -10,6 +10,7 @@ import type { ModelProfile, Weapon } from '@/types'
 import type { CombatModifiers } from '../types'
 import { copyOutcome, weaponAttack } from './mathhammer'
 import type { AttackOptions, WeaponAttack } from './mathhammer'
+import type { MortalPmf } from './mortals'
 
 export interface WeaponGroup {
   weapon: Weapon
@@ -120,7 +121,7 @@ export function damageDistribution(
   groups: WeaponGroup[],
   defender: ModelProfile,
   models: number,
-  options: Omit<AttackOptions, 'extraAttacks' | 'targetModels'> = {},
+  options: Omit<AttackOptions, 'extraAttacks' | 'targetModels'> & { mortals?: MortalPmf | null } = {},
 ): DamageDistribution {
   const M = Math.max(1, models)
   const W = Math.max(1, Number(defender.W) || 1)
@@ -184,6 +185,13 @@ export function damageDistribution(
     } else {
       state = resolve(a, state, repeat(one, g.qty), a.rerollOneDamage ? g.qty : 0, hardest[index])
     }
+  }
+
+  // Mortal wounds from rules, after the attacks. Each is one point of damage and carries over.
+  if (options.mortals && attacks.length) {
+    const one = { value: 1, p: 1, fresh: false }
+    const single: WeaponAttack = { ...attacks[0].a, dealt: () => 1, damage: { rolls: [one], base: [one] }, zeroOneDamage: null }
+    state = resolve(single, state, new Map(options.mortals), 0, 0)
   }
 
   // Pruned tails lose a negligible amount of probability; renormalise.

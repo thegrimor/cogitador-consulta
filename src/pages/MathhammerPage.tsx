@@ -8,7 +8,8 @@ import { usePanelState } from '@/features/mathhammer/hooks/usePanelState'
 import { UnitPanel } from '@/features/mathhammer/components/UnitPanel'
 import { DamageCalculator } from '@/features/mathhammer/components/DamageCalculator'
 import { DEFAULT_MODS } from '@/features/mathhammer/utils/mathhammer'
-import { scopeRules, attackerModifiers, frontTarget } from '@/features/mathhammer/utils/matchup'
+import { scopeRules, attackerModifiers, frontTarget, type VolleyShot } from '@/features/mathhammer/utils/matchup'
+import { mortalWounds, unitModels } from '@/features/mathhammer/utils/mortals'
 import { deriveModifierRules, deriveDebuffRules } from '@/features/mathhammer/utils/deriveRules'
 import { weaponKey, restoreUnitWeapons, cleanSavedQuantities, ownedWeapons, withoutCharacterKeys } from '@/features/mathhammer/utils/weaponKey'
 import { useAppSelector } from '@/store/hooks'
@@ -535,6 +536,10 @@ export function MathhammerPage() {
   const attackerMods = attackerModifiers(attackerIdsList, applicableLeftRules,
     { unit: leftPanel.selectedUnit, character: leftPanel.selectedCharacter, enhancementId: leftPanel.selection.enhancementId })
   const hasAttachedCharacter = leftPanel.selection.characterId !== null
+  /** Mortal wounds that the active rules inflict apart from the attacks. */
+  const mortalsFor = (shots: VolleyShot[]) => mortalWounds(attackerIdsList, applicableLeftRules,
+    unitModels(leftPanel.selectedUnit, shots.filter(s => !s.fromCharacter).map(s => s.count)),
+    allocation.groups.reduce((t, g) => t + g.count, 0) || defenderModels)
 
   const defenderId = rightPanel.selection.datasheetId
   if ((chosenModel && chosenModel.id !== defenderId) || (chosenCount && chosenCount.id !== defenderId)) {
@@ -701,6 +706,7 @@ export function MathhammerPage() {
             overwatchActive={overwatchActive}
             onOverwatchToggle={() => setOverwatchActive(v => !v)}
             onSwapSides={handleSwapSides}
+            mortalsFor={mortalsFor}
           />
         )}
         {mobileTab === 'defender' && (
@@ -768,6 +774,7 @@ export function MathhammerPage() {
               overwatchActive={overwatchActive}
               onOverwatchToggle={() => setOverwatchActive(v => !v)}
               onSwapSides={handleSwapSides}
+              mortalsFor={mortalsFor}
             />
           </div>
         </div>

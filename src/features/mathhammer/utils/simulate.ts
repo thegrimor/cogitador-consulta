@@ -6,6 +6,7 @@ import { deriveModifierRules, deriveDebuffRules } from './deriveRules'
 import { damageDistribution } from './distribution'
 import { allocationDistribution } from './allocation'
 import { defenderGroups, modelLines } from './defenderGroups'
+import { mortalWounds, unitModels } from './mortals'
 import { scopeRules, attackerModifiers, frontTarget, volleyGroups, allocationRequest } from './matchup'
 import { autoIds, hasAbilityNamed } from './defaults'
 import { legalShots } from './closeQuarters'
@@ -231,12 +232,14 @@ export function simulate(gameData: GameData, request: SimulationRequest): Simula
   // La distribución exacta, con el reparto de daño si el objetivo tiene más de un tipo de miniatura.
   const shots = chosen.map(shot)
   const volley = volleyGroups(shots, front.mods, front.leaderMods, overwatch)
+  const mortals = mortalWounds([...attackerIds], attackerScope,
+    unitModels(attacker.unit, chosen.filter(c => !c.fromCharacter).map(c => c.count)), targets)
   let distribution
   if (groups.length > 1) {
-    const { mods: table, ...rest } = allocationRequest(shots, volley, { groups, defenderKeywords, overwatch, precision: false, order: null })
+    const { mods: table, ...rest } = allocationRequest(shots, volley, { groups, defenderKeywords, overwatch, precision: false, order: null, mortals })
     distribution = allocationDistribution({ ...rest, modsFor: (w, g) => table[w][g] })
   } else {
-    distribution = damageDistribution(volley, model, targets, { defenderKeywords })
+    distribution = damageDistribution(volley, model, targets, { defenderKeywords, mortals })
   }
   /** El menor daño que se alcanza con probabilidad `q`. */
   const percentile = (q: number) => {

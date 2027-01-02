@@ -245,7 +245,19 @@ export interface WeaponFilter {
 }
 export type WeaponTrait = 'torrent' | 'blast' | 'melta' | 'heavy' | 'rapidFire' | 'pistol' | 'psychic' | 'extraAttacks' | 'devastating' | 'assault'
 
+/** Mortal wounds a rule inflicts on the target apart from the attacks ("roll six D6: for each 4+..."). */
+export interface MortalWounds {
+  /** D6 rolled: a number, one per model of the attacking unit or one per model of the target. */
+  rolls: number | 'models' | 'targetModels'
+  /** `[lowest roll, mortal wounds]` pairs, ascending ("1", "D3", "D3+3"); a lower roll does nothing. */
+  table: [number, string][]
+  /** "to a maximum of X mortal wounds". */
+  max?: number
+}
+
 export interface CombatEffect {
+  /** Mortal wounds inflicted besides the attacks; attacker side only, with `effects: {}` if that is all. */
+  mortals?: MortalWounds
   /** Only these weapons get the effects; attacker side only. */
   weapons?: WeaponFilter
   combatType?: CombatType

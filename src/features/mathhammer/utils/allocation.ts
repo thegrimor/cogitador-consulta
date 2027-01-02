@@ -10,6 +10,7 @@
  */
 import type { CombatModifiers } from '../types'
 import { copyOutcome, weaponAttack } from './mathhammer'
+import type { MortalPmf } from './mortals'
 import type { WeaponAttack } from './mathhammer'
 import { repeat } from './distribution'
 import type { DamageDistribution, Packets, WeaponGroup } from './distribution'
@@ -62,6 +63,8 @@ export interface AllocationInput {
   /** Every modifier that applies to weapon `w` when its attacks are allocated to group `g`. */
   modsFor: (w: number, g: number) => CombatModifiers
   defenderKeywords?: string[]
+  /** Mortal wounds inflicted by rules, after the attacks. */
+  mortals?: MortalPmf | null
   /** A fixed order (group ids) instead of the best one. */
   order?: string[] | null
 }
@@ -224,6 +227,21 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
     }
     dist = best!
   })
+
+  if (input.mortals && weapons.length) {
+    const one = { value: 1, p: 1, fresh: false }
+    const T = (s: number) => toughness(s) || groups[0].T
+    const attacks = groups.map((_, g): WeaponAttack => (
+      { ...attackOn(0, g, T(0)), dealt: () => 1, damage: { rolls: [one], base: [one] }, zeroOneDamage: null }))
+    const packets: Packets = new Map(input.mortals)
+    let best: Dist | null = null, bestScore: number[] = []
+    for (const order of candidates) {
+      const after = pool(dist, packets, attacks, 0, 0, order, null)
+      const mine = score(after)
+      if (best === null || compare(mine, bestScore) < 0) { best = after; bestScore = mine }
+    }
+    dist = best!
+  }
 
   /** One pool of wounds (normal dice not yet saved, mortal wounds) against the unit. */
   function pool(from: Dist, packets: Packets, attacks: WeaponAttack[], rerolls: number, w: number, order: number[], first: number | null): Dist {

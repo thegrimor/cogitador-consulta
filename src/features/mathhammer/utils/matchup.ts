@@ -7,6 +7,7 @@ import { unitKeywords, reachesModels } from './unitKeywords'
 import type { WeaponGroup } from './distribution'
 import type { GroupWithMods } from './defenderGroups'
 import type { AllocationRequest } from './allocationRequest'
+import type { MortalPmf } from './mortals'
 
 // De lo elegido (unidades, armas, reglas activas) a lo que se calcula. La página de Mathhammer y
 // el chat del backend pasan por aquí: ninguno combina modificadores por su cuenta.
@@ -133,6 +134,7 @@ export function allocationRequest(shots: VolleyShot[], volley: WeaponGroup[], op
   overwatch: boolean
   precision: boolean
   order: string[] | null
+  mortals?: MortalPmf | null
 }): AllocationRequest {
   return {
     weapons: volley.map(g => ({ ...g, precision: options.precision })),
@@ -140,5 +142,6 @@ export function allocationRequest(shots: VolleyShot[], volley: WeaponGroup[], op
     mods: shots.map(s => options.groups.map(g => armed(s.fromCharacter ? g.leader : g.unit, s, options.overwatch))),
     defenderKeywords: options.defenderKeywords,
     order: options.order,
+    mortals: options.mortals,
   }
 }
