@@ -1380,7 +1380,12 @@
       "cost": 5,
       "detachmentId": "annihilation-legion",
       "detachmentName": "Annihilation Legion",
-      "description": "<span class=\"kwb\">NECRONS</span> model only. Each time a model in the bearer’s unit makes an attack, on a Critical Wound, improve the Armour Penetration characteristic of that attack by 1."
+      "description": "<span class=\"kwb\">NECRONS</span> model only. Each time a model in the bearer’s unit makes an attack, on a Critical Wound, improve the Armour Penetration characteristic of that attack by 1.",
+      "effect": {
+        "effects": {
+          "critWoundApMod": 1
+        }
+      }
     },
     {
       "id": "miniaturised-nebuloscope",
@@ -3553,7 +3558,14 @@
           "id": "flesh-hunger",
           "name": "Flesh Hunger",
           "description": "Each time a model in this unit makes a melee attack, if the target of that attack is Below Half-strength, a successful Hit roll scores a Critical Hit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "effects": {
+              "successfulHitsCritical": true
+            }
+          }
         }
       ],
       "keywords": [

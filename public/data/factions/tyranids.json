@@ -878,7 +878,16 @@
       "type": "Unending Swarm – Strategic Ploy Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Endless Multitude unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, your unit is treated as containing fewer than five models for the purpose of the [BLAST] ability."
+      "description": "<b>WHEN:</b> Your opponent’s Shooting phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Endless Multitude unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Until the end of the phase, your unit is treated as containing fewer than five models for the purpose of the [BLAST] ability.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "noBlast": true
+        }
+      }
     },
     {
       "id": "unending-waves",
@@ -1447,7 +1456,12 @@
       "cost": 25,
       "detachmentId": "unending-swarm",
       "detachmentName": "Unending Swarm",
-      "description": "<span class=\"kwb\">TYRANIDS</span> model only. Each time a model in the bearer’s unit makes an attack, on a Critical Wound, improve the Armour Penetration characteristic of that attack by 1."
+      "description": "<span class=\"kwb\">TYRANIDS</span> model only. Each time a model in the bearer’s unit makes an attack, on a Critical Wound, improve the Armour Penetration characteristic of that attack by 1.",
+      "effect": {
+        "effects": {
+          "critWoundApMod": 1
+        }
+      }
     },
     {
       "id": "monstrous-nemesis",

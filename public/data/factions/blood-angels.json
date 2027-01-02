@@ -5504,7 +5504,59 @@
           "id": "death-vision-of-sanguinius",
           "name": "Death Vision of Sanguinius",
           "description": "If this model is destroyed by a melee attack, after the attacking unit has finished making its attacks, you can roll one D6, adding 2 to the result if the attacking unit contains the enemy <span class=\"kwb\">WARLORD</span>: on a 2-3, that enemy unit suffers D3 mortal wounds; on a 4-5, that enemy unit suffers 3 mortal wounds; on a 6+, that enemy unit suffers D3+3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Destruido en combate",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ],
+                    [
+                      4,
+                      "3"
+                    ],
+                    [
+                      6,
+                      "D3+3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true
+              }
+            },
+            {
+              "name": "Destruido, con el Warlord enemigo",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      1,
+                      "D3"
+                    ],
+                    [
+                      2,
+                      "3"
+                    ],
+                    [
+                      4,
+                      "D3+3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -6063,7 +6115,59 @@
           "id": "death-vision-of-sanguinius",
           "name": "Death Vision of Sanguinius",
           "description": "If this model is destroyed by a melee attack, after the attacking unit has finished making its attacks, you can roll one D6, adding 2 to the result if the attacking unit contains the enemy <span class=\"kwb\">WARLORD</span>: on a 2-3, that enemy unit suffers D3 mortal wounds; on a 4-5, that enemy unit suffers 3 mortal wounds; on a 6+, that enemy unit suffers D3+3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Destruido en combate",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ],
+                    [
+                      4,
+                      "3"
+                    ],
+                    [
+                      6,
+                      "D3+3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true
+              }
+            },
+            {
+              "name": "Destruido, con el Warlord enemigo",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      1,
+                      "D3"
+                    ],
+                    [
+                      2,
+                      "3"
+                    ],
+                    [
+                      4,
+                      "D3+3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [

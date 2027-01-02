@@ -1395,6 +1395,27 @@
         "effects": {
           "hitMod": -1
         }
+      },
+      "grantsWeapon": {
+        "line": 90,
+        "name": "Auriferous Orb",
+        "description": "anti-non-monster/vehicle 2+, blinding light, devastating wounds",
+        "range": "12",
+        "type": "Ranged",
+        "A": "3",
+        "bsWs": "2",
+        "S": 1,
+        "AP": 0,
+        "D": "1",
+        "rules": {
+          "isDevastatingWounds": true,
+          "antiEntries": [
+            {
+              "keyword": "non-monster/vehicle",
+              "threshold": 2
+            }
+          ]
+        }
       }
     },
     {
@@ -1511,7 +1532,22 @@
       "cost": 15,
       "detachmentId": "guardians-of-the-throne",
       "detachmentName": "Guardians of the Throne",
-      "description": "ADEPTUS CUSTODES model only. This model has the following weapon: Emperor’s Light [EXTRA ATTACKS] Melee A3 WS2+ S5 AP-2 D2."
+      "description": "ADEPTUS CUSTODES model only. This model has the following weapon: Emperor’s Light [EXTRA ATTACKS] Melee A3 WS2+ S5 AP-2 D2.",
+      "grantsWeapon": {
+        "line": 90,
+        "name": "Emperor’s Light",
+        "description": "extra attacks",
+        "range": "Melee",
+        "type": "Melee",
+        "A": "3",
+        "bsWs": "2",
+        "S": 5,
+        "AP": -2,
+        "D": "2",
+        "rules": {
+          "isExtraAttacks": true
+        }
+      }
     },
     {
       "id": "castellans-mark-adeptus-custodes-2",

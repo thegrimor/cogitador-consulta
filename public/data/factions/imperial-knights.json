@@ -684,14 +684,42 @@
       "turn": "Either player’s turn",
       "phase": "Fight phase",
       "description": "<b>WHEN:</b> Fight phase.<br><br><b>TARGET:</b> One Imperial Knights model from your army that has not been selected to fight this phase.<br><br><b>EFFECT:</b> Until the end of the phase, the Attacks characteristic of any armoured Feet melee weapons equipped by your model is 8, the Attacks characteristic of any titanic Feet melee weapons equipped by your model is 12, and improve the Armour Penetration characteristic of those weapons by 1.",
-      "effect": {
-        "effects": {
-          "apMod": 1
+      "options": [
+        {
+          "name": "Armoured Feet: Ataques 8",
+          "effect": {
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1,
+            "weapons": {
+              "names": [
+                "armoured feet"
+              ]
+            },
+            "effects": {
+              "attacksSet": 8,
+              "apMod": 1
+            }
+          }
         },
-        "combatType": "melee",
-        "isStratagem": true,
-        "cpCost": 1
-      }
+        {
+          "name": "Titanic Feet: Ataques 12",
+          "effect": {
+            "combatType": "melee",
+            "isStratagem": true,
+            "cpCost": 1,
+            "weapons": {
+              "names": [
+                "titanic feet"
+              ]
+            },
+            "effects": {
+              "attacksSet": 12,
+              "apMod": 1
+            }
+          }
+        }
+      ]
     },
     {
       "id": "vow-of-retribution",
@@ -1157,7 +1185,12 @@
       "cost": 25,
       "detachmentId": "dominus-foebreakers",
       "detachmentName": "Dominus Foebreakers",
-      "description": "<span class=\"kwb\">IMPERIAL KNIGHTS DOMINUS</span> model only. This unit can re-roll rolls to determine the Attacks characteristic of a weapon."
+      "description": "<span class=\"kwb\">IMPERIAL KNIGHTS DOMINUS</span> model only. This unit can re-roll rolls to determine the Attacks characteristic of a weapon.",
+      "effect": {
+        "effects": {
+          "rerollAttacks": true
+        }
+      }
     },
     {
       "id": "gyro-optimised-actuators-upgrade",

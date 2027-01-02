@@ -662,7 +662,64 @@
       "type": "Scintillating Legion – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Legiones Daemonica Tzeentch unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Roll one D6, then you can spend one Flux token to re-roll the result: until the end of the phase, each time an attack targets your unit, on an unmodified Hit roll (after any re-roll) of that result, the attack sequence ends, even if the original Hit roll would have been a Critical Hit.<br><br><b>Example:</b> If you roll a 2 and choose to spend one Flux token to re-roll the result, and the re-roll is a 6, then until the end of the phase, each time an attack targets your unit, on an unmodified Hit roll of 6 the attack sequence ends, that attack fails to hit and no Critical Hit effects (e.g. Lethal Hits) are resolved."
+      "description": "<b>WHEN:</b> Fight phase, just after an enemy unit has selected its targets.<br><br><b>TARGET:</b> One Legiones Daemonica Tzeentch unit from your army that was selected as the target of one or more of the attacking unit’s attacks.<br><br><b>EFFECT:</b> Roll one D6, then you can spend one Flux token to re-roll the result: until the end of the phase, each time an attack targets your unit, on an unmodified Hit roll (after any re-roll) of that result, the attack sequence ends, even if the original Hit roll would have been a Critical Hit.<br><br><b>Example:</b> If you roll a 2 and choose to spend one Flux token to re-roll the result, and the re-roll is a 6, then until the end of the phase, each time an attack targets your unit, on an unmodified Hit roll of 6 the attack sequence ends, that attack fails to hit and no Critical Hit effects (e.g. Lethal Hits) are resolved.",
+      "options": [
+        {
+          "name": "Ha salido un 2",
+          "effect": {
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "hitFailFace": 2
+            }
+          }
+        },
+        {
+          "name": "Ha salido un 3",
+          "effect": {
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "hitFailFace": 3
+            }
+          }
+        },
+        {
+          "name": "Ha salido un 4",
+          "effect": {
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "hitFailFace": 4
+            }
+          }
+        },
+        {
+          "name": "Ha salido un 5",
+          "effect": {
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "hitFailFace": 5
+            }
+          }
+        },
+        {
+          "name": "Ha salido un 6",
+          "effect": {
+            "target": "defender",
+            "isStratagem": true,
+            "cpCost": 1,
+            "effects": {
+              "hitFailFace": 6
+            }
+          }
+        }
+      ]
     },
     {
       "id": "impossible-eclipse",

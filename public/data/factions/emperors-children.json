@@ -1251,7 +1251,34 @@
       "cost": 30,
       "detachmentId": "coterie-of-the-conceited",
       "detachmentName": "Coterie of the Conceited",
-      "description": "Emperor’s Children model only. Once per turn, just after making a Hit roll, a Wound roll or a saving throw for a model in the bearer’s unit, if the bearer is not Battle-shocked, it can use this Enhancement. If it does, treat the result as an unmodified roll of 6 instead."
+      "description": "Emperor’s Children model only. Once per turn, just after making a Hit roll, a Wound roll or a saving throw for a model in the bearer’s unit, if the bearer is not Battle-shocked, it can use this Enhancement. If it does, treat the result as an unmodified roll of 6 instead.",
+      "options": [
+        {
+          "name": "Impacto → 6",
+          "effect": {
+            "effects": {
+              "sixOneHit": true
+            }
+          }
+        },
+        {
+          "name": "Herida → 6",
+          "effect": {
+            "effects": {
+              "sixOneWound": true
+            }
+          }
+        },
+        {
+          "name": "Salvación → 6",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "zeroOneDamage": "highestSave"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "loathsome-dexterity",

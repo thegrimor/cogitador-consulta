@@ -1,7 +1,7 @@
 import type { Datasheet, Weapon, CombatType, ModelProfile } from '@/types'
 import type { CombatModifiers, ModifierRule } from '../types'
 import { isCharacterDatasheet } from '@/core/utils/roster'
-import { resolveModifiers, mergeMods, combineAttackerMods, DEFAULT_MODS } from './mathhammer'
+import { resolveModifiers, mergeMods, combineAttackerMods, modsForWeapon, dicePmf, DEFAULT_MODS } from './mathhammer'
 import { isRuleApplicable, type RuleVisibilityContext } from './deriveRules'
 import { unitKeywords, reachesModels } from './unitKeywords'
 import type { WeaponGroup } from './distribution'
@@ -118,17 +118,54 @@ export const rapidFireAttacks = (s: Pick<VolleyShot, 'weapon' | 'rapidFire'>) =>
 const armed = (mods: CombatModifiers, s: VolleyShot, overwatch: boolean): CombatModifiers =>
   ({ ...mods, damageMod: mods.damageMod + meltaDamage(s), overwatchHit: overwatch })
 
-export function volleyGroups(shots: VolleyShot[], mods: CombatModifiers, leaderMods: CombatModifiers, overwatch: boolean): WeaponGroup[] {
-  return shots.map(s => ({
-    weapon: s.weapon,
-    mods: armed(s.fromCharacter ? leaderMods : mods, s, overwatch),
-    qty: s.count,
-    extraAttacks: rapidFireAttacks(s),
-  }))
+const ONCE = ['sixOneHit', 'sixOneWound', 'sixOneDamage', 'oneWeaponAttacks'] as const
+const meanOf = (expr: string) => dicePmf(expr).reduce((t, [v, p]) => t + v * p, 0)
+
+/**
+ * The shots as weapon groups. What is used once ("turn one roll into a 6", "one weapon gets...")
+ * goes to a single copy of the hardest-hitting weapon that has it, split from the rest.
+ */
+/** A weapon group and where it came from: which shot, and what only this copy gets. */
+export interface VolleyGroup extends WeaponGroup {
+  shot: number
+  special: Partial<CombatModifiers> & { extraOwnAttacks?: number }
+}
+
+export function volleyGroups(shots: VolleyShot[], mods: CombatModifiers, leaderMods: CombatModifiers, overwatch: boolean): VolleyGroup[] {
+  const own = shots.map(s => modsForWeapon(armed(s.fromCharacter ? leaderMods : mods, s, overwatch), s.weapon))
+  const taken = new Map<number, Set<typeof ONCE[number]>>()
+  for (const key of ONCE) {
+    let best = -1
+    own.forEach((m, i) => {
+      const ranged = shots[i].weapon.type !== 'Melee'
+      if (!m[key] || shots[i].count < 1 || (key === 'oneWeaponAttacks' && !ranged)) return
+      if (best < 0 || meanOf(shots[i].weapon.D) > meanOf(shots[best].weapon.D)) best = i
+    })
+    if (best >= 0) taken.set(best, (taken.get(best) ?? new Set()).add(key))
+  }
+  return shots.flatMap((s, i) => {
+    const keys = taken.get(i)
+    const group = (qty: number, once: boolean): VolleyGroup => {
+      const special = {
+        sixOneHit: once && !!keys?.has('sixOneHit'),
+        sixOneWound: once && !!keys?.has('sixOneWound'),
+        sixOneDamage: once && !!keys?.has('sixOneDamage'),
+        oneWeaponAttacks: 0,
+        extraOwnAttacks: once && keys?.has('oneWeaponAttacks') ? own[i].oneWeaponAttacks : 0,
+      }
+      return { weapon: s.weapon, mods: withSpecial(own[i], special), qty, extraAttacks: rapidFireAttacks(s), shot: i, special }
+    }
+    if (!keys) return [group(s.count, false)]
+    return s.count > 1 ? [group(1, true), group(s.count - 1, false)] : [group(s.count, true)]
+  })
+}
+
+function withSpecial(mods: CombatModifiers, { extraOwnAttacks = 0, ...special }: VolleyGroup['special']): CombatModifiers {
+  return { ...mods, ...special, attacksMod: mods.attacksMod + extraOwnAttacks }
 }
 
 /** The same volley against a defender with more than one kind of model. */
-export function allocationRequest(shots: VolleyShot[], volley: WeaponGroup[], options: {
+export function allocationRequest(shots: VolleyShot[], volley: VolleyGroup[], options: {
   groups: GroupWithMods[]
   defenderKeywords: string[]
   overwatch: boolean
@@ -137,9 +174,13 @@ export function allocationRequest(shots: VolleyShot[], volley: WeaponGroup[], op
   mortals?: MortalPmf | null
 }): AllocationRequest {
   return {
-    weapons: volley.map(g => ({ ...g, precision: options.precision })),
+    weapons: volley.map(({ weapon, mods, qty, extraAttacks }) => ({ weapon, mods, qty, extraAttacks, precision: options.precision })),
     groups: options.groups,
-    mods: shots.map(s => options.groups.map(g => armed(s.fromCharacter ? g.leader : g.unit, s, options.overwatch))),
+    mods: volley.map(v => {
+      const s = shots[v.shot]
+      return options.groups.map(g =>
+        withSpecial(modsForWeapon(armed(s.fromCharacter ? g.leader : g.unit, s, options.overwatch), s.weapon), v.special))
+    }),
     defenderKeywords: options.defenderKeywords,
     order: options.order,
     mortals: options.mortals,

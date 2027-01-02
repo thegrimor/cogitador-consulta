@@ -1591,7 +1591,14 @@
           "id": "crack-shot",
           "name": "Crack Shot",
           "description": "Each time this model makes a ranged attack, on a Critical Wound, that attack has an Armour Penetration characteristic of -3.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "bearerOnly": true,
+            "effects": {
+              "critWoundAp": -3
+            }
+          }
         }
       ],
       "keywords": [

@@ -1367,7 +1367,7 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 - **[CLOSE-QUARTERS] / [PISTOL]** (`utils/closeQuarters.ts`, `legalShots`, used by the page and the chat): outside
   MONSTER/VEHICLE each model fires its pistols or its other ranged weapons, so the two kinds share the unit's
   models; what the player picked last wins and the other kind keeps the models left over.
-- **Not modelled**: extra AP on Critical Wounds, turning a die into an unmodified 6, one extra mortal wound per successful wound, enhancements that add a whole weapon, returning fire, Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, a second attached defender unit (leader and support at once).
+- **Not modelled**: wounds the attacker takes back (self-inflicted tests, Hazardous), weapons fired through Firing Deck (the two cards that buff them), attacks redirected to another unit (Mortal Thralls), Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, a second attached defender unit (leader and support at once).
 - Tests: `npm run mh-test` (`scripts/mathhammer/`).
 
 - `types.ts` — `CombatModifiers` (every numeric/boolean modifier a rule can apply), `ModifierRule` (a single rule's targeting conditions + effects, keyed by faction/detachment/enhancement/datasheet/leader/keyword), `DamageBreakdown` (per-weapon calculation output).
@@ -1597,6 +1597,16 @@ value look plausible."
   the enemy: self-inflicted tests, Deadly Demise and on-save reactions are not modelled.
 - **Rule ids in Mathhammer**: stratagem rules are `strat:<id>`; any other two different rules sharing an id get an
   `@source` suffix on the later one (`withDistinctIds`, `deriveRules.ts`).
+- **Dice and characteristic mechanics** (all `CombatModifiers`): `sixOneHit`/`sixOneWound`/`sixOneDamage` ("change one
+  roll to an unmodified 6": `volleyGroups` gives it to a single copy of the hardest-hitting weapon; a save changed to 6
+  is a defender `zeroOneDamage: 'highestSave'`), `oneWeaponAttacks` (same split, "one ranged weapon gets [RAPID FIRE 1]"),
+  `critWoundApMod`/`critWoundAp` (AP on Critical Wounds; their saves are a separate pool), `mortalPerWound` (counted per
+  successful wound and added to the mortals pool, independent of what those wounds did), `rerollWoundsOf1And2`,
+  `hitFailUpTo`/`hitFailFace` (defender), `successfulHitsCritical`, `attacksSet`/`damageSet`/`bsWsSet` (characteristic
+  becomes a value), `rerollAttacks`, and `noBlast` also as a defender rule. Counts the app cannot know (models embarked,
+  mortals suffered, saves made) are one `options[]` entry per number.
+- **`Enhancement.grantsWeapon`**: the weapon an enhancement gives (a full weapon row, read only by Mathhammer;
+  `utils/grantedWeapon.ts` adds it to the attached character, else to the unit).
 - **`optIn: true`** on a `CombatEffect`: conditional (once per battle, needs a roll, distance or state) or only some
   models/optional wargear. It is offered but never turned on by itself. Options never turn on by themselves unless
   `always: true`.

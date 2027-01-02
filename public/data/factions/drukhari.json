@@ -3252,7 +3252,25 @@
           "id": "incubi-shrine-token",
           "name": "Incubi Shrine Token",
           "description": "Once per battle for each Incubi Shrine token this unit has, you can change the result of one Hit roll or one Wound roll made for a Klaivex or Incubi model in this unit to an unmodified 6.<br><br><b>Designer's Note:</b> <i>Place an Incubi Shrine token next to the unit for each Incubi Shrine token it has, removing one each time this ability is used.</i>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -3695,7 +3713,27 @@
           "id": "experimental-enhancements-pain",
           "name": "Experimental Enhancements (Pain)",
           "description": "In the Fight phase, when you select this unit to fight, you can spend 1 Pain token to Empower this unit. Each time you do, select one of the following to apply to this unit until the end of the phase:<br><ul><li>Melee weapons equipped by non-<span class=\"kwb\">CHARACTER</span> models in this unit have an Attacks characteristic of 3.</li><li>Melee weapons equipped by non-<span class=\"kwb\">CHARACTER</span> models in this unit have an Attacks characteristic of 4 and the [HAZARDOUS] ability.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Ataques 3",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "attacksSet": 3
+                }
+              }
+            },
+            {
+              "name": "Ataques 4",
+              "effect": {
+                "combatType": "melee",
+                "effects": {
+                  "attacksSet": 4
+                }
+              }
+            }
+          ]
         },
         {
           "id": "torturers-craft",
@@ -3918,7 +3956,174 @@
           "id": "visions-of-butchery",
           "name": "Visions of Butchery",
           "description": "While one or more Wracks units are embarked within this model, for each <span class=\"kwb\">WRACKS</span> model embarked within this model, add 1 to the Attacks characteristic of this model’s bladevanes and chainsnares.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "1 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 1
+                }
+              }
+            },
+            {
+              "name": "2 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 2
+                }
+              }
+            },
+            {
+              "name": "3 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 3
+                }
+              }
+            },
+            {
+              "name": "4 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 4
+                }
+              }
+            },
+            {
+              "name": "5 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 5
+                }
+              }
+            },
+            {
+              "name": "6 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 6
+                }
+              }
+            },
+            {
+              "name": "7 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 7
+                }
+              }
+            },
+            {
+              "name": "8 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 8
+                }
+              }
+            },
+            {
+              "name": "9 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 9
+                }
+              }
+            },
+            {
+              "name": "10 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 10
+                }
+              }
+            },
+            {
+              "name": "11 Wracks embarcados",
+              "effect": {
+                "combatType": "melee",
+                "weapons": {
+                  "names": [
+                    "bladevane",
+                    "chainsnare"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 11
+                }
+              }
+            }
+          ]
         },
         {
           "id": "aethersails",

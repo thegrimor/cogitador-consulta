@@ -6238,7 +6238,37 @@
           "id": "glimpse-of-eternity-psychic",
           "name": "Glimpse of Eternity (Psychic)",
           "description": "Once per turn, you can change the result of one Hit roll, one Wound roll or one saving throw made for this model to an unmodified 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "bearerOnly": true,
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "bearerOnly": true,
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            },
+            {
+              "name": "Salvación → 6",
+              "effect": {
+                "target": "defender",
+                "characterAlone": true,
+                "effects": {
+                  "zeroOneDamage": "highestSave"
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [

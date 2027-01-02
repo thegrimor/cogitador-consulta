@@ -353,7 +353,8 @@
       "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One LEGIO CYBERNETICA or ADEPTUS MECHANICUS VEHICLE unit from your army, and one objective marker.<br><br><b>EFFECT:</b> Until the start of your next Command phase, ranged weapons equipped by models in your unit have a Ballistic Skill characteristic of 3+ and the [IGNORES COVER] ability, but they can only target units within range of the selected objective marker.",
       "effect": {
         "effects": {
-          "ignoresCover": true
+          "ignoresCover": true,
+          "bsWsSet": 3
         },
         "combatType": "ranged",
         "isStratagem": true,
@@ -1585,7 +1586,34 @@
       "cost": 10,
       "detachmentId": "explorator-maniple",
       "detachmentName": "Explorator Maniple",
-      "description": "TECH-PRIEST model only. While the bearer is leading a unit that is within range of your Acquisition objective marker, once per phase, you can change the result of one Hit roll, one Wound roll or one saving throw made for that unit to an unmodified 6."
+      "description": "TECH-PRIEST model only. While the bearer is leading a unit that is within range of your Acquisition objective marker, once per phase, you can change the result of one Hit roll, one Wound roll or one saving throw made for that unit to an unmodified 6.",
+      "options": [
+        {
+          "name": "Impacto → 6",
+          "effect": {
+            "effects": {
+              "sixOneHit": true
+            }
+          }
+        },
+        {
+          "name": "Herida → 6",
+          "effect": {
+            "effects": {
+              "sixOneWound": true
+            }
+          }
+        },
+        {
+          "name": "Salvación → 6",
+          "effect": {
+            "target": "defender",
+            "effects": {
+              "zeroOneDamage": "highestSave"
+            }
+          }
+        }
+      ]
     },
     {
       "id": "arch-negator",
@@ -1704,7 +1732,23 @@
       "cost": 30,
       "detachmentId": "lords-of-the-forge",
       "detachmentName": "Lords of the Forge",
-      "description": "<span class=\"kwb\">TECH-PRIEST</span> model only. This model has the following weapon: TL-4ø9 [DEVASTATING WOUNDS, HAZARDOUS] Range 24\", A3, BS2+, S11, AP-2, D3+2."
+      "description": "<span class=\"kwb\">TECH-PRIEST</span> model only. This model has the following weapon: TL-4ø9 [DEVASTATING WOUNDS, HAZARDOUS] Range 24\", A3, BS2+, S11, AP-2, D3+2.",
+      "grantsWeapon": {
+        "line": 90,
+        "name": "TL-4ø9",
+        "description": "devastating wounds, hazardous",
+        "range": "24",
+        "type": "Ranged",
+        "A": "3",
+        "bsWs": "2",
+        "S": 11,
+        "AP": -2,
+        "D": "D3+2",
+        "rules": {
+          "isDevastatingWounds": true,
+          "isHazardous": true
+        }
+      }
     },
     {
       "id": "voltagheist-reliquary",
@@ -3393,7 +3437,213 @@
           "id": "repulsor-grid",
           "name": "Repulsor Grid",
           "description": "When an enemy unit targets this unit with ranged attacks, until that enemy unit has shot, when this unit makes a save roll: on an unmodified 6, that enemy unit suffers 1 mortal wound after that enemy unit has shot.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "1 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "2 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 2,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "3 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 3,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "4 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 4,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "5 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 5,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "6 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 6,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "7 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 7,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "8 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 8,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "9 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 9,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "10 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 10,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "11 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 11,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            },
+            {
+              "name": "12 tiradas de salvación",
+              "effect": {
+                "mortals": {
+                  "rolls": 12,
+                  "table": [
+                    [
+                      6,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [

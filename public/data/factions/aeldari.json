@@ -432,7 +432,20 @@
       "type": "Aspect Host – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Avatar of Khaine model from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, your model’s Wailing Doom ranged weapon has a Range characteristic of 18\" and a Damage characteristic of 8."
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Avatar of Khaine model from your army that has not been selected to shoot this phase.<br><br><b>EFFECT:</b> Until the end of the phase, your model’s Wailing Doom ranged weapon has a Range characteristic of 18\" and a Damage characteristic of 8.",
+      "effect": {
+        "combatType": "ranged",
+        "isStratagem": true,
+        "cpCost": 1,
+        "weapons": {
+          "names": [
+            "wailing doom"
+          ]
+        },
+        "effects": {
+          "damageSet": 8
+        }
+      }
     },
     {
       "id": "preternatural-precision",
@@ -969,7 +982,8 @@
       "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One Asuryani Infantry unit from your army (excluding Wraith Construct units) that has not been selected to shoot this phase and is within 9\" of one or more friendly Asuryani Psyker models.<br><br><b>EFFECT:</b> Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability and each time a model in your unit makes an attack, on a Critical Wound, improve the Armour Penetration characteristic of that attack by 1.",
       "effect": {
         "effects": {
-          "ignoresCover": true
+          "ignoresCover": true,
+          "critWoundApMod": 1
         },
         "combatType": "ranged",
         "isStratagem": true,
@@ -3793,7 +3807,33 @@
           "id": "branching-fates-psychic",
           "name": "Branching Fates (Psychic)",
           "description": "While this model is leading a unit, once per phase, you can change the result of one Hit roll, one Wound roll or one Damage roll made for a model in that unit (excluding Support Weapon models) to an unmodified 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            },
+            {
+              "name": "Daño → 6",
+              "effect": {
+                "effects": {
+                  "sixOneDamage": true
+                }
+              }
+            }
+          ]
         },
         {
           "id": "guide-psychic",
@@ -4041,7 +4081,33 @@
           "id": "branching-fates-psychic",
           "name": "Branching Fates (Psychic)",
           "description": "While this model is leading a unit, once per phase, you can change the result of one Hit roll, one Wound roll or one Damage roll made for a model in that unit to an unmodified 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            },
+            {
+              "name": "Daño → 6",
+              "effect": {
+                "effects": {
+                  "sixOneDamage": true
+                }
+              }
+            }
+          ]
         },
         {
           "id": "misfortune-psychic",
@@ -6115,7 +6181,25 @@
           "id": "aspect-shrine-token",
           "name": "Aspect Shrine Token",
           "description": "Once per battle for each Aspect Shrine token this unit has, you can change the result of one Hit roll or one Wound roll made for a model in this unit (excluding <span class=\"kwb\">CHARACTER</span> models) to an unmodified 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -6389,7 +6473,25 @@
           "id": "aspect-shrine-token",
           "name": "Aspect Shrine Token",
           "description": "Once per battle for each Aspect Shrine token this unit has, you can change the result of one Hit roll or one Wound roll made for a model in this unit (excluding <span class=\"kwb\">CHARACTER</span> models) to an unmodified 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -6648,7 +6750,25 @@
           "id": "aspect-shrine-token",
           "name": "Aspect Shrine Token",
           "description": "Once per battle for each Aspect Shrine token this unit has, you can change the result of one Hit roll or one Wound roll made for a model in this unit (excluding <span class=\"kwb\">CHARACTER</span> models) to an unmodified 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -6957,7 +7077,25 @@
           "id": "aspect-shrine-token",
           "name": "Aspect Shrine Token",
           "description": "Once per battle for each Aspect Shrine token this unit has, you can change the result of one Hit roll or one Wound roll made for a model in this unit (excluding <span class=\"kwb\">CHARACTER</span> models) to an unmodified 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -7820,7 +7958,25 @@
           "id": "aspect-shrine-token",
           "name": "Aspect Shrine Token",
           "description": "Once per battle for each Aspect Shrine token this unit has, you can change the result of one Hit roll or one Wound roll made for a model in this unit (excluding <span class=\"kwb\">CHARACTER</span> models) to an unmodified 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -8115,7 +8271,25 @@
           "id": "aspect-shrine-token",
           "name": "Aspect Shrine Token",
           "description": "Once per battle for each Aspect Shrine token this unit has, you can change the result of one Hit roll or one Wound roll made for a model in this unit (excluding <span class=\"kwb\">CHARACTER</span> models) to an unmodified 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -9174,7 +9348,25 @@
           "id": "aspect-shrine-token",
           "name": "Aspect Shrine Token",
           "description": "Once per battle for each Aspect Shrine token this unit has, you can change the result of one Hit roll or one Wound roll made for a model in this unit (excluding <span class=\"kwb\">CHARACTER</span> models) to an unmodified 6.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Impacto → 6",
+              "effect": {
+                "effects": {
+                  "sixOneHit": true
+                }
+              }
+            },
+            {
+              "name": "Herida → 6",
+              "effect": {
+                "effects": {
+                  "sixOneWound": true
+                }
+              }
+            }
+          ]
         }
       ],
       "keywords": [

@@ -5144,7 +5144,14 @@
           "id": "spotter",
           "name": "Spotter",
           "description": "The bearer’s ranged weapons have a Ballistic Skill characteristic of 3+. In your Shooting phase, when this unit is selected to shoot, select up to one enemy unit within 24\" of this unit. That enemy unit has +6\" detection range until this unit has shot.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "effects": {
+              "bsWsSet": 3
+            }
+          }
         },
         {
           "id": "survey-augur",

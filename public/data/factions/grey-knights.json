@@ -284,7 +284,123 @@
       "type": "Banishers – Epic Deed Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> End of any phase.<br><br><b>TARGET:</b> One Grey Knights Psyker unit from your army that is on the battlefield and suffered one or more mortal wounds this phase.<br><br><b>EFFECT:</b> Select one enemy unit which inflicted one or more mortal wounds on your unit this phase, then roll a number of dice equal to the number of mortal wounds your unit suffered this phase: for each 2+, that enemy unit suffers one mortal wound (to a maximum of 6 mortal wounds). These mortal wounds are Psychic Attacks."
+      "description": "<b>WHEN:</b> End of any phase.<br><br><b>TARGET:</b> One Grey Knights Psyker unit from your army that is on the battlefield and suffered one or more mortal wounds this phase.<br><br><b>EFFECT:</b> Select one enemy unit which inflicted one or more mortal wounds on your unit this phase, then roll a number of dice equal to the number of mortal wounds your unit suffered this phase: for each 2+, that enemy unit suffers one mortal wound (to a maximum of 6 mortal wounds). These mortal wounds are Psychic Attacks.",
+      "options": [
+        {
+          "name": "1 mortales sufridas",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "1"
+                ]
+              ],
+              "max": 6
+            },
+            "effects": {},
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "2 mortales sufridas",
+          "effect": {
+            "mortals": {
+              "rolls": 2,
+              "table": [
+                [
+                  2,
+                  "1"
+                ]
+              ],
+              "max": 6
+            },
+            "effects": {},
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "3 mortales sufridas",
+          "effect": {
+            "mortals": {
+              "rolls": 3,
+              "table": [
+                [
+                  2,
+                  "1"
+                ]
+              ],
+              "max": 6
+            },
+            "effects": {},
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "4 mortales sufridas",
+          "effect": {
+            "mortals": {
+              "rolls": 4,
+              "table": [
+                [
+                  2,
+                  "1"
+                ]
+              ],
+              "max": 6
+            },
+            "effects": {},
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "5 mortales sufridas",
+          "effect": {
+            "mortals": {
+              "rolls": 5,
+              "table": [
+                [
+                  2,
+                  "1"
+                ]
+              ],
+              "max": 6
+            },
+            "effects": {},
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "6 mortales sufridas",
+          "effect": {
+            "mortals": {
+              "rolls": 6,
+              "table": [
+                [
+                  2,
+                  "1"
+                ]
+              ],
+              "max": 6
+            },
+            "effects": {},
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "warding-chant",
@@ -1078,7 +1194,15 @@
       "cost": 15,
       "detachmentId": "warpbane-task-force",
       "detachmentName": "Warpbane Task Force",
-      "description": "Grey Knights Infantry model only. The bearer’s melee weapons have the [PRECISION] ability, and while the bearer is wholly within your army’s Hallowed Ground, each time a melee attack made by the bearer scores a wound, the target of that attack suffers 1 mortal wound in addition to any normal damage."
+      "description": "Grey Knights Infantry model only. The bearer’s melee weapons have the [PRECISION] ability, and while the bearer is wholly within your army’s Hallowed Ground, each time a melee attack made by the bearer scores a wound, the target of that attack suffers 1 mortal wound in addition to any normal damage.",
+      "effect": {
+        "combatType": "melee",
+        "optIn": true,
+        "bearerOnly": true,
+        "effects": {
+          "mortalPerWound": true
+        }
+      }
     },
     {
       "id": "quickening-foci",

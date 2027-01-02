@@ -49,3 +49,11 @@ export function mortalWounds(
   }
   return any ? [...total] : null
 }
+
+/** Two independent sources of mortal wounds, together. */
+export function addMortals(a: MortalPmf | null, b: MortalPmf): MortalPmf {
+  if (!a) return b
+  const out = new Map<number, number>()
+  for (const [x, px] of a) for (const [y, py] of b) out.set(x + y, (out.get(x + y) ?? 0) + px * py)
+  return [...out]
+}

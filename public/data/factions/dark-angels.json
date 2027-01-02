@@ -354,7 +354,18 @@
       "cost": 10,
       "upgrade": true,
       "description": "Upgrade enhancement. LAND SPEEDER VENGEANCE unit only. That unit can re-roll its Plasma Storm Battery's Attacks characteristic roll and Hazardous tests.",
-      "detachmentId": "darkflight-pursuit"
+      "detachmentId": "darkflight-pursuit",
+      "effect": {
+        "combatType": "ranged",
+        "weapons": {
+          "names": [
+            "plasma storm battery"
+          ]
+        },
+        "effects": {
+          "rerollAttacks": true
+        }
+      }
     },
     {
       "id": "thundercowl-turbines",

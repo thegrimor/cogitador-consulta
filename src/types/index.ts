@@ -220,6 +220,31 @@ export interface CombatModifiers {
   devastatingWoundsBonus: boolean
   /** Every successful Wound roll is a Critical Wound. */
   successfulWoundsCritical: boolean
+  /** Each successful Wound roll also inflicts 1 mortal wound. */
+  mortalPerWound: boolean
+  /** "Change the result of one roll to an unmodified 6": once per volley, on one weapon copy. */
+  sixOneHit: boolean
+  sixOneWound: boolean
+  sixOneDamage: boolean
+  /** Extra Attacks for a single weapon copy ("one ranged weapon has [RAPID FIRE 1]"). */
+  oneWeaponAttacks: number
+  /** AP improvement, or the AP itself (negative), of Critical Wounds. */
+  critWoundApMod: number
+  critWoundAp: number | null
+  /** Wound rolls of 1 and 2 can be re-rolled. */
+  rerollWoundsOf1And2: boolean
+  /** Unmodified Hit rolls up to this one fail. */
+  hitFailUpTo: number
+  /** That unmodified Hit roll fails (0 = none). */
+  hitFailFace: number
+  /** Every successful Hit roll is a Critical Hit. */
+  successfulHitsCritical: boolean
+  /** The characteristic becomes this one, before other modifiers. `bsWsSet` is the "3" of "3+". */
+  attacksSet: number | null
+  damageSet: number | null
+  bsWsSet: number | null
+  /** The roll for the number of Attacks can be re-rolled. */
+  rerollAttacks: boolean
   /** The weapon loses [BLAST]. */
   noBlast: boolean
   /** [IGNORES COVER] granted by a rule: cancels the defender's cover (never a BS bonus). */
@@ -482,6 +507,8 @@ export interface Enhancement {
   /** GW's "Upgrade" enhancements go on non-character units; every other enhancement is for characters. */
   upgrade?: boolean
   effect?: CombatEffect
+  /** The weapon the bearer gets with it ("this model has the following weapon"). Only Mathhammer reads it. */
+  grantsWeapon?: Weapon
   /** Mutually-exclusive variants (e.g. a different invulnerable save against ranged vs. melee
    * attacks) — same shape as Ability's `options`, for enhancements whose single `effect` can't
    * represent every condition in the text at once. */

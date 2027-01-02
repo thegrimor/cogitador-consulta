@@ -3,6 +3,7 @@ import type { GameData, Datasheet, Detachment, DetachmentAbility, Stratagem, Enh
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
 import type { PanelSelection } from '../types'
 import { forFaction, datasheetsForFaction } from '@/core/constants/factionFamily'
+import { withGrantedWeapon } from '../utils/grantedWeapon'
 import { charactersFor, stratagemsFor, enhancementsFor } from '../utils/panelScope'
 
 const EMPTY_SELECTION: PanelSelection = {
@@ -64,18 +65,26 @@ export function usePanelState(gameData: GameData, storageKey: string): PanelStat
     [allUnitsForFaction, rosterIds],
   )
 
+  // A weapon granted by the Enhancement goes to the character, or to the unit when it has none.
+  const granting = useMemo(
+    () => gameData.enhancements.find(e => e.id === selection.enhancementId && e.grantsWeapon) ?? null,
+    [gameData.enhancements, selection.enhancementId],
+  )
+
   const selectedUnit = useMemo(
-    () => selection.datasheetId
-      ? gameData.datasheets.find(ds => ds.id === selection.datasheetId) ?? null
-      : null,
-    [gameData.datasheets, selection.datasheetId],
+    () => {
+      const ds = gameData.datasheets.find(d => d.id === selection.datasheetId)
+      return ds ? withGrantedWeapon(ds, selection.characterId ? null : granting) : null
+    },
+    [gameData.datasheets, selection.datasheetId, selection.characterId, granting],
   )
 
   const selectedCharacter = useMemo(
-    () => selection.characterId
-      ? gameData.datasheets.find(ds => ds.id === selection.characterId) ?? null
-      : null,
-    [gameData.datasheets, selection.characterId],
+    () => {
+      const ds = gameData.datasheets.find(d => d.id === selection.characterId)
+      return ds ? withGrantedWeapon(ds, granting) : null
+    },
+    [gameData.datasheets, selection.characterId, granting],
   )
 
   const availableCharacters = useMemo(

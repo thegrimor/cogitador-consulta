@@ -75,6 +75,21 @@ export function describeEffects(effects: Partial<CombatModifiers>, combatType?: 
   if (effects.woundCritThreshold !== undefined && effects.woundCritThreshold !== 6)
     parts.push(`[Crítico herir ${effects.woundCritThreshold}+]`)
 
+  if (effects.mortalPerWound)      parts.push('[+1 herida mortal por herida]')
+  if (effects.sixOneHit)           parts.push('[Un impacto pasa a 6]')
+  if (effects.sixOneWound)         parts.push('[Una herida pasa a 6]')
+  if (effects.sixOneDamage)        parts.push('[Un daño pasa a 6]')
+  if (effects.oneWeaponAttacks)    parts.push(`[${signed(effects.oneWeaponAttacks)}A a un arma]`)
+  if (effects.critWoundApMod)      parts.push(`[+${effects.critWoundApMod} PA en heridas críticas]`)
+  if (effects.critWoundAp != null) parts.push(`[PA ${effects.critWoundAp} en heridas críticas]`)
+  if (effects.rerollWoundsOf1And2) parts.push('[RR heridas 1 y 2]')
+  if (effects.hitFailUpTo)         parts.push(`[Impactos 1-${effects.hitFailUpTo} fallan]`)
+  if (effects.hitFailFace)         parts.push(`[Impactos de ${effects.hitFailFace} fallan]`)
+  if (effects.successfulHitsCritical) parts.push('[Todo impacto es crítico]')
+  if (effects.attacksSet != null)  parts.push(`[Ataques ${effects.attacksSet}]`)
+  if (effects.damageSet != null)   parts.push(`[Daño ${effects.damageSet}]`)
+  if (effects.bsWsSet != null)     parts.push(`[BS/WS ${effects.bsWsSet}+]`)
+  if (effects.rerollAttacks)       parts.push('[RR tirada de Ataques]')
   if (parts.length === 0) return ''
   const suffix = combatType === 'melee' ? ' (CaC)' : combatType === 'ranged' ? ' (Disparo)' : ''
   return parts.join(' ') + suffix

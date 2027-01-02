@@ -583,7 +583,69 @@
                 "psychic"
               ]
             }
-          }
+          },
+          "options": [
+            {
+              "name": "5+ miniaturas",
+              "effect": {
+                "requiresAttackerKeyword": "psyker",
+                "perModel": true,
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
+                },
+                "effects": {
+                  "strengthMod": 1
+                }
+              }
+            },
+            {
+              "name": "10+ miniaturas",
+              "effect": {
+                "requiresAttackerKeyword": "psyker",
+                "perModel": true,
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
+                },
+                "effects": {
+                  "strengthMod": 2
+                }
+              }
+            },
+            {
+              "name": "15+ miniaturas",
+              "effect": {
+                "requiresAttackerKeyword": "psyker",
+                "perModel": true,
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
+                },
+                "effects": {
+                  "strengthMod": 3
+                }
+              }
+            },
+            {
+              "name": "20+ miniaturas",
+              "effect": {
+                "requiresAttackerKeyword": "psyker",
+                "perModel": true,
+                "weapons": {
+                  "has": [
+                    "psychic"
+                  ]
+                },
+                "effects": {
+                  "strengthMod": 4
+                }
+              }
+            }
+          ]
         }
       ]
     }
@@ -1114,7 +1176,16 @@
       "type": "Kult of Speed – Battle Tactic Stratagem",
       "turn": "Opponent's turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">SPEED FREEKS</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">SPEED FREEKS</span> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit fail on an unmodified hit roll of 1-3."
+      "description": "<b>WHEN:</b> Your opponent's Shooting phase, when an enemy unit targets a friendly <span class=\"kwb\">SPEED FREEKS</span> unit.<br><br><b>TARGET:</b> That <span class=\"kwb\">SPEED FREEKS</span> unit.<br><br><b>EFFECT:</b> Ranged attacks that target your unit fail on an unmodified hit roll of 1-3.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "hitFailUpTo": 3
+        }
+      }
     },
     {
       "id": "flyin-headbutt",
@@ -1608,7 +1679,31 @@
       "cost": 20,
       "detachmentId": "brute-bosses",
       "detachmentName": "Brute Bosses",
-      "description": "<span class=\"kwb\">WARBOSS</span> model only. This model has the following weapon – Da Gobshot Thunderbuss <span class=\"kwb\">[LETHAL HITS: non-MONSTER/VEHICLE, RAPID FIRE 6]</span>: Range 24\", A6, BS4+, S7, AP-2, D2."
+      "description": "<span class=\"kwb\">WARBOSS</span> model only. This model has the following weapon – Da Gobshot Thunderbuss <span class=\"kwb\">[LETHAL HITS: non-MONSTER/VEHICLE, RAPID FIRE 6]</span>: Range 24\", A6, BS4+, S7, AP-2, D2.",
+      "grantsWeapon": {
+        "line": 90,
+        "name": "Da Gobshot Thunderbuss",
+        "description": "lethal hits: non-monster/vehicle, rapid fire 6",
+        "range": "24",
+        "type": "Ranged",
+        "A": "6",
+        "bsWs": "4",
+        "S": 7,
+        "AP": -2,
+        "D": "2",
+        "rules": {
+          "isLethalHits": true,
+          "rapidFireValue": 6,
+          "keywordConditions": {
+            "lethalHits": {
+              "noneOf": [
+                "monster",
+                "vehicle"
+              ]
+            }
+          }
+        }
+      }
     },
     {
       "id": "surly-as-a-squiggoth",
@@ -1639,7 +1734,25 @@
       "cost": 10,
       "detachmentId": "wurrband",
       "detachmentName": "Wurrband",
-      "description": "<span class=\"kwb\">ORKS PSYKER</span> model only. This model has the following weapon – Da Krunch <span class=\"kwb\">[BLAST 3, HAZARDOUS, LETHAL HITS, PSYCHIC]</span>: Range 24\", A3, BS4+, S5, AP-1, D1."
+      "description": "<span class=\"kwb\">ORKS PSYKER</span> model only. This model has the following weapon – Da Krunch <span class=\"kwb\">[BLAST 3, HAZARDOUS, LETHAL HITS, PSYCHIC]</span>: Range 24\", A3, BS4+, S5, AP-1, D1.",
+      "grantsWeapon": {
+        "line": 90,
+        "name": "Da Krunch",
+        "description": "blast 3, hazardous, lethal hits, psychic",
+        "range": "24",
+        "type": "Ranged",
+        "A": "3",
+        "bsWs": "4",
+        "S": 5,
+        "AP": -1,
+        "D": "1",
+        "rules": {
+          "isBlast": true,
+          "isHazardous": true,
+          "isLethalHits": true,
+          "isPsychic": true
+        }
+      }
     },
     {
       "id": "eadbanger",
@@ -1647,7 +1760,24 @@
       "cost": 15,
       "detachmentId": "wurrband",
       "detachmentName": "Wurrband",
-      "description": "<span class=\"kwb\">ORKS PSYKER</span> model only. This model has the following weapon – 'Eadbanger <span class=\"kwb\">[HAZARDOUS, PRECISION, PSYCHIC]</span>: Range 24\", A2, BS4+, S6, AP-3, D3."
+      "description": "<span class=\"kwb\">ORKS PSYKER</span> model only. This model has the following weapon – 'Eadbanger <span class=\"kwb\">[HAZARDOUS, PRECISION, PSYCHIC]</span>: Range 24\", A2, BS4+, S6, AP-3, D3.",
+      "grantsWeapon": {
+        "line": 90,
+        "name": "'Eadbanger",
+        "description": "hazardous, precision, psychic",
+        "range": "24",
+        "type": "Ranged",
+        "A": "2",
+        "bsWs": "4",
+        "S": 6,
+        "AP": -3,
+        "D": "D3",
+        "rules": {
+          "isHazardous": true,
+          "isPrecision": true,
+          "isPsychic": true
+        }
+      }
     },
     {
       "id": "warphead",
@@ -11776,7 +11906,152 @@
           "id": "fully-loaded-butchery",
           "name": "Fully Loaded Butchery",
           "description": "This unit's Butcha Boyz weapon has +2 A for each model embarked within this unit (to a maximum of +22 A).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "1 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 2
+                }
+              }
+            },
+            {
+              "name": "2 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 4
+                }
+              }
+            },
+            {
+              "name": "3 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 6
+                }
+              }
+            },
+            {
+              "name": "4 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 8
+                }
+              }
+            },
+            {
+              "name": "5 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 10
+                }
+              }
+            },
+            {
+              "name": "6 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 12
+                }
+              }
+            },
+            {
+              "name": "7 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 14
+                }
+              }
+            },
+            {
+              "name": "8 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 16
+                }
+              }
+            },
+            {
+              "name": "9 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 18
+                }
+              }
+            },
+            {
+              "name": "10 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 20
+                }
+              }
+            },
+            {
+              "name": "11 embarcados",
+              "effect": {
+                "weapons": {
+                  "names": [
+                    "butcha"
+                  ]
+                },
+                "effects": {
+                  "attacksMod": 22
+                }
+              }
+            }
+          ]
         },
         {
           "id": "tramplasquig-charge",

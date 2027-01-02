@@ -37,7 +37,7 @@ export function dicePmf(expr: string): Array<[number, number]> {
 /** Gross damage gained by "re-roll one Damage roll": spent on the first roll below average that has
  * not been re-rolled yet, over the failed saves of one copy (`packets`: normal, mortal, probability). */
 function rerollOneDamageGain(a: WeaponAttack, packets: CopyOutcome['packets']): number {
-  const mean = a.meanDealt(a.damage.base)
+  const mean = a.meanDealt(a.damageAgain)
   let q = 0, gain = 0
   for (const r of a.damage.rolls) {
     if (!r.fresh || a.dealt(r.value) >= mean) continue
@@ -217,6 +217,21 @@ export const DEFAULT_MODS: CombatModifiers = {
   devastatingWoundsBonus: false,
   successfulWoundsCritical: false,
   noBlast: false,
+  mortalPerWound: false,
+  sixOneHit: false,
+  sixOneWound: false,
+  sixOneDamage: false,
+  oneWeaponAttacks: 0,
+  critWoundApMod: 0,
+  critWoundAp: null,
+  rerollWoundsOf1And2: false,
+  hitFailUpTo: 0,
+  hitFailFace: 0,
+  successfulHitsCritical: false,
+  attacksSet: null,
+  damageSet: null,
+  bsWsSet: null,
+  rerollAttacks: false,
   ignoresCover: false,
   benefitOfCover: false,
   stealth: false,
@@ -256,6 +271,21 @@ function applyEffects(result: CombatModifiers, e: Partial<CombatModifiers>): voi
   if (e.devastatingWoundsBonus) result.devastatingWoundsBonus = true
   if (e.successfulWoundsCritical) result.successfulWoundsCritical = true
   if (e.noBlast) result.noBlast = true
+  if (e.mortalPerWound) result.mortalPerWound = true
+  if (e.sixOneHit) result.sixOneHit = true
+  if (e.sixOneWound) result.sixOneWound = true
+  if (e.sixOneDamage) result.sixOneDamage = true
+  if (e.rerollWoundsOf1And2) result.rerollWoundsOf1And2 = true
+  if (e.successfulHitsCritical) result.successfulHitsCritical = true
+  if (e.rerollAttacks) result.rerollAttacks = true
+  if (e.oneWeaponAttacks) result.oneWeaponAttacks += e.oneWeaponAttacks
+  if (e.critWoundApMod) result.critWoundApMod += e.critWoundApMod
+  result.critWoundAp = best(result.critWoundAp, e.critWoundAp)
+  if (e.hitFailUpTo) result.hitFailUpTo = Math.max(result.hitFailUpTo, e.hitFailUpTo)
+  if (e.hitFailFace) result.hitFailFace = e.hitFailFace
+  if (e.attacksSet != null) result.attacksSet = Math.max(result.attacksSet ?? 0, e.attacksSet)
+  if (e.damageSet != null) result.damageSet = Math.max(result.damageSet ?? 0, e.damageSet)
+  result.bsWsSet = best(result.bsWsSet, e.bsWsSet)
   if (e.ignoresCover)        result.ignoresCover         = true
   if (e.benefitOfCover)      result.benefitOfCover       = true
   if (e.stealth)             result.stealth              = true
@@ -404,7 +434,22 @@ export function mergeMods(
     lethalHitsBonus:    base.lethalHitsBonus    || attackerRuleMods.lethalHitsBonus,
     devastatingWoundsBonus: base.devastatingWoundsBonus || attackerRuleMods.devastatingWoundsBonus,
     successfulWoundsCritical: base.successfulWoundsCritical || attackerRuleMods.successfulWoundsCritical,
-    noBlast: base.noBlast || attackerRuleMods.noBlast,
+    noBlast: base.noBlast || attackerRuleMods.noBlast || defenderRuleMods.noBlast,
+    mortalPerWound: base.mortalPerWound || attackerRuleMods.mortalPerWound,
+    sixOneHit: base.sixOneHit || attackerRuleMods.sixOneHit,
+    sixOneWound: base.sixOneWound || attackerRuleMods.sixOneWound,
+    sixOneDamage: base.sixOneDamage || attackerRuleMods.sixOneDamage,
+    rerollWoundsOf1And2: base.rerollWoundsOf1And2 || attackerRuleMods.rerollWoundsOf1And2,
+    successfulHitsCritical: base.successfulHitsCritical || attackerRuleMods.successfulHitsCritical,
+    rerollAttacks: base.rerollAttacks || attackerRuleMods.rerollAttacks,
+    oneWeaponAttacks: base.oneWeaponAttacks + attackerRuleMods.oneWeaponAttacks,
+    critWoundApMod: base.critWoundApMod + attackerRuleMods.critWoundApMod,
+    critWoundAp: attackerRuleMods.critWoundAp ?? base.critWoundAp,
+    hitFailUpTo: Math.max(base.hitFailUpTo, defenderRuleMods.hitFailUpTo),
+    hitFailFace: defenderRuleMods.hitFailFace || base.hitFailFace,
+    attacksSet: attackerRuleMods.attacksSet ?? base.attacksSet,
+    damageSet: attackerRuleMods.damageSet ?? base.damageSet,
+    bsWsSet: attackerRuleMods.bsWsSet ?? base.bsWsSet,
     sustainedHitsBonus: Math.max(base.sustainedHitsBonus, attackerRuleMods.sustainedHitsBonus),
     cleaveBonus:        Math.max(base.cleaveBonus, attackerRuleMods.cleaveBonus),
     ignoresCover:       base.ignoresCover       || attackerRuleMods.ignoresCover,
@@ -445,11 +490,11 @@ const d6Threshold = (threshold: number | null) => threshold === null ? 0 : clamp
  * re-rolled again; `open` is a failure never re-rolled, so a single "re-roll one" may still use it. */
 interface Die { crit: number; hit: number; fail: number; open: number; baseCrit: number; baseHit: number }
 
-function die(success: number, crit: number, rerollAll: boolean, rerollOf1: boolean): Die {
+function die(success: number, crit: number, rerollAll: boolean, rerollOf1: boolean | number): Die {
   const c = Math.min(1, crit)
   const s = Math.max(success, c) // a critical always succeeds
   const miss = 1 - s
-  const rerolled = rerollAll ? miss : rerollOf1 ? Math.min(miss, 1 / 6) : 0
+  const rerolled = rerollAll ? miss : Math.min(miss, Number(rerollOf1) / 6)
   return {
     crit: c * (1 + rerolled),
     hit: (s - c) * (1 + rerolled),
@@ -520,7 +565,14 @@ export function weaponAttack(
   const cleaveBonus = cleaveTotal > 0 ? cleaveTotal * getBlastBonusAttacks(targetModels) : 0
   const flat = blastBonus + cleaveBonus
   const attacks = new Map<number, number>()
-  for (const [a, pa] of dicePmf(weapon.A)) {
+  let rolledA = dicePmf(weapon.A)
+  if (mods.attacksSet !== null) rolledA = [[mods.attacksSet, 1]]
+  else if (mods.rerollAttacks && rolledA.length > 1) {
+    const mean = rolledA.reduce((s, [v, p]) => s + v * p, 0)
+    const low = rolledA.filter(([v]) => v < mean).reduce((s, [, p]) => s + p, 0)
+    rolledA = rolledA.map(([v, p]) => [v, (v < mean ? 0 : p) + low * p] as [number, number])
+  }
+  for (const [a, pa] of rolledA) {
     for (const [x, px] of extraAttacks ? dicePmf(extraAttacks) : [[0, 1]]) {
       // A penalty never takes the Attacks characteristic below 1; Blast and Cleave come on top.
       const own = Math.max(mods.attacksMod < 0 ? 1 : 0, Math.round(a + x + mods.attacksMod))
@@ -544,15 +596,21 @@ export function weaponAttack(
   // Snap shooting and Torrent allow no Hit re-rolls; Torrent has no Hit roll, so no criticals.
   const canRerollHits = !weapon.isTorrent && !mods.overwatchHit
   const critThreshold = mods.overwatchHit ? Math.max(mods.critThreshold, mods.overwatchThreshold) : mods.critThreshold
+  const bsWs = mods.bsWsSet !== null && weapon.bsWs.trim() !== '*' ? `${mods.bsWsSet}+` : weapon.bsWs
+  // A weapon that cannot hit at all (no BS/WS value) has no criticals either.
+  const canHit = bsWs.trim() === '*' || parseStat(bsWs) !== null
+  const face = mods.hitFailFace
+  // Hit rolls the target makes fail, whatever the BS: "on 1-3", or one face.
+  let success = Math.min(hitProbabilityWithMods(bsWs, noReroll, isMelee), (6 - mods.hitFailUpTo) / 6)
+  let crit = canHit ? (7 - critThreshold) / 6 : 0
+  if (face) {
+    if (success >= (7 - face) / 6 - 1e-9) success -= 1 / 6
+    if (face >= critThreshold) crit -= 1 / 6
+  }
+  if (mods.successfulHitsCritical) crit = success
   const hitDie = weapon.isTorrent
     ? die(1, 0, false, false)
-    : die(
-      hitProbabilityWithMods(weapon.bsWs, noReroll, isMelee),
-      // A weapon that cannot hit at all (no BS/WS value) has no criticals either.
-      weapon.bsWs.trim() === '*' || parseStat(weapon.bsWs) !== null ? (7 - critThreshold) / 6 : 0,
-      canRerollHits && mods.rerollAllHits,
-      canRerollHits && mods.rerollHitsOf1,
-    )
+    : die(success, crit, canRerollHits && mods.rerollAllHits, canRerollHits && mods.rerollHitsOf1)
 
   const defKw = defenderKeywords.map(k => k.toLowerCase())
   const conditionMet = (c?: KeywordCondition) =>
@@ -581,12 +639,13 @@ export function weaponAttack(
   })
   const allCritical = mods.successfulWoundsCritical
     || !!cond?.successfulWoundsCritical && conditionMet(cond.successfulWoundsCritical)
-  if (allCritical) critOn = Math.min(critOn, 6)
+  // A 6 is always a Critical Wound: it only needs counting apart when something depends on it.
+  if (allCritical || mods.critWoundApMod || mods.critWoundAp !== null) critOn = Math.min(critOn, 6)
   const woundDie = die(
     woundSuccess,
     Math.max(critOn <= 6 ? clamp((7 - critOn) / 6) : 0, allCritical ? woundSuccess : 0),
     rerollAllWounds,
-    mods.rerollWoundsOf1,
+    mods.rerollWoundsOf1And2 ? 2 : mods.rerollWoundsOf1,
   )
 
   const effectiveAP = Math.min(0, weapon.AP - mods.apMod) + mods.saveMod
@@ -594,7 +653,19 @@ export function weaponAttack(
   const ownInvSv = defenderModel.invSvRangedOnly && weapon.type === 'Melee' ? '' : defenderModel.invSv
   const pFailSave = saveFailProbability(effectiveSv(defenderModel.Sv, mods.setSave), effectiveInvSv(ownInvSv, mods.invulnerableSave), effectiveAP)
 
-  const damage = damageRolls(weapon.D, mods.rerollAllDamage, mods.rerollDamageOf1)
+  const critAP = Math.min(
+    effectiveAP,
+    effectiveAP - mods.critWoundApMod,
+    mods.critWoundAp === null ? effectiveAP : mods.critWoundAp + mods.saveMod,
+  )
+  const pFailCrit = critAP === effectiveAP ? pFailSave
+    : saveFailProbability(effectiveSv(defenderModel.Sv, mods.setSave), effectiveInvSv(ownInvSv, mods.invulnerableSave), critAP)
+
+  const damage = damageRolls(mods.damageSet === null ? weapon.D : String(mods.damageSet), mods.rerollAllDamage, mods.rerollDamageOf1)
+  /** What "one Damage roll" becomes: a new roll, or an unmodified 6 (the highest face). */
+  const damageAgain: DamageRoll[] = mods.sixOneDamage
+    ? [{ value: Math.max(...damage.base.map(r => r.value)), p: 1, fresh: false }]
+    : damage.base
   const dealt = (raw: number) => {
     // Changing or halving the characteristic comes before adding to or taking from it.
     const characteristic = mods.setDamage ?? (mods.halveDamage ? Math.ceil(raw / 2) : raw)
@@ -616,10 +687,15 @@ export function weaponAttack(
 
   return {
     attacks, avgAttacks, blastBonus, cleaveBonus, hitDie, woundDie, autoWound, sustained, sustainedPmf, devastating,
-    critOn, effectiveAP, pFailSave, damage, dealt, meanDealt, fnp, mortalFnp,
+    critOn, effectiveAP, pFailSave, pFailCrit, damage, damageAgain, dealt, meanDealt, fnp, mortalFnp,
     rerollOneHit: mods.rerollOneHit && canRerollHits,
     rerollOneWound: mods.rerollOneWound,
-    rerollOneDamage: mods.rerollOneDamage,
+    rerollOneDamage: mods.rerollOneDamage || mods.sixOneDamage,
+    sixOneHit: mods.sixOneHit && !weapon.isTorrent,
+    sixOneWound: mods.sixOneWound,
+    mortalPerWound: mods.mortalPerWound,
+    /** Damage allocation counts the Critical Wounds with their own AP apart. */
+    separateCrits: false,
     zeroOneDamage: mods.zeroOneDamage,
     fnpThreshold,
   }
@@ -628,8 +704,9 @@ export function weaponAttack(
 export type WeaponAttack = ReturnType<typeof weaponAttack>
 
 export interface CopyOutcome {
-  /** Joint distribution of (unsaved normal wounds, critical wounds going mortal) of one copy. */
-  packets: Array<[number, number, number]>
+  /** Joint distribution of (unsaved normal wounds, critical wounds going mortal, probability,
+   * critical wounds with their own AP) of one copy. */
+  packets: Array<[number, number, number, number]>
   normal: number
   mortal: number
   pHitRerollUsed: number
@@ -637,38 +714,47 @@ export interface CopyOutcome {
 }
 
 const NEGLIGIBLE = 1e-13
+// One-off abilities still unused, as bits of the state.
+const HIT_REROLL = 1, WOUND_REROLL = 2, HIT_SIX = 4, WOUND_SIX = 8
+const N = 16, M = N * 4096, C = M * 4096
 
 /** Exact walk through every hit and wound die of one weapon copy. */
 export function copyOutcome(a: WeaponAttack): CopyOutcome {
-  // State: normal unsaved, mortals, which single re-rolls are still unused (bit 1 hit, bit 2 wound).
   type State = Map<number, number>
-  const key = (n: number, m: number, f: number) => (n * 4096 + m) * 4 + f
   const add = (s: State, k: number, p: number) => { if (p > NEGLIGIBLE) s.set(k, (s.get(k) ?? 0) + p) }
   const { woundDie: w, hitDie: h } = a
 
   function woundRoll(from: State): State {
     const to: State = new Map()
     for (const [k, p] of from) {
-      const f = k % 4, n = Math.floor(k / 16384), m = Math.floor(k / 4) % 4096
-      const resolve = (crit: number, hit: number, p0: number, flags: number) => {
+      const resolve = (crit: number, hit: number, p0: number, at: number) => {
         const mortal = a.devastating ? crit : 0
-        const saved = hit + crit - mortal
-        add(to, key(n, m + 1, flags), p0 * mortal)
-        add(to, key(n + 1, m, flags), p0 * saved * a.pFailSave)
-        add(to, key(n, m, flags), p0 * saved * (1 - a.pFailSave))
+        const normalCrit = crit - mortal
+        add(to, at + N, p0 * mortal)
+        if (a.separateCrits) {
+          add(to, at + C, p0 * normalCrit)
+          add(to, at + M, p0 * hit * a.pFailSave)
+          add(to, at, p0 * hit * (1 - a.pFailSave))
+        } else {
+          add(to, at + M, p0 * (hit * a.pFailSave + normalCrit * a.pFailCrit))
+          add(to, at, p0 * (hit * (1 - a.pFailSave) + normalCrit * (1 - a.pFailCrit)))
+        }
       }
-      resolve(w.crit, w.hit, p, f)
+      resolve(w.crit, w.hit, p, k)
+      // A failed roll: turned into a 6, else re-rolled, else lost.
+      if (k & WOUND_SIX) { resolve(1, 0, p * (w.fail + w.open), k - WOUND_SIX); continue }
       add(to, k, p * w.fail)
-      if (f & 2) resolve(w.baseCrit, w.baseHit, p * w.open, f - 2)
-      if (f & 2) add(to, key(n, m, f - 2), p * w.open * (1 - w.baseCrit - w.baseHit))
-      else add(to, k, p * w.open)
+      if (k & WOUND_REROLL) {
+        resolve(w.baseCrit, w.baseHit, p * w.open, k - WOUND_REROLL)
+        add(to, k - WOUND_REROLL, p * w.open * (1 - w.baseCrit - w.baseHit))
+      } else add(to, k, p * w.open)
     }
     return to
   }
   function autoWound(from: State): State {
     const to: State = new Map()
     for (const [k, p] of from) {
-      add(to, k + 16384, p * a.pFailSave)
+      add(to, k + M, p * a.pFailSave)
       add(to, k, p * (1 - a.pFailSave))
     }
     return to
@@ -690,21 +776,29 @@ export function copyOutcome(a: WeaponAttack): CopyOutcome {
       }
     }
     hitBranch(from, h.crit, h.hit)
-    merge(out, from, h.fail)
-    const unused: State = new Map(), spent: State = new Map()
-    for (const [k, p] of from) (k % 4 & 1 ? unused : spent).set(k, p)
-    merge(out, spent, h.open)
-    if (unused.size && h.open > 0) {
+    const six: State = new Map(), reroll: State = new Map(), none: State = new Map()
+    for (const [k, p] of from) {
+      if (k & HIT_SIX) add(six, k - HIT_SIX, p)
+      else if (k & HIT_REROLL) add(reroll, k, p)
+      else add(none, k, p)
+    }
+    if (six.size && h.fail + h.open > 0) hitBranch(six, h.fail + h.open, 0)
+    // Nothing failed: still unused.
+    else for (const [k, p] of six) add(out, k + HIT_SIX, p)
+    merge(out, none, h.fail + h.open)
+    merge(out, reroll, h.fail)
+    if (reroll.size && h.open > 0) {
       const used: State = new Map()
-      for (const [k, p] of unused) add(used, k - 1, p * h.open)
+      for (const [k, p] of reroll) add(used, k - HIT_REROLL, p * h.open)
       hitBranch(used, h.baseCrit, h.baseHit)
       merge(out, used, 1 - h.baseCrit - h.baseHit)
     }
     return out
   }
 
-  const flags = (a.rerollOneHit ? 1 : 0) + (a.rerollOneWound ? 2 : 0)
-  let state: State = new Map([[key(0, 0, flags), 1]])
+  const flags = (a.rerollOneHit ? HIT_REROLL : 0) + (a.rerollOneWound ? WOUND_REROLL : 0)
+    + (a.sixOneHit ? HIT_SIX : 0) + (a.sixOneWound ? WOUND_SIX : 0)
+  let state: State = new Map([[flags, 1]])
   const total: State = new Map()
   const most = Math.max(0, ...a.attacks.keys())
   for (let i = 0; i <= most; i++) {
@@ -716,17 +810,34 @@ export function copyOutcome(a: WeaponAttack): CopyOutcome {
   const packets = new Map<number, number>()
   let normal = 0, mortal = 0, hitUsed = 0, woundUsed = 0
   for (const [k, p] of total) {
-    const f = k % 4, n = Math.floor(k / 16384), m = Math.floor(k / 4) % 4096
-    packets.set(n * 4096 + m, (packets.get(n * 4096 + m) ?? 0) + p)
-    normal += n * p
+    const c = Math.floor(k / C), n = Math.floor(k / M) % 4096, m = Math.floor(k / N) % 4096
+    const id = (c * 4096 + n) * 4096 + m
+    packets.set(id, (packets.get(id) ?? 0) + p)
+    normal += (n + c) * p
     mortal += m * p
-    if (flags & 1 && !(f & 1)) hitUsed += p
-    if (flags & 2 && !(f & 2)) woundUsed += p
+    if (flags & HIT_REROLL && !(k & HIT_REROLL)) hitUsed += p
+    if (flags & WOUND_REROLL && !(k & WOUND_REROLL)) woundUsed += p
   }
   return {
-    packets: [...packets].map(([k, p]) => [Math.floor(k / 4096), k % 4096, p]),
+    packets: [...packets].map(([k, p]) => [
+      Math.floor(k / 4096) % 4096, k % 4096, p, Math.floor(k / 16777216),
+    ]),
     normal, mortal, pHitRerollUsed: hitUsed, pWoundRerollUsed: woundUsed,
   }
+}
+
+/** Successful Wound rolls of `copies` weapons, as a distribution: what "1 mortal wound per wound" uses. */
+export function woundCount(a: WeaponAttack, copies: number): Array<[number, number]> {
+  const one = copyOutcome({ ...a, devastating: false, pFailSave: 1, pFailCrit: 1, separateCrits: false }).packets
+  let out = new Map([[0, 1]])
+  for (let i = 0; i < copies; i++) {
+    const next = new Map<number, number>()
+    for (const [x, px] of out) for (const [n, , p] of one) {
+      if (px * p > NEGLIGIBLE) next.set(x + n, (next.get(x + n) ?? 0) + px * p)
+    }
+    out = next
+  }
+  return [...out]
 }
 
 /** Expected values of one weapon copy, step by step. Damage here is gross: nothing is discarded

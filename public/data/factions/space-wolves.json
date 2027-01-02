@@ -286,7 +286,14 @@
       "turn": "Your turn",
       "phase": "Shooting or Fight phase",
       "description": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack. EFFECT: That unit's attacks can re-roll Wound rolls of 1 and 2.",
-      "detachmentId": "saga-of-the-great-wolf"
+      "detachmentId": "saga-of-the-great-wolf",
+      "effect": {
+        "isStratagem": true,
+        "cpCost": 1,
+        "effects": {
+          "rerollWoundsOf1And2": true
+        }
+      }
     },
     {
       "id": "wolf-totems-saga-of-the-great-wolf",
@@ -3315,7 +3322,16 @@
           "id": "gift-of-the-iron-wolf",
           "name": "Gift of the Iron Wolf",
           "description": "In your Command phase, you can select one friendly Adeptus Astartes Vehicle model within 3\" of this model. That model regains up to D3 lost wounds and, until the start of your next Command phase, select one ranged weapon equipped by that model to have the [RAPID FIRE 1] ability. Each model can only be selected for this ability or the Blessing of the Omnissiah ability once per turn.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "requiresAttackerKeyword": "vehicle",
+            "appliesToNearby": true,
+            "optIn": true,
+            "effects": {
+              "oneWeaponAttacks": 1
+            }
+          }
         },
         {
           "id": "judgement-of-the-omnissiah",
