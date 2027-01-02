@@ -42,8 +42,6 @@ interface Props {
   onOverwatchToggle?: () => void
   /** Swaps attacker/defender selection so the reverse matchup can be checked. Omitted → no button shown. */
   onSwapSides?: () => void
-  /** The "Simular" section: the button to throw the dice is here and nowhere else. */
-  simulator?: boolean
   /** Models in the target, owned by the page (this component is mounted twice). */
   defenderModels: number
   onDefenderModelsChange: (n: number) => void
@@ -276,7 +274,7 @@ export function DamageCalculator({
   weapons, weaponQuantities = {}, defenderModel, defenderKeywords = [], attackerName, defenderName, mods,
   leaderMods, leaderWeapons, combatType, onCombatTypeChange,
   unitMin, unitMax, defenderMin, defenderMax, meltaActiveKeys = [], rapidFireActiveKeys = [], overwatchActive = false, onOverwatchToggle,
-  onSwapSides, defenderModels, onDefenderModelsChange, allocation, mortalsFor, simulator = false,
+  onSwapSides, defenderModels, onDefenderModelsChange, allocation, mortalsFor,
 }: Props) {
   function modsFor(w: Weapon): CombatModifiers {
     return leaderMods && leaderWeapons?.includes(w) ? leaderMods : mods
@@ -435,15 +433,13 @@ export function DamageCalculator({
         overwatchActive={overwatchActive}
         showOverwatch
       />
-      {simulator && (
-        <button
-          onClick={simulate}
-          disabled={stale}
-          className="w-full py-3.5 rounded-xl bg-crimson text-white text-sm font-display font-bold uppercase tracking-widest disabled:opacity-40"
-        >
-          <span aria-hidden className="text-lg mr-2">⚂</span>Tirar los dados
-        </button>
-      )}
+      <button
+        onClick={simulate}
+        disabled={stale}
+        className="w-full py-3.5 rounded-xl bg-crimson text-white text-sm font-display font-bold uppercase tracking-widest disabled:opacity-40"
+      >
+        <span aria-hidden className="text-lg mr-2">⚂</span>Tirar los dados
+      </button>
       {simulating && simulation && (
         <DiceSimulation
           key={simulation.throwId}

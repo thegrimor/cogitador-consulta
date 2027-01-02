@@ -78,8 +78,7 @@ function swapRefs<T>(a: { current: T }, b: { current: T }) {
   b.current = kept
 }
 
-/** `simulator` is the "Simular" section: the same matchup, with the dice to throw. */
-export function MathhammerPage({ simulator = false }: { simulator?: boolean }) {
+export function MathhammerPage() {
   const gameData = useGameDataContext()
   // Reloaded with the dice screen open: the throw is gone, so leave its history entry.
   const navigate = useNavigate()
@@ -651,7 +650,7 @@ export function MathhammerPage({ simulator = false }: { simulator?: boolean }) {
 
   const mobileTabs: { id: MobileTab; label: string }[] = [
     { id: 'attacker', label: 'Atacante' },
-    { id: 'result',   label: simulator ? 'Tirada' : 'Resultado' },
+    { id: 'result',   label: 'Resultado' },
     { id: 'defender', label: 'Defensor' },
   ]
 
@@ -703,7 +702,6 @@ export function MathhammerPage({ simulator = false }: { simulator?: boolean }) {
         )}
         {mobileTab === 'result' && (
           <DamageCalculator
-            simulator={simulator}
             weapons={selectedWeapons}
             weaponQuantities={weaponQuantities}
             defenderModel={frontModel ?? null}
@@ -772,7 +770,6 @@ export function MathhammerPage({ simulator = false }: { simulator?: boolean }) {
         <div className="border-r border-rim-bright overflow-y-auto bg-surface-2">
           <div className="sticky top-10 max-h-[calc(100vh-2.5rem)] overflow-y-auto">
             <DamageCalculator
-              simulator={simulator}
               weapons={selectedWeapons}
               weaponQuantities={weaponQuantities}
               defenderModel={frontModel ?? null}
