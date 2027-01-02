@@ -2,42 +2,36 @@ import type { DamageDistribution } from '../../utils/distribution'
 import type { GroupResult } from '../../utils/allocation'
 import { likelyRange } from '../../utils/summary'
 
-const MAX_BARS = 12
+const MAX_ROOMY_BARS = 11
 const MAX_DOTS = 20
 
 const pct = (p: number) => p > 0 && p < 0.005 ? '<1%' : p < 1 && p > 0.995 ? '>99%' : `${(p * 100).toFixed(0)}%`
 const dec = (n: number) => n.toFixed(1).replace('.', ',')
 
-/** Vertical bars for P(exactly k), grouped into ranges when long; the likely ones stand out. */
+/** Vertical bars for P(exactly k), one per possible number of casualties (impossible ones stay
+ * empty); the likely ones stand out. */
 function Chart({ values, lo, hi }: { values: number[]; lo: number; hi: number }) {
-  let last = values.length - 1
-  while (last > 0 && values[last] < 0.005) last--
-  const step = Math.max(1, Math.ceil((last + 1) / MAX_BARS))
-  const bars = []
-  for (let from = 0; from <= last; from += step) {
-    // The last bar holds everything beyond it.
-    const tail = from + step > last
-    const to = tail ? last : from + step - 1
-    const p = values.slice(from, tail ? values.length : to + 1).reduce((s, v) => s + v, 0)
-    const more = tail && values.slice(to + 1).reduce((s, v) => s + v, 0) >= 0.005
-    const label = more ? `${from}+` : from === to ? `${from}` : `${from}–${to}`
-    bars.push({ label, p, on: from <= hi && to >= lo })
-  }
-  // Totals the dice cannot produce (a single 3-damage shot never does 1) only add noise.
-  const shown = bars.filter(b => b.p > 1e-9)
-  const peak = Math.max(...shown.map(b => b.p), 1e-9)
+  const peak = Math.max(...values, 1e-9)
+  // A big unit leaves a few pixels per bar: tighter, smaller and without the % sign.
+  const dense = values.length > MAX_ROOMY_BARS
   return (
-    <div className="flex items-end gap-1.5">
-      {shown.map(b => (
-        <div key={b.label} className={`flex-1 min-w-0 flex flex-col items-center gap-1 font-mono ${b.on ? 'text-parchment' : 'text-parchment-dim'}`}>
-          <span className="text-[9px]">{pct(b.p)}</span>
-          <div
-            className={`w-full rounded-t-sm ${b.on ? 'bg-crimson-bright' : 'bg-crimson-bright/30'}`}
-            style={{ height: `${Math.max(2, (b.p / peak) * 96)}px` }}
-          />
-          <span className="text-[10px] font-bold whitespace-nowrap">{b.label}</span>
-        </div>
-      ))}
+    <div className={`flex items-end ${dense ? 'gap-px' : 'gap-1.5'}`}>
+      {values.map((p, k) => {
+        const on = k >= lo && k <= hi
+        const possible = p > 1e-9
+        return (
+          <div key={k} className={`flex-1 min-w-0 flex flex-col items-center gap-1 font-mono ${on ? 'text-parchment' : 'text-parchment-dim'}`}>
+            <span className={`whitespace-nowrap ${dense ? 'text-[7px]' : 'text-[9px]'}`}>
+              {dense ? (possible ? pct(p).replace('%', '') : '\u00a0') : pct(p)}
+            </span>
+            <div
+              className={`w-full rounded-t-sm ${!possible ? 'bg-rim-bright' : on ? 'bg-crimson-bright' : 'bg-crimson-bright/30'}`}
+              style={{ height: `${Math.max(2, (p / peak) * 96)}px` }}
+            />
+            <span className={`font-bold whitespace-nowrap ${dense ? 'text-[8px]' : 'text-[10px]'}`}>{k}</span>
+          </div>
+        )
+      })}
     </div>
   )
 }
