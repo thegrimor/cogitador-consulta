@@ -107,11 +107,11 @@ export function WeaponCard({ weapon, isSelected, onSelect, heavyModActive, onHea
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onHeavyToggle() } }}
               className={`text-[8px] px-1.5 py-0.5 border font-mono transition-colors cursor-pointer ${
                 heavyModActive
-                  ? 'border-crimson text-crimson bg-crimson/10'
+                  ? 'border-gold text-gold-bright bg-gold/20'
                   : 'border-rim-bright text-parchment-dim hover:border-gold/50'
               }`}
             >
-              {heavyModActive ? '▶ Movido (−1)' : '○ Se movió'}
+              {heavyModActive ? '▶' : '○'} Quieto este turno (+1 impactar)
             </span>
           )}
         </div>

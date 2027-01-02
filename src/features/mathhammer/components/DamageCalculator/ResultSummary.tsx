@@ -8,16 +8,18 @@ const MAX_DOTS = 20
 const pct = (p: number) => p > 0 && p < 0.005 ? '<1%' : p < 1 && p > 0.995 ? '>99%' : `${(p * 100).toFixed(0)}%`
 const dec = (n: number) => n.toFixed(1).replace('.', ',')
 
-/** Vertical bars for P(exactly k), one per possible number of casualties (impossible ones stay
- * empty); the likely ones stand out. */
-function Chart({ values, lo, hi }: { values: number[]; lo: number; hi: number }) {
-  const peak = Math.max(...values, 1e-9)
+/** One vertical bar per model of the target: the chance that at least that many die, so the first
+ * ones are the likeliest. Impossible ones stay empty; the ones more likely than not stand out. */
+function Chart({ values }: { values: number[] }) {
+  // values[k] = P(exactly k); bar k = P(at least k), for the k-th model.
+  const atLeast = values.slice(1).map((_, i) => Math.min(1, values.slice(i + 1).reduce((s, v) => s + v, 0)))
   // A big unit leaves a few pixels per bar: tighter, smaller and without the % sign.
-  const dense = values.length > MAX_ROOMY_BARS
+  const dense = atLeast.length > MAX_ROOMY_BARS
   return (
     <div className={`flex items-end ${dense ? 'gap-px' : 'gap-1.5'}`}>
-      {values.map((p, k) => {
-        const on = k >= lo && k <= hi
+      {atLeast.map((p, i) => {
+        const k = i + 1
+        const on = p >= 0.5
         const possible = p > 1e-9
         return (
           <div key={k} className={`flex-1 min-w-0 flex flex-col items-center gap-1 font-mono ${on ? 'text-parchment' : 'text-parchment-dim'}`}>
@@ -26,7 +28,7 @@ function Chart({ values, lo, hi }: { values: number[]; lo: number; hi: number })
             </span>
             <div
               className={`w-full rounded-t-sm ${!possible ? 'bg-rim-bright' : on ? 'bg-crimson-bright' : 'bg-crimson-bright/30'}`}
-              style={{ height: `${Math.max(2, (p / peak) * 96)}px` }}
+              style={{ height: `${Math.max(2, p * 96)}px` }}
             />
             <span className={`font-bold whitespace-nowrap ${dense ? 'text-[8px]' : 'text-[10px]'}`}>{k}</span>
           </div>
@@ -111,7 +113,7 @@ export function ResultSummary({ result, groups, footnote }: {
 }) {
   const oneModel = result.models === 1
   const values = oneModel ? result.damage : result.kills
-  const { lo, hi, p } = likelyRange(values)
+  const { lo, hi } = likelyRange(values)
   const range = lo === hi ? `${lo}` : lo === 0 ? `hasta ${hi}` : `${lo}–${hi}`
   const plural = hi === 1 ? '' : 's'
   // All or nothing: say the chance of the one thing that can happen.
@@ -149,11 +151,11 @@ export function ResultSummary({ result, groups, footnote }: {
         <p className="text-[11px] font-mono text-gold mt-1">{notes.join(' · ')}</p>
       </div>
       <div className="border border-rim-bright bg-surface-2 px-3 py-3">
-        {oneModel ? <LifeBar damage={result.damage} wounds={result.wounds} /> : <Chart values={values} lo={lo} hi={hi} />}
+        {oneModel ? <LifeBar damage={result.damage} wounds={result.wounds} /> : <Chart values={values} />}
         <p className="text-[9px] font-mono text-parchment-dim text-center mt-2">
           {oneModel
             ? `Media: ${dec(result.expectedDamage)} heridas`
-            : `Bajas · destacado, lo más probable (${pct(p)}) · media ${dec(result.expectedKills)} (${dec(result.expectedDamage)} heridas)`}
+            : `Probabilidad de que caiga cada miniatura (1.ª, 2.ª…) · media ${dec(result.expectedKills)} (${dec(result.expectedDamage)} heridas)`}
         </p>
         {footnote && <p className="text-[9px] font-mono text-gold text-center uppercase tracking-wider mt-1">{footnote}</p>}
       </div>
