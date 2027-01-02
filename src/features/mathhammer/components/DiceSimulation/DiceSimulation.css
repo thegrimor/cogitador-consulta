@@ -54,6 +54,7 @@
 .die-defend i.on { background: #221610; }
 .die-out { opacity: 0.36; filter: saturate(0.2); box-shadow: 1px 2px 0 #0006; }
 .die-crit { outline: 3px solid #e9b44c; outline-offset: 3px; }
+.die-again { opacity: 0.85; filter: none; outline: 3px dashed #fff; outline-offset: 3px; }
 
 /* The defenders, as the round bases they stand on. */
 .bases { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; --base: 46px; }
