@@ -455,7 +455,8 @@ Castigator and both Acastus were stale until compared by eye against the PDF pag
 pack that reprints datasheets; the other factions' packs have not been checked. A datasheet with the
 *A Class of Their Own* ability takes no Enhancement (`isBarredFromEnhancements`). `ModelProfile.invSvRangedOnly`
 marks an invulnerable save that only works against ranged attacks (shown "5*", ignored against melee weapons);
-set for Imperial Knights only (codex Knights checked against Wahapedia). Chaos Knights have not been checked.
+set for Imperial Knights (codex Knights checked against Wahapedia), the six non-Legends Titans (Titanicus and
+Aeldari, per their packs) and the Chaos Knights Imperial Armour sheets; Chaos codex Knights have not been checked.
 
 No general test suite: only the narrow `node:test` ones (`roster-test`, `strat-test`, `fp-test`, `ys-test`, `mh-test`, `chat-test`).
 
