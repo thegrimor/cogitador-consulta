@@ -8,7 +8,7 @@ const tidy = s => s
   .replace(/[ \t]+/g, ' ')
   .trim();
 
-function toLines(items) {
+export function toLines(items) {
   const sorted = [...items].sort((a, b) => a.y - b.y || a.x - b.x);
   const lines = [];
   let cur = null;
@@ -22,6 +22,11 @@ function toLines(items) {
     }
   }
   return lines.map(l => tidy(l.t)).filter(Boolean);
+}
+
+export function toColumns(items, width) {
+  const half = width * 0.49; // right columns start at ~0.4994 of the width on some packs
+  return [toLines(items.filter(i => i.x < half)), toLines(items.filter(i => i.x >= half))];
 }
 
 /**
@@ -39,11 +44,7 @@ export async function extractPages(pdfPath) {
     const items = tc.items
       .filter(i => i.str.trim())
       .map(i => ({ s: i.str, x: i.transform[4], y: vp.height - i.transform[5] }));
-    const half = vp.width * 0.49; // right columns start at ~0.4994 of the width on some packs
-    pages.push({
-      pageNumber: n,
-      columns: [toLines(items.filter(i => i.x < half)), toLines(items.filter(i => i.x >= half))],
-    });
+    pages.push({ pageNumber: n, columns: toColumns(items, vp.width) });
   }
   return pages;
 }

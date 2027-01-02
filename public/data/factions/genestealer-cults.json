@@ -1796,11 +1796,11 @@
         {
           "id": "cult-demagogue",
           "name": "Cult Demagogue",
-          "description": "While this model is leading a unit, each time a model in that unit makes an attack, you can add 1 to the Hit roll.",
+          "description": "While this model is leading a unit, each time a model in that unit makes an attack, you can re-roll the Hit roll.",
           "type": "Datasheet",
           "effect": {
             "effects": {
-              "hitMod": 1
+              "rerollAllHits": true
             }
           }
         },
@@ -4646,10 +4646,10 @@
           "type": "Core"
         },
         {
-          "id": "battlefield-analysis",
-          "name": "Battlefield Analysis",
-          "description": "Once per battle round, one model from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "cult-infiltration",

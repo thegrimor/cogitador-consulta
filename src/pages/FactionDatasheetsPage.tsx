@@ -1,3 +1,4 @@
+import { INV_RANGED_ONLY_NOTE } from '@/core/constants/invulnerable'
 import { useParams, NavLink, useNavigate, useSearchParams } from 'react-router-dom'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { factionPath, datasheetPath, type CatalogBackState } from '@/core/constants/routes'
@@ -148,6 +149,9 @@ export function FactionDatasheetsPage() {
               </NavLink>
             )
           })}
+          {filtered.some(ds => ds.models[0]?.invSv && ds.models[0].invSvRangedOnly) && (
+            <p className="pt-2 text-[11px] font-mono text-parchment-dim">{INV_RANGED_ONLY_NOTE}</p>
+          )}
         </div>
       )}
     </div>

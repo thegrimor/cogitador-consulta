@@ -298,7 +298,7 @@
         {
           "id": "exacting-cruelty",
           "name": "Exacting Cruelty",
-          "description": "<ul><li>Friendly <span class=\"kwb\">WYCH CULT</span> units' melee attacks have [LETHAL HITS: non-MONSTER/VEHICLE].</li><li>If a friendly <span class=\"kwb\">WYCH CULT</span> unit made a charge move this turn, that unit's melee attacks have +1 S.</li></ul><br>This detachment has the <span class=\"kwb\">WYCH CULT</span> tag and cannot be taken with another <span class=\"kwb\">WYCH CULT</span> detachment.",
+          "description": "<ul><li>Friendly <span class=\"kwb\">WYCH CULT</span> units' melee attacks have [LETHAL HITS: non-MONSTER/VEHICLE].</li><li>If a friendly <span class=\"kwb\">WYCH CULT</span> unit made a charge move this turn, that unit's melee attacks have +1 S.</li></ul><br>",
           "options": [
             {
               "name": "[LETHAL HITS] (no MONSTER/VEHICLE)",
@@ -338,7 +338,7 @@
         {
           "id": "contracted-harvest",
           "name": "Contracted Harvest",
-          "description": "<ul><li>Friendly <span class=\"kwb\">BLADES FOR HIRE</span>/<span class=\"kwb\">KABAL</span> units' ranged attacks have [SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li>If a friendly <span class=\"kwb\">BLADES FOR HIRE</span>/<span class=\"kwb\">KABAL</span> unit made a charge move this turn, that unit's melee attacks have +1 S.</li></ul><br>This detachment has the <span class=\"kwb\">KABAL</span> tag and cannot be taken with another <span class=\"kwb\">KABAL</span> detachment.",
+          "description": "<ul><li>Friendly <span class=\"kwb\">BLADES FOR HIRE</span>/<span class=\"kwb\">KABAL</span> units' ranged attacks have [SUSTAINED HITS 1: non-MONSTER/VEHICLE].</li><li>If a friendly <span class=\"kwb\">BLADES FOR HIRE</span>/<span class=\"kwb\">KABAL</span> unit made a charge move this turn, that unit's melee attacks have +1 S.</li></ul><br>",
           "options": [
             {
               "name": "Kabal: [SUSTAINED HITS 1] (no MONSTER/VEHICLE)",
@@ -402,7 +402,7 @@
         {
           "id": "darkest-artifice",
           "name": "Darkest Artifice",
-          "description": "<ul><li>Friendly <span class=\"kwb\">CRONOS</span>/<span class=\"kwb\">TALOS</span> units have +2 T.</li><li>If a friendly <span class=\"kwb\">HAEMONCULUS COVENS</span> unit made a charge move this turn, that unit's melee attacks have +1 S.</li></ul><br>This detachment has the <span class=\"kwb\">COVENS</span> tag and cannot be taken with another <span class=\"kwb\">COVENS</span> detachment.",
+          "description": "<ul><li>Friendly <span class=\"kwb\">CRONOS</span>/<span class=\"kwb\">TALOS</span> units have +2 T.</li><li>If a friendly <span class=\"kwb\">HAEMONCULUS COVENS</span> unit made a charge move this turn, that unit's melee attacks have +1 S.</li></ul><br>",
           "options": [
             {
               "name": "+1 S tras cargar",
