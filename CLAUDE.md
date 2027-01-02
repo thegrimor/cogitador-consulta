@@ -670,6 +670,11 @@ datasheets (Legends left out). **Struck text is text GW removed** — use it to 
 copy it back. Its lines are leads to check on the page, not facts. Before this, nothing compared reprinted
 datasheets or saw strikethrough, and both hid real errors.
 
+**Page 1 "What's New" and struck text carry changes too (applied 2027-01-02).** Several packs list changes only there
+(Commissars, Shadow Legion, Chaos Knights Imperial Armour), and struck text means the words were removed. Render the page
+to see exactly how much is struck before editing. The Astra Militarum two-Leader sentence was removed only for Cadians,
+Catachan and Krieg (the pack names those three; Tempestus Scions keeps it).
+
 **`fp-apply` does not compare the detachments a pack reprints in full against ones we already have** — it only applies the
 "Rules Updates" errata and extracts brand-new ones. That left previous-edition rules in the data (Bridgehead Strike,
 Armoured Warhost, Cabal of Chaos, Drukhari's three raiding detachments, ...). All reprinted detachments were compared by

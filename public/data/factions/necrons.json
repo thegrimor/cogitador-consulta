@@ -255,7 +255,7 @@
         {
           "id": "cold-fervour",
           "name": "Cold Fervour",
-          "description": "<ul><li>Add 2 to the Strength characteristic of weapons equipped by Destroyer Cult models from your army.</li><li>The first time each turn that a <span class=\"kwb\">DESTROYER</span> <span class=\"kwb\">CULT</span> unit from your army makes attacks that destroy a unit or cause it to become Below Half-strength, after that unit has finished resolving its attacks, until the end of the turn, add 2 to the Strength characteristic of weapons equipped by friendly <span class=\"kwb\">NECRONS</span> models (excluding <span class=\"kwb\">DESTROYER</span> <span class=\"kwb\">CULT</span>, Monster and Titanic models).</li></ul>",
+          "description": "<ul><li>Add 2 to the Strength characteristic of weapons equipped by Destroyer Cult models from your army.</li><li>The first time each turn that a <span class=\"kwb\">DESTROYER</span> <span class=\"kwb\">CULT</span> unit from your army makes attacks that destroy a unit or cause it to become Below Half-strength, after that unit has finished resolving its attacks, until the end of the turn, add 2 to the Strength characteristic of weapons equipped by friendly NECRONS models (excluding DESTROYER CULT, Monster and Titanic models).<br><br>Friendly NEKROSOR AMMENTAR models have Strategic Commander.</li></ul>",
           "effect": {
             "effects": {
               "strengthMod": 2
@@ -4549,7 +4549,7 @@
           "invSv": "-",
           "W": 12,
           "Ld": "7+",
-          "OC": 0,
+          "OC": "-",
           "baseSize": "120 x 92mm flying base"
         }
       ],

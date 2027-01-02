@@ -1596,7 +1596,7 @@
         {
           "line": 1,
           "name": "Heavy venom cannon",
-          "description": "blast",
+          "description": "",
           "range": "36",
           "type": "Ranged",
           "A": "2",
@@ -1604,9 +1604,7 @@
           "S": 12,
           "AP": -3,
           "D": "D3+3",
-          "rules": {
-            "isBlast": true
-          }
+          "rules": {}
         },
         {
           "line": 2,
@@ -1680,10 +1678,10 @@
           "type": "Faction"
         },
         {
-          "id": "will-of-the-hive-mind",
-          "name": "Will of the Hive Mind",
-          "description": "Once per battle round, one model from your army with this ability can use it when a friendly <span class=\"kwb\">TYRANIDS</span> unit within 12\" of that model is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "onslaught-aura-psychic",
@@ -4999,7 +4997,7 @@
         {
           "line": 2,
           "name": "Heavy venom cannon",
-          "description": "blast, twin-linked",
+          "description": "twin-linked",
           "range": "36",
           "type": "Ranged",
           "A": "2",
@@ -5008,7 +5006,6 @@
           "AP": -3,
           "D": "D3+3",
           "rules": {
-            "isBlast": true,
             "isTwinLinked": true
           }
         },
@@ -5812,7 +5809,7 @@
         {
           "line": 4,
           "name": "Heavy venom cannon",
-          "description": "blast",
+          "description": "",
           "range": "36",
           "type": "Ranged",
           "A": "2",
@@ -5820,9 +5817,7 @@
           "S": 12,
           "AP": -3,
           "D": "D3+3",
-          "rules": {
-            "isBlast": true
-          }
+          "rules": {}
         },
         {
           "line": 5,
@@ -7531,7 +7526,7 @@
         {
           "line": 1,
           "name": "Heavy venom cannon",
-          "description": "blast",
+          "description": "",
           "range": "36",
           "type": "Ranged",
           "A": "2",
@@ -7539,9 +7534,7 @@
           "S": 12,
           "AP": -3,
           "D": "D3+3",
-          "rules": {
-            "isBlast": true
-          }
+          "rules": {}
         },
         {
           "line": 2,
@@ -7628,10 +7621,10 @@
           "type": "Faction"
         },
         {
-          "id": "will-of-the-hive-mind",
-          "name": "Will of the Hive Mind",
-          "description": "Once per battle round, one model from your army with this ability can use it when a friendly <span class=\"kwb\">TYRANIDS</span> unit within 12\" of that model is targeted with a Stratagem. If it does, reduce the CP cost of that usage of that Stratagem by 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "paroxysm-psychic",

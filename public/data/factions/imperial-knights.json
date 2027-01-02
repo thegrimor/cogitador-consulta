@@ -6188,7 +6188,7 @@
         {
           "line": 1,
           "name": "Conflagration cannon",
-          "description": "ignores cover, torrent",
+          "description": "torrent",
           "range": "18",
           "type": "Ranged",
           "A": "D6+6",
@@ -6197,7 +6197,6 @@
           "AP": -2,
           "D": "2",
           "rules": {
-            "isIgnoresCover": true,
             "isTorrent": true
           }
         },

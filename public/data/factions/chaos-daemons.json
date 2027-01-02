@@ -6,6 +6,12 @@
       "id": "the-shadow-of-chaos",
       "name": "The Shadow of Chaos",
       "description": "If your Army Faction is <span class=\"kwb\">LEGIONES</span> <span class=\"kwb\">DAEMONICA</span>, certain areas of the battlefield are considered to be within your army’s Shadow of Chaos, as follows:<br><ul><li>Your deployment zone is always within your army’s Shadow of Chaos.</li><li>At the start of any phase, if you control at least half of the objective markers within No Man’s Land, until the end of that phase, No Man’s Land is within your army’s Shadow of Chaos.</li><li>At the start of any phase, if you control at least half of the objective markers within your opponent’s deployment zone, until the end of that phase, your opponent’s deployment zone is within your army’s Shadow of Chaos.</li></ul><div style=\"height:8px\"></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">DAEMONIC MANIFESTATION</p><p>While a <span class=\"kwb\">LEGIONES</span> <span class=\"kwb\">DAEMONICA</span> unit from your army is within your army’s Shadow of Chaos, each time that unit makes a <span class=\"tooltip00011\" data-tooltip-content=\"#tooltip_content00011\"><span class=\"tt kwbu\">Battle-shock</span></span> roll, that unit has +1 to that Battle-shock roll and, if that roll is successful, one model in that unit heals D3 wounds (if that unit is a <span class=\"tooltip00044\" data-tooltip-content=\"#tooltip_content00044\" data-tooltip-anchor=\"#tooltip_content00044\"><span class=\"kwb kwbu\">BATTLELINE</span></span> unit and that roll is successful, up to D3 <span class=\"tooltip00006\" data-tooltip-content=\"#tooltip_content00006\"><span class=\"tt kwbu\">destroyed</span></span> models (excluding <span class=\"kwb\">CHARACTER</span> models) can be returned to that unit instead).</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">DAEMONIC TERROR</p><p>While an enemy unit is within your army’s Shadow of Chaos and/or it is within 6\" of one or more <a class=\"kwbOne\" href=\"/wh40k10ed/factions/chaos-daemons/Bloodthirster\"><span class=\"kwb kwbo\">BLOODTHIRSTER</span></a>, <a class=\"kwbOne\" href=\"/wh40k10ed/factions/chaos-daemons/Great-Unclean-One\"><span class=\"kwb kwbo\">GREAT</span> <span class=\"kwb kwbo\">UNCLEAN</span> <span class=\"kwb kwbo\">ONE</span></a>, <a class=\"kwbOne\" href=\"/wh40k10ed/factions/chaos-daemons/Kairos-Fateweaver\"><span class=\"kwb kwbo\">KAIROS</span> <span class=\"kwb kwbo\">FATEWEAVER</span></a>, <a class=\"kwbOne\" href=\"/wh40k10ed/factions/chaos-daemons/Keeper-Of-Secrets\"><span class=\"kwb kwbo\">KEEPER</span> <span class=\"kwb2 kwbo\">OF</span> <span class=\"kwb kwbo\">SECRETS</span></a>, <a class=\"kwbOne\" href=\"/wh40k10ed/factions/chaos-daemons/Lord-of-Change\"><span class=\"kwb kwbo\">LORD</span> <span class=\"kwb2 kwbo\">OF</span> <span class=\"kwb kwbo\">CHANGE</span></a>, <a class=\"kwbOne\" href=\"/wh40k10ed/factions/chaos-daemons/Rotigus\"><span class=\"kwb kwbo\">ROTIGUS</span></a>, <a class=\"kwbOne\" href=\"/wh40k10ed/factions/chaos-daemons/Shalaxi-Helbane\"><span class=\"kwb kwbo\">SHALAXI</span> <span class=\"kwb kwbo\">HELBANE</span></a> or <a class=\"kwbOne\" href=\"/wh40k10ed/factions/chaos-daemons/Skarbrand\"><span class=\"kwb kwbo\">SKARBRAND</span></a> units from your army, each time that unit takes a <span class=\"tooltip00011\" data-tooltip-content=\"#tooltip_content00011\"><span class=\"tt kwbu\">Battle-shock</span> <span class=\"tt kwbu\">test</span></span>, subtract 1 from that test and, if that test is failed, that enemy unit suffers D3 <span class=\"tooltip00028\" data-tooltip-content=\"#tooltip_content00028\"><span class=\"tt kwbu\">mortal</span> <span class=\"tt kwbu\">wounds</span></span>.</p></td></tr></tbody></tbody></table></div>"
+    },
+    {
+      "id": "strategic-commander",
+      "name": "Strategic Commander",
+      "type": "Faction",
+      "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
     }
   ],
   "detachments": [
@@ -115,15 +121,27 @@
         {
           "id": "first-prince-of-chaos",
           "name": "First Prince of Chaos",
-          "description": "Units from your army have the relevant abilities presented below.<br><br><div class=\"Columns2\"><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody class=\"clFl ALAL ALKH LDLD LDDI LDSH LDLE LDSC LDBL LDPL LDDA LDIO LDRR LDDC LDPI\"><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">MURDERER’S COWL</p><p><span class=\"tooltip00074\" data-tooltip-content=\"#tooltip_content00074\" data-tooltip-anchor=\"#tooltip_content00074\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">KHORNE</span></span> units only. This unit is eligible to shoot and <a href=\"/wh40k10ed/the-rules/core-rules/#CHARGE-PHASE\">declare a charge</a> in a turn in which it <span class=\"tooltip00010\" data-tooltip-content=\"#tooltip_content00010\"><span class=\"tt kwbu\">Advanced</span></span>.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody class=\"clFl ALAL ALTZ LDLD LDDI LDSH LDLE LDSC LDBL LDPL LDDA LDIO LDRR LDDC LDPI\"><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">PENUMBRAL PUPPETRY</p><p><span class=\"tooltip00075\" data-tooltip-content=\"#tooltip_content00075\" data-tooltip-anchor=\"#tooltip_content00075\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">TZEENTCH</span></span> units only. Each time an attack targets this unit, subtract 1 from the <span class=\"tooltip00017\" data-tooltip-content=\"#tooltip_content00017\"><span class=\"tt kwbu\">Hit</span> <span class=\"tt kwbu\">roll</span></span>.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody class=\"clFl ALAL ALNU LDLD LDDI LDSH LDLE LDSC LDBL LDPL LDDA LDIO LDRR LDDC LDPI\"><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">GLOAM ROT</p><p><span class=\"tooltip00076\" data-tooltip-content=\"#tooltip_content00076\" data-tooltip-anchor=\"#tooltip_content00076\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">NURGLE</span></span> units only. Each time an attack targets this unit, if the Strength characteristic of that attack is greater than this unit’s Toughness characteristic, subtract 1 from the <span class=\"tooltip00008\" data-tooltip-content=\"#tooltip_content00008\"><span class=\"tt kwbu\">Wound</span> <span class=\"tt kwbu\">roll</span></span>.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody class=\"clFl ALAL ALSL LDLD LDDI LDSH LDLE LDSC LDBL LDPL LDDA LDIO LDRR LDDC LDPI\"><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">SHADOW’S CARESS</p><p><span class=\"tooltip00077\" data-tooltip-content=\"#tooltip_content00077\" data-tooltip-anchor=\"#tooltip_content00077\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">SLAANESH</span></span> units only. Enemy units cannot use the <span class=\"tooltip00053\" data-tooltip-content=\"#tooltip_content00053\"><span class=\"tt kwbu\">Fire</span> <span class=\"tt kwbu\">Overwatch</span></span> Stratagem to shoot at this unit.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">DISCIPLES OF BE’LAKOR</p><p><span class=\"tooltip00078\" data-tooltip-content=\"#tooltip_content00078\" data-tooltip-anchor=\"#tooltip_content00078\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">UNDIVIDED</span></span> units only.<br><ul><li>This unit has the <span class=\"tooltip00079\" data-tooltip-content=\"#tooltip_content00079\"><span class=\"tt kwbu\">Dark</span> <span class=\"tt kwbu\">Pacts</span></span> army rule, and can use it as described in <i>Codex: Chaos Space Marines</i>, even though your Army Faction is not <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span>. If this unit is <a class=\"kwbOne\" href=\"/wh40k10ed/factions/chaos-daemons/Be-lakor\"><span class=\"kwb kwbo\">BE’LAKOR</span></a>, it automatically passes the <span class=\"tooltip00012\" data-tooltip-content=\"#tooltip_content00012\"><span class=\"tt kwbu\">Leadership</span> <span class=\"tt kwbu\">test</span></span> required for Dark Pacts.</li><li><span class=\"tooltip00080\" data-tooltip-content=\"#tooltip_content00080\" data-tooltip-anchor=\"#tooltip_content00080\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">HERETIC</span> <span class=\"kwb kwbu\">ASTARTES</span></span> models in this unit have the <span class=\"tooltip00021\" data-tooltip-content=\"#tooltip_content00021\"><span class=\"tt kwbu\">Deep</span> <span class=\"tt kwbu\">Strike</span></span> ability.</li></ul></p></td></tr></tbody></tbody></table></div></div>",
+          "description": "Units from your army have the relevant abilities presented below.<br><br><div class=\"Columns2\"><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody class=\"clFl ALAL ALKH LDLD LDDI LDSH LDLE LDSC LDBL LDPL LDDA LDIO LDRR LDDC LDPI\"><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">MURDERER’S COWL</p><p><span class=\"tooltip00074\" data-tooltip-content=\"#tooltip_content00074\" data-tooltip-anchor=\"#tooltip_content00074\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">KHORNE</span></span> units only. This unit is eligible to shoot and <a href=\"/wh40k10ed/the-rules/core-rules/#CHARGE-PHASE\">declare a charge</a> in a turn in which it <span class=\"tooltip00010\" data-tooltip-content=\"#tooltip_content00010\"><span class=\"tt kwbu\">Advanced</span></span>.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody class=\"clFl ALAL ALTZ LDLD LDDI LDSH LDLE LDSC LDBL LDPL LDDA LDIO LDRR LDDC LDPI\"><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">PENUMBRAL PUPPETRY</p><p><span class=\"tooltip00075\" data-tooltip-content=\"#tooltip_content00075\" data-tooltip-anchor=\"#tooltip_content00075\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">TZEENTCH</span></span> units only.<ul><li>In your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly SHADOW LEGION TZEENTCH units more than 12\" from that enemy unit have Stealth until that unit has shot.</li><li>Melee attacks that target this unit have -1 to hit rolls.</li></ul></p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody class=\"clFl ALAL ALNU LDLD LDDI LDSH LDLE LDSC LDBL LDPL LDDA LDIO LDRR LDDC LDPI\"><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">GLOAM ROT</p><p><span class=\"tooltip00076\" data-tooltip-content=\"#tooltip_content00076\" data-tooltip-anchor=\"#tooltip_content00076\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">NURGLE</span></span> units only. Each time an attack targets this unit, if the Strength characteristic of that attack is greater than this unit’s Toughness characteristic, subtract 1 from the <span class=\"tooltip00008\" data-tooltip-content=\"#tooltip_content00008\"><span class=\"tt kwbu\">Wound</span> <span class=\"tt kwbu\">roll</span></span>.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody class=\"clFl ALAL ALSL LDLD LDDI LDSH LDLE LDSC LDBL LDPL LDDA LDIO LDRR LDDC LDPI\"><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">SHADOW’S CARESS</p><p><span class=\"tooltip00077\" data-tooltip-content=\"#tooltip_content00077\" data-tooltip-anchor=\"#tooltip_content00077\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">SLAANESH</span></span> units only. Enemy units cannot use the <span class=\"tooltip00053\" data-tooltip-content=\"#tooltip_content00053\"><span class=\"tt kwbu\">Fire</span> <span class=\"tt kwbu\">Overwatch</span></span> Stratagem to shoot at this unit.</p></td></tr></tbody></tbody></table></div><div class=\"BreakInsideAvoid\"><table max-width=\"480px\" border=\"0\" cellpadding=\"3\" style=\"border-width:0px\"><tbody><tbody><tr><td class=\"td_w\"><p style=\"display:block\" class=\"impact18\">DISCIPLES OF BE’LAKOR</p><p><span class=\"tooltip00078\" data-tooltip-content=\"#tooltip_content00078\" data-tooltip-anchor=\"#tooltip_content00078\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">UNDIVIDED</span></span> units only.<br><ul><li>This unit has the <span class=\"tooltip00079\" data-tooltip-content=\"#tooltip_content00079\"><span class=\"tt kwbu\">Dark</span> <span class=\"tt kwbu\">Pacts</span></span> army rule, and can use it as described in <i>Codex: Chaos Space Marines</i>, even though your Army Faction is not <span class=\"kwb\">HERETIC</span> <span class=\"kwb\">ASTARTES</span>. If this unit is <a class=\"kwbOne\" href=\"/wh40k10ed/factions/chaos-daemons/Be-lakor\"><span class=\"kwb kwbo\">BE’LAKOR</span></a>, it automatically passes the <span class=\"tooltip00012\" data-tooltip-content=\"#tooltip_content00012\"><span class=\"tt kwbu\">Leadership</span> <span class=\"tt kwbu\">test</span></span> required for Dark Pacts.</li><li><span class=\"tooltip00080\" data-tooltip-content=\"#tooltip_content00080\" data-tooltip-anchor=\"#tooltip_content00080\"><span class=\"kwb kwbu\">SHADOW</span> <span class=\"kwb kwbu\">LEGION</span> <span class=\"kwb kwbu\">HERETIC</span> <span class=\"kwb kwbu\">ASTARTES</span></span> models in this unit have the <span class=\"tooltip00021\" data-tooltip-content=\"#tooltip_content00021\"><span class=\"tt kwbu\">Deep</span> <span class=\"tt kwbu\">Strike</span></span> ability.</li></ul></p></td></tr></tbody></tbody></table></div></div>",
           "options": [
             {
-              "name": "Penumbral Puppetry (Tzeentch)",
+              "name": "Penumbral Puppetry: Stealth (Tzeentch)",
+              "effect": {
+                "effects": {
+                  "stealth": true
+                },
+                "target": "defender",
+                "combatType": "ranged",
+                "requiresAttackerKeyword": "tzeentch"
+              }
+            },
+            {
+              "name": "Penumbral Puppetry: -1 melee (Tzeentch)",
               "effect": {
                 "effects": {
                   "hitMod": -1
                 },
                 "target": "defender",
+                "combatType": "melee",
                 "requiresAttackerKeyword": "tzeentch"
               }
             },
@@ -680,7 +698,7 @@
       "id": "from-beyond-the-veil",
       "name": "FROM BEYOND THE VEIL",
       "detachmentId": "cavalcade-of-chaos",
-      "cpCost": 1,
+      "cpCost": 2,
       "type": "Cavalcade of Chaos – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
@@ -1453,6 +1471,12 @@
           "name": "Murderlust",
           "description": "This unit is eligible to declare a charge in a turn in which it Advanced.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -2623,16 +2647,22 @@
           "type": "Datasheet"
         },
         {
-          "id": "one-head-looks-forward",
-          "name": "One Head Looks Forward",
-          "description": "At the end of your Command phase, if this model is on the battlefield, take a Leadership test for this model; if that test is passed, you gain 1CP.",
-          "type": "Datasheet"
+          "id": "tactical-leader",
+          "name": "Tactical Leader (Once per battle round, per army)",
+          "type": "Datasheet",
+          "description": "When you target this unit with a core stratagem, that use is -1 CP."
         },
         {
           "id": "one-head-looks-back",
           "name": "One Head Looks Back",
           "description": "Once per turn, when your opponent targets a unit from their army within 12\" of this model with a Stratagem, you can use this ability. If you do, increase the CP cost of that use of that Stratagem by 1CP.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -3153,6 +3183,12 @@
           "name": "Greater Daemon of Tzeentch (Aura)",
           "description": "While a friendly Tzeentch Legiones Daemonica unit is within 6\" of this model, that unit is within your army’s Shadow of Chaos.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -4206,6 +4242,12 @@
           "name": "Reverberating Summons",
           "description": "Each time a model is destroyed by this weapon, you can select one friendly Plaguebearer’s unit within 12\" of the bearer and return 1 destroyed Plaguebearer model to that unit.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -5260,6 +5302,12 @@
           "name": "Greater Daemon of Slaanesh (Aura)",
           "description": "While a friendly Slaanesh Legiones Daemonica unit is within 6\" of this model, that unit is within your army’s Shadow of Chaos.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -6352,6 +6400,12 @@
             "appliesToNearby": true,
             "requiresAttackerKeyword": "legiones daemonica"
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -6505,7 +6559,7 @@
         {
           "id": "prince-of-darkness-aura",
           "name": "Prince of Darkness (Aura)",
-          "description": "While a friendly Legiones Daemonica unit is within 6\" of this model, models in that unit have the Stealth ability.",
+          "description": "While a friendly LEGIONES DAEMONICA unit is within 6\" of this unit, that unit is shrouded:<ul><li>While a unit is shrouded, when an enemy unit is selected to shoot, friendly shrouded units more than 12\" from that enemy unit have Stealth until that unit has shot.</li></ul>",
           "type": "Datasheet",
           "effect": {
             "combatType": "ranged",
@@ -6514,7 +6568,8 @@
             "appliesToNearby": true,
             "effects": {
               "stealth": true
-            }
+            },
+            "optIn": true
           }
         },
         {
@@ -7933,6 +7988,12 @@
           "name": "Deluge of Nurgle (Aura)",
           "description": "While an enemy unit is within 6\" of this model, subtract 2 from the Move characteristic and subtract 1 from the Objective Control characteristic of models in that unit.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -9358,6 +9419,12 @@
             "combatType": "melee",
             "optIn": true
           }
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
@@ -9796,6 +9863,12 @@
           "name": "Greater Daemon of Khorne (Aura)",
           "description": "While a friendly Khorne Legiones Daemonica unit is within 6\" of this model, that unit is within your army’s Shadow of Chaos.",
           "type": "Datasheet"
+        },
+        {
+          "id": "strategic-commander",
+          "name": "Strategic Commander",
+          "type": "Faction",
+          "description": "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.<br>At the start of the battle round, if a model with this ability is your <span class=\"kwb\">WARLORD</span>, gain 1CP."
         }
       ],
       "keywords": [
