@@ -22,7 +22,7 @@ export interface SimulationSnapshot {
 }
 
 const STAGES: Stage[] = ['attacks', 'hit', 'wound', 'save', 'damage']
-const PAUSE: Record<Stage, number> = { attacks: 2000, hit: 2800, wound: 2800, save: 2800, damage: 1700 }
+const PAUSE: Record<Stage, number> = { attacks: 2000, hit: 2800, wound: 2800, save: 2800, damage: 900 }
 
 const pct = (p: number) => (p > 0 && p < 0.005 ? '<1%' : p < 1 && p > 0.995 ? '>99%' : `${(p * 100).toFixed(0)}%`)
 const atLeast = (pmf: number[], k: number) => Math.min(1, pmf.slice(k).reduce((s, p) => s + p, 0))
@@ -32,6 +32,9 @@ const view = (x: RolledDie): DieView => ({
   face: x.face, out: x.result === 'miss', crit: x.result === 'crit',
   mark: x.changed ? '★' : x.from !== undefined ? '↻' : undefined,
 })
+/** The die as first thrown, before any re-roll. */
+const firstView = (x: RolledDie): DieView =>
+  x.from === undefined ? view(x) : { face: x.from, out: true, again: true, mark: x.changed ? '★' : '↻' }
 
 function Heading({ title, sub }: { title: string; sub?: string }) {
   return (
@@ -51,22 +54,37 @@ function Said({ strong, rest, notes }: { strong: string; rest?: string; notes?: 
   )
 }
 
-function RollStage({ kind, need, dice, notes }: { kind: 'hit' | 'wound'; need: number | null; dice: RolledDie[]; notes: (string | false)[] }) {
+function RollStage({ kind, need, dice, notes, again }: {
+  kind: 'hit' | 'wound'; need: number | null; dice: RolledDie[]; notes: (string | false)[]; again?: boolean
+}) {
   const passed = dice.filter(x => x.result !== 'miss').length
-  const crits = dice.filter(x => x.result === 'crit').length
   const failed = dice.length - passed
-  const verb = kind === 'hit' ? plural(passed, 'impacta', 'impactan') : plural(passed, 'hiere', 'hieren')
+  const repeated = dice.filter(x => x.from !== undefined)
+  const shown = again ? repeated : dice
+  // Before the second throw, only what the first one did.
+  const now = again ? repeated.map(view) : dice.map(firstView)
+  const passedNow = again
+    ? repeated.filter(x => x.result !== 'miss').length
+    : dice.filter(x => x.from === undefined && x.result !== 'miss').length
+  const crits = shown.filter(x => x.result === 'crit' && (again || x.from === undefined)).length
+  const verb = (n: number) => kind === 'hit' ? plural(n, 'impacta', 'impactan') : plural(n, 'hiere', 'hieren')
+  const name = `${kind === 'hit' ? 'Impactar' : 'Herir'}${need ? ` a ${need}+` : ''}`
+  const changedOnly = repeated.every(x => x.changed)
   return (
     <>
-      <Heading title={`${kind === 'hit' ? 'Impactar' : 'Herir'}${need ? ` a ${need}+` : ''}`} sub={plural(dice.length, 'dado', 'dados')} />
-      <DiceTray color="attack" dice={dice.map(view)} />
+      <Heading
+        title={again ? (changedOnly ? 'Cambiar a 6' : `Repetir ${name.toLowerCase()}`) : name}
+        sub={again ? `${plural(repeated.length, 'dado que había fallado', 'dados que habían fallado')}` : plural(dice.length, 'dado', 'dados')}
+      />
+      <DiceTray color="attack" dice={now} />
       <Said
-        strong={verb} rest={`, ${plural(failed, 'falla', 'fallan')}`}
+        strong={again ? `${verb(passedNow)} ahora` : verb(passedNow)}
+        rest={`, ${plural(shown.length - passedNow, 'falla', 'fallan')}`}
         notes={[
           crits > 0 && `Borde dorado: ${plural(crits, 'crítico', 'críticos')}`,
-          dice.some(x => x.from !== undefined && !x.changed) && `↻ ${plural(dice.filter(x => x.from !== undefined && !x.changed).length, 'dado repetido', 'dados repetidos')}`,
-          dice.some(x => x.changed) && '★ dado cambiado a 6',
-          ...notes,
+          !again && repeated.length > 0 && `Borde discontinuo: ${plural(repeated.length, 'dado se repite', 'dados se repiten')}`,
+          !!again && `En total: ${verb(passed)}, ${plural(failed, 'falla', 'fallan')}`,
+          ...(again || !repeated.length ? notes : []),
         ]}
       />
     </>
@@ -80,11 +98,14 @@ function outcome(e: DamageEvent): string {
   return e.wasted ? `${lost}, ${e.wasted} de daño se pierde` : lost
 }
 
+const rerolled = (e: DamageEvent) => !!e.diceFrom && e.diceFrom.join() !== e.dice.join()
+
 /** The Damage of an event, with the dice it came from when the rules changed the result. */
 function damageText(e: DamageEvent): string {
   const rolled = e.dice.reduce((s, x) => s + x, 0)
+  if (rerolled(e)) return `daño ${e.damage} (↻ antes ${e.diceFrom!.join(' y ')}, ahora ${e.dice.join(' y ')})`
   return e.dice.length === 0 ? `daño ${e.damage}`
-    : rolled === e.damage ? `daño ${e.damage} (dados ${e.dice.join(' y ')})`
+    : rolled === e.damage ? `daño ${e.damage}`
     : `daño ${e.damage} (dados ${e.dice.join(' y ')}, con modificadores)`
 }
 
@@ -109,6 +130,16 @@ function DamageStage({ snapshot, events, shown, step, fromRules }: {
       />
       {own.length === 1 ? (
         <>
+          {e.dice.length > 0 && (
+            <div key={`d${shown.length}`} className="flex items-center justify-center gap-4 py-1" aria-label="Dados de daño">
+              <span className="text-sm text-parchment-dim">Daño</span>
+              {rerolled(e) && <>
+                {e.diceFrom!.map((face, i) => <Die key={`f${i}`} face={face} out color="attack" size={34} index={i} />)}
+                <span className="text-xl">↻</span>
+              </>}
+              {e.dice.map((face, i) => <Die key={i} face={face} color="attack" size={48} index={i + 2} />)}
+            </div>
+          )}
           {e.fnp.length > 0 && (
             <div className="tray">
               <div className="felt felt-short">
@@ -127,7 +158,7 @@ function DamageStage({ snapshot, events, shown, step, fromRules }: {
               <span className="flex flex-wrap gap-1.5 min-w-16">
                 {x.fnp.map((face, j) => <Die key={j} face={face} out={face < x.fnpOn!} color="defend" size={22} index={j} />)}
               </span>
-              <span className="flex-1 min-w-0 text-parchment-dim">{snapshot.request.groups[x.group].label}{x.mortal && ' (mortal)'}</span>
+              <span className="flex-1 min-w-0 text-parchment-dim">{snapshot.request.groups[x.group].label}{x.mortal && ' (mortal)'}{rerolled(x) && ' ↻ daño'}</span>
               <span className="text-right">{outcome(x)}</span>
             </li>
           ))}
@@ -137,13 +168,48 @@ function DamageStage({ snapshot, events, shown, step, fromRules }: {
   )
 }
 
+/** How this throw compares with every throw there could be, in words. */
+function Verdict({ pmf, value, unit }: { pmf: number[]; value: number; unit: 'bajas' | 'heridas' }) {
+  const more = atLeast(pmf, value + 1)
+  const same = pmf[value] ?? 0
+  const less = Math.max(0, 1 - more - same)
+  // The middle result: half of the throws do at least this much.
+  let usual = 0
+  while (usual + 1 < pmf.length && atLeast(pmf, usual + 1) >= 0.5) usual++
+  const verb = unit === 'bajas' ? 'Matas' : 'Haces'
+  const title = more >= 0.6 ? 'Mala tirada' : less >= 0.6 ? 'Buena tirada' : 'Tirada normal'
+  const rows = [
+    { label: `${verb} más de ${value}`, p: more },
+    { label: `${verb} justo ${value}`, p: same, yours: true },
+    { label: `${verb} menos de ${value}`, p: less },
+  ].filter(r => r.yours || r.p > 0)
+  return (
+    <div className="tray">
+      <div className="felt felt-short">
+        <div className="w-full flex flex-col gap-3 px-1">
+          <p className="text-xl font-bold text-center">{title}</p>
+          {rows.map(r => (
+            <div key={r.label} className={r.yours ? 'text-gold-bright font-bold' : ''}>
+              <p className="flex justify-between text-sm">
+                <span>{r.label}{r.yours && ' (tu tirada)'}</span>
+                <span>{pct(r.p)}</span>
+              </p>
+              <span className="block h-2.5 mt-1 rounded bg-black/30">
+                <span className={`block h-full rounded ${r.yours ? 'bg-gold-bright' : 'bg-white/40'}`} style={{ width: `${r.p * 100}%` }} />
+              </span>
+            </div>
+          ))}
+          <p className="text-[13px] text-center opacity-80">Lo normal son {usual} {usual === 1 ? unit.slice(0, -1) : unit}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Summary({ snapshot }: { snapshot: SimulationSnapshot }) {
   const { kills, totalLost, skipped, weapons } = snapshot.result
+  // Against a lone model the question is how many wounds, not how many models.
   const single = snapshot.kills.length === 2
-  // What came up and the likeliest results.
-  const likeliest = snapshot.kills.map((p, k) => ({ p, k })).sort((a, b) => b.p - a.p).map(x => x.k)
-  const bars = [...new Set([kills, ...likeliest])].slice(0, 4).sort((a, b) => a - b)
-  const most = Math.max(...bars.map(k => snapshot.kills[k]), 1e-9)
   return (
     <>
       <div className="text-center pt-2">
@@ -157,26 +223,9 @@ function Summary({ snapshot }: { snapshot: SimulationSnapshot }) {
         </p>
       </div>
       <Skipped weapons={skipped.weapons} wounds={skipped.wounds} />
-      {!single && (
-        <div className="tray">
-          <div className="felt felt-short">
-            <div className="flex items-end justify-center gap-4 w-full">
-              {bars.map(k => (
-                <div key={k} className={`flex flex-col items-center text-[13px] ${k === kills ? 'text-gold-bright font-bold' : ''}`}>
-                  <span className="mb-1">{pct(snapshot.kills[k])}</span>
-                  <span className={`w-11 rounded-t ${k === kills ? 'bg-gold-bright' : 'bg-white/20'}`} style={{ height: Math.max(3, (snapshot.kills[k] / most) * 74) }} />
-                  <span className="pt-1.5">{k === 1 ? '1 baja' : `${k} bajas`}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-      <p className="text-base text-center">
-        {kills > 0 ? <>Matar al menos {kills} pasa un <b>{pct(atLeast(snapshot.kills, kills))}</b> de las veces</>
-          : totalLost > 0 ? <>Hacer al menos {plural(totalLost, 'herida', 'heridas')} pasa un <b>{pct(atLeast(snapshot.damage, totalLost))}</b> de las veces</>
-          : <>No hacer nada pasa un <b>{pct(snapshot.damage[0])}</b> de las veces</>}
-      </p>
+      {single
+        ? <Verdict pmf={snapshot.damage} value={totalLost} unit="heridas" />
+        : <Verdict pmf={snapshot.kills} value={kills} unit="bajas" />}
     </>
   )
 }
@@ -194,22 +243,34 @@ function Skipped({ weapons, wounds }: { weapons: number; wounds: number }) {
 
 function StageView({ weapon, frame }: { weapon: WeaponRoll; frame: Exclude<Frame, { stage: 'summary' }> }): ReactNode {
   switch (frame.stage) {
-    case 'attacks':
+    case 'attacks': {
+      const again = weapon.attackRerolled
+      if (frame.again) {
+        return (
+          <>
+            <Heading title="Repetir ataques" sub={plural(again.length, 'dado', 'dados')} />
+            <DiceTray color="attack" dice={again.map(i => ({ face: weapon.attackDice[i], mark: '↻' }))} />
+            <Said strong={plural(weapon.attacks, 'ataque', 'ataques')} rest=" en total" />
+          </>
+        )
+      }
       return (
         <>
-          <Heading title={plural(weapon.attacks, 'ataque', 'ataques')} sub={weapon.copies > 1 ? `${weapon.copies} armas` : undefined} />
+          <Heading title={again.length ? 'Ataques' : plural(weapon.attacks, 'ataque', 'ataques')} sub={weapon.copies > 1 ? `${weapon.copies} armas` : undefined} />
           {weapon.attackDice.length > 0
-            ? <DiceTray color="attack" dice={weapon.attackDice.map(face => ({ face }))} />
+            ? <DiceTray color="attack" dice={weapon.attackFirst.map((face, i) => ({ face, again: again.includes(i) }))} />
             : <div className="tray"><div className="felt"><p className="text-8xl font-bold text-center">{weapon.attacks}</p></div></div>}
-          {weapon.attackDice.length > 0 && weapon.attackDice.reduce((s, x) => s + x, 0) !== weapon.attacks && (
+          {again.length > 0 && <p className="text-[13px] text-parchment-dim">Borde discontinuo: se repiten</p>}
+          {!again.length && weapon.attackDice.length > 0 && weapon.attackDice.reduce((s, x) => s + x, 0) !== weapon.attacks && (
             <p className="text-[13px] text-parchment-dim">El total incluye lo que suman el arma y las reglas a los dados</p>
           )}
           {weapon.autoHits > 0 && <Said strong="Torrente" rest=": impactan todos, sin tirar" />}
         </>
       )
+    }
     case 'hit':
       return (
-        <RollStage kind="hit" need={weapon.hitOn} dice={weapon.hits} notes={[
+        <RollStage kind="hit" again={frame.again} need={weapon.hitOn} dice={weapon.hits} notes={[
           weapon.extraHits > 0 && `${plural(weapon.extraHits, 'impacto extra', 'impactos extra')} por Sustained Hits`,
           weapon.autoWounds > 0 && `${plural(weapon.autoWounds, 'herida automática', 'heridas automáticas')} por Lethal Hits`,
         ]} />
@@ -217,7 +278,7 @@ function StageView({ weapon, frame }: { weapon: WeaponRoll; frame: Exclude<Frame
     case 'wound': {
       const mortal = weapon.devastating
       return (
-        <RollStage kind="wound" need={weapon.woundOn} dice={weapon.wounds} notes={[
+        <RollStage kind="wound" again={frame.again} need={weapon.woundOn} dice={weapon.wounds} notes={[
           weapon.autoWounds > 0 && `Más ${plural(weapon.autoWounds, 'automática', 'automáticas')} por Lethal Hits`,
           mortal > 0 && `${plural(mortal, 'herida devastadora', 'heridas devastadoras')}: sin salvación`,
         ]} />
@@ -261,6 +322,10 @@ export function DiceSimulation({ snapshot, onClose, onAgain, onSeen }: {
   const frame = frames[Math.min(index, frames.length - 1)]
   const done = frame.stage === 'summary'
 
+  // How many events this damage screen adds over the one before.
+  const before = frames[index - 1]
+  const step = !done && frame.stage === 'damage'
+    ? frame.upto - (before?.stage === 'damage' && before.weapon === frame.weapon ? before.upto : 0) : 0
   useEffect(() => { close.current = leave })
   const seen = useRef(onSeen)
   const [armed, setArmed] = useState(snapshot.seen)
@@ -294,9 +359,11 @@ export function DiceSimulation({ snapshot, onClose, onAgain, onSeen }: {
   }, [])
   useEffect(() => {
     if (paused || frame.stage === 'summary') return
-    const timer = setTimeout(() => setIndex(i => i + 1), PAUSE[frame.stage])
+    // A single wound has its own dice to read.
+    const time = frame.stage === 'damage' && step === 1 ? 1200 : PAUSE[frame.stage]
+    const timer = setTimeout(() => setIndex(i => i + 1), time)
     return () => clearTimeout(timer)
-  }, [index, paused, frame.stage])
+  }, [index, paused, frame.stage, step])
 
   const weaponIndex = done ? -1 : frame.weapon
   const weapon = weaponIndex >= 0 ? result.weapons[weaponIndex] : null
@@ -306,10 +373,6 @@ export function DiceSimulation({ snapshot, onClose, onAgain, onSeen }: {
   const shown = !done && frame.stage === 'damage' ? own.slice(0, frame.upto) : []
   const landed = done ? [...earlier, ...result.ruleMortals] : [...earlier, ...shown]
   const stageAt = done ? STAGES.length : STAGES.indexOf(frame.stage)
-  // How many events this damage screen adds over the one before.
-  const before = frames[index - 1]
-  const step = !done && frame.stage === 'damage'
-    ? frame.upto - (before?.stage === 'damage' && before.weapon === frame.weapon ? before.upto : 0) : 0
   // Only once everything has been thrown is it true that the unit is gone.
   const lastThrow = !done && frames[index + 1]?.stage === 'summary'
   const button = 'flex-1 rounded-xl py-3.5 text-[15px] bg-surface-3 text-parchment'

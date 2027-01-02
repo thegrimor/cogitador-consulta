@@ -11,16 +11,18 @@ export interface DieView {
   crit?: boolean
   /** A small mark: re-rolled or turned into a 6. */
   mark?: string
+  /** About to be thrown again. */
+  again?: boolean
 }
 
 export type DiceColor = 'attack' | 'defend'
 
-export function Die({ face, out, crit, mark, color, size = 48, index = 0 }: DieView & { color: DiceColor; size?: number; index?: number }) {
+export function Die({ face, out, crit, mark, again, color, size = 48, index = 0 }: DieView & { color: DiceColor; size?: number; index?: number }) {
   // A D3 shares the pips of a D6.
   const pips = PIPS[face] ?? []
   return (
     <span
-      className={`die die-${color}${out ? ' die-out' : ''}${crit ? ' die-crit' : ''}`}
+      className={`die die-${color}${out ? ' die-out' : ''}${crit ? ' die-crit' : ''}${again ? ' die-again' : ''}`}
       style={{ ['--s' as string]: `${size}px`, animationDelay: `${(index % 10) * 35}ms`, rotate: `${((index * 53) % 31) - 15}deg` }}
       role="img"
       aria-label={`${face}${out ? ', no pasa' : ''}${crit ? ', crítico' : ''}`}
@@ -42,10 +44,10 @@ function Pile({ dice, color, size, counted }: { dice: DieView[]; color: DiceColo
   // One die per face (criticals apart) with how many came up.
   const faces = new Map<string, { die: DieView; count: number }>()
   for (const x of dice) {
-    const key = `${x.face}${x.crit ? 'c' : ''}`
+    const key = `${x.face}${x.crit ? 'c' : ''}${x.again ? 'a' : ''}`
     const found = faces.get(key)
     if (found) found.count++
-    else faces.set(key, { die: { face: x.face, out: x.out, crit: x.crit }, count: 1 })
+    else faces.set(key, { die: { face: x.face, out: x.out, crit: x.crit, again: x.again, mark: x.mark }, count: 1 })
   }
   return (
     <div className="pile">

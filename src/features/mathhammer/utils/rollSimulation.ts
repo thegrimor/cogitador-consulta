@@ -30,6 +30,8 @@ export interface DamageEvent {
   damage: number
   /** The Damage dice, when Damage is rolled. */
   dice: number[]
+  /** What the Damage dice showed before being re-rolled (or turned into 6s). */
+  diceFrom?: number[]
   /** Feel No Pain dice; one saves its wound on `fnpOn`+. */
   fnp: number[]
   fnpOn: number | null
@@ -48,6 +50,9 @@ export interface WeaponRoll {
   copies: number
   attacks: number
   attackDice: number[]
+  /** The same dice as first thrown, and which of them were re-rolled. */
+  attackFirst: number[]
+  attackRerolled: number[]
   /** Attacks with no Hit roll ([TORRENT]). */
   autoHits: number
   hits: RolledDie[]
@@ -129,13 +134,13 @@ function damageRoll(a: WeaponAttack, rng: Rng) {
   const { damage, rerollAllDamage, rerollDamageOf1 } = a.rolls
   const first = throwDice(damage, rng)
   if (first.dice.length && rerollAllDamage && first.total < first.mean) {
-    return { ...throwDice(damage, rng), fresh: false }
+    return { ...throwDice(damage, rng), fresh: false, from: first.dice }
   }
   if (first.dice.length && !rerollAllDamage && rerollDamageOf1 && first.dice.includes(1)) {
     const dice = first.dice.map(x => (x === 1 ? d(first.faces, rng) : x))
-    return { ...first, dice, total: dice.reduce((s, x) => s + x, first.bonus), fresh: false }
+    return { ...first, dice, total: dice.reduce((s, x) => s + x, first.bonus), fresh: false, from: first.dice }
   }
-  return { ...first, fresh: true }
+  return { ...first, fresh: true, from: undefined as number[] | undefined }
 }
 
 export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResult {
@@ -178,13 +183,14 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
       && expected(roll.total) < a.damage.base.reduce((s, r) => s + r.p * expected(r.value), 0) - 1e-12) {
       budget.rerolls--
       // A die turned into a 6, or else thrown again.
+      const from = roll.dice
       roll = a.rolls.sixOneDamage
-        ? { ...roll, dice: roll.dice.map(() => roll.faces), total: roll.bonus + roll.dice.length * roll.faces, fresh: false }
-        : { ...throwDice(a.rolls.damage, rng), fresh: false }
+        ? { ...roll, dice: roll.dice.map(() => roll.faces), total: roll.bonus + roll.dice.length * roll.faces, fresh: false, from }
+        : { ...throwDice(a.rolls.damage, rng), fresh: false, from }
     }
     const damage = a.dealt(roll.total)
     const event: DamageEvent = {
-      group: g, model: Math.floor(before / W), mortal, damage, dice: roll.dice, fnp: [], fnpOn,
+      group: g, model: Math.floor(before / W), mortal, damage, dice: roll.dice, diceFrom: roll.from, fnp: [], fnpOn,
       lost: 0, wasted: 0, zeroed: false, killed: false, left,
     }
     const mode = a.zeroOneDamage
@@ -219,7 +225,7 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
     const first = entry.precision && entry.weapon.isPrecision ? target(state) : null
     const g = current(state, order, first)
     const out: WeaponRoll = {
-      name: entry.weapon.name, copies: entry.qty, attacks: 0, attackDice: [], autoHits: 0, hits: [], extraHits: 0,
+      name: entry.weapon.name, copies: entry.qty, attacks: 0, attackDice: [], attackFirst: [], attackRerolled: [], autoHits: 0, hits: [], extraHits: 0,
       autoWounds: 0, wounds: [], saves: [], damage: [], devastating: 0, unassigned: 0, hitOn: null, woundOn: null,
     }
     if (g < 0) { skipped.weapons += entry.qty; skipped.entries++; return }
@@ -270,11 +276,17 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
     for (let copy = 0; copy < entry.qty; copy++) {
       const { rolls } = lead
       let thrown = throwDice(rolls.attacks, rng)
-      if (rolls.rerollAttacks && thrown.dice.length && thrown.total < thrown.mean) thrown = throwDice(rolls.attacks, rng)
+      const firstDice = thrown.dice
+      const again = rolls.rerollAttacks && thrown.dice.length > 0 && thrown.total < thrown.mean
+      if (again) {
+        thrown = throwDice(rolls.attacks, rng)
+        out.attackRerolled.push(...thrown.dice.map((_, i) => out.attackDice.length + i))
+      }
       const extra = rolls.extraAttacks ? throwDice(rolls.extraAttacks, rng) : null
       const own = Math.max(rolls.attacksMod < 0 ? 1 : 0, Math.round(thrown.total + (extra?.total ?? 0) + rolls.attacksMod))
       const count = Math.max(0, own + lead.blastBonus + lead.cleaveBonus)
       out.attackDice.push(...thrown.dice, ...(extra?.dice ?? []))
+      out.attackFirst.push(...(again ? firstDice : thrown.dice), ...(extra?.dice ?? []))
       out.attacks += count
 
       const onceHit = { six: lead.sixOneHit, reroll: lead.rerollOneHit }
