@@ -541,12 +541,15 @@ export function weaponAttack(
     if (antiApplies(entry.keyword, defKw)) critOn = Math.min(critOn, entry.threshold)
   }
   const rerollAllWounds = weapon.isTwinLinked || mods.rerollAllWounds
+  const woundSuccess = woundProbabilityWithMods(weapon.S, defenderModel.T, {
+    ...mods, rerollAllWounds: false, rerollWoundsOf1: false,
+    woundMod: mods.woundMod + (weapon.isPsychic ? mods.psychicWoundMod : 0),
+  })
+  const allCritical = !!cond?.successfulWoundsCritical && conditionMet(cond.successfulWoundsCritical)
+  if (allCritical) critOn = Math.min(critOn, 6)
   const woundDie = die(
-    woundProbabilityWithMods(weapon.S, defenderModel.T, {
-      ...mods, rerollAllWounds: false, rerollWoundsOf1: false,
-      woundMod: mods.woundMod + (weapon.isPsychic ? mods.psychicWoundMod : 0),
-    }),
-    critOn <= 6 ? clamp((7 - critOn) / 6) : 0,
+    woundSuccess,
+    Math.max(critOn <= 6 ? clamp((7 - critOn) / 6) : 0, allCritical ? woundSuccess : 0),
     rerollAllWounds,
     mods.rerollWoundsOf1,
   )

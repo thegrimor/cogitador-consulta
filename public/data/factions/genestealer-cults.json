@@ -20812,7 +20812,10 @@
           "rules": {
             "isDevastatingWounds": true,
             "isPrecision": true,
-            "isExtraAttacks": true
+            "isExtraAttacks": true,
+            "keywordConditions": {
+              "successfulWoundsCritical": { "anyOf": ["infantry", "mounted", "beasts"] }
+            }
           }
         },
         {

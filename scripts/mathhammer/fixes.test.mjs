@@ -61,3 +61,14 @@ test('old saves drop inflated or ×1 counts, selected or not', async () => {
   assert.deepEqual(cleanSavedQuantities(saved, [rifle], () => 5), {})
   assert.deepEqual(cleanSavedQuantities({ ...saved, qtyVersion: 2 }, [rifle], () => 5), saved.weaponQuantities)
 })
+
+test('Swallow Whole: every successful wound of the gaping maw is critical, only against its targets', () => {
+  const maws = weapons.filter(({ w }) => w.name === 'Gaping maw' && w.rules?.keywordConditions?.successfulWoundsCritical)
+  assert.equal(maws.length, 2) // Tyranids and their Genestealer Cults copy
+  const w = { ...weapon({ S: 5 }), ...maws[0].rules }
+  const model = { T: 3, Sv: '5+', invSv: '-', W: 1 }
+  const crit = kw => E.weaponAttack(w, model, { ...E.DEFAULT_MODS }, { defenderKeywords: kw }).woundDie
+  assert.equal(crit(['Infantry']).hit, 0)
+  assert.ok(Math.abs(crit(['Infantry']).crit - 2 / 3) < 1e-9)
+  assert.ok(Math.abs(crit(['Vehicle']).crit - 1 / 6) < 1e-9)
+})

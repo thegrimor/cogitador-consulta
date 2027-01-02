@@ -120,6 +120,9 @@ export interface Weapon {
     lethalHits?: KeywordCondition
     sustainedHits?: KeywordCondition
     devastatingWounds?: KeywordCondition
+    /** Every successful unmodified Wound roll is a Critical Wound (the Red Terror's Swallow Whole).
+     * Unlike the others it grants the rule by itself: there is no flag that goes with it. */
+    successfulWoundsCritical?: KeywordCondition
   }
 }
 

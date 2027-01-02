@@ -1346,6 +1346,8 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 
 - `utils/mathhammer.ts` `weaponAttack` / `copyOutcome` — the attack sequence of one weapon copy (hit and wound dice, re-rolls, Lethal/Sustained/Devastating); shared by the per-weapon table (`calculateDamage`, **gross** damage: overkill not discarded) and by
 - `utils/distribution.ts` `damageDistribution` — walks the defender's state: excess damage of an attack is lost, the wounded model keeps taking damage, Devastating mortals go after the normal damage and reach one model each. Weapons resolve in list order. "Re-roll one Damage roll" is pooled as one per copy of the group.
+- A rule of one weapon tied to the target goes in that weapon's `rules.keywordConditions` (applied by itself, no toggle):
+  `successfulWoundsCritical` makes every successful Wound roll critical (the Red Terror's Swallow Whole).
 - Rules that look optional are decisions taken once per weapon: [LETHAL HITS] rolls to wound instead when Devastating makes that better; a die is never re-rolled twice ; the same weapon ability from two sources does not stack (`max`) — both confirmed by the user, neither is in `core-rules.json`; snap shooting (overwatch) allows no Hit re-rolls.
 - **Damage allocation** (`utils/allocation.ts`, `utils/defenderGroups.ts`, core rules 05.02.01/05.03/06.02/24.28):
   whenever the defender has more than one kind of model (model lines, attached character, wargear bearers) the damage
