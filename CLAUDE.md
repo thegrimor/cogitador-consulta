@@ -48,6 +48,8 @@ npm run mfm-dump                                                     # only the 
 npm run fp-update                                                    # Faction Pack PDFs: fetch + extract + DRY-RUN apply (no AI), see
                                                                      # scripts/faction-pack-sync/README.md; `npm run fp-apply -- --write`
                                                                      # to write; also fp-fetch / fp-extract / fp-apply / fp-test
+npm run fp-audit    # reads every Faction Pack whole (errata, struck text, detachments, datasheets; no Legends)
+                    # and reports where our JSON differs; never writes, ~5 min
 npm run mfm-sync -- --dumps=<dir> [--faction=slug1,slug2] [--dry]   # sync points/DP/disposition/
                                                                      # canBeLedBy from rendered
                                                                      # MFM dumps, see scripts/mfm-sync/README.md
@@ -662,7 +664,13 @@ imported — `new-content/<slug>.md` holds their extracted text for an agent. On
 processed (`public/data/pdf/fp-current.json`); older PDFs in that folder are superseded and must not be applied.
 Pack text can carry PDF spacing artefacts, so read the report's before/after before running `--write`.
 
-**`fp-update` does not compare the detachments a pack reprints in full against ones we already have** — it only applies the
+**`npm run fp-audit` reads each pack whole (2027-01-02, part of `fp-update`)** and reports differences without writing:
+struck-through text we still show, abilities replaced by name, errata text we lack, reprinted detachments and
+datasheets (Legends left out). **Struck text is text GW removed** — use it to find what to delete or replace, never
+copy it back. Its lines are leads to check on the page, not facts. Before this, nothing compared reprinted
+datasheets or saw strikethrough, and both hid real errors.
+
+**`fp-apply` does not compare the detachments a pack reprints in full against ones we already have** — it only applies the
 "Rules Updates" errata and extracts brand-new ones. That left previous-edition rules in the data (Bridgehead Strike,
 Armoured Warhost, Cabal of Chaos, Drukhari's three raiding detachments, ...). All reprinted detachments were compared by
 hand against the 2026-12-09 packs on 2026-12-10 and fixed; repeat that comparison whenever a new pack version arrives

@@ -10,7 +10,8 @@ npm run fp-fetch     # render the page (Puppeteer), download new/changed packs t
 npm run fp-extract   # pdfjs-dist -> dumps/<slug>/pNN.txt, toc.json, rules-updates.txt, new-content/<slug>.md
 npm run fp-apply     # DRY RUN: parse errata, plan edits, write reports/apply-<ts>.md (nothing is changed)
 npm run fp-apply -- --write      # same, but writes the JSON and records the pack in manifest.json
-npm run fp-update    # fetch + extract + apply (dry run unless you pass --write to apply by hand)
+npm run fp-audit     # read every pack whole and report where our JSON differs (never writes), ~5 min
+npm run fp-update    # fetch + extract + apply (dry run) + audit
 npm run fp-test      # node --test over lib/*.test.mjs
 ```
 Every command accepts `--faction=slug1,slug2` (except `fp-update`, which runs them all).
@@ -37,6 +38,20 @@ If the changed entity carries `effect`/`options` (Mathhammer) the text is update
 **not** touched, and it appears under **Effect needs re-check**.
 
 Re-running is safe: text that already matches (ignoring tags, quotes, case, page refs) is "Already applied".
+
+## `fp-audit`: the whole pack against our JSON
+`apply` only reads the errata it can apply safely. `audit` reads everything and writes
+`reports/audit-<ts>.md`, per faction:
+- **Struck-through text** we still show. Struck text is text GW **removed**: it says what to take out or
+  replace and is never read as current text anywhere in the audit.
+- **Abilities replaced by name** ("Replace with the following: 'Tactical Leader …'") that a datasheet lacks.
+- **New errata text** we do not hold, including page 1 ("What's New").
+- **Reprinted detachments**: stratagem list, CP, text, enhancements and rules.
+- **Reprinted datasheets**: profile, invulnerable save, weapons, keywords, abilities, options; and the
+  sheets the pack prints that we do not have.
+
+**Legends is left out.** Every line means "look at that page": PDF layout can fool it (split titles,
+abilities spread over two columns, wording that differs without changing the rule). Confirm before editing data.
 
 ## New detachments and datasheets (the AI step)
 `fp-extract` writes `new-content/<slug>.md` for every detachment/datasheet listed in a pack's
