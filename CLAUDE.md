@@ -1356,7 +1356,8 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
   whole attack are both computed and the one losing fewest characters, then models, then wounds is shown; the player
   can fix an order. A squad's leader model (Nob, Sergeant: the one or two the composition sets apart from a larger
   rank and file) is by default kept until last among non-Characters; a selector lets it take damage first. Four or more kinds of non-character model only search the first two places. Model counts per line
-  are guessed from `unitComposition` (`modelLines`) and editable, as is which line is a Character. Characters without
+  are guessed from `unitComposition` (`modelLines`) and editable; which line is a Character comes from the data
+  and is not editable. Characters without
   the keyword only count as such when the sheet is a lone model (Wardens of Ultramar are bodyguard-like soakers).
   Attacks are not split per model when choosing within a group.
 - **Cover and Stealth** do the same thing (+1 to the attacker's BS against ranged attacks) and never add up: `effects.benefitOfCover` / `effects.stealth` on a defender effect — **never `hitMod: -1` or `bsMod: 1`** (`hitMod: -1` is only a real "-1 to the Hit roll"). **[IGNORES COVER]** (weapon keyword, or `effects.ignoresCover: true` on a rule — never `bsMod: -1`, which is only a real BS improvement) cancels cover but never Stealth (WA016).
@@ -1373,6 +1374,16 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
   (`Weapon.deck`, named "<arma> (<unidad>)"), at most X models in total (`fitDeck`; Heavy Weapons Squads count 2). Who
   fits is parsed from the transport's "Transport" ability text (`canEmbark`; capacity itself is not checked). Rules for
   those weapons only use `weapons: { has: ['firingDeck'] }`. The chat's `calculate_damage` does not take passengers.
+- **Dice simulation** ("Simular" next to Intercambiar/Overwatch): `utils/rollSimulation.ts` (`rollVolley`) throws
+  the configured attack once, die by die, and `components/DiceSimulation/` animates it (full screen, a history entry
+  so the back gesture closes it; the request is snapshotted and thrown when the button is pressed, so going back
+  and forward shows the same throw; a reload drops that history entry, in `MathhammerPage`). Dice and bases keep
+  their own colours, not the faction theme's (`DiceSimulation.css`). **It holds no rules of its
+  own beyond the walk**: die faces and re-roll limits come from `weaponAttack` (`hitFaces`, `woundFaces`, `rolls`),
+  who takes each wound from `allocationContext` (`allocation.ts`), the allocation order from the exact result.
+  A new mechanic in `copyOutcome`/`packetStep`/`allocation.ts` must be added there too, with a case in
+  `rollSimulation.test.mjs` (40,000 throws against the exact distribution). One intended difference: "1 mortal
+  wound per successful wound" uses the wounds actually rolled, while the exact figure treats them as independent.
 - Tests: `npm run mh-test` (`scripts/mathhammer/`).
 
 - `types.ts` — `CombatModifiers` (every numeric/boolean modifier a rule can apply), `ModifierRule` (a single rule's targeting conditions + effects, keyed by faction/detachment/enhancement/datasheet/leader/keyword), `DamageBreakdown` (per-weapon calculation output).

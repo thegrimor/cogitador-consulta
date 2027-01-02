@@ -1,0 +1,97 @@
+.dice-screen { height: 100dvh; }
+
+/* The tray: wooden rim and felt, the one loud thing on the screen. Its colours do not follow the
+   faction theme, so red and bone dice read the same everywhere. */
+.tray {
+  flex: none;
+  padding: 9px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #6b4426, #2e1b0f 45%, #54341d);
+  box-shadow: 0 10px 24px #000a, inset 0 1px 0 #ffffff30;
+}
+.felt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-height: 270px;
+  padding: 20px 10px;
+  border-radius: 11px;
+  background: radial-gradient(130% 100% at 50% 20%, #2c4a3c, #142820 75%);
+  box-shadow: inset 0 5px 16px #000c;
+  color: #e4efe8;
+}
+.felt-short { min-height: 150px; align-items: center; }
+.felt-apart { border-top: 2px dashed #ffffff22; padding-top: 16px; }
+.pile { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 18px; }
+
+.die {
+  position: relative;
+  display: inline-grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  padding: calc(var(--s) * 0.11);
+  border-radius: calc(var(--s) * 0.22);
+  animation: die-throw 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.15) backwards;
+}
+.die i { place-self: center; width: calc(var(--s) * 0.17); height: calc(var(--s) * 0.17); border-radius: 50%; }
+.die b {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 15px;
+  border-radius: 50%;
+  font: 700 11px/15px sans-serif;
+  text-align: center;
+  background: #e9b44c;
+  color: #000;
+}
+.die-attack { background: linear-gradient(140deg, #e8544a, #9c1c17); box-shadow: 3px 4px 0 #5a0d0a, 8px 11px 11px #0008; }
+.die-attack i.on { background: #f8ecd4; }
+.die-defend { background: linear-gradient(140deg, #f6ecd6, #c9b58c); box-shadow: 3px 4px 0 #7c6a48, 8px 11px 11px #0008; }
+.die-defend i.on { background: #221610; }
+.die-out { opacity: 0.36; filter: saturate(0.2); box-shadow: 1px 2px 0 #0006; }
+.die-crit { outline: 3px solid #e9b44c; outline-offset: 3px; }
+
+/* The defenders, as the round bases they stand on. */
+.bases { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; --base: 46px; }
+.bases-small { gap: 5px; --base: 26px; }
+.base {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--base);
+  height: var(--base);
+  border-radius: 50%;
+  font-size: calc(var(--base) * 0.33);
+  font-weight: 700;
+  color: #eadfc8;
+}
+.base::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--base) * 0.13);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #4a4038, #17120f);
+}
+.base em { position: relative; font-style: normal; }
+.base-dead { opacity: 0.45; translate: 0 5px; rotate: 18deg; }
+.base-hit { animation: die-shake 0.35s ease; }
+
+/* A phone on its side. */
+@media (max-height: 500px) {
+  .felt { min-height: 120px; padding: 10px; }
+}
+
+@keyframes die-throw {
+  from { transform: translate(-26px, -44px) rotate(-260deg) scale(0.6); opacity: 0; }
+}
+@keyframes die-shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .die, .base-hit { animation: none; }
+}

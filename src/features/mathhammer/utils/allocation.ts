@@ -55,6 +55,8 @@ export interface AllocationResult extends DamageDistribution {
   order: string[]
   /** The order chosen for each weapon of the input (they may differ). */
   orders: string[][]
+  /** The order for the mortal wounds that rules inflict after the attacks. */
+  mortalOrder: string[]
 }
 
 export interface AllocationInput {
@@ -82,7 +84,7 @@ function binomial(n: number, q: number): number[] {
 }
 
 /** Lowest die that saves (7 = never). */
-function saveThreshold(pFail: number): number {
+export function saveThreshold(pFail: number): number {
   return Math.round(pFail * 6) + 1
 }
 
@@ -108,10 +110,14 @@ const memo = <V>(map: Map<string, V>, key: string, make: () => V): V => {
   return v
 }
 
-function simulate(input: AllocationInput, candidates: number[][], shared: Shared): AllocationResult {
+/**
+ * The state of a defending unit and the rules that read it (which group takes the next wound, the
+ * unit's Toughness...). Shared by the exact calculation and the dice simulation.
+ * A unit state is the wounds lost by each group, in mixed radix.
+ */
+export function allocationContext(input: AllocationInput, shared: Shared = { attacks: new Map(), packets: new Map() }) {
   const { groups, weapons, modsFor, defenderKeywords = [] } = input
   const n = groups.length
-  // A unit state is the wounds lost by each group, in mixed radix.
   const cap = groups.map(g => g.count * g.W)
   const stride: number[] = []
   let states = 1
@@ -143,16 +149,31 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
     { defenderKeywords, targetModels: total, extraAttacks: weapons[w].extraAttacks },
   ))
 
-  // The full state also carries the unused "damage to 0" and damage re-rolls:
-  // state + states * (token + 2 * rerolls).
-  const tokens = weapons.some((_, w) => groups.some((_, g) => modsFor(w, g).zeroOneDamage)) ? 1 : 0
-  let dist: Dist = new Map([[states * tokens, 1]])
   const meanDealt = weapons.map((_, w) => groups.map((_, g) => {
     const a = attackOn(w, g, groups[g].T)
     return a.meanDealt(a.damage.base)
   }))
   const hardest = (w: number, g: number) => Math.max(...meanDealt.slice(w).map(row => row[g]))
 
+  /** The CHARACTER the attacker picks with [PRECISION] (24.28): the living one closest to death. */
+  const target = (s: number): number | null => {
+    const left = (g: number) => cap[g] - lostOf(s, g)
+    const living = groups.map((_, g) => g).filter(g => groups[g].character && alive(s, g))
+    return living.length ? living.reduce((a, b) => (left(b) < left(a) ? b : a)) : null
+  }
+
+  return { n, cap, stride, states, total, lostOf, alive, current, toughness, attackOn, meanDealt, hardest, target }
+}
+
+function simulate(input: AllocationInput, candidates: number[][], shared: Shared): AllocationResult {
+  const { groups, weapons, modsFor } = input
+  const { n, cap, stride, states, total, lostOf, current, toughness, attackOn, hardest, target } =
+    allocationContext(input, shared)
+
+  // The full state also carries the unused "damage to 0" and damage re-rolls:
+  // state + states * (token + 2 * rerolls).
+  const tokens = weapons.some((_, w) => groups.some((_, g) => modsFor(w, g).zeroOneDamage)) ? 1 : 0
+  let dist: Dist = new Map([[states * tokens, 1]])
   /** What the defender is left with, in the order they care about it. */
   const score = (d: Dist): number[] => {
     let characters = 0, dead = 0, lost = 0, mass = 0
@@ -170,13 +191,6 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
   }
 
   const chosen: number[][] = []
-  /** The CHARACTER the attacker picks with [PRECISION] (24.28): the living one closest to death. */
-  const target = (s: number): number | null => {
-    const left = (g: number) => cap[g] - lostOf(s, g)
-    const living = groups.map((_, g) => g).filter(g => groups[g].character && alive(s, g))
-    return living.length ? living.reduce((a, b) => (left(b) < left(a) ? b : a)) : null
-  }
-
   /** The unit after weapon `w`, with the defender's groups in `order`. */
   const shoot = (entry: AllocationWeapon, w: number, order: number[]): Dist => {
     const precise = entry.precision && entry.weapon.isPrecision
@@ -231,6 +245,7 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
     dist = best!
   })
 
+  let mortalOrder = candidates[0]
   let mortals = input.mortals ?? null
   weapons.forEach((entry, w) => {
     const g = Math.max(0, groups.findIndex(x => x.bodyguard))
@@ -247,7 +262,7 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
     for (const order of candidates) {
       const after = pool(dist, packets, attacks, 0, 0, order, null)
       const mine = score(after)
-      if (best === null || compare(mine, bestScore) < 0) { best = after; bestScore = mine }
+      if (best === null || compare(mine, bestScore) < 0) { best = after; bestScore = mine; mortalOrder = order }
     }
     dist = best!
   }
@@ -399,6 +414,7 @@ function simulate(input: AllocationInput, candidates: number[][], shared: Shared
     groups: results,
     order: chosen[0]?.map(g => groups[g].id) ?? [],
     orders: chosen.map(o => o.map(g => groups[g].id)),
+    mortalOrder: mortalOrder.map(g => groups[g].id),
   }
 }
 

@@ -2,7 +2,7 @@ import { firingDeckSlots, fitDeck } from '@/features/mathhammer/utils/firingDeck
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { defenderGroups, lineKey, modelLines } from '../features/mathhammer/utils/defenderGroups'
 import type { ModelLine } from '../features/mathhammer/utils/defenderGroups'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, useLocation, useNavigate } from 'react-router-dom'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
 import { usePanelState } from '@/features/mathhammer/hooks/usePanelState'
@@ -54,7 +54,7 @@ function withNewDefaults(saved: { activeModIds?: string[]; knownDefaults?: strin
 /** For abilities that are a bare Core stub with no `effect` of their own (Stealth). */
 interface AllocationChoice {
   key: string
-  lines: Record<string, Partial<Pick<ModelLine, 'count' | 'character'>>>
+  lines: Record<string, Partial<Pick<ModelLine, 'count'>>>
   bearers: Record<string, number>
   order: string[] | null
   precision: boolean
@@ -80,6 +80,15 @@ function swapRefs<T>(a: { current: T }, b: { current: T }) {
 
 export function MathhammerPage() {
   const gameData = useGameDataContext()
+  // Reloaded with the dice screen open: the throw is gone, so leave its history entry.
+  const navigate = useNavigate()
+  const { state: openedWith } = useLocation()
+  const reloaded = useRef((openedWith as { simulation?: string } | null)?.simulation != null)
+  useEffect(() => {
+    if (!reloaded.current) return
+    reloaded.current = false
+    navigate(-1)
+  }, [navigate])
   const leftPanel = usePanelState(gameData, 'mathhammer-left-panel')
   const rightPanel = usePanelState(gameData, 'mathhammer-right-panel')
   const {
@@ -574,7 +583,10 @@ export function MathhammerPage() {
   }
   const withChoices = (sheet: Datasheet | null, total?: number) => {
     if (!sheet) return []
-    return modelLines(sheet, total).map(line => ({ ...line, ...choice.lines[`${sheet.id}:${line.model.line}:${line.name}`] }))
+    // Only the count is the player's: which line is a Character comes from the datasheet.
+    return modelLines(sheet, total).map(line => ({
+      ...line, count: choice.lines[`${sheet.id}:${line.model.line}:${line.name}`]?.count ?? line.count,
+    }))
   }
   // A unit with a single kind of model keeps the plain counter.
   const singleLine = (rightPanel.selectedUnit?.models.length ?? 0) < 2
@@ -590,7 +602,7 @@ export function MathhammerPage() {
     ...(rightPanel.selectedCharacter ? [[rightPanel.selectedCharacter, characterLines] as const] : []),
   ].flatMap(([sheet, lines]) => (lines as ModelLine[]).map(line => ({
     key: `${sheet!.id}:${line.model.line}:${line.name}`,
-    label: line.name || sheet!.name, count: line.count, character: line.character,
+    label: line.name || sheet!.name, count: line.count,
   })))
   const groups = rightPanel.selectedUnit ? defenderGroups({
     unit: rightPanel.selectedUnit,
@@ -620,7 +632,7 @@ export function MathhammerPage() {
   const allocation = {
     groups,
     lines: steppers,
-    onLineChange: (key: string, patch: Partial<ModelLine>) => choose({ lines: { ...choice.lines, [key]: { ...choice.lines[key], ...patch } }, order: null }),
+    onLineChange: (key: string, patch: Partial<Pick<ModelLine, 'count'>>) => choose({ lines: { ...choice.lines, [key]: { ...choice.lines[key], ...patch } }, order: null }),
     bearers: applicableRightRules.filter(r => r.bearerModel && defenderActiveIds.has(r.id))
       .map(r => ({ id: r.id, label: r.label.split(' (')[0], count: choice.bearers[r.id] ?? 1 })),
     onBearersChange: (id: string, n: number) => choose({ bearers: { ...choice.bearers, [id]: n }, order: null }),
