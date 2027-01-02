@@ -3284,7 +3284,9 @@
           "S": 6,
           "AP": -2,
           "D": "2",
-          "rules": {}
+          "rules": {
+            "isLance": true
+          }
         }
       ],
       "abilities": [
