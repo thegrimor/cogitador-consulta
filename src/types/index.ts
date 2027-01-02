@@ -61,6 +61,8 @@ export interface ModelProfile {
   T: number
   Sv: string
   invSv: string
+  /** The invulnerable save only works against ranged attacks (Knights' ion shields). */
+  invSvRangedOnly?: boolean
   W: number
   Ld: string
   OC: number

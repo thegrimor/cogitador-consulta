@@ -108,7 +108,7 @@ export function FactionDatasheetsPage() {
                   { label: 'M', value: primary.M },
                   { label: 'T', value: String(primary.T) },
                   { label: 'SV', value: primary.Sv },
-                  ...(hasInv ? [{ label: 'INV', value: primary.invSv }] : []),
+                  ...(hasInv ? [{ label: 'INV', value: primary.invSvRangedOnly ? `${primary.invSv}*` : primary.invSv }] : []),
                 ]
               : []
             const chapter = chapterBadgeOf(ds.factionKeywords)

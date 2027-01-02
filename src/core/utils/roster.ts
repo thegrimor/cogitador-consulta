@@ -29,7 +29,8 @@ export function isEpicHero(datasheet: Datasheet): boolean {
 /** Epic Heroes can't bear Enhancements — but only characters: a squad that merely carries the
  *  EPIC HERO keyword (Victrix Honour Guard) is a unit and can still take an Upgrade. */
 export function isBarredFromEnhancements(datasheet: Datasheet): boolean {
-  return isEpicHero(datasheet) && isCharacterDatasheet(datasheet)
+  return (isEpicHero(datasheet) && isCharacterDatasheet(datasheet))
+    || datasheet.abilities.some(a => a.name === 'A Class of Their Own')
 }
 
 /** Whether a datasheet is a character (enhancements go to characters, upgrades to everything else).

@@ -143,13 +143,14 @@ export function defenderGroups(input: DefenderGroupsInput): GroupWithMods[] {
       id: `${lineKey(sheet, line)}:${bearer ?? ''}`,
       lines: [lineKey(sheet, line)],
       label, count, W,
-      T: line.model.T, Sv: line.model.Sv, invSv: line.model.invSv,
+      T: line.model.T, Sv: line.model.Sv, invSv: line.model.invSv, invSvRangedOnly: line.model.invSvRangedOnly,
       character: line.character, bodyguard,
       boss: !!line.boss && !line.character, last: !!line.boss && !line.character && input.protectBoss,
       unit: merge(attackerUnit), leader: merge(attackerLeader),
     }
     // Models that defend alike are one group (05.03), whichever datasheet they come from.
     const same = !line.character && out.find(g => !g.character && g.W === group.W && g.Sv === group.Sv && g.invSv === group.invSv
+      && g.invSvRangedOnly === group.invSvRangedOnly
       && JSON.stringify([g.unit, g.leader]) === JSON.stringify([group.unit, group.leader]))
     if (same) {
       same.count += count

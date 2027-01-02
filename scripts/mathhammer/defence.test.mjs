@@ -140,3 +140,11 @@ test('effects only carry keys the engine reads', () => {
   for (const file of readdirSync(dir)) walk(JSON.parse(readFileSync(new URL(file, dir), 'utf8')), file)
   assert.deepEqual(bad, [])
 })
+
+test('a ranged-only invulnerable save (ion shields) does nothing against melee', () => {
+  const knight = model({ Sv: '3+', invSv: '5', invSvRangedOnly: true, W: 26 })
+  const melee = attack({ AP: -4, range: 'Melee', type: 'Melee' })
+  assert.equal(mean(melee, knight, mods()), mean(melee, model({ Sv: '3+', W: 26 }), mods()))
+  const ranged = attack({ AP: -4 })
+  assert.ok(mean(ranged, knight, mods()) < mean(ranged, model({ Sv: '3+', W: 26 }), mods()))
+})

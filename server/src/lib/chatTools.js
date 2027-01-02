@@ -66,7 +66,7 @@ function formatDatasheet(ds) {
 
   lines.push('', 'Perfiles:')
   for (const m of ds.models ?? []) {
-    lines.push(`- ${m.name}: M${m.M} T${m.T} Sv${m.Sv} SvInv${m.invSv} H${m.W} Ld${m.Ld} OC${m.OC}`)
+    lines.push(`- ${m.name}: M${m.M} T${m.T} Sv${m.Sv} SvInv${m.invSv}${m.invSvRangedOnly ? ' (solo contra disparos)' : ''} H${m.W} Ld${m.Ld} OC${m.OC}`)
   }
 
   if (ds.unitComposition?.length) {

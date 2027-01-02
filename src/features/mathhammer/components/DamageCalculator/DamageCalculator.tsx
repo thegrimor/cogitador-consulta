@@ -287,7 +287,9 @@ export function DamageCalculator({
   const hasActiveMods = weapons.some(w => isActive(modsFor(w)))
 
   const weaponLocked = weapons.length > 0
-  const invSv = defenderModel ? effectiveInvSv(defenderModel.invSv, mods.invulnerableSave) : ''
+  const invSv = defenderModel ? effectiveInvSv(
+    defenderModel.invSvRangedOnly && combatType === 'melee' ? '' : defenderModel.invSv, mods.invulnerableSave,
+  ) : ''
 
   const compText = unitMin === undefined ? '' :
     unitMin === unitMax
