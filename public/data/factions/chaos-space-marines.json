@@ -611,7 +611,31 @@
       "type": "Cabal of Chaos – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Start of your Shooting phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">HERETIC ASTARTES PSYKER</span> unit.<br><br><b>EFFECT:</b> Select one visible enemy unit within 12\" of your unit. Roll one D6:<ul><li>On a 1, that enemy unit suffers 1 mortal wound.</li><li>On a 2-4, that enemy unit suffers D3 mortal wounds.</li><li>On a 5-6, that enemy unit suffers 2D3 mortal wounds.</li></ul>These mortal wounds are inflicted by a psychic attack."
+      "description": "<b>WHEN:</b> Start of your Shooting phase.<br><br><b>TARGET:</b> One friendly <span class=\"kwb\">HERETIC ASTARTES PSYKER</span> unit.<br><br><b>EFFECT:</b> Select one visible enemy unit within 12\" of your unit. Roll one D6:<ul><li>On a 1, that enemy unit suffers 1 mortal wound.</li><li>On a 2-4, that enemy unit suffers D3 mortal wounds.</li><li>On a 5-6, that enemy unit suffers 2D3 mortal wounds.</li></ul>These mortal wounds are inflicted by a psychic attack.",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              1,
+              "1"
+            ],
+            [
+              2,
+              "D3"
+            ],
+            [
+              5,
+              "2D3"
+            ]
+          ]
+        },
+        "effects": {},
+        "combatType": "ranged",
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "wreathed-in-warpflame",
@@ -2409,7 +2433,43 @@
       "cost": 15,
       "detachmentId": "pactbound-zealots",
       "detachmentName": "Pactbound Zealots",
-      "description": "Heretic Astartes Nurgle model only. At the end of the Fight phase, roll one D6 for every enemy unit within 3\" of the bearer, adding 1 to the result if the bearer’s unit made a Dark Pact that phase and did not fail the resulting Leadership test: on a 4+, that enemy  unit suffers D3 mortal wounds."
+      "description": "Heretic Astartes Nurgle model only. At the end of the Fight phase, roll one D6 for every enemy unit within 3\" of the bearer, adding 1 to the result if the bearer’s unit made a Dark Pact that phase and did not fail the resulting Leadership test: on a 4+, that enemy  unit suffers D3 mortal wounds.",
+      "options": [
+        {
+          "name": "4+: D3 mortales",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  4,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
+        },
+        {
+          "name": "Tras Dark Pact (+1)",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  3,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
+        }
+      ]
     },
     {
       "id": "tempting-addendum",
@@ -4578,7 +4638,25 @@
           "id": "malign-sacrifice",
           "name": "Malign Sacrifice",
           "description": "At the start of the Fight phase, if this unit contains one or more Dark Disciple models, you can select one of those models and one enemy unit within Engagement Range of this unit, then roll one D6: on a 2-5, that enemy unit suffers 1 mortal wound; on a 6, that enemy unit suffers D3 mortal wounds. That Dark Disciple model is then destroyed.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "1"
+                ],
+                [
+                  6,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -5189,7 +5267,25 @@
           "id": "gift-of-chaos-psychic",
           "name": "Gift of Chaos (Psychic)",
           "description": "Each time this model is selected to shoot or fight, after resolving its attacks, select one enemy unit hit by one or more of those attacks that had the [PSYCHIC] ability. That unit must take a Leadership test: if that test is failed, that unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Liderazgo fallado: D3 mortales",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      1,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -11578,7 +11674,21 @@
           "id": "head-taker",
           "name": "Head Taker",
           "description": "While this model is leading a unit, each time this model’s unit ends a Charge move, select one enemy unit within Engagement Range of this model’s unit and roll one D6 for each model in this models unit that is within Engagement Range of that enemy unit: for each 4+, that enemy unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         },
         {
           "id": "herald-of-the-apocalypse-aura",
@@ -12165,7 +12275,30 @@
           "id": "corrupt-machine-spirits",
           "name": "Corrupt Machine Spirits",
           "description": "At the start of your Shooting phase, select one visible enemy <span class=\"kwb\">VEHICLE</span> unit within 12\" of this model and roll one D6: on a 2-3, that enemy unit suffers D3 mortal wounds; on a 4-5, that enemy unit suffers 3 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3"
+                ],
+                [
+                  4,
+                  "3"
+                ],
+                [
+                  6,
+                  "D3+3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true,
+            "requiresTargetKeyword": "vehicle"
+          }
         },
         {
           "id": "spirit-thief",
@@ -15685,7 +15818,22 @@
           "id": "daemonic-destruction",
           "name": "Daemonic Destruction",
           "description": "Each time this model ends a Charge move, select one enemy unit within Engagement Range of it and roll one D6 for each of this model’s remaining wounds: for each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds).",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ],
+              "max": 6
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         },
         {
           "id": "flying-horror",
@@ -18505,7 +18653,20 @@
           "id": "plunder",
           "name": "Plunder",
           "description": "Once per battle, after this unit ends a Normal move, you can select one visible enemy unit within 12\" of it and roll one D6: on a 2+, that enemy unit suffers D3+1 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3+1"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "support",
@@ -19686,7 +19847,21 @@
           "id": "crushing-charge",
           "name": "Crushing Charge",
           "description": "You can re-roll charge rolls made for this unit, and each time this unit makes a Charge move, select one enemy unit and roll one D6 for each model in this unit that is within Engagement Range of that unit: for each 4+, that enemy unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         }
       ],
       "keywords": [

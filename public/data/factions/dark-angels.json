@@ -231,7 +231,24 @@
       "turn": "Your turn",
       "phase": "Charge phase",
       "description": "WHEN: Your Charge phase, when a friendly DEATHWING unit ends a Charge move. TARGET: One enemy unit engaged with that unit. EFFECT: Roll one D6 for each model in your unit engaged with that enemy unit; for each result of 3+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds).",
-      "detachmentId": "inner-circle-task-force"
+      "detachmentId": "inner-circle-task-force",
+      "effect": {
+        "mortals": {
+          "rolls": "models",
+          "table": [
+            [
+              3,
+              "1"
+            ]
+          ],
+          "max": 6
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "skyborne-surveillance",
@@ -3712,7 +3729,24 @@
           "id": "stasis-bomb",
           "name": "Stasis Bomb",
           "description": "At the end of your opponent's Fight phase, select one visible enemy unit (excluding <span class=\"kwb\">AIRCRAFT</span>/Lone Operative units) within 24\" of this unit. That enemy unit is slowed until the end of your opponent's next Movement phase:<ul><li>While a unit is slowed, in your opponent's Movement phase, when that unit is selected to move, unless that unit remains stationary, roll one D6:<ul><li>On a 1-4, that unit suffers D3 mortal wounds and that unit has -2\" M.</li><li>On a 5-6, that unit suffers 2D3 mortal wounds and that unit has -3\" M.</li></ul></li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  1,
+                  "D3"
+                ],
+                [
+                  5,
+                  "2D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [

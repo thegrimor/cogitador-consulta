@@ -8830,7 +8830,45 @@
           "id": "haywire-mine",
           "name": "Haywire Mine",
           "description": "Once per battle, at the start of any phase, you can select one enemy unit within 3\" of the bearer and roll one D6: on a 2+, that enemy unit suffers D3 mortal wounds, or 2D3 mortal wounds instead if it is a <span class=\"kwb\">VEHICLE</span> unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "No Vehicle: 2+ D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "excludesTargetKeywords": [
+                  "vehicle"
+                ]
+              }
+            },
+            {
+              "name": "Vehicle: 2+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ],
       "keywords": [

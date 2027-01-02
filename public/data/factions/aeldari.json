@@ -256,7 +256,20 @@
         {
           "id": "relentless-raiders",
           "name": "Relentless Raiders",
-          "description": "While an objective marker is under your control, each time an enemy unit ends a Normal, Advance, Fall Back or Charge move within range of that objective marker, roll one D6: on a 2+, that enemy unit suffers D3 mortal wounds.<br><br>Anhrathe units from your army have the following ability:<br><br><b>Void Thieves:</b> At the end of a phase, if this unit is within range of an objective marker you control, that objective marker remains under your control until your opponent’s Level of Control over that objective marker is greater than yours at the end of a phase."
+          "description": "While an objective marker is under your control, each time an enemy unit ends a Normal, Advance, Fall Back or Charge move within range of that objective marker, roll one D6: on a 2+, that enemy unit suffers D3 mortal wounds.<br><br>Anhrathe units from your army have the following ability:<br><br><b>Void Thieves:</b> At the end of a phase, if this unit is within range of an objective marker you control, that objective marker remains under your control until your opponent’s Level of Control over that objective marker is greater than yours at the end of a phase.",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "veterans-of-the-void-aeldari",
@@ -546,7 +559,23 @@
       "type": "Corsair Coterie – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your Movement phase, just after an <span class=\"kwb\">AELDARI</span> unit from your army Falls Back.<br><br><b>TARGET:</b> That <span class=\"kwb\">AELDARI</span> unit.<br><br><b>EFFECT:</b> Until the end of the turn, your unit is eligible to declare a charge in a turn in which it Fell Back. If it is an Anhrathe unit, also select one enemy unit your unit was within Engagement Range of at the start of the phase, and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound."
+      "description": "<b>WHEN:</b> Your Movement phase, just after an <span class=\"kwb\">AELDARI</span> unit from your army Falls Back.<br><br><b>TARGET:</b> That <span class=\"kwb\">AELDARI</span> unit.<br><br><b>EFFECT:</b> Until the end of the turn, your unit is eligible to declare a charge in a turn in which it Fell Back. If it is an Anhrathe unit, also select one enemy unit your unit was within Engagement Range of at the start of the phase, and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound.",
+      "effect": {
+        "mortals": {
+          "rolls": 6,
+          "table": [
+            [
+              4,
+              "1"
+            ]
+          ]
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "outcast-ambush",
@@ -955,7 +984,22 @@
       "type": "Seer Council – Epic Deed Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your opponent’s Movement phase, just after an enemy unit ends a Normal, Advance or Fall Back move.<br><br><b>TARGET:</b> One Asuryani Psyker model from your army within 8\" of that enemy unit.<br><br><b>EFFECT:</b> Roll six D6: for each 3+, that enemy unit suffers 1 mortal wound."
+      "description": "<b>WHEN:</b> Your opponent’s Movement phase, just after an enemy unit ends a Normal, Advance or Fall Back move.<br><br><b>TARGET:</b> One Asuryani Psyker model from your army within 8\" of that enemy unit.<br><br><b>EFFECT:</b> Roll six D6: for each 3+, that enemy unit suffers 1 mortal wound.",
+      "effect": {
+        "mortals": {
+          "rolls": 6,
+          "table": [
+            [
+              3,
+              "1"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "psychic-shield",
@@ -1075,7 +1119,69 @@
       "type": "Spirit Conclave – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your Charge phase, just after a Wraithblades, Wraithlord or Wraithknight unit from your army ends a Charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">WRAITHBLADES</span>, <span class=\"kwb\">WRAITHLORD</span> or <span class=\"kwb\">WRAITHKNIGHT</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit within Engagement Range of your unit and roll one D6 for each <span class=\"kwb\">WRAITHBLADES</span> model in your unit, or roll four D6 if your unit has the <span class=\"kwb\">WRAITHLORD</span> keyword, or roll six D6 if your unit has the <span class=\"kwb\">WRAITHKNIGHT</span> keyword: for each 3+, that enemy unit suffers 1 mortal wound."
+      "description": "<b>WHEN:</b> Your Charge phase, just after a Wraithblades, Wraithlord or Wraithknight unit from your army ends a Charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">WRAITHBLADES</span>, <span class=\"kwb\">WRAITHLORD</span> or <span class=\"kwb\">WRAITHKNIGHT</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit within Engagement Range of your unit and roll one D6 for each <span class=\"kwb\">WRAITHBLADES</span> model in your unit, or roll four D6 if your unit has the <span class=\"kwb\">WRAITHLORD</span> keyword, or roll six D6 if your unit has the <span class=\"kwb\">WRAITHKNIGHT</span> keyword: for each 3+, that enemy unit suffers 1 mortal wound.",
+      "options": [
+        {
+          "name": "Wraithblades: un dado por miniatura",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  3,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "requiresAttackerKeyword": "wraithblades",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Wraithlord: 4 dados",
+          "effect": {
+            "mortals": {
+              "rolls": 4,
+              "table": [
+                [
+                  3,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "requiresAttackerKeyword": "wraithlord",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Wraithknight: 6 dados",
+          "effect": {
+            "mortals": {
+              "rolls": 6,
+              "table": [
+                [
+                  3,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "requiresAttackerKeyword": "wraithknight",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "wraithbone-armour",
@@ -1448,7 +1554,22 @@
       "cost": 25,
       "detachmentId": "ghosts-of-the-webway",
       "detachmentName": "Ghosts of the Webway",
-      "description": "Troupe Master model only. Each time the bearer’s unit ends a Charge move, select one enemy unit within Engagement Range of the bearer’s unit, then roll one D6 for each model in the bearer’s unit that is within Engagement Range of that enemy unit: for each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds)."
+      "description": "Troupe Master model only. Each time the bearer’s unit ends a Charge move, select one enemy unit within Engagement Range of the bearer’s unit, then roll one D6 for each model in the bearer’s unit that is within Engagement Range of that enemy unit: for each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds).",
+      "effect": {
+        "mortals": {
+          "rolls": "models",
+          "table": [
+            [
+              4,
+              "1"
+            ]
+          ],
+          "max": 6
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true
+      }
     },
     {
       "id": "pirate-prince",
@@ -3012,7 +3133,21 @@
           "id": "harvester-of-souls",
           "name": "Harvester of Souls",
           "description": "While this model is leading a unit, in your Shooting phase, after selecting targets for that unit’s attacks, if every attack targets the same unit, roll one D6 for the target unit and one D6 for every other enemy unit within 3\" of the target unit. On a 5+, the unit being rolled for is struck by explosive debris; after resolving all of that unit’s attacks against the target unit, each unit struck by explosive debris suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  5,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true
+          }
         },
         {
           "id": "face-of-death",
@@ -7665,7 +7800,21 @@
           "id": "grenade-pack-flyover",
           "name": "Grenade Pack Flyover",
           "description": "Once per turn, in your Movement phase, when this unit is set up on the battlefield or ends a Normal, Advance or Fall Back move, it can use this ability. If it does, select one enemy unit within 8\" of and visible to this unit and roll one D6 for each Swooping Hawks model in this unit: for each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds). Each time this unit uses this ability, until the end of the turn, you cannot target this unit with the Grenade Stratagem.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ],
+              "max": 6
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "aspect-shrine-token",
@@ -14941,7 +15090,24 @@
           "id": "monofilament-snare",
           "name": "Monofilament Snare",
           "description": "In your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks made with its shadow weaver. Until the start of your next turn, that enemy unit is snared. While a unit is snared, each time that unit makes a Normal, Advance or Fall Back move, roll one D6 for each model in that unit: for each 1, that unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "targetModels",
+              "table": [
+                [
+                  1,
+                  "1"
+                ],
+                [
+                  2,
+                  "0"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "support-artillery",
@@ -16535,7 +16701,24 @@
           "id": "eviscerating-fly-by",
           "name": "Eviscerating Fly-by",
           "description": "Each time this unit ends a Normal move, you can select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) that it moved over during that move. If you do, roll one D6 for each model in this unit: for each 4+, that enemy unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true,
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
+          }
         },
         {
           "id": "cluster-caltrops",

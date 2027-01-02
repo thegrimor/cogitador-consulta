@@ -476,7 +476,25 @@
       "type": "Covenite Coterie – Epic Deed Stratagem",
       "turn": "Either player’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase, just after a Haemonculus Covens unit from your army has fought.<br><br><b>TARGET:</b> That <span class=\"kwb\">HAEMONCULUS</span> <span class=\"kwb\">COVENS</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit (excluding <span class=\"kwb\">VEHICLES</span>) hit by one or more of your unit’s attacks this phase. Until the end of the battle, that enemy unit is poisoned. At the start of each Command phase, roll one D6 for each poisoned unit on the battlefield: on a 4+, that unit suffers D3 mortal wounds."
+      "description": "<b>WHEN:</b> Fight phase, just after a Haemonculus Covens unit from your army has fought.<br><br><b>TARGET:</b> That <span class=\"kwb\">HAEMONCULUS</span> <span class=\"kwb\">COVENS</span> unit.<br><br><b>EFFECT:</b> Select one enemy unit (excluding <span class=\"kwb\">VEHICLES</span>) hit by one or more of your unit’s attacks this phase. Until the end of the battle, that enemy unit is poisoned. At the start of each Command phase, roll one D6 for each poisoned unit on the battlefield: on a 4+, that unit suffers D3 mortal wounds.",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              4,
+              "D3"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "excludesTargetKeywords": [
+          "vehicle"
+        ],
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "symphony-of-suffering",
@@ -847,7 +865,47 @@
       "type": "Skysplinter Assault – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Fight phase",
-      "description": "<b>WHEN:</b> Fight phase, just after a Drukhari Transport from your army has selected its targets.<br><br><b>TARGET:</b> That <span class=\"kwb\">TRANSPORT</span>.<br><br><b>EFFECT:</b> After your <span class=\"kwb\">TRANSPORT</span> has fought, select one enemy unit that was the target of one or more of those attacks and roll one D6 for each model embarked within your <span class=\"kwb\">TRANSPORT</span>, adding 1 to the result if that embarked model is a Wracks model: for each 5+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds)."
+      "description": "<b>WHEN:</b> Fight phase, just after a Drukhari Transport from your army has selected its targets.<br><br><b>TARGET:</b> That <span class=\"kwb\">TRANSPORT</span>.<br><br><b>EFFECT:</b> After your <span class=\"kwb\">TRANSPORT</span> has fought, select one enemy unit that was the target of one or more of those attacks and roll one D6 for each model embarked within your <span class=\"kwb\">TRANSPORT</span>, adding 1 to the result if that embarked model is a Wracks model: for each 5+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds).",
+      "options": [
+        {
+          "name": "Por miniatura embarcada: 5+",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  5,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Wracks embarcados: 4+",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "swooping-mockery",
@@ -1025,7 +1083,49 @@
       "type": "Exhibition of Slaughter – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <span class=\"kwb\">WYCH CULT</span> unit ends a charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">WYCH CULT</span> unit.<br><br><b>EFFECT:</b> Select one enemy <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit engaged with your unit and roll six D6:<ul><li>For each 4+, that enemy unit suffers 1 mortal wound.</li></ul>"
+      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <span class=\"kwb\">WYCH CULT</span> unit ends a charge move.<br><br><b>TARGET:</b> That <span class=\"kwb\">WYCH CULT</span> unit.<br><br><b>EFFECT:</b> Select one enemy <span class=\"kwb\">MONSTER</span>/<span class=\"kwb\">VEHICLE</span> unit engaged with your unit and roll six D6:<ul><li>For each 4+, that enemy unit suffers 1 mortal wound.</li></ul>",
+      "options": [
+        {
+          "name": "Dardos vs Monster",
+          "effect": {
+            "mortals": {
+              "rolls": 6,
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "requiresTargetKeyword": "monster",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Dardos vs Vehicle",
+          "effect": {
+            "mortals": {
+              "rolls": 6,
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true,
+            "requiresTargetKeyword": "vehicle",
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "prioritised-victim",
@@ -4241,7 +4341,24 @@
           "id": "eviscerating-fly-by",
           "name": "Eviscerating Fly-by",
           "description": "Each time this unit ends a Normal or Advance move, you can select one enemy unit (excluding <span class=\"kwb\">MONSTERS</span> and <span class=\"kwb\">VEHICLES</span>) that it moved over during that move, then roll one D6 for each model in this unit: for each 4+, that enemy unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true,
+            "excludesTargetKeywords": [
+              "monster",
+              "vehicle"
+            ]
+          }
         },
         {
           "id": "cluster-caltrops",
@@ -5015,7 +5132,20 @@
           "id": "void-mine",
           "name": "Void Mine",
           "description": "At the end of your opponent’s Fight phase, select one visible enemy model (excluding Lone Operative units) within 24\" of this unit, and roll one D6 for each enemy unit within D6\" of that model:<ul><li>For each 4+, that enemy unit suffers D6 mortal wounds.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  4,
+                  "D6"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [

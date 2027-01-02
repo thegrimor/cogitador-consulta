@@ -529,7 +529,47 @@
       "type": "Data-Psalm Conclave – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Shooting phase",
-      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One CULT MECHANICUS unit from your army.<br><br><b>EFFECT:</b> Roll one D6 for each enemy unit within 6\" of one or more <span class=\"kwb\">CULT</span> <span class=\"kwb\">MECHANICUS</span> models in your unit, adding 1 to the result if that model is an ELECTRO-PRIEST. On a 5+, that enemy unit suffers D3 mortal wounds."
+      "description": "<b>WHEN:</b> Your Shooting phase.<br><br><b>TARGET:</b> One CULT MECHANICUS unit from your army.<br><br><b>EFFECT:</b> Roll one D6 for each enemy unit within 6\" of one or more <span class=\"kwb\">CULT</span> <span class=\"kwb\">MECHANICUS</span> models in your unit, adding 1 to the result if that model is an ELECTRO-PRIEST. On a 5+, that enemy unit suffers D3 mortal wounds.",
+      "options": [
+        {
+          "name": "5+: D3 mortales",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  5,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        },
+        {
+          "name": "Electro-Priest: 4+",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  4,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "precision-onslaught",
@@ -539,7 +579,23 @@
       "type": "Eradication Cohort – Battle Tactic Stratagem",
       "turn": "Your turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your Charge phase, just after a Sicarian unit from your army declares a charge.<br><br><b>TARGET:</b> That <span class=\"kwb\">SICARIAN</span> unit.<br><br><b>EFFECT:</b> Until the end of the phase, when your unit ends a Charge move, select one enemy unit within Engagement Range of it, then roll one D6 for each model in your unit that is within Engagement Range of that enemy unit: for each 4+, that enemy unit suffers 1 mortal wound."
+      "description": "<b>WHEN:</b> Your Charge phase, just after a Sicarian unit from your army declares a charge.<br><br><b>TARGET:</b> That <span class=\"kwb\">SICARIAN</span> unit.<br><br><b>EFFECT:</b> Until the end of the phase, when your unit ends a Charge move, select one enemy unit within Engagement Range of it, then roll one D6 for each model in your unit that is within Engagement Range of that enemy unit: for each 4+, that enemy unit suffers 1 mortal wound.",
+      "effect": {
+        "mortals": {
+          "rolls": "models",
+          "table": [
+            [
+              4,
+              "1"
+            ]
+          ]
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "threat-cogitation-targeters",
@@ -900,7 +956,22 @@
       "type": "Rad-Zone Corps – Strategic Ploy Stratagem",
       "turn": "Your turn",
       "phase": "Command phase",
-      "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One Tech-Priest model from your army and one objective marker within 24\" of that model.<br><br><b>EFFECT:</b> Roll one D6 for each enemy unit within range of that objective marker. On a 4+, that unit suffers 1 mortal wound and it must take a Battle-shock test."
+      "description": "<b>WHEN:</b> Your Command phase.<br><br><b>TARGET:</b> One Tech-Priest model from your army and one objective marker within 24\" of that model.<br><br><b>EFFECT:</b> Roll one D6 for each enemy unit within range of that objective marker. On a 4+, that unit suffers 1 mortal wound and it must take a Battle-shock test.",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              4,
+              "1"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "lethal-dosage",
@@ -2064,7 +2135,27 @@
             "effects": {
               "wsMod": 1
             }
-          }
+          },
+          "options": [
+            {
+              "name": "Heridas mortales",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      4,
+                      "D6"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         },
         {
           "id": "strategic-commander",
@@ -6006,7 +6097,43 @@
           "id": "line-breakers",
           "name": "Line-breakers",
           "description": "Each time this unit ends a Charge move, select one enemy unit within Engagement Range of it and roll one D6 for each model in this unit that is within Engagement Range of that enemy unit, adding 2 to the result if this unit started its Charge move within 6\" of one or more friendly ADEPTUS MECHANICUS BATTLELINE units. For each 4+, that enemy unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Carga: 4+ por miniatura",
+              "effect": {
+                "mortals": {
+                  "rolls": "models",
+                  "table": [
+                    [
+                      4,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true
+              }
+            },
+            {
+              "name": "Carga cerca de Battleline: +2 a la tirada",
+              "effect": {
+                "mortals": {
+                  "rolls": "models",
+                  "table": [
+                    [
+                      2,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -7295,7 +7422,20 @@
           "id": "bomb-rack",
           "name": "Bomb Rack",
           "description": "At the end of your opponent’s Fight phase, select one visible enemy unit (excluding Lone Operative units) within 24\" of this unit, and roll six D6 for that unit: for each 4+, that unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 6,
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -8635,7 +8775,22 @@
           "id": "secutor-of-olympus",
           "name": "Secutor of Olympus",
           "description": "At the start of your Shooting phase, select one enemy <span class=\"kwb\">VEHICLE</span> unit within 12\" of this model and roll one D6: on a 2+, that enemy unit suffers D3+1 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3+1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true,
+            "requiresTargetKeyword": "vehicle"
+          }
         },
         {
           "id": "supreme-commander",

@@ -358,7 +358,61 @@
           "id": "favoured-katah-rendax",
           "name": "Favoured Ka’tah: Rendax",
           "description": "This detachment grants access to the Favoured Ka’tah – see <b>Rendax</b> in Reglas de Ejército. <b>Additional Effect:</b> You can select one enemy MONSTER/VEHICLE unit engaged with your unit and roll one D6: on a 1-2, that enemy unit suffers 1 mortal wound; on a 3-5, D3 mortal wounds; on a 6, 3 mortal wounds.",
-          "relatedArmyRuleId": "katah-rendax"
+          "relatedArmyRuleId": "katah-rendax",
+          "options": [
+            {
+              "name": "Rendax, efecto adicional vs Monster",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      1,
+                      "1"
+                    ],
+                    [
+                      3,
+                      "D3"
+                    ],
+                    [
+                      6,
+                      "3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true,
+                "requiresTargetKeyword": "monster"
+              }
+            },
+            {
+              "name": "Rendax, efecto adicional vs Vehicle",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      1,
+                      "1"
+                    ],
+                    [
+                      3,
+                      "D3"
+                    ],
+                    [
+                      6,
+                      "3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ],
       "exclusivityTag": "UNIQUE SHIELD HOST"
@@ -4375,7 +4429,63 @@
           "id": "neutronium-cascade-mine",
           "name": "Neutronium Cascade Mine",
           "description": "Once per battle, per unit: at the start of any phase, you can select one enemy unit within 3\" of this unit and roll one D6. On a 2+, that enemy unit suffers D3 mortal wounds, or 2D3 mortal wounds instead if that enemy unit is a VEHICLE/MONSTER unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Mina (no Vehicle/Monster): 2+ D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            },
+            {
+              "name": "Mina vs Monster: 2+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "requiresTargetKeyword": "monster"
+              }
+            },
+            {
+              "name": "Mina vs Vehicle: 2+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         },
         {
           "id": "strike-from-the-skies",
@@ -4552,7 +4662,63 @@
           "id": "neutronium-cascade-mine",
           "name": "Neutronium Cascade Mine",
           "description": "Once per battle, per unit: at the start of any phase, you can select one enemy unit within 3\" of this unit and roll one D6. On a 2+, that enemy unit suffers D3 mortal wounds, or 2D3 mortal wounds instead if that enemy unit is a VEHICLE/MONSTER unit.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Mina (no Vehicle/Monster): 2+ D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "excludesTargetKeywords": [
+                  "monster",
+                  "vehicle"
+                ]
+              }
+            },
+            {
+              "name": "Mina vs Monster: 2+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "requiresTargetKeyword": "monster"
+              }
+            },
+            {
+              "name": "Mina vs Vehicle: 2+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         },
         {
           "id": "swift-ruin",

@@ -8163,7 +8163,26 @@
           "id": "holy-judgement",
           "name": "Holy Judgement",
           "description": "At the start of your Shooting phase, select one enemy unit within 12\" of and visible to this unit's Ephrael Stern model. That unit must take a Battle-shock test, subtracting 2 from the result if it is a <span class=\"kwb\">CHAOS</span> unit. If the test is failed, that enemy unit suffers 3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Chequeo fallado: 3 mortales",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      1,
+                      "3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            }
+          ]
         },
         {
           "id": "mysterious-saviours",

@@ -772,7 +772,22 @@
       "type": "Synaptic Nexus – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Any phase",
-      "description": "<b>WHEN:</b> Any phase, just after an enemy unit fails a Battle-shock test.<br><br><b>TARGET:</b> One Synapse unit from your army within 12\" of that enemy unit.<br><br><b>EFFECT:</b> Roll six D6: for each 3+, that enemy unit suffers 1 mortal wound."
+      "description": "<b>WHEN:</b> Any phase, just after an enemy unit fails a Battle-shock test.<br><br><b>TARGET:</b> One Synapse unit from your army within 12\" of that enemy unit.<br><br><b>EFFECT:</b> Roll six D6: for each 3+, that enemy unit suffers 1 mortal wound.",
+      "effect": {
+        "mortals": {
+          "rolls": 6,
+          "table": [
+            [
+              3,
+              "1"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "override-instincts",
@@ -4048,7 +4063,25 @@
           "id": "spirit-leech-aura-psychic",
           "name": "Spirit Leech (Aura, Psychic)",
           "description": "While an enemy unit is within 6\" of this unit, if this unit contains a Neurothrope, each time that enemy unit fails a Battle-shock test, it suffers D3 mortal wounds and one model in this unit regains up to D3 lost wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Chequeo fallado: D3 mortales",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      1,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true
+              }
+            }
+          ]
         },
         {
           "id": "warp-field-aura-psychic",
@@ -5142,7 +5175,25 @@
           "id": "spore-mine-cysts",
           "name": "Spore Mine Cysts",
           "description": "At the end of your opponent's Fight phase, you can do one of the following:<br><ul><li>Select one visible enemy unit (excluding Lone Operative units) within 24\" of this unit and roll six D6 for that unit: for each 3+, that unit suffers 1 mortal wound.</li><li>Add a new <span class=\"kwb\">SPORE</span> <span class=\"kwb\">MINES</span> unit containing D3 models to your army and set it up anywhere on the battlefield that is within 6\" of this model and more than 8\" horizontally away from all enemy units. You cannot select this option for more than one model per turn.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Bombardeo: 6D6, 3+",
+              "effect": {
+                "mortals": {
+                  "rolls": 6,
+                  "table": [
+                    [
+                      3,
+                      "1"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -5494,7 +5545,24 @@
           "id": "floating-death",
           "name": "Floating Death",
           "description": "Each time this unit or an enemy unit ends a move, for each model in this unit that is within 3\" of one or more enemy units, select one of those enemy units. That model in this unit is destroyed, then roll one D6: on a 2-5, that enemy unit suffers D3 mortal wounds; on a 6, that enemy unit suffers D6 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  2,
+                  "D3"
+                ],
+                [
+                  6,
+                  "D6"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -5603,7 +5671,24 @@
           "id": "floating-death",
           "name": "Floating Death",
           "description": "Each time this unit or an enemy unit ends a move, for each model in this unit that is within 3\" of one or more enemy units, select one of those enemy units. That model in this unit is destroyed, then roll one D6: on a 2-5, that enemy unit suffers 1 mortal wound; on a 6, that enemy unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  2,
+                  "1"
+                ],
+                [
+                  6,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -6479,7 +6564,24 @@
           "id": "terror-from-the-deep",
           "name": "Terror From The Deep",
           "description": "Each time this model is set up on the battlefield using the Deep Strike ability, roll one D6 for each enemy unit within 12\" of this model: on a 2-4, that unit suffers D3 mortal wounds; on a 5+, that unit suffers 3 mortal wounds and must take a Battle-shock test.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3"
+                ],
+                [
+                  5,
+                  "3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -7008,7 +7110,28 @@
           "id": "hypertoxic-miasma-aura",
           "name": "Hypertoxic Miasma (Aura)",
           "description": "At the end of your Movement phase, roll one D6 for each enemy unit within 6\" of this model: on a 2-3, that unit suffers 1 mortal wound; on a 4-5, that unit suffers D3 mortal wounds; on a 6, that unit suffers D6 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "1"
+                ],
+                [
+                  4,
+                  "D3"
+                ],
+                [
+                  6,
+                  "D6"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [

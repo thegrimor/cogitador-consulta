@@ -396,7 +396,26 @@
       "type": "Annihilation Legion – Battle Tactic Stratagem",
       "turn": "Opponent’s turn",
       "phase": "Movement phase",
-      "description": "<b>WHEN:</b> Your opponent’s Movement phase, just after an enemy unit ends a Fall Back move.<br><br><b>TARGET:</b> One DESTROYER CULT or FLAYED ONES unit from your army that started the phase within Engagement Range of that enemy unit.<br><br><b>EFFECT:</b> Roll one D6: on a 2-5, that enemy unit suffers D3 mortal wounds; on a 6, that enemy unit suffers 3 mortal wounds. Your unit can then make a Normal move, but must end that move as close as possible to that enemy unit."
+      "description": "<b>WHEN:</b> Your opponent’s Movement phase, just after an enemy unit ends a Fall Back move.<br><br><b>TARGET:</b> One DESTROYER CULT or FLAYED ONES unit from your army that started the phase within Engagement Range of that enemy unit.<br><br><b>EFFECT:</b> Roll one D6: on a 2-5, that enemy unit suffers D3 mortal wounds; on a 6, that enemy unit suffers 3 mortal wounds. Your unit can then make a Normal move, but must end that move as close as possible to that enemy unit.",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              2,
+              "D3"
+            ],
+            [
+              6,
+              "3"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "the-spoor-of-frailty",
@@ -1027,7 +1046,27 @@
       "type": "Pantheon of Woe – Strategic Ploy Stratagem",
       "turn": "Either player’s turn",
       "phase": "Command phase",
-      "description": "<b>WHEN:</b> Command phase.<br><br><b>TARGET:</b> One Necrons Monster unit from your army.<br><br><b>EFFECT:</b> Select one unravelling enemy unit visible to your unit. That enemy unit must take a Battle-shock test. When doing so, subtract 1 from the result. If that test is failed, that enemy unit suffers D3+1 mortal wounds.<br><br><b>RESTRICTIONS:</b> You can only use this Stratagem once per battle round."
+      "description": "<b>WHEN:</b> Command phase.<br><br><b>TARGET:</b> One Necrons Monster unit from your army.<br><br><b>EFFECT:</b> Select one unravelling enemy unit visible to your unit. That enemy unit must take a Battle-shock test. When doing so, subtract 1 from the result. If that test is failed, that enemy unit suffers D3+1 mortal wounds.<br><br><b>RESTRICTIONS:</b> You can only use this Stratagem once per battle round.",
+      "options": [
+        {
+          "name": "Chequeo fallado: D3+1",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  1,
+                  "D3+1"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true,
+            "isStratagem": true,
+            "cpCost": 1
+          }
+        }
+      ]
     },
     {
       "id": "phase-melding",
@@ -1617,7 +1656,25 @@
       "cost": 10,
       "detachmentId": "canoptek-court",
       "detachmentName": "Canoptek Court",
-      "description": "CRYPTEK model only. Once per phase, when an enemy unit selects the bearer’s unit as a target of a charge, roll one D6: on a 2-5, that enemy unit suffers D3 mortal wounds; on a 6, that enemy unit suffers 3 mortal wounds."
+      "description": "CRYPTEK model only. Once per phase, when an enemy unit selects the bearer’s unit as a target of a charge, roll one D6: on a 2-5, that enemy unit suffers D3 mortal wounds; on a 6, that enemy unit suffers 3 mortal wounds.",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              2,
+              "D3"
+            ],
+            [
+              6,
+              "3"
+            ]
+          ]
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true
+      }
     },
     {
       "id": "osteoclave-fulcrum",
@@ -1873,7 +1930,24 @@
           "id": "lord-of-the-storm",
           "name": "Lord of the Storm",
           "description": "Once per battle, at the end of your Command phase, this model can use this ability. If it does, roll one D6 for each enemy unit within 12\" of this model: on a 2-5, that enemy unit suffers D3 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3"
+                ],
+                [
+                  6,
+                  "D3+3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "strategic-commander",
@@ -4039,7 +4113,21 @@
           "id": "drain-life",
           "name": "Drain Life",
           "description": "At the end of the Fight phase, roll one D6 for each enemy unit within 6\" of this model: on a 4+, that enemy unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  4,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         },
         {
           "id": "necrodermis",
@@ -4873,7 +4961,20 @@
           "id": "wraith-form",
           "name": "Wraith Form",
           "description": "Each time this unit ends a Normal move, you can select one enemy unit it moved over during that move and roll one D6 for each model in this unit: for each 4+, that enemy unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -5677,7 +5778,21 @@
           "id": "malevolent-arcing",
           "name": "Malevolent Arcing",
           "description": "In your Shooting phase, after this model has shot, select up to one enemy unit hit by an attack made by this model’s Twin Tesla Destructor this phase. Roll one D6 for that enemy unit and one D6 for every other enemy unit within 3\" of the target unit. On a 5+, the unit being rolled for is struck by arcing energies; after resolving all of this model’s attacks against the target unit, each unit struck by arcing energies suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  5,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -6381,7 +6496,21 @@
           "id": "gravitic-pulse",
           "name": "Gravitic Pulse",
           "description": "At the start of your opponent’s Movement phase, you can select one enemy unit within 18\" of and visible to this model. Until the end of the turn, halve the Move characteristic of models in that unit and halve Advance and Charge rolls made for that unit. In addition, if that unit can FLY, until the start of your next Movement phase, roll one D6 each time that unit ends any type of move: on a 4+, that unit suffers D3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  4,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true,
+            "requiresTargetKeyword": "fly"
+          }
         }
       ],
       "keywords": [
@@ -6919,7 +7048,21 @@
           "id": "living-lightning",
           "name": "Living Lightning",
           "description": "In your Shooting phase, select one enemy unit within 18\" of and visible to this model (excluding units with the Lone Operative ability that are not part of an Attached unit and are not within 12\" of this model) and roll four D6: for each 4+, that enemy unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 4,
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -7112,7 +7255,25 @@
           "id": "crimson-harvest",
           "name": "Crimson Harvest",
           "description": "Each time this model ends a Charge move, select one enemy unit within Engagement Range of this model and roll one D6: on a 2-5, that unit suffers D3 mortal wounds; on a 6, that unit suffers D3+3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3"
+                ],
+                [
+                  6,
+                  "D3+3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -7741,7 +7902,55 @@
           "id": "self-destruction",
           "name": "Self-destruction",
           "description": "At the start of the Fight phase, if this unit is within Engagement Range of one or more enemy units, you can select one model in this unit to destroy. If you do, select one enemy unit within Engagement Range of that model and roll one D6, adding 1 to the result if that unit is a <span class=\"kwb\">VEHICLE</span>. On a 2-5, that unit suffers D3 mortal wounds; on a 6+, that unit suffers 3 mortal wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "No Vehicle",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ],
+                    [
+                      6,
+                      "3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true,
+                "excludesTargetKeywords": [
+                  "vehicle"
+                ]
+              }
+            },
+            {
+              "name": "Vehicle (+1)",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ],
+                    [
+                      5,
+                      "3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "melee",
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         },
         {
           "id": "chittering-swarm",
@@ -9469,7 +9678,22 @@
           "id": "matter-absorption",
           "name": "Matter Absorption",
           "description": "At the start of your Shooting phase, select one enemy <span class=\"kwb\">VEHICLE</span> unit within 12\" of this model and roll one D6: on a 2+, that enemy unit suffers D3 mortal wounds and this model regains up to that many lost wounds.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 1,
+              "table": [
+                [
+                  2,
+                  "D3"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "ranged",
+            "optIn": true,
+            "requiresTargetKeyword": "vehicle"
+          }
         },
         {
           "id": "necrodermis",

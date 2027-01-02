@@ -353,7 +353,20 @@
           "id": "blackstar-cluster-launcher",
           "name": "Blackstar Cluster Launcher",
           "description": "Each time this model ends a Normal move, you can select one enemy unit it moved over during that move and roll six D6: for each 5+, that unit suffers 1 mortal wound.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": 6,
+              "table": [
+                [
+                  5,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "optIn": true
+          }
         },
         {
           "id": "auspex-array",

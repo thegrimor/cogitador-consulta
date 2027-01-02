@@ -1064,7 +1064,22 @@
       "type": "Phobos Shadow Force – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "End of your Movement phase",
-      "description": "<b>WHEN:</b> End of your Movement phase.<br><br><b>TARGET:</b> One friendly unengaged <b>PHOBOS</b>/<b>SCOUT SQUAD</b> unit.<br><br><b>EFFECT:</b> If your unit is controlling an objective, that objective is snared. While an objective is snared, when an enemy unit ends a move within range of that objective, roll one D6:<ul><li>On a 2+, that enemy unit suffers D6 mortal wounds.</li><li>That objective is no longer snared.</li></ul>"
+      "description": "<b>WHEN:</b> End of your Movement phase.<br><br><b>TARGET:</b> One friendly unengaged <b>PHOBOS</b>/<b>SCOUT SQUAD</b> unit.<br><br><b>EFFECT:</b> If your unit is controlling an objective, that objective is snared. While an objective is snared, when an enemy unit ends a move within range of that objective, roll one D6:<ul><li>On a 2+, that enemy unit suffers D6 mortal wounds.</li><li>That objective is no longer snared.</li></ul>",
+      "effect": {
+        "mortals": {
+          "rolls": 1,
+          "table": [
+            [
+              2,
+              "D6"
+            ]
+          ]
+        },
+        "effects": {},
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "tactical-withdrawal-space-marines",
@@ -1158,7 +1173,23 @@
       "type": "Gravis Linebreaker Force – Wargear Stratagem",
       "turn": "Your turn",
       "phase": "Charge phase",
-      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <b>GRAVIS</b> unit ends a charge move.<br><br><b>TARGET:</b> That <b>GRAVIS</b> unit.<br><br><b>EFFECT:</b> When your unit ends a charge move, you can select one enemy unit engaged with your unit. If you do, roll one D6 for each model in your unit engaged with that enemy unit:<ul><li>For each 3+, that enemy unit suffers 1 mortal wound.</li></ul>"
+      "description": "<b>WHEN:</b> Your Charge phase, when a friendly <b>GRAVIS</b> unit ends a charge move.<br><br><b>TARGET:</b> That <b>GRAVIS</b> unit.<br><br><b>EFFECT:</b> When your unit ends a charge move, you can select one enemy unit engaged with your unit. If you do, roll one D6 for each model in your unit engaged with that enemy unit:<ul><li>For each 3+, that enemy unit suffers 1 mortal wound.</li></ul>",
+      "effect": {
+        "mortals": {
+          "rolls": "models",
+          "table": [
+            [
+              3,
+              "1"
+            ]
+          ]
+        },
+        "effects": {},
+        "combatType": "melee",
+        "optIn": true,
+        "isStratagem": true,
+        "cpCost": 1
+      }
     },
     {
       "id": "annihilating-force-gravis-siege-force",
@@ -3310,7 +3341,26 @@
           "id": "telepathic-assault-psychic-level-1",
           "name": "Telepathic Assault (psychic level 1)",
           "description": "In your Shooting phase, if this unit is not battle-shocked, you can make a psychic roll for this unit by rolling one D6. If you do:<ul><li>On a 1, this unit is battle-shocked.</li><li>Select one visible enemy unit within 24\" of this unit. That enemy unit suffers 2D3 mortal wounds.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "Tirada psíquica superada: 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true
+              }
+            }
+          ]
         }
       ],
       "keywords": [
@@ -15306,7 +15356,21 @@
           "id": "hammer-of-wrath",
           "name": "Hammer of Wrath",
           "description": "When this unit ends a charge move, you can select one enemy unit engaged with this unit. For each model in this unit engaged with that enemy unit, roll one D6:<ul><li>On a 4+, that enemy unit suffers 1 mortal wound.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "mortals": {
+              "rolls": "models",
+              "table": [
+                [
+                  4,
+                  "1"
+                ]
+              ]
+            },
+            "effects": {},
+            "combatType": "melee",
+            "optIn": true
+          }
         }
       ],
       "keywords": [
@@ -17953,7 +18017,47 @@
           "id": "haywire-mine-once-per-battle-per-unit",
           "name": "Haywire Mine (Once per battle, per unit)",
           "description": "In your Shooting phase, you can select one visible enemy unit within 6\" of this unit and roll one D6. On a 2+:<ul><li>That enemy unit suffers D3 mortal wounds.</li><li><u>Or:</u> If that enemy unit is a <span class=\"kwb\">VEHICLE</span> unit, that enemy unit suffers 2D3 mortal wounds.</li></ul>",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "options": [
+            {
+              "name": "No Vehicle: 2+ D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true,
+                "excludesTargetKeywords": [
+                  "vehicle"
+                ]
+              }
+            },
+            {
+              "name": "Vehicle: 2+ 2D3",
+              "effect": {
+                "mortals": {
+                  "rolls": 1,
+                  "table": [
+                    [
+                      2,
+                      "2D3"
+                    ]
+                  ]
+                },
+                "effects": {},
+                "combatType": "ranged",
+                "optIn": true,
+                "requiresTargetKeyword": "vehicle"
+              }
+            }
+          ]
         }
       ],
       "keywords": [
