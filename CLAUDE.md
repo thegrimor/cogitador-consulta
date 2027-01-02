@@ -1374,7 +1374,8 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
   (`Weapon.deck`, named "<arma> (<unidad>)"), at most X models in total (`fitDeck`; Heavy Weapons Squads count 2). Who
   fits is parsed from the transport's "Transport" ability text (`canEmbark`; capacity itself is not checked). Rules for
   those weapons only use `weapons: { has: ['firingDeck'] }`. The chat's `calculate_damage` does not take passengers.
-- **Dice simulation** ("Simular" next to Intercambiar/Overwatch): `utils/rollSimulation.ts` (`rollVolley`) throws
+- **Dice simulation** ("Tirar los dados", full width under Intercambiar/Overwatch; re-rolled dice get a screen of
+  their own): `utils/rollSimulation.ts` (`rollVolley`) throws
   the configured attack once, die by die, and `components/DiceSimulation/` animates it (full screen, a history entry
   so the back gesture closes it; the request is snapshotted and thrown when the button is pressed, so going back
   and forward shows the same throw; a reload drops that history entry, in `MathhammerPage`). Dice and bases keep

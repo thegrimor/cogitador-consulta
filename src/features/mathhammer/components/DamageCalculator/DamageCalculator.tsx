@@ -138,10 +138,8 @@ function CombatTypeSelector({
 /** Overwatch and the attacker/defender swap sit together as the calculator's action buttons —
  * Overwatch only when it applies to the current combat type, swap whenever a handler is given. */
 function ActionsRow({
-  onSwapSides, canOverwatch, onOverwatchToggle, overwatchActive, showOverwatch, onSimulate, simulateDisabled,
+  onSwapSides, canOverwatch, onOverwatchToggle, overwatchActive, showOverwatch,
 }: {
-  onSimulate?: () => void
-  simulateDisabled?: boolean
   onSwapSides?: () => void
   canOverwatch: boolean
   onOverwatchToggle?: () => void
@@ -175,16 +173,6 @@ function ActionsRow({
           <span className="text-[10px]">⚡</span>
           Overwatch
           {overwatchActive && <span className="font-mono normal-case tracking-normal text-[9px] text-crimson-bright ml-1">6+</span>}
-        </button>
-      )}
-      {onSimulate && (
-        <button
-          onClick={onSimulate}
-          disabled={simulateDisabled}
-          className="flex items-center gap-1 px-2 py-1.5 text-[11px] font-display uppercase whitespace-nowrap border border-crimson-bright text-crimson-bright hover:bg-crimson/20 transition-colors disabled:opacity-40"
-        >
-          <span aria-hidden className="text-sm leading-none">⚂</span>
-          Simular
         </button>
       )}
     </div>
@@ -444,9 +432,14 @@ export function DamageCalculator({
         onOverwatchToggle={onOverwatchToggle}
         overwatchActive={overwatchActive}
         showOverwatch
-        onSimulate={simulate}
-        simulateDisabled={stale}
       />
+      <button
+        onClick={simulate}
+        disabled={stale}
+        className="w-full py-3.5 rounded-xl bg-crimson text-white text-sm font-display font-bold uppercase tracking-widest disabled:opacity-40"
+      >
+        <span aria-hidden className="text-lg mr-2">⚂</span>Tirar los dados
+      </button>
       {simulating && simulation && (
         <DiceSimulation
           key={simulation.throwId}
