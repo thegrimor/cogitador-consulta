@@ -1180,7 +1180,20 @@
       "cost": 10,
       "detachmentId": "outlander-claw",
       "detachmentName": "Outlander Claw",
-      "description": "GENESTEALER CULTS model only. While the bearer is embarked within a TRANSPORT, each time that <span class=\"kwb\">TRANSPORT</span> is selected to shoot, until the end of the phase, improve the Ballistic Skill characteristic of ranged weapons equipped by that <span class=\"kwb\">TRANSPORT</span> as a result of the Firing Deck ability by 1."
+      "description": "GENESTEALER CULTS model only. While the bearer is embarked within a TRANSPORT, each time that <span class=\"kwb\">TRANSPORT</span> is selected to shoot, until the end of the phase, improve the Ballistic Skill characteristic of ranged weapons equipped by that <span class=\"kwb\">TRANSPORT</span> as a result of the Firing Deck ability by 1.",
+      "effect": {
+        "combatType": "ranged",
+        "weapons": {
+          "has": [
+            "firingDeck"
+          ]
+        },
+        "appliesToNearby": true,
+        "optIn": true,
+        "effects": {
+          "bsMod": -1
+        }
+      }
     },
     {
       "id": "adaptive-reprisal",

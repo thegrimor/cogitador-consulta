@@ -98,7 +98,7 @@ export function describeEffects(effects: Partial<CombatModifiers>, combatType?: 
 const ROLLS = { models: 'un D6 por miniatura propia', targetModels: 'un D6 por miniatura del objetivo' }
 const TRAIT_NAMES: Record<WeaponTrait, string> = {
   torrent: 'Torrent', blast: 'Blast', melta: 'Melta', heavy: 'Heavy', rapidFire: 'Rapid Fire', pistol: 'Pistol',
-  psychic: 'psíquicas', extraAttacks: 'Extra Attacks', devastating: 'Devastating Wounds', assault: 'Assault',
+  psychic: 'psíquicas', extraAttacks: 'Extra Attacks', devastating: 'Devastating Wounds', assault: 'Assault', firingDeck: 'de Firing Deck',
 }
 
 /** The effect line of a rule, with the weapons it reaches and the mortal wounds it inflicts. */
