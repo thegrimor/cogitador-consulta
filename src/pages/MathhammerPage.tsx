@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { defenderGroups, lineKey, modelLines } from '../features/mathhammer/utils/defenderGroups'
 import type { ModelLine } from '../features/mathhammer/utils/defenderGroups'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, useLocation, useNavigate } from 'react-router-dom'
 import { useGameDataContext } from '@/infrastructure/data/GameDataContext'
 import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
 import { usePanelState } from '@/features/mathhammer/hooks/usePanelState'
@@ -79,6 +79,15 @@ function swapRefs<T>(a: { current: T }, b: { current: T }) {
 
 export function MathhammerPage() {
   const gameData = useGameDataContext()
+  // Reloaded with the dice screen open: the throw is gone, so leave its history entry.
+  const navigate = useNavigate()
+  const { state: openedWith } = useLocation()
+  const reloaded = useRef((openedWith as { simulation?: string } | null)?.simulation != null)
+  useEffect(() => {
+    if (!reloaded.current) return
+    reloaded.current = false
+    navigate(-1)
+  }, [navigate])
   const leftPanel = usePanelState(gameData, 'mathhammer-left-panel')
   const rightPanel = usePanelState(gameData, 'mathhammer-right-panel')
   const {

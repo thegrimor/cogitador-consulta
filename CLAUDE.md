@@ -1371,7 +1371,9 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 - **Not modelled**: wounds the attacker takes back (self-inflicted tests, Hazardous), weapons fired through Firing Deck (the two cards that buff them), attacks redirected to another unit (Mortal Thralls), Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, a second attached defender unit (leader and support at once).
 - **Dice simulation** ("Simular" next to Intercambiar/Overwatch): `utils/rollSimulation.ts` (`rollVolley`) throws
   the configured attack once, die by die, and `components/DiceSimulation/` animates it (full screen, a history entry
-  so the back gesture closes it; the request is snapshotted when the button is pressed). **It holds no rules of its
+  so the back gesture closes it; the request is snapshotted and thrown when the button is pressed, so going back
+  and forward shows the same throw; a reload drops that history entry, in `MathhammerPage`). Dice and bases keep
+  their own colours, not the faction theme's (`DiceSimulation.css`). **It holds no rules of its
   own beyond the walk**: die faces and re-roll limits come from `weaponAttack` (`hitFaces`, `woundFaces`, `rolls`),
   who takes each wound from `allocationContext` (`allocation.ts`), the allocation order from the exact result.
   A new mechanic in `copyOutcome`/`packetStep`/`allocation.ts` must be added there too, with a case in

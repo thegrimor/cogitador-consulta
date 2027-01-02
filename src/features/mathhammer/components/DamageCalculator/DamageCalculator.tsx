@@ -12,6 +12,7 @@ import { AllocationPanel } from './AllocationPanel'
 import type { AllocationProps } from './AllocationPanel'
 import { useAllocation } from '../../hooks/useAllocation'
 import { DiceSimulation, type SimulationSnapshot } from '../DiceSimulation'
+import { rollVolley } from '../../utils/rollSimulation'
 
 interface Props {
   weapons: Weapon[]
@@ -150,13 +151,13 @@ function ActionsRow({
   const showOverwatchButton = canOverwatch && showOverwatch && onOverwatchToggle
   if (!onSwapSides && !showOverwatchButton) return null
   return (
-    <div className="flex items-stretch justify-center gap-1.5 flex-wrap">
+    <div className="flex items-stretch justify-center gap-1 flex-wrap">
       {onSwapSides && (
         <button
           onClick={onSwapSides}
           title="Intercambiar atacante y defensor"
           aria-label="Intercambiar atacante y defensor"
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-display uppercase tracking-wide border border-rim-bright text-parchment-dim hover:border-gold-bright hover:text-gold-bright transition-colors"
+          className="flex items-center gap-1 px-2 py-1.5 text-[11px] font-display uppercase whitespace-nowrap border border-rim-bright text-parchment-dim hover:border-gold-bright hover:text-gold-bright transition-colors"
         >
           <span className="text-[10px]">⇄</span>
           Intercambiar
@@ -165,7 +166,7 @@ function ActionsRow({
       {showOverwatchButton && (
         <button
           onClick={onOverwatchToggle}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-display uppercase tracking-wide border transition-colors ${
+          className={`flex items-center gap-1 px-2 py-1.5 text-[11px] font-display uppercase whitespace-nowrap border transition-colors ${
             overwatchActive
               ? 'border-crimson bg-crimson/20 text-crimson-bright'
               : 'border-rim-bright text-parchment-dim hover:border-crimson-dim hover:text-parchment'
@@ -180,7 +181,7 @@ function ActionsRow({
         <button
           onClick={onSimulate}
           disabled={simulateDisabled}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-display uppercase tracking-wide border border-crimson-bright text-crimson-bright hover:bg-crimson/20 transition-colors disabled:opacity-40"
+          className="flex items-center gap-1 px-2 py-1.5 text-[11px] font-display uppercase whitespace-nowrap border border-crimson-bright text-crimson-bright hover:bg-crimson/20 transition-colors disabled:opacity-40"
         >
           <span aria-hidden className="text-sm leading-none">⚂</span>
           Simular
@@ -376,7 +377,10 @@ export function DamageCalculator({
           orders: groups.map(() => ['all']),
           mortalOrder: ['all'],
         }
-    setSimulation({ request, kills: result.kills, damage: result.damage, attackerName, defenderName })
+    setSimulation({
+      request, kills: result.kills, damage: result.damage, attackerName, defenderName,
+      result: rollVolley(request), throwId: 0, seen: false,
+    })
     navigate(location.pathname + location.search, { state: { simulation: simulationId } })
   }
   const computing = !!mixed && !allocated && weapons.length > 0 && !!defenderModel
@@ -443,7 +447,16 @@ export function DamageCalculator({
         onSimulate={simulate}
         simulateDisabled={stale}
       />
-      {simulating && simulation && <DiceSimulation snapshot={simulation} onClose={closeSimulation} />}
+      {simulating && simulation && (
+        <DiceSimulation
+          key={simulation.throwId}
+          snapshot={simulation}
+          onClose={closeSimulation}
+          // Coming back with "forward" after seeing the end shows it resolved, not animating again.
+          onSeen={() => setSimulation(s => s && !s.seen ? { ...s, seen: true } : s)}
+          onAgain={() => setSimulation(s => s && { ...s, result: rollVolley(s.request), throwId: s.throwId + 1, seen: false })}
+        />
+      )}
 
       {/* Header */}
       <div className="text-center border-b border-rim-bright pb-3">

@@ -1,12 +1,12 @@
 const PIPS: Record<number, number[]> = {
-  1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8],
+  1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8],
 }
-/** Above this many, dice are counted by face instead of drawn one by one. */
-const MAX_LOOSE = 24
+/** Above this many, each side of the tray counts its dice by face instead of drawing them all. */
+const MAX_LOOSE = 48
 
 export interface DieView {
   face: number
-  /** Dimmed: it goes no further. */
+  /** Did not make it: set apart, dimmed. */
   out?: boolean
   crit?: boolean
   /** A small mark: re-rolled or turned into a 6. */
@@ -21,9 +21,9 @@ export function Die({ face, out, crit, mark, color, size = 48, index = 0 }: DieV
   return (
     <span
       className={`die die-${color}${out ? ' die-out' : ''}${crit ? ' die-crit' : ''}`}
-      style={{ width: size, height: size, animationDelay: `${(index % 8) * 40}ms`, rotate: `${((index * 37) % 17) - 8}deg` }}
+      style={{ ['--s' as string]: `${size}px`, animationDelay: `${(index % 10) * 35}ms`, rotate: `${((index * 53) % 31) - 15}deg` }}
       role="img"
-      aria-label={`${face}${out ? ', no pasa' : ''}`}
+      aria-label={`${face}${out ? ', no pasa' : ''}${crit ? ', crítico' : ''}`}
     >
       {Array.from({ length: 9 }, (_, i) => <i key={i} className={pips.includes(i) ? 'on' : undefined} />)}
       {mark && <b>{mark}</b>}
@@ -31,32 +31,50 @@ export function Die({ face, out, crit, mark, color, size = 48, index = 0 }: DieV
   )
 }
 
-export function DiceTray({ dice, color }: { dice: DieView[]; color: DiceColor }) {
-  if (dice.length <= MAX_LOOSE) {
-    const size = dice.length > 12 ? 40 : 50
+function Pile({ dice, color, size, counted }: { dice: DieView[]; color: DiceColor; size: number; counted: boolean }) {
+  if (!counted) {
     return (
-      <div className="dice-tray flex flex-wrap justify-center gap-3.5">
+      <div className="pile">
         {dice.map((x, i) => <Die key={i} {...x} color={color} size={size} index={i} />)}
       </div>
     )
   }
-  const columns = [1, 2, 3, 4, 5, 6].map(face => {
-    const own = dice.filter(x => x.face === face)
-    return { face, count: own.length, out: own.every(x => x.out), crit: own.some(x => x.crit) }
-  })
-  const most = Math.max(...columns.map(c => c.count))
+  // One die per face (criticals apart) with how many came up.
+  const faces = new Map<string, { die: DieView; count: number }>()
+  for (const x of dice) {
+    const key = `${x.face}${x.crit ? 'c' : ''}`
+    const found = faces.get(key)
+    if (found) found.count++
+    else faces.set(key, { die: { face: x.face, out: x.out, crit: x.crit }, count: 1 })
+  }
   return (
-    <div className="dice-tray flex items-end gap-2">
-      {columns.map((c, i) => (
-        <div key={c.face} className="flex-1 flex flex-col items-center gap-1.5">
-          <span className={`text-lg font-mono font-bold ${c.out || !c.count ? 'text-parchment-dim' : c.crit ? 'text-gold-bright' : 'text-parchment'}`}>{c.count}</span>
-          <div
-            className={`w-full max-w-11 rounded-md ${c.out ? 'bg-rim-bright' : c.crit ? 'bg-gold/40' : color === 'attack' ? 'bg-crimson/40' : 'bg-mode-battle/40'}`}
-            style={{ height: Math.max(2, (c.count / most) * 130) }}
-          />
-          <Die face={c.face} out={c.out || !c.count} crit={c.crit} color={color} size={40} index={i} />
-        </div>
+    <div className="pile">
+      {[...faces.entries()].sort().map(([key, f], i) => (
+        <span key={key} className="flex flex-col items-center gap-1.5">
+          <Die {...f.die} color={color} size={36} index={i} />
+          <span className="text-sm font-bold">×{f.count}</span>
+        </span>
       ))}
+    </div>
+  )
+}
+
+/** The dice tray: the ones that go on at the top, the rest set apart below. */
+export function DiceTray({ dice, color }: { dice: DieView[]; color: DiceColor }) {
+  const on = dice.filter(x => !x.out)
+  const out = dice.filter(x => x.out)
+  const counted = dice.length > MAX_LOOSE
+  const size = dice.length > 24 ? 30 : dice.length > 10 ? 44 : 54
+  return (
+    <div className="tray">
+      <div className="felt">
+        {on.length > 0 && <Pile dice={on} color={color} size={size} counted={counted} />}
+        {out.length > 0 && (
+          <div className={on.length ? 'felt-apart' : undefined}>
+            <Pile dice={out} color={color} size={Math.round(size * 0.8)} counted={counted} />
+          </div>
+        )}
+      </div>
     </div>
   )
 }

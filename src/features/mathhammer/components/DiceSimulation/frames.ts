@@ -8,7 +8,7 @@ export type Frame =
   | { stage: 'summary' }
 
 /** Most screens the damage of one weapon takes: a big volley shows several attacks per step. */
-const MAX_DAMAGE_STEPS = 10
+const MAX_DAMAGE_STEPS = 8
 
 function damageSteps(weapon: number, events: number): Frame[] {
   const size = Math.max(1, Math.ceil(events / MAX_DAMAGE_STEPS))

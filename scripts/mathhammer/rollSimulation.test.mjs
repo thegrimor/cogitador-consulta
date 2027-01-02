@@ -69,6 +69,17 @@ check('attack modifiers, blast, rapid fire', [shot(gun({ A: 'D6', isBlast: true,
 check('damage modifiers', [shot(gun({ D: 'D6' }), { halveDamage: true, damageMod: 1, damageReduction: 1, rerollAllDamage: true })], squad)
 check('mortal wounds from rules', [shot(gun())], mixedUnit, { mortals: [[0, 0.5], [2, 0.3], [4, 0.2]] })
 
+test('a wiped unit reports what was not thrown', () => {
+  const w = gun({ A: '10', S: 20, AP: -6, D: '1', isTorrent: true })
+  const shots = [shot(w, {}, 1), shot(w, {}, 1)]
+  const groups = [group('a', 2, 1, '3+')]
+  const r = R.rollVolley({ weapons: shots, groups, mods: shots.map(s => [s.mods]), orders: [['a'], ['a']], mortalOrder: ['a'] }, random(3))
+  assert.equal(r.kills, 2)
+  assert.equal(r.weapons.length, 1)
+  assert.equal(r.skipped.weapons, 1)
+  assert.equal(r.skipped.wounds, r.weapons[0].wounds.filter(d => d.result !== 'miss').length - 2)
+})
+
 test('the faces of the hit and wound dice match the probabilities', () => {
   const variants = [{}, { overwatchHit: true }, { hitFailUpTo: 3 }, { hitFailFace: 4 }, { hitFailFace: 6 }, { critThreshold: 5 }, { successfulHitsCritical: true }, { hitMod: -1 }, { critThreshold: 5, hitFailFace: 5 }]
   for (const bsWs of ['2', '3', '6']) for (const v of variants) {

@@ -1,54 +1,43 @@
 import type { DefenderGroup } from '../../utils/allocation'
 import type { DamageEvent } from '../../utils/rollSimulation'
 
-/** Units bigger than this are drawn as small squares. */
-const MAX_CARDS = 12
+/** Units bigger than this are drawn with small bases. */
+const MAX_BIG = 12
 
-/** The defending unit after `events`, model by model. */
+/** A base's rim: one arc per wound, the lost ones dark. */
+function ring(left: number, wounds: number): string {
+  const step = 360 / wounds
+  const gap = wounds === 1 ? 0 : Math.min(7, step / 4)
+  const stops = Array.from({ length: wounds }, (_, i) =>
+    `transparent ${i * step}deg ${i * step + gap}deg, ${i < left ? '#3ecb93' : '#5b2a22'} ${i * step + gap}deg ${(i + 1) * step}deg`)
+  return `conic-gradient(${stops.join(', ')})`
+}
+
+/** The defending unit after `events`, as the round bases it stands on. */
 export function Models({ groups, events, current }: { groups: DefenderGroup[]; events: DamageEvent[]; current?: DamageEvent }) {
-  const left = new Map<string, number>()
-  for (const e of events) left.set(`${e.group}:${e.model}`, e.left)
-  const models = groups.flatMap((g, i) => Array.from({ length: Math.max(1, g.count) }, (_, m) => ({
-    key: `${i}:${m}`, label: g.count > 1 ? `${g.label} ${m + 1}` : g.label, character: g.character,
-    wounds: Math.max(1, g.W), left: left.get(`${i}:${m}`) ?? Math.max(1, g.W),
-  })))
+  const remaining = new Map<string, number>()
+  for (const e of events) remaining.set(`${e.group}:${e.model}`, e.left)
+  const models = groups.flatMap((g, i) => {
+    const wounds = Math.max(1, g.W)
+    return Array.from({ length: Math.max(1, g.count) }, (_, m) => ({
+      key: `${i}:${m}`, name: g.count > 1 ? `${g.label} ${m + 1}` : g.label,
+      initial: g.character || g.boss ? g.label.charAt(0) : '', wounds, left: remaining.get(`${i}:${m}`) ?? wounds,
+    }))
+  })
   const hit = current ? `${current.group}:${current.model}` : ''
-
-  if (models.length > MAX_CARDS) {
-    return (
-      <div className="flex flex-wrap justify-center gap-1.5" aria-label={`${models.filter(m => !m.left).length} caídos de ${models.length}`}>
-        {models.map(m => (
-          <span
-            key={m.key}
-            title={m.label}
-            className={`w-5 h-5 border text-[9px] font-mono flex items-center justify-center ${
-              !m.left ? 'bg-crimson/30 border-crimson-bright text-crimson-bright'
-                : m.left < m.wounds ? 'border-gold-bright text-gold-bright' : 'border-rim-bright text-parchment-dim'
-            } ${m.key === hit ? 'ring-2 ring-gold-bright' : ''} ${m.character ? 'rounded-full' : ''}`}
-          >
-            {!m.left ? '✕' : m.left < m.wounds ? m.left : m.character ? '◆' : ''}
-          </span>
-        ))}
-      </div>
-    )
-  }
+  const small = models.length > MAX_BIG
+  const dead = models.filter(m => !m.left).length
   return (
-    <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
+    <div className={`bases${small ? ' bases-small' : ''}`} role="group" aria-label={`${dead} caídas de ${models.length} miniaturas`}>
       {models.map(m => (
-        <div
+        <span
           key={m.key}
-          className={`min-w-0 border px-1 py-2 text-center font-mono text-[9px] ${
-            !m.left ? 'border-crimson-bright bg-crimson/20 text-crimson-bright'
-              : m.left < m.wounds ? 'border-gold-bright text-gold-bright' : 'border-rim-bright text-parchment-dim'
-          } ${m.key === hit ? 'die-hit' : ''}`}
+          title={`${m.name}: ${m.left} de ${m.wounds}`}
+          className={`base${m.left ? '' : ' base-dead'}${m.key === hit ? ' base-hit' : ''}`}
+          style={{ background: ring(m.left, m.wounds) }}
         >
-          {m.wounds <= 8 ? (
-            <div className="flex justify-center gap-0.5 mb-1.5">
-              {Array.from({ length: m.wounds }, (_, i) => <span key={i} className={`wound-pip ${i < m.left ? '' : 'lost'}`} />)}
-            </div>
-          ) : <div className="text-sm font-bold mb-1">{m.left}/{m.wounds}</div>}
-          <div className="truncate">{m.left ? m.label : '✕ caído'}</div>
-        </div>
+          <em>{!m.left ? '✕' : m.left < m.wounds ? m.left : m.initial}</em>
+        </span>
       ))}
     </div>
   )

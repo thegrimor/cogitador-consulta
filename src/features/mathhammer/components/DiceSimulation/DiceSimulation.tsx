@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { rollVolley, type DamageEvent, type RolledDie, type RollInput, type WeaponRoll } from '../../utils/rollSimulation'
+import type { DamageEvent, RolledDie, RollInput, RollResult, WeaponRoll } from '../../utils/rollSimulation'
 import { buildFrames, type Frame, type Stage } from './frames'
 import { DiceTray, Die, type DieView } from './Dice'
 import { Models } from './Models'
@@ -14,161 +14,225 @@ export interface SimulationSnapshot {
   damage: number[]
   attackerName: string
   defenderName: string
+  result: RollResult
+  /** Changes with every new throw. */
+  throwId: number
+  /** Already watched: opening it again goes straight to the end. */
+  seen: boolean
 }
 
-const STAGES: [Stage, string][] = [['attacks', 'Ataques'], ['hit', 'Impactar'], ['wound', 'Herir'], ['save', 'Salvar'], ['damage', 'Daño']]
-const PAUSE: Record<Stage, number> = { attacks: 2000, hit: 2600, wound: 2600, save: 2600, damage: 1300 }
+const STAGES: Stage[] = ['attacks', 'hit', 'wound', 'save', 'damage']
+const PAUSE: Record<Stage, number> = { attacks: 2000, hit: 2800, wound: 2800, save: 2800, damage: 1700 }
 
 const pct = (p: number) => (p > 0 && p < 0.005 ? '<1%' : p < 1 && p > 0.995 ? '>99%' : `${(p * 100).toFixed(0)}%`)
 const atLeast = (pmf: number[], k: number) => Math.min(1, pmf.slice(k).reduce((s, p) => s + p, 0))
-
-const plural = (n: number, one: string, many: string) => (n === 1 ? one : many)
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 const view = (x: RolledDie): DieView => ({
   face: x.face, out: x.result === 'miss', crit: x.result === 'crit',
   mark: x.changed ? '★' : x.from !== undefined ? '↻' : undefined,
 })
 
-function Title({ name, note }: { name: string; note?: string }) {
+function Heading({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-3">
-      <h2 className="text-2xl font-display uppercase tracking-wide text-parchment">{name}</h2>
-      {note && <span className="text-xs font-mono text-gold text-right">{note}</span>}
+    <div>
+      <h2 className="text-3xl font-bold tracking-tight leading-tight">{title}</h2>
+      {sub && <p className="text-sm text-parchment-dim mt-0.5">{sub}</p>}
     </div>
   )
 }
 
-function Chips({ items }: { items: [number | string, string][] }) {
+function Said({ strong, rest, notes }: { strong: string; rest?: string; notes?: (string | false)[] }) {
   return (
-    <div className="flex flex-wrap justify-center gap-2">
-      {items.map(([n, label]) => (
-        <div key={label} className="border border-rim-bright px-3 py-1.5 text-xs font-mono text-parchment-dim">
-          <b className="text-base text-parchment mr-1.5">{n}</b>{label}
-        </div>
-      ))}
-    </div>
+    <p className="text-lg leading-snug">
+      <b>{strong}</b>{rest}
+      {notes?.filter(Boolean).map(n => <span key={n as string} className="block text-[13px] text-parchment-dim mt-1">{n}</span>)}
+    </p>
   )
 }
 
-const Note = ({ children }: { children: ReactNode }) => <p className="text-xs font-mono text-parchment-dim text-center">{children}</p>
-
-function RollStage({ name, need, dice, extra }: { name: string; need: number | null; dice: RolledDie[]; extra: [number, string][] }) {
+function RollStage({ kind, need, dice, notes }: { kind: 'hit' | 'wound'; need: number | null; dice: RolledDie[]; notes: (string | false)[] }) {
   const passed = dice.filter(x => x.result !== 'miss').length
   const crits = dice.filter(x => x.result === 'crit').length
-  const marked = dice.some(x => x.changed || x.from !== undefined)
+  const failed = dice.length - passed
+  const verb = kind === 'hit' ? plural(passed, 'impacta', 'impactan') : plural(passed, 'hiere', 'hieren')
   return (
     <>
-      <Title name={name} note={need ? `a ${need}+` : undefined} />
+      <Heading title={`${kind === 'hit' ? 'Impactar' : 'Herir'}${need ? ` a ${need}+` : ''}`} sub={plural(dice.length, 'dado', 'dados')} />
       <DiceTray color="attack" dice={dice.map(view)} />
-      <Chips items={[
-        [passed, name === 'Impactar' ? plural(passed, 'impacta', 'impactan') : plural(passed, 'hiere', 'hieren')],
-        [dice.length - passed, plural(dice.length - passed, 'falla', 'fallan')],
-        ...(crits ? [[crits, plural(crits, 'crítico', 'críticos')] as [number, string]] : []), ...extra.filter(([n]) => n > 0),
-      ]} />
-      {marked && <Note>↻ repetido · ★ cambiado a 6</Note>}
+      <Said
+        strong={verb} rest={`, ${plural(failed, 'falla', 'fallan')}`}
+        notes={[
+          crits > 0 && `Borde dorado: ${plural(crits, 'crítico', 'críticos')}`,
+          dice.some(x => x.from !== undefined && !x.changed) && `↻ ${plural(dice.filter(x => x.from !== undefined && !x.changed).length, 'dado repetido', 'dados repetidos')}`,
+          dice.some(x => x.changed) && '★ dado cambiado a 6',
+          ...notes,
+        ]}
+      />
     </>
   )
 }
 
-function eventText(e: DamageEvent): string {
-  if (e.zeroed) return 'Daño cambiado a 0'
-  const parts = [e.killed ? 'Cae la miniatura' : e.lost ? `Pierde ${e.lost} ${e.lost === 1 ? 'herida' : 'heridas'}` : 'No pierde nada']
-  if (e.wasted) parts.push(`${e.wasted} de daño se ${e.wasted === 1 ? 'pierde' : 'pierden'}`)
-  return parts.join(' · ')
+/** What one damage event did, in a few words. */
+function outcome(e: DamageEvent): string {
+  if (e.zeroed) return 'daño anulado a 0'
+  const lost = e.killed ? 'cae' : e.lost ? `pierde ${plural(e.lost, 'herida', 'heridas')}` : 'no pierde nada'
+  return e.wasted ? `${lost}, ${e.wasted} de daño se pierde` : lost
 }
 
-function DamageStage({ snapshot, events, shown, mortalsFromRules }: {
-  snapshot: SimulationSnapshot; events: DamageEvent[]; shown: DamageEvent[]; mortalsFromRules: boolean
+/** The Damage of an event, with the dice it came from when the rules changed the result. */
+function damageText(e: DamageEvent): string {
+  const rolled = e.dice.reduce((s, x) => s + x, 0)
+  return e.dice.length === 0 ? `daño ${e.damage}`
+    : rolled === e.damage ? `daño ${e.damage} (dados ${e.dice.join(' y ')})`
+    : `daño ${e.damage} (dados ${e.dice.join(' y ')}, con modificadores)`
+}
+
+function DamageStage({ snapshot, events, shown, step, fromRules }: {
+  snapshot: SimulationSnapshot; events: DamageEvent[]; shown: DamageEvent[]; step: number; fromRules: boolean
 }) {
-  const e = shown[shown.length - 1]
-  const group = snapshot.request.groups[e.group]
+  const own = shown.slice(-step)
+  const e = own[own.length - 1]
+  const first = shown.length - own.length + 1
+  const fallen = own.filter(x => x.killed).length
+  const lost = own.reduce((s, x) => s + x.lost, 0)
+  const name = snapshot.request.groups[e.group].label
+  const title = own.length === 1
+    ? e.zeroed ? 'Daño anulado' : e.killed ? `Cae: ${name}` : e.lost ? `Pierde ${plural(e.lost, 'herida', 'heridas')}` : 'Aguanta'
+    : fallen ? plural(fallen, 'baja', 'bajas') : lost ? plural(lost, 'herida', 'heridas') : 'Aguantan'
+  const what = fromRules ? 'Mortal de reglas' : e.mortal ? 'Herida mortal' : 'Herida'
   return (
     <>
-      <Title name={e.fnpOn ? 'No hay dolor' : 'Daño'} note={e.fnpOn ? `${e.fnpOn}+ por cada punto` : undefined} />
-      <Note>{mortalsFromRules ? 'Heridas mortales de reglas' : e.mortal ? 'Herida mortal' : 'Herida sin salvar'} {shown.length} de {events.length}</Note>
-      <div className="dice-tray flex flex-col items-center gap-3">
-        <p className="text-xs font-mono text-parchment-dim text-center">
-          {group.label} · daño <b className="text-parchment">{e.damage}</b>
-          {e.dice.length > 0 && ` (dados: ${e.dice.join(', ')})`}
-        </p>
-        {e.fnp.length > 0 && (
-          <div key={shown.length} className="flex flex-wrap justify-center gap-4">
-            {e.fnp.map((face, i) => <Die key={i} face={face} out={face < e.fnpOn!} color="defend" size={e.fnp.length > 4 ? 40 : 56} index={i} />)}
-          </div>
-        )}
-        <p className={`text-sm font-mono text-center ${e.killed ? 'text-crimson-bright' : 'text-parchment'}`}>{eventText(e)}</p>
-      </div>
+      <Heading
+        title={title}
+        sub={`${own.length > 1 ? `Heridas ${first} a ${shown.length}` : `${what} ${shown.length}`} de ${events.length}${e.fnpOn ? ` · No hay dolor a ${e.fnpOn}+` : ''}`}
+      />
+      {own.length === 1 ? (
+        <>
+          {e.fnp.length > 0 && (
+            <div className="tray">
+              <div className="felt felt-short">
+                <div key={shown.length} className="pile">
+                  {e.fnp.map((face, i) => <Die key={i} face={face} out={face < e.fnpOn!} color="defend" size={e.fnp.length > 4 ? 44 : 70} index={i} />)}
+                </div>
+              </div>
+            </div>
+          )}
+          <Said strong={outcome(e).replace(/^./, c => c.toUpperCase())} notes={[`${name} · ${damageText(e)}`, e.fnp.length > 0 && 'Cada dado brillante salva 1 punto']} />
+        </>
+      ) : (
+        <ul className="text-[13px]">
+          {own.map((x, i) => (
+            <li key={first + i} className={`flex items-center gap-2 border-t border-rim-bright py-1.5 ${x.killed ? 'text-crimson-bright' : ''}`}>
+              <span className="flex flex-wrap gap-1.5 min-w-16">
+                {x.fnp.map((face, j) => <Die key={j} face={face} out={face < x.fnpOn!} color="defend" size={22} index={j} />)}
+              </span>
+              <span className="flex-1 min-w-0 text-parchment-dim">{snapshot.request.groups[x.group].label}{x.mortal && ' (mortal)'}</span>
+              <span className="text-right">{outcome(x)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   )
 }
 
-function Summary({ snapshot, kills, totalLost }: { snapshot: SimulationSnapshot; kills: number; totalLost: number }) {
+function Summary({ snapshot }: { snapshot: SimulationSnapshot }) {
+  const { kills, totalLost, skipped, weapons } = snapshot.result
   const single = snapshot.kills.length === 2
   // A few bars around what came up.
   const last = snapshot.kills.length - 1
-  const from = Math.max(0, Math.min(kills - 2, last - 4))
-  const bars = Array.from({ length: Math.min(5, last + 1) }, (_, i) => from + i)
+  const from = Math.max(0, Math.min(kills - 2, last - 3))
+  const bars = Array.from({ length: Math.min(4, last + 1) }, (_, i) => from + i)
   const most = Math.max(...bars.map(k => snapshot.kills[k]), 1e-9)
   return (
-    <div className="flex flex-col gap-4">
-      <div className="text-center">
-        <p className="text-xs font-mono uppercase tracking-widest text-parchment-dim">Esta tirada</p>
-        <p className="text-8xl font-display font-bold text-crimson-bright leading-none my-2">{kills || totalLost}</p>
-        <p className="text-lg font-display uppercase tracking-widest text-parchment">
-          {kills ? plural(kills, 'miniatura caída', 'miniaturas caídas')
-            : totalLost ? `${plural(totalLost, 'herida', 'heridas')}, sin bajas` : 'sin daño'}
+    <>
+      <div className="text-center pt-2">
+        <p className="text-8xl font-bold leading-none">{kills || totalLost}</p>
+        <p className="text-xl mt-2">
+          {kills ? (kills === 1 ? 'miniatura caída' : 'miniaturas caídas')
+            : totalLost ? `${totalLost === 1 ? 'herida' : 'heridas'}, sin bajas` : 'Sin daño'}
         </p>
-        {kills > 0 && <p className="text-xs font-mono text-parchment-dim mt-1">{totalLost} heridas en total</p>}
+        <p className="text-sm text-parchment-dim mt-1">
+          {plural(weapons.reduce((s, w) => s + w.attacks, 0), 'ataque', 'ataques')}, {plural(totalLost, 'herida perdida', 'heridas perdidas')}
+        </p>
       </div>
-      <Note>
-        {kills > 0 ? <>Matar <b className="text-parchment">{kills} o más</b> pasa un <b className="text-parchment">{pct(atLeast(snapshot.kills, kills))}</b> de las veces</>
-          : totalLost > 0 ? <>Hacer <b className="text-parchment">{totalLost} {totalLost === 1 ? 'herida' : 'heridas'} o más</b> pasa un <b className="text-parchment">{pct(atLeast(snapshot.damage, totalLost))}</b> de las veces</>
-          : <>No hacer nada pasa un <b className="text-parchment">{pct(snapshot.damage[0])}</b> de las veces</>}
-      </Note>
+      <Skipped weapons={skipped.weapons} wounds={skipped.wounds} />
       {!single && (
-        <div className="border border-rim-bright p-3">
-          <p className="text-[10px] font-mono uppercase tracking-widest text-parchment-dim mb-2">Bajas exactas: dónde cae tu tirada</p>
-          <div className="flex items-end gap-2">
-            {bars.map(k => (
-              <div key={k} className={`flex-1 text-center text-[10px] font-mono ${k === kills ? 'text-gold-bright' : 'text-parchment-dim'}`}>
-                {pct(snapshot.kills[k])}
-                <div className={`my-1 rounded-t-sm ${k === kills ? 'bg-gold-bright' : 'bg-crimson/50'}`} style={{ height: Math.max(3, (snapshot.kills[k] / most) * 70) }} />
-                {k}
-              </div>
-            ))}
+        <div className="tray">
+          <div className="felt felt-short">
+            <div className="flex items-end justify-center gap-4 w-full">
+              {bars.map(k => (
+                <div key={k} className={`flex flex-col items-center text-[13px] ${k === kills ? 'text-gold-bright font-bold' : ''}`}>
+                  <span className="mb-1">{pct(snapshot.kills[k])}</span>
+                  <span className={`w-11 rounded-t ${k === kills ? 'bg-gold-bright' : 'bg-white/20'}`} style={{ height: Math.max(3, (snapshot.kills[k] / most) * 74) }} />
+                  <span className="pt-1.5">{k === 1 ? '1 baja' : `${k} bajas`}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
-    </div>
+      <p className="text-base text-center">
+        {kills > 0 ? <>Matar al menos {kills} pasa un <b>{pct(atLeast(snapshot.kills, kills))}</b> de las veces</>
+          : totalLost > 0 ? <>Hacer al menos {plural(totalLost, 'herida', 'heridas')} pasa un <b>{pct(atLeast(snapshot.damage, totalLost))}</b> de las veces</>
+          : <>No hacer nada pasa un <b>{pct(snapshot.damage[0])}</b> de las veces</>}
+      </p>
+    </>
   )
 }
 
-function StageView({ weapon, frame }: { weapon: WeaponRoll; frame: Exclude<Frame, { stage: 'summary' }> }) {
+function Skipped({ weapons, wounds }: { weapons: number; wounds: number }) {
+  if (!weapons && !wounds) return null
+  const what = [wounds > 0 && plural(wounds, 'herida', 'heridas'), weapons > 0 && plural(weapons, 'arma', 'armas')].filter(Boolean).join(' y ')
+  return (
+    <p className="border border-gold bg-gold/10 rounded-lg px-3 py-2 text-sm text-center text-gold-bright">
+      Unidad destruida. Sobran {what}.
+    </p>
+  )
+}
+
+function StageView({ weapon, frame, unassigned }: {
+  weapon: WeaponRoll; frame: Exclude<Frame, { stage: 'summary' }>; unassigned: number
+}): ReactNode {
   switch (frame.stage) {
     case 'attacks':
       return (
         <>
-          <Title name="Ataques" note={weapon.copies > 1 ? `${weapon.copies} armas` : undefined} />
-          {weapon.attackDice.length > 0 && <DiceTray color="attack" dice={weapon.attackDice.map(face => ({ face }))} />}
-          <p className="text-7xl font-display font-bold text-gold-bright text-center">{weapon.attacks}</p>
-          <Note>{weapon.attacks === 1 ? 'ataque' : 'ataques'}{weapon.autoHits > 0 && ' · [Torrente]: impactan solos'}</Note>
+          <Heading title={plural(weapon.attacks, 'ataque', 'ataques')} sub={weapon.copies > 1 ? `${weapon.copies} armas` : undefined} />
+          {weapon.attackDice.length > 0
+            ? <DiceTray color="attack" dice={weapon.attackDice.map(face => ({ face }))} />
+            : <div className="tray"><div className="felt"><p className="text-8xl font-bold text-center">{weapon.attacks}</p></div></div>}
+          {weapon.autoHits > 0 && <Said strong="Torrente" rest=": impactan todos, sin tirar" />}
         </>
       )
     case 'hit':
-      return <RollStage name="Impactar" need={weapon.hitOn} dice={weapon.hits} extra={[[weapon.extraHits, 'impactos extra'], [weapon.autoWounds, 'hieren solos']]} />
-    case 'wound':
-      return <RollStage name="Herir" need={weapon.woundOn} dice={weapon.wounds} extra={[[weapon.autoWounds, 'automáticas']]} />
+      return (
+        <RollStage kind="hit" need={weapon.hitOn} dice={weapon.hits} notes={[
+          weapon.extraHits > 0 && `${plural(weapon.extraHits, 'impacto extra', 'impactos extra')} por Sustained Hits`,
+          weapon.autoWounds > 0 && `${plural(weapon.autoWounds, 'herida automática', 'heridas automáticas')} por Lethal Hits`,
+        ]} />
+      )
+    case 'wound': {
+      const mortal = weapon.damage.filter(e => e.mortal).length
+      return (
+        <RollStage kind="wound" need={weapon.woundOn} dice={weapon.wounds} notes={[
+          weapon.autoWounds > 0 && `Más ${plural(weapon.autoWounds, 'automática', 'automáticas')} por Lethal Hits`,
+          mortal > 0 && `${plural(mortal, 'herida devastadora', 'heridas devastadoras')}: sin salvación`,
+        ]} />
+      )
+    }
     case 'save': {
       const saved = weapon.saves.filter(x => x.saved).length
       return (
         <>
-          <Title name="Salvar" note="tira el defensor" />
+          <Heading title="Salvar" sub="Tira el defensor" />
           <DiceTray color="defend" dice={weapon.saves.map(x => ({ face: x.face, out: !x.saved }))} />
-          <Chips items={[
-            [saved, plural(saved, 'salvada', 'salvadas')],
-            [weapon.saves.length - saved, plural(weapon.saves.length - saved, 'pasa', 'pasan')],
-          ]} />
-          <Note>Se asignan de menor a mayor. Brillan las salvadas.</Note>
+          <Said
+            strong={plural(saved, 'salvada', 'salvadas')} rest={`, ${plural(weapon.saves.length - saved, 'pasa', 'pasan')}`}
+            notes={['Se asignan de menor a mayor',
+              unassigned > 0 && `${plural(unassigned, 'herida sobra', 'heridas sobran')}: la unidad cae antes`]}
+          />
         </>
       )
     }
@@ -177,23 +241,35 @@ function StageView({ weapon, frame }: { weapon: WeaponRoll; frame: Exclude<Frame
   }
 }
 
-export function DiceSimulation({ snapshot, onClose }: { snapshot: SimulationSnapshot; onClose: () => void }) {
-  const [result, setResult] = useState(() => rollVolley(snapshot.request))
-  const [index, setIndex] = useState(0)
+export function DiceSimulation({ snapshot, onClose, onAgain, onSeen }: {
+  snapshot: SimulationSnapshot; onClose: () => void; onAgain: () => void; onSeen: () => void
+}) {
+  const { result, request } = snapshot
+  const frames = buildFrames(result)
+  const [index, setIndex] = useState(() => (snapshot.seen ? frames.length - 1 : 0))
   const [paused, setPaused] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
   const close = useRef(onClose)
-  const frames = buildFrames(result)
   const frame = frames[Math.min(index, frames.length - 1)]
   const done = frame.stage === 'summary'
 
   useEffect(() => { close.current = onClose })
+  const seen = useRef(onSeen)
+  useEffect(() => { if (done) seen.current() }, [done])
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     panel.current?.focus()
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current() }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close.current()
+      if (e.key !== 'Tab' || !panel.current) return
+      // Focus stays inside the dialog.
+      const buttons = [...panel.current.querySelectorAll('button')]
+      const at = buttons.indexOf(document.activeElement as HTMLButtonElement)
+      e.preventDefault()
+      buttons[(at + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length]?.focus()
+    }
     document.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = overflow
@@ -207,8 +283,6 @@ export function DiceSimulation({ snapshot, onClose }: { snapshot: SimulationSnap
     return () => clearTimeout(timer)
   }, [index, paused, frame.stage])
 
-  const again = () => { setResult(rollVolley(snapshot.request)); setIndex(0); setPaused(false) }
-
   const weaponIndex = done ? -1 : frame.weapon
   const weapon = weaponIndex >= 0 ? result.weapons[weaponIndex] : null
   // Everything that has already landed on the unit, plus what this screen shows.
@@ -216,8 +290,14 @@ export function DiceSimulation({ snapshot, onClose }: { snapshot: SimulationSnap
   const own = done ? [] : weapon ? weapon.damage : result.ruleMortals
   const shown = !done && frame.stage === 'damage' ? own.slice(0, frame.upto) : []
   const landed = done ? [...earlier, ...result.ruleMortals] : [...earlier, ...shown]
-  const stageAt = done ? STAGES.length : STAGES.findIndex(([s]) => s === frame.stage)
-  const button = 'flex-1 border border-rim-bright py-3.5 text-xs font-display uppercase tracking-widest text-parchment-dim hover:border-gold-bright hover:text-gold-bright'
+  const stageAt = done ? STAGES.length : STAGES.indexOf(frame.stage)
+  // How many events this damage screen adds over the one before.
+  const before = frames[index - 1]
+  const step = !done && frame.stage === 'damage'
+    ? frame.upto - (before?.stage === 'damage' && before.weapon === frame.weapon ? before.upto : 0) : 0
+  const lastOfWeapon = !done && frames[index + 1] && (frames[index + 1].stage === 'summary' || (frames[index + 1] as { weapon: number }).weapon !== weaponIndex)
+  const button = 'flex-1 rounded-xl py-3.5 text-[15px] bg-surface-3 text-parchment'
+  const primary = 'rounded-xl py-3.5 text-[15px] font-bold bg-crimson text-white'
 
   return createPortal(
     <div
@@ -229,47 +309,48 @@ export function DiceSimulation({ snapshot, onClose }: { snapshot: SimulationSnap
       className="dice-screen fixed inset-0 z-[70] flex flex-col bg-surface text-parchment outline-none"
     >
       <div className="w-full max-w-md mx-auto flex flex-col flex-1 min-h-0">
-        <header className="flex items-start gap-3 px-4 pt-3 pb-2 border-b border-rim-bright">
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-mono flex gap-2 min-w-0">
-              <span className="text-crimson-bright truncate">{snapshot.attackerName}</span>
-              <span className="text-parchment-dim">▶</span>
-              <span className="text-gold truncate">{snapshot.defenderName}</span>
-            </p>
-            <p className="text-sm font-display uppercase tracking-widest mt-1 truncate">
-              {weapon ? `${weapon.copies} × ${weapon.name}` : done ? 'Resultado' : 'Heridas mortales'}
-              {weapon && result.weapons.length > 1 && <span className="text-parchment-dim font-mono text-[10px] ml-2">{weaponIndex + 1}/{result.weapons.length}</span>}
-            </p>
-          </div>
-          <button onClick={onClose} aria-label="Cerrar" className="w-9 h-9 shrink-0 border border-rim-bright text-parchment-dim">✕</button>
+        <header className="flex items-center gap-3 px-4 pt-3">
+          <p className="flex-1 min-w-0 text-[13px] leading-snug text-parchment-dim">
+            {snapshot.attackerName} contra {snapshot.defenderName}
+            {weapon && (
+              <span className="block text-parchment">
+                {weapon.copies > 1 && `${weapon.copies} × `}{weapon.name}
+                {result.weapons.length > 1 && <span className="text-parchment-dim whitespace-nowrap"> (arma {weaponIndex + 1} de {result.weapons.length})</span>}
+              </span>
+            )}
+          </p>
+          <button onClick={onClose} aria-label="Cerrar" className="w-10 h-10 shrink-0 text-xl text-parchment-dim">✕</button>
         </header>
 
-        <ol className="flex gap-1 px-4 py-2.5">
-          {STAGES.map(([stage, label], i) => (
-            <li key={stage} className={`flex-1 border-t-2 pt-1 text-center text-[9px] font-mono uppercase ${
-              i === stageAt ? 'border-gold-bright text-gold-bright' : i < stageAt ? 'border-crimson-dim text-parchment-dim' : 'border-rim-bright text-parchment-dim/50'
-            }`}>{label}</li>
+        <div className="flex gap-1 px-4 py-2.5" aria-hidden>
+          {STAGES.map((stage, i) => (
+            <span key={stage} className={`h-1.5 flex-1 rounded ${i === stageAt ? 'bg-gold-bright' : i < stageAt ? 'bg-crimson-dim' : 'bg-rim-bright'}`} />
           ))}
-        </ol>
+        </div>
 
-        <main className="flex-1 min-h-0 overflow-y-auto px-4 pb-4 flex flex-col gap-3" aria-live="polite">
-          {frame.stage === 'summary' ? <Summary snapshot={snapshot} kills={result.kills} totalLost={result.totalLost} />
-            : frame.stage === 'damage' ? <DamageStage snapshot={snapshot} events={own} shown={shown} mortalsFromRules={!weapon} />
-            : weapon && <StageView key={index} weapon={weapon} frame={frame} />}
-          {(done || frame.stage === 'damage') && <Models groups={snapshot.request.groups} events={landed} current={shown[shown.length - 1]} />}
+        <main className="flex-1 min-h-0 overflow-y-auto px-3 pb-4 flex flex-col gap-4" aria-live="polite">
+          {frame.stage === 'summary' ? <Summary snapshot={snapshot} />
+            : frame.stage === 'damage' ? <DamageStage snapshot={snapshot} events={own} shown={shown} step={step} fromRules={!weapon} />
+            : weapon && (
+              <StageView key={index} weapon={weapon} frame={frame} unassigned={weaponIndex === result.weapons.length - 1 ? result.skipped.wounds : 0} />
+            )}
+          {lastOfWeapon && <Skipped weapons={result.skipped.weapons} wounds={result.skipped.wounds} />}
+          {(done || frame.stage === 'damage') && (
+            <div className="mt-auto"><Models groups={request.groups} events={landed} current={shown[shown.length - 1]} /></div>
+          )}
         </main>
 
-        <footer className="flex gap-2 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] border-t border-rim-bright">
+        <footer className="flex gap-2 px-3 pt-2 pb-[calc(0.9rem+env(safe-area-inset-bottom))]">
           {done ? (
             <>
               <button onClick={onClose} className={button}>Cerrar</button>
-              <button onClick={again} className="flex-1 bg-crimson border border-crimson-bright py-3.5 text-xs font-display uppercase tracking-widest text-parchment">Otra vez</button>
+              <button onClick={onAgain} className={`${primary} flex-[1.6]`}>Tirar otra vez</button>
             </>
           ) : (
             <>
               <button onClick={() => setPaused(p => !p)} className={button}>{paused ? 'Seguir' : 'Pausa'}</button>
-              <button onClick={() => setIndex(i => i + 1)} className={button}>Siguiente</button>
-              <button onClick={() => setIndex(frames.length - 1)} className={button}>Saltar ▸▸</button>
+              <button onClick={() => setIndex(i => i + 1)} className={`${primary} flex-[1.6]`}>Siguiente</button>
+              <button onClick={() => setIndex(frames.length - 1)} className={button}>Saltar</button>
             </>
           )}
         </footer>

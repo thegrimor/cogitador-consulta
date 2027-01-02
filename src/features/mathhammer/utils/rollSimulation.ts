@@ -71,6 +71,8 @@ export interface RollResult {
   lost: number[]
   kills: number
   totalLost: number
+  /** What was never thrown or assigned because no model was left. */
+  skipped: { weapons: number; wounds: number }
 }
 
 export interface RollInput extends AllocationRequest {
@@ -204,6 +206,7 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
 
   const weaponRolls: WeaponRoll[] = []
   const woundsByWeapon: number[] = request.weapons.map(() => 0)
+  const skipped = { weapons: 0, wounds: 0 }
 
   request.weapons.forEach((entry, w) => {
     if (entry.qty < 1) return
@@ -214,7 +217,7 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
       name: entry.weapon.name, copies: entry.qty, attacks: 0, attackDice: [], autoHits: 0, hits: [], extraHits: 0,
       autoWounds: 0, wounds: [], saves: [], damage: [], hitOn: null, woundOn: null,
     }
-    if (g < 0) return
+    if (g < 0) { skipped.weapons++; return }
     const T = toughness(state)
     const lead = attackOn(w, g, T)
     const attacks = groups.map((_, i) => attackOn(w, i, T))
@@ -231,9 +234,9 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
       for (const [count, critical] of [[pool.saves, false], [pool.crits, true]] as const) {
         // Lowest die first, against the save of whoever is current.
         const dice = Array.from({ length: count }, () => d(6, rng)).sort((x, y) => x - y)
-        for (const face of dice) {
+        for (const [i, face] of dice.entries()) {
           const at = current(state, order, first)
-          if (at < 0) break
+          if (at < 0) { skipped.wounds += dice.length - i; break }
           const saved = face >= saveThreshold(critical ? attacks[at].pFailCrit : attacks[at].pFailSave)
           out.saves.push({ face, saved, group: at, critical })
           if (saved) continue
@@ -244,6 +247,7 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
       for (let m = 0; m < pool.mortals; m++) {
         const event = inflict(attacks, order, first, true, budget, w)
         if (event) out.damage.push(event)
+        else skipped.wounds++
       }
       pool = { saves: 0, crits: 0, mortals: 0 }
     }
@@ -322,5 +326,5 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
 
   const lost = groups.map((_, i) => lostOf(state, i))
   const kills = groups.reduce((s, g, i) => s + Math.floor(Math.min(cap[i], lost[i]) / g.W), 0)
-  return { weapons: weaponRolls, ruleMortals, lost, kills, totalLost: lost.reduce((s, x) => s + x, 0) }
+  return { weapons: weaponRolls, ruleMortals, lost, kills, totalLost: lost.reduce((s, x) => s + x, 0), skipped }
 }
