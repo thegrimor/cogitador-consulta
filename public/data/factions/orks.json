@@ -1333,7 +1333,15 @@
       "cost": 20,
       "detachmentId": "taktikal-brigade",
       "detachmentName": "Taktikal Brigade",
-      "description": "<span class=\"kwb\">BIG MEK/WARBOSS INFANTRY</span> model only. While this model is part of an attached unit, this model has Infiltrators and Stealth."
+      "description": "<span class=\"kwb\">BIG MEK/WARBOSS INFANTRY</span> model only. While this model is part of an attached unit, this model has Infiltrators and Stealth.",
+      "effect": {
+        "combatType": "ranged",
+        "target": "defender",
+        "optIn": true,
+        "effects": {
+          "stealth": true
+        }
+      }
     },
     {
       "id": "throat-slittas",
@@ -13482,7 +13490,15 @@
           "id": "fortification",
           "name": "Fortification",
           "description": "While an enemy unit is engaged with only <span class=\"kwb\">FORTIFICATION</span> units: that enemy unit can be selected as a target of ranged attacks; when shooting that enemy unit, those ranged attacks have -1 to hit rolls (excluding <span class=\"kwb\">[CLOSE-QUARTERS]</span> attacks); when that enemy unit is selected to make a fall-back move, if it is only engaged with <span class=\"kwb\">FORTIFICATION</span> units and is not battle-shocked, hazard rolls made for it are automatically passed.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "ranged",
+            "optIn": true,
+            "onMarkedEnemy": true,
+            "effects": {
+              "hitMod": -1
+            }
+          }
         },
         {
           "id": "ramshackle-cover",

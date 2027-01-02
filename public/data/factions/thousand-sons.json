@@ -153,7 +153,16 @@
         {
           "id": "infernal-pacts",
           "name": "Infernal Pacts",
-          "description": "Scintillating Legions units from your army have the following the ability:<br><br><b>Daemonic Illusions (Aura):</b> While a friendly Thousand Sons Psyker unit is within 6\" of and visible to this unit, models in that unit have a 4+ invulnerable save against ranged attacks.<br><br>Thousand Sons units from your army have the following ability:<br><br><b>Mortal Sorcery (Aura):</b> While a friendly Scintillating Legions Psyker unit is within 6\" of and visible to this unit, that <span class=\"kwb\">SCINTILLATING</span> <span class=\"kwb\">LEGIONS</span> unit has the Cabal of Sorcerers ability.<br><br><span class=\"hi_custom\">RESTRICTIONS</span><br>You can include Scintillating Legions units in your army, even though they do not have the <span class=\"kwb\">THOUSAND</span> <span class=\"kwb\">SONS</span> Faction keyword. The combined points cost of such units you can include in your army is:<br><br><b>Incursion:</b> Up to 500 pts<br><b>Strike Force:</b> Up to 1000 pts<br><b>Onslaught:</b> Up to 1500 pts<br><br>No <span class=\"kwb\">SCINTILLATING</span> <span class=\"kwb\">LEGIONS</span> models from your army can be your <span class=\"kwb\">WARLORD</span>."
+          "description": "Scintillating Legions units from your army have the following the ability:<br><br><b>Daemonic Illusions (Aura):</b> While a friendly Thousand Sons Psyker unit is within 6\" of and visible to this unit, models in that unit have a 4+ invulnerable save against ranged attacks.<br><br>Thousand Sons units from your army have the following ability:<br><br><b>Mortal Sorcery (Aura):</b> While a friendly Scintillating Legions Psyker unit is within 6\" of and visible to this unit, that <span class=\"kwb\">SCINTILLATING</span> <span class=\"kwb\">LEGIONS</span> unit has the Cabal of Sorcerers ability.<br><br><span class=\"hi_custom\">RESTRICTIONS</span><br>You can include Scintillating Legions units in your army, even though they do not have the <span class=\"kwb\">THOUSAND</span> <span class=\"kwb\">SONS</span> Faction keyword. The combined points cost of such units you can include in your army is:<br><br><b>Incursion:</b> Up to 500 pts<br><b>Strike Force:</b> Up to 1000 pts<br><b>Onslaught:</b> Up to 1500 pts<br><br>No <span class=\"kwb\">SCINTILLATING</span> <span class=\"kwb\">LEGIONS</span> models from your army can be your <span class=\"kwb\">WARLORD</span>.",
+          "effect": {
+            "combatType": "ranged",
+            "target": "defender",
+            "requiresAttackerKeyword": "scintillating legions",
+            "optIn": true,
+            "effects": {
+              "invulnerableSave": 4
+            }
+          }
         }
       ]
     },

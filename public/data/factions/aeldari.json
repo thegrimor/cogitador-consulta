@@ -16730,7 +16730,15 @@
           "id": "grav-talon",
           "name": "Grav-talon",
           "description": "The bearer’s melee weapons have the [LANCE] ability.",
-          "type": "Datasheet"
+          "type": "Datasheet",
+          "effect": {
+            "combatType": "melee",
+            "optIn": true,
+            "bearerOnly": true,
+            "effects": {
+              "woundMod": 1
+            }
+          }
         }
       ],
       "keywords": [
