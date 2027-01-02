@@ -80,6 +80,11 @@
 .base-dead { opacity: 0.45; translate: 0 5px; rotate: 18deg; }
 .base-hit { animation: die-shake 0.35s ease; }
 
+/* A phone on its side. */
+@media (max-height: 500px) {
+  .felt { min-height: 120px; padding: 10px; }
+}
+
 @keyframes die-throw {
   from { transform: translate(-26px, -44px) rotate(-260deg) scale(0.6); opacity: 0; }
 }

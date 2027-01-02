@@ -58,6 +58,10 @@ export interface WeaponRoll {
   wounds: RolledDie[]
   saves: SaveRoll[]
   damage: DamageEvent[]
+  /** Critical wounds that became mortal wounds ([DEVASTATING WOUNDS]). */
+  devastating: number
+  /** Wounds of this weapon left with no model to take them. */
+  unassigned: number
   /** What the hit and wound rolls needed, for the captions. */
   hitOn: number | null
   woundOn: number | null
@@ -71,8 +75,9 @@ export interface RollResult {
   lost: number[]
   kills: number
   totalLost: number
-  /** What was never thrown or assigned because no model was left. */
-  skipped: { weapons: number; wounds: number }
+  /** What was never thrown or assigned because no model was left: weapons (copies), the entries
+   *  they came in, and wounds. */
+  skipped: { weapons: number; entries: number; wounds: number }
 }
 
 export interface RollInput extends AllocationRequest {
@@ -206,7 +211,7 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
 
   const weaponRolls: WeaponRoll[] = []
   const woundsByWeapon: number[] = request.weapons.map(() => 0)
-  const skipped = { weapons: 0, wounds: 0 }
+  const skipped = { weapons: 0, entries: 0, wounds: 0 }
 
   request.weapons.forEach((entry, w) => {
     if (entry.qty < 1) return
@@ -215,9 +220,9 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
     const g = current(state, order, first)
     const out: WeaponRoll = {
       name: entry.weapon.name, copies: entry.qty, attacks: 0, attackDice: [], autoHits: 0, hits: [], extraHits: 0,
-      autoWounds: 0, wounds: [], saves: [], damage: [], hitOn: null, woundOn: null,
+      autoWounds: 0, wounds: [], saves: [], damage: [], devastating: 0, unassigned: 0, hitOn: null, woundOn: null,
     }
-    if (g < 0) { skipped.weapons++; return }
+    if (g < 0) { skipped.weapons += entry.qty; skipped.entries++; return }
     const T = toughness(state)
     const lead = attackOn(w, g, T)
     const attacks = groups.map((_, i) => attackOn(w, i, T))
@@ -236,7 +241,7 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
         const dice = Array.from({ length: count }, () => d(6, rng)).sort((x, y) => x - y)
         for (const [i, face] of dice.entries()) {
           const at = current(state, order, first)
-          if (at < 0) { skipped.wounds += dice.length - i; break }
+          if (at < 0) { out.unassigned += dice.length - i; break }
           const saved = face >= saveThreshold(critical ? attacks[at].pFailCrit : attacks[at].pFailSave)
           out.saves.push({ face, saved, group: at, critical })
           if (saved) continue
@@ -247,7 +252,7 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
       for (let m = 0; m < pool.mortals; m++) {
         const event = inflict(attacks, order, first, true, budget, w)
         if (event) out.damage.push(event)
-        else skipped.wounds++
+        else out.unassigned++
       }
       pool = { saves: 0, crits: 0, mortals: 0 }
     }
@@ -257,7 +262,7 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
       out.wounds.push(die)
       if (die.result === 'miss') return
       woundsByWeapon[w]++
-      if (die.result === 'crit' && lead.devastating) pool.mortals++
+      if (die.result === 'crit' && lead.devastating) { pool.mortals++; out.devastating++ }
       else if (die.result === 'crit' && separateCrits) pool.crits++
       else pool.saves++
     }
@@ -296,6 +301,7 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
       if (copyByCopy) saveAndDamage(1)
     }
     if (!copyByCopy) saveAndDamage(lead.rerollOneDamage ? entry.qty : 0)
+    skipped.wounds += out.unassigned
     weaponRolls.push(out)
   })
 
@@ -319,7 +325,7 @@ export function rollVolley(request: RollInput, rng: Rng = Math.random): RollResu
         }
       })
       const event = inflict(attacks, order, null, true, { rerolls: 0 }, 0)
-      if (!event) break
+      if (!event) { skipped.wounds += count - i; break }
       ruleMortals.push(event)
     }
   }

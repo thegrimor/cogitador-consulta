@@ -77,7 +77,18 @@ test('a wiped unit reports what was not thrown', () => {
   assert.equal(r.kills, 2)
   assert.equal(r.weapons.length, 1)
   assert.equal(r.skipped.weapons, 1)
+  assert.equal(r.skipped.entries, 1)
   assert.equal(r.skipped.wounds, r.weapons[0].wounds.filter(d => d.result !== 'miss').length - 2)
+})
+
+test('rule mortals and copies with nobody left are counted as left over', () => {
+  const w = gun({ A: '10', S: 20, AP: -6, D: '1', isTorrent: true })
+  const shots = [shot(w, {}, 1), shot(w, {}, 3)]
+  const groups = [group('a', 2, 1, '3+')]
+  const r = R.rollVolley({ weapons: shots, groups, mods: shots.map(s => [s.mods]), orders: [['a'], ['a']], mortalOrder: ['a'], mortals: [[6, 1]] }, random(3))
+  assert.equal(r.skipped.weapons, 3)
+  assert.equal(r.skipped.entries, 1)
+  assert.equal(r.skipped.wounds, r.weapons[0].unassigned + 6)
 })
 
 test('the faces of the hit and wound dice match the probabilities', () => {

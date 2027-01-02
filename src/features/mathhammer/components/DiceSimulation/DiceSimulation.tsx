@@ -140,10 +140,9 @@ function DamageStage({ snapshot, events, shown, step, fromRules }: {
 function Summary({ snapshot }: { snapshot: SimulationSnapshot }) {
   const { kills, totalLost, skipped, weapons } = snapshot.result
   const single = snapshot.kills.length === 2
-  // A few bars around what came up.
-  const last = snapshot.kills.length - 1
-  const from = Math.max(0, Math.min(kills - 2, last - 3))
-  const bars = Array.from({ length: Math.min(4, last + 1) }, (_, i) => from + i)
+  // What came up and the likeliest results.
+  const likeliest = snapshot.kills.map((p, k) => ({ p, k })).sort((a, b) => b.p - a.p).map(x => x.k)
+  const bars = [...new Set([kills, ...likeliest])].slice(0, 4).sort((a, b) => a - b)
   const most = Math.max(...bars.map(k => snapshot.kills[k]), 1e-9)
   return (
     <>
@@ -183,18 +182,17 @@ function Summary({ snapshot }: { snapshot: SimulationSnapshot }) {
 }
 
 function Skipped({ weapons, wounds }: { weapons: number; wounds: number }) {
+  const verb = weapons + wounds === 1 ? 'Sobra' : 'Sobran'
   if (!weapons && !wounds) return null
   const what = [wounds > 0 && plural(wounds, 'herida', 'heridas'), weapons > 0 && plural(weapons, 'arma', 'armas')].filter(Boolean).join(' y ')
   return (
     <p className="border border-gold bg-gold/10 rounded-lg px-3 py-2 text-sm text-center text-gold-bright">
-      Unidad destruida. Sobran {what}.
+      Unidad destruida. {verb} {what}{weapons > 0 && ' sin tirar'}.
     </p>
   )
 }
 
-function StageView({ weapon, frame, unassigned }: {
-  weapon: WeaponRoll; frame: Exclude<Frame, { stage: 'summary' }>; unassigned: number
-}): ReactNode {
+function StageView({ weapon, frame }: { weapon: WeaponRoll; frame: Exclude<Frame, { stage: 'summary' }> }): ReactNode {
   switch (frame.stage) {
     case 'attacks':
       return (
@@ -203,6 +201,9 @@ function StageView({ weapon, frame, unassigned }: {
           {weapon.attackDice.length > 0
             ? <DiceTray color="attack" dice={weapon.attackDice.map(face => ({ face }))} />
             : <div className="tray"><div className="felt"><p className="text-8xl font-bold text-center">{weapon.attacks}</p></div></div>}
+          {weapon.attackDice.length > 0 && weapon.attackDice.reduce((s, x) => s + x, 0) !== weapon.attacks && (
+            <p className="text-[13px] text-parchment-dim">El total incluye lo que suman el arma y las reglas a los dados</p>
+          )}
           {weapon.autoHits > 0 && <Said strong="Torrente" rest=": impactan todos, sin tirar" />}
         </>
       )
@@ -214,7 +215,7 @@ function StageView({ weapon, frame, unassigned }: {
         ]} />
       )
     case 'wound': {
-      const mortal = weapon.damage.filter(e => e.mortal).length
+      const mortal = weapon.devastating
       return (
         <RollStage kind="wound" need={weapon.woundOn} dice={weapon.wounds} notes={[
           weapon.autoWounds > 0 && `Más ${plural(weapon.autoWounds, 'automática', 'automáticas')} por Lethal Hits`,
@@ -231,7 +232,7 @@ function StageView({ weapon, frame, unassigned }: {
           <Said
             strong={plural(saved, 'salvada', 'salvadas')} rest={`, ${plural(weapon.saves.length - saved, 'pasa', 'pasan')}`}
             notes={['Se asignan de menor a mayor',
-              unassigned > 0 && `${plural(unassigned, 'herida sobra', 'heridas sobran')}: la unidad cae antes`]}
+              weapon.unassigned > 0 && `${plural(weapon.unassigned, 'herida sobra', 'heridas sobran')}: la unidad cae antes`]}
           />
         </>
       )
@@ -249,13 +250,27 @@ export function DiceSimulation({ snapshot, onClose, onAgain, onSeen }: {
   const [index, setIndex] = useState(() => (snapshot.seen ? frames.length - 1 : 0))
   const [paused, setPaused] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
-  const close = useRef(onClose)
+  // Closing goes back in history: two quick presses must not go back twice.
+  const closed = useRef(false)
+  const leave = () => {
+    if (closed.current) return
+    closed.current = true
+    onClose()
+  }
+  const close = useRef(leave)
   const frame = frames[Math.min(index, frames.length - 1)]
   const done = frame.stage === 'summary'
 
-  useEffect(() => { close.current = onClose })
+  useEffect(() => { close.current = leave })
   const seen = useRef(onSeen)
-  useEffect(() => { if (done) seen.current() }, [done])
+  const [armed, setArmed] = useState(snapshot.seen)
+  useEffect(() => {
+    if (!done) return
+    seen.current()
+    if (!panel.current?.contains(document.activeElement)) panel.current?.focus()
+    const timer = setTimeout(() => setArmed(true), 700)
+    return () => clearTimeout(timer)
+  }, [done])
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
     const overflow = document.body.style.overflow
@@ -295,7 +310,8 @@ export function DiceSimulation({ snapshot, onClose, onAgain, onSeen }: {
   const before = frames[index - 1]
   const step = !done && frame.stage === 'damage'
     ? frame.upto - (before?.stage === 'damage' && before.weapon === frame.weapon ? before.upto : 0) : 0
-  const lastOfWeapon = !done && frames[index + 1] && (frames[index + 1].stage === 'summary' || (frames[index + 1] as { weapon: number }).weapon !== weaponIndex)
+  // Only once everything has been thrown is it true that the unit is gone.
+  const lastThrow = !done && frames[index + 1]?.stage === 'summary'
   const button = 'flex-1 rounded-xl py-3.5 text-[15px] bg-surface-3 text-parchment'
   const primary = 'rounded-xl py-3.5 text-[15px] font-bold bg-crimson text-white'
 
@@ -315,11 +331,11 @@ export function DiceSimulation({ snapshot, onClose, onAgain, onSeen }: {
             {weapon && (
               <span className="block text-parchment">
                 {weapon.copies > 1 && `${weapon.copies} × `}{weapon.name}
-                {result.weapons.length > 1 && <span className="text-parchment-dim whitespace-nowrap"> (arma {weaponIndex + 1} de {result.weapons.length})</span>}
+                {result.weapons.length + result.skipped.entries > 1 && <span className="text-parchment-dim whitespace-nowrap"> (arma {weaponIndex + 1} de {result.weapons.length + result.skipped.entries})</span>}
               </span>
             )}
           </p>
-          <button onClick={onClose} aria-label="Cerrar" className="w-10 h-10 shrink-0 text-xl text-parchment-dim">✕</button>
+          <button onClick={leave} aria-label="Cerrar" className="w-10 h-10 shrink-0 text-xl text-parchment-dim">✕</button>
         </header>
 
         <div className="flex gap-1 px-4 py-2.5" aria-hidden>
@@ -331,10 +347,8 @@ export function DiceSimulation({ snapshot, onClose, onAgain, onSeen }: {
         <main className="flex-1 min-h-0 overflow-y-auto px-3 pb-4 flex flex-col gap-4" aria-live="polite">
           {frame.stage === 'summary' ? <Summary snapshot={snapshot} />
             : frame.stage === 'damage' ? <DamageStage snapshot={snapshot} events={own} shown={shown} step={step} fromRules={!weapon} />
-            : weapon && (
-              <StageView key={index} weapon={weapon} frame={frame} unassigned={weaponIndex === result.weapons.length - 1 ? result.skipped.wounds : 0} />
-            )}
-          {lastOfWeapon && <Skipped weapons={result.skipped.weapons} wounds={result.skipped.wounds} />}
+            : weapon && <StageView key={index} weapon={weapon} frame={frame} />}
+          {lastThrow && <Skipped weapons={result.skipped.weapons} wounds={result.skipped.wounds} />}
           {(done || frame.stage === 'damage') && (
             <div className="mt-auto"><Models groups={request.groups} events={landed} current={shown[shown.length - 1]} /></div>
           )}
@@ -343,8 +357,8 @@ export function DiceSimulation({ snapshot, onClose, onAgain, onSeen }: {
         <footer className="flex gap-2 px-3 pt-2 pb-[calc(0.9rem+env(safe-area-inset-bottom))]">
           {done ? (
             <>
-              <button onClick={onClose} className={button}>Cerrar</button>
-              <button onClick={onAgain} className={`${primary} flex-[1.6]`}>Tirar otra vez</button>
+              <button onClick={() => armed && leave()} className={button}>Cerrar</button>
+              <button onClick={() => armed && onAgain()} className={`${primary} flex-[1.6]`}>Tirar otra vez</button>
             </>
           ) : (
             <>
