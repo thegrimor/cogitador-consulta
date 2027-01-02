@@ -20,8 +20,9 @@ export function describeEffects(effects: Partial<CombatModifiers>, combatType?: 
   if (effects.benefitOfCover)      parts.push('[Cobertura]')
   if (effects.stealth)             parts.push('[Stealth]')
   if (effects.hitMod)              parts.push(`[${signed(effects.hitMod)} impactar]`)
-  if (effects.bsMod)                parts.push(`[BS ${signed(effects.bsMod)}]`)
-  if (effects.wsMod)                parts.push(`[WS ${signed(effects.wsMod)}]`)
+  // Stored on the target number (-1 is an improvement); shown as the cards word it ("+1 BS").
+  if (effects.bsMod)                parts.push(`[${signed(-effects.bsMod)} BS]`)
+  if (effects.wsMod)                parts.push(`[${signed(-effects.wsMod)} WS]`)
   if (effects.rerollHitsOf1)       parts.push('[RR impactos 1]')
   if (effects.rerollAllHits)       parts.push('[RR impactos]')
   if (effects.rerollOneHit)        parts.push('[RR un impacto]')
