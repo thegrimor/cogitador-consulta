@@ -435,6 +435,7 @@ export function UnitPanel({
           {activeModifierIds && onModifierToggle && (
             <ModifierPanel
               rules={visibleRules}
+              factionId={selectedUnit.factionId}
               activeIds={activeModifierIds}
               onToggle={onModifierToggle}
             />
