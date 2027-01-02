@@ -1,3 +1,4 @@
+import { firingDeckSlots, fitDeck } from '@/features/mathhammer/utils/firingDeck'
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { defenderGroups, lineKey, modelLines } from '../features/mathhammer/utils/defenderGroups'
 import type { ModelLine } from '../features/mathhammer/utils/defenderGroups'
@@ -175,8 +176,14 @@ export function MathhammerPage() {
       count: quantities[quantityKey(weapon)] ?? 1,
       fromCharacter: !!leftPanel.selectedCharacter?.weapons.includes(weapon),
     }))
+    // Las armas de las unidades embarcadas no gastan miniaturas del transporte: solo huecos de Firing Deck.
+    const own = shots.filter(s => !s.weapon.deck)
+    const borrowed = shots.filter(s => s.weapon.deck)
     const legal = unit
-      ? legalShots(shots, { unit, character: leftPanel.selectedCharacter }, latest ? weapons.indexOf(latest) : undefined)
+      ? [
+          ...legalShots(own, { unit, character: leftPanel.selectedCharacter }, latest ? own.findIndex(s => s.weapon === latest) : undefined),
+          ...fitDeck(borrowed, firingDeckSlots(unit), latest ? borrowed.findIndex(s => s.weapon === latest) : undefined),
+        ]
       : shots
     setSelectedWeapons(legal.map(s => s.weapon))
     setWeaponQuantities({ ...quantities, ...Object.fromEntries(legal.map(s => [quantityKey(s.weapon), s.count])) })
@@ -547,7 +554,7 @@ export function MathhammerPage() {
   const hasAttachedCharacter = leftPanel.selection.characterId !== null
   /** Mortal wounds that the active rules inflict apart from the attacks. */
   const mortalsFor = (shots: VolleyShot[]) => mortalWounds(attackerIdsList, applicableLeftRules,
-    unitModels(leftPanel.selectedUnit, shots.filter(s => !s.fromCharacter).map(s => s.count)),
+    unitModels(leftPanel.selectedUnit, shots.filter(s => !s.fromCharacter && !s.weapon.deck).map(s => s.count)),
     allocation.groups.reduce((t, g) => t + g.count, 0) || defenderModels)
 
   const defenderId = rightPanel.selection.datasheetId

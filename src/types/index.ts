@@ -76,6 +76,8 @@ export interface AntiEntry {
 
 export interface Weapon {
   line: number
+  /** Arma prestada por una unidad embarcada (Firing Deck): de quién es, su nombre allí y los huecos que ocupa. */
+  deck?: { unitId: string; name: string; cost: number }
   name: string
   description: string
   range: string
@@ -268,7 +270,7 @@ export interface WeaponFilter {
   /** None of these appears in the weapon's name. */
   notNames?: string[]
 }
-export type WeaponTrait = 'torrent' | 'blast' | 'melta' | 'heavy' | 'rapidFire' | 'pistol' | 'psychic' | 'extraAttacks' | 'devastating' | 'assault'
+export type WeaponTrait = 'torrent' | 'blast' | 'melta' | 'heavy' | 'rapidFire' | 'pistol' | 'psychic' | 'extraAttacks' | 'devastating' | 'assault' | 'firingDeck'
 
 /** Mortal wounds a rule inflicts on the target apart from the attacks ("roll six D6: for each 4+..."). */
 export interface MortalWounds {

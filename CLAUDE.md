@@ -1368,7 +1368,12 @@ Standalone feature folder at `src/features/mathhammer/`. Computes what an attack
 - **[CLOSE-QUARTERS] / [PISTOL]** (`utils/closeQuarters.ts`, `legalShots`, used by the page and the chat): outside
   MONSTER/VEHICLE each model fires its pistols or its other ranged weapons, so the two kinds share the unit's
   models; what the player picked last wins and the other kind keeps the models left over.
-- **Not modelled**: wounds the attacker takes back (self-inflicted tests, Hazardous), weapons fired through Firing Deck (the two cards that buff them), attacks redirected to another unit (Mortal Thralls), Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, a second attached defender unit (leader and support at once).
+- **Not modelled**: wounds the attacker takes back (self-inflicted tests, Hazardous), attacks redirected to another unit (Mortal Thralls), Psychic (beyond the Feel No Pain against it), Indirect Fire, Conversion, per-weapon Heavy/Lance, a second attached defender unit (leader and support at once).
+- **Firing Deck** (`utils/firingDeck.ts`, core rule UA005): with a transport as attacker, `FiringDeck` adds embarked units
+  (`PanelSelection.passengerIds`) whose ranged, non-[ONE SHOT] weapons are appended to the transport's datasheet
+  (`Weapon.deck`, named "<arma> (<unidad>)"), at most X models in total (`fitDeck`; Heavy Weapons Squads count 2). Who
+  fits is parsed from the transport's "Transport" ability text (`canEmbark`; capacity itself is not checked). Rules for
+  those weapons only use `weapons: { has: ['firingDeck'] }`. The chat's `calculate_damage` does not take passengers.
 - **Dice simulation** ("Simular" next to Intercambiar/Overwatch): `utils/rollSimulation.ts` (`rollVolley`) throws
   the configured attack once, die by die, and `components/DiceSimulation/` animates it (full screen, a history entry
   so the back gesture closes it; the request is snapshotted and thrown when the button is pressed, so going back

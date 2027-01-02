@@ -4,6 +4,7 @@ import { useLocalStorage } from '@/shared/hooks/useLocalStorage'
 import type { PanelSelection } from '../types'
 import { forFaction, datasheetsForFaction } from '@/core/constants/factionFamily'
 import { withGrantedWeapon } from '../utils/grantedWeapon'
+import { passengersFor, withFiringDeck } from '../utils/firingDeck'
 import { charactersFor, stratagemsFor, enhancementsFor } from '../utils/panelScope'
 
 const EMPTY_SELECTION: PanelSelection = {
@@ -17,6 +18,11 @@ export interface PanelState {
   allUnitsForFaction: Datasheet[]
   selectedUnit: Datasheet | null
   selectedCharacter: Datasheet | null
+  /** Units that can lend weapons through the selected transport's Firing Deck. */
+  availablePassengers: Datasheet[]
+  passengers: Datasheet[]
+  addPassenger: (id: string) => void
+  removePassenger: (id: string) => void
   availableCharacters: { datasheet: Datasheet; viaEnhancement: boolean }[]
   availableEnhancements: Enhancement[]
   detachmentAbilities: DetachmentAbility[]
@@ -71,13 +77,29 @@ export function usePanelState(gameData: GameData, storageKey: string): PanelStat
     [gameData.enhancements, selection.enhancementId],
   )
 
+  const passengers = useMemo(
+    () => (selection.passengerIds ?? []).flatMap(id => gameData.datasheets.find(d => d.id === id) ?? []),
+    [gameData.datasheets, selection.passengerIds],
+  )
+
   const selectedUnit = useMemo(
     () => {
       const ds = gameData.datasheets.find(d => d.id === selection.datasheetId)
-      return ds ? withGrantedWeapon(ds, selection.characterId ? null : granting) : null
+      return ds ? withFiringDeck(withGrantedWeapon(ds, selection.characterId ? null : granting), passengers) : null
     },
-    [gameData.datasheets, selection.datasheetId, selection.characterId, granting],
+    [gameData.datasheets, selection.datasheetId, selection.characterId, granting, passengers],
   )
+
+  const availablePassengers = useMemo(
+    () => selectedUnit ? passengersFor(selectedUnit, availableUnits) : [],
+    [selectedUnit, availableUnits],
+  )
+
+  const addPassenger = (id: string) =>
+    setSelection(s => ({ ...s, passengerIds: [...(s.passengerIds ?? []).filter(p => p !== id), id] }))
+
+  const removePassenger = (id: string) =>
+    setSelection(s => ({ ...s, passengerIds: (s.passengerIds ?? []).filter(p => p !== id) }))
 
   const selectedCharacter = useMemo(
     () => {
@@ -125,7 +147,7 @@ export function usePanelState(gameData: GameData, storageKey: string): PanelStat
     }))
 
   const selectUnit = (datasheetId: string | null) =>
-    setSelection(s => ({ ...s, datasheetId, characterId: null, enhancementId: null }))
+    setSelection(s => ({ ...s, datasheetId, characterId: null, enhancementId: null, passengerIds: [] }))
 
   const selectCharacter = (characterId: string | null) =>
     setSelection(s => ({ ...s, characterId, enhancementId: null }))
@@ -141,6 +163,7 @@ export function usePanelState(gameData: GameData, storageKey: string): PanelStat
     selection, availableDetachments, availableUnits, allUnitsForFaction, selectedUnit, selectedCharacter,
     availableCharacters, availableEnhancements, detachmentAbilities, applicableStratagems,
     rosterIds,
+    availablePassengers, passengers, addPassenger, removePassenger,
     selectFaction, selectDetachments, toggleDetachment, selectUnit, selectCharacter, selectEnhancement, setRosterIds,
     replaceSelection,
   }
