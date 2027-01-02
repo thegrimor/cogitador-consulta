@@ -140,10 +140,14 @@ function DamageStage({ snapshot, events, shown, step, fromRules }: {
 function Summary({ snapshot }: { snapshot: SimulationSnapshot }) {
   const { kills, totalLost, skipped, weapons } = snapshot.result
   const single = snapshot.kills.length === 2
-  // What came up and the likeliest results.
-  const likeliest = snapshot.kills.map((p, k) => ({ p, k })).sort((a, b) => b.p - a.p).map(x => x.k)
-  const bars = [...new Set([kills, ...likeliest])].slice(0, 4).sort((a, b) => a - b)
+  // Every result from one end to the other, without gaps: the likely ones and what came up.
+  const likely = snapshot.kills.flatMap((p, k) => (p >= 0.01 ? [k] : []))
+  const from = Math.min(kills, ...likely), to = Math.max(kills, ...likely)
+  const bars = Array.from({ length: to - from + 1 }, (_, i) => from + i)
   const most = Math.max(...bars.map(k => snapshot.kills[k]), 1e-9)
+  // A wide range keeps only the figures that matter, and numbers every few bars.
+  const crowded = bars.length > 6
+  const every = Math.ceil(bars.length / 10)
   return (
     <>
       <div className="text-center pt-2">
@@ -159,16 +163,19 @@ function Summary({ snapshot }: { snapshot: SimulationSnapshot }) {
       <Skipped weapons={skipped.weapons} wounds={skipped.wounds} />
       {!single && (
         <div className="tray">
-          <div className="felt felt-short">
-            <div className="flex items-end justify-center gap-4 w-full">
+          <div className="felt felt-short" style={{ gap: 2 }}>
+            <div className="flex items-end justify-center w-full" style={{ gap: crowded ? 3 : 10 }}>
               {bars.map(k => (
-                <div key={k} className={`flex flex-col items-center text-[13px] ${k === kills ? 'text-gold-bright font-bold' : ''}`}>
-                  <span className="mb-1">{pct(snapshot.kills[k])}</span>
-                  <span className={`w-11 rounded-t ${k === kills ? 'bg-gold-bright' : 'bg-white/20'}`} style={{ height: Math.max(3, (snapshot.kills[k] / most) * 74) }} />
-                  <span className="pt-1.5">{k === 1 ? '1 baja' : `${k} bajas`}</span>
+                <div key={k} className={`flex flex-col items-center flex-1 min-w-0 max-w-11 text-[13px] ${k === kills ? 'text-gold-bright font-bold' : ''}`}>
+                  <span className="mb-1 h-5 whitespace-nowrap">
+                    {(!crowded || k === kills || snapshot.kills[k] === most) && pct(snapshot.kills[k])}
+                  </span>
+                  <span className={`w-full rounded-t ${k === kills ? 'bg-gold-bright' : 'bg-white/20'}`} style={{ height: Math.max(3, (snapshot.kills[k] / most) * 74) }} />
+                  <span className="pt-1.5 h-6 whitespace-nowrap">{(k - from) % every === 0 && k}</span>
                 </div>
               ))}
             </div>
+            <span className="text-[13px] opacity-70">bajas</span>
           </div>
         </div>
       )}
