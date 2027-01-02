@@ -553,7 +553,8 @@ export function weaponAttack(
 
   const effectiveAP = Math.min(0, weapon.AP - mods.apMod) + mods.saveMod
     + (weapon.D.trim() === '1' ? mods.saveModDamage1 : 0)
-  const pFailSave = saveFailProbability(effectiveSv(defenderModel.Sv, mods.setSave), effectiveInvSv(defenderModel.invSv, mods.invulnerableSave), effectiveAP)
+  const ownInvSv = defenderModel.invSvRangedOnly && weapon.type === 'Melee' ? '' : defenderModel.invSv
+  const pFailSave = saveFailProbability(effectiveSv(defenderModel.Sv, mods.setSave), effectiveInvSv(ownInvSv, mods.invulnerableSave), effectiveAP)
 
   const damage = damageRolls(weapon.D, mods.rerollAllDamage, mods.rerollDamageOf1)
   const dealt = (raw: number) => {

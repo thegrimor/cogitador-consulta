@@ -46,7 +46,7 @@ export function StatsBar({ models }: Props) {
         <StatCell label="M"   value={m.M} />
         <StatCell label="T"   value={m.T} />
         <StatCell label="Sv"  value={m.Sv} />
-        {m.invSv && <StatCell label="Inv" value={m.invSv} />}
+        {m.invSv && <StatCell label="Inv" value={m.invSvRangedOnly ? `${m.invSv}*` : m.invSv} />}
         <StatCell label="W"   value={m.W} />
         <StatCell label="Ld"  value={m.Ld} />
         <StatCell label="OC"  value={m.OC} />

@@ -95,7 +95,7 @@ export function frontTarget(
     ?? groups.find(g => g.bodyguard) ?? groups[0]
   const alone = (mods: CombatModifiers) => mergeMods(DEFAULT_MODS, mods, DEFAULT_MODS, attacker.debuffs)
   return {
-    model: front ? { ...base, T: front.T, W: front.W, Sv: front.Sv, invSv: front.invSv } : base,
+    model: front ? { ...base, T: front.T, W: front.W, Sv: front.Sv, invSv: front.invSv, invSvRangedOnly: front.invSvRangedOnly } : base,
     mods: { ...(front?.unit ?? alone(attacker.unit)), overwatchHit: overwatch },
     leaderMods: { ...(front?.leader ?? alone(attacker.leader)), overwatchHit: overwatch },
   }

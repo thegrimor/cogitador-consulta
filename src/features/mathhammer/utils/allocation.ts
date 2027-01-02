@@ -22,6 +22,7 @@ export interface DefenderGroup {
   W: number
   Sv: string
   invSv: string
+  invSvRangedOnly?: boolean
   character: boolean
   /** Counts for the unit's Toughness while alive (attached units use the bodyguard's). */
   bodyguard: boolean

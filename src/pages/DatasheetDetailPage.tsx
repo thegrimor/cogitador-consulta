@@ -160,7 +160,7 @@ function ModelStats({ model }: { model: ModelProfile }) {
       <StatBox label="M" value={model.M} />
       <StatBox label="T" value={String(model.T)} />
       <StatBox label="SV" value={model.Sv} />
-      {model.invSv && <StatBox label="INV" value={model.invSv} />}
+      {model.invSv && <StatBox label="INV" value={model.invSvRangedOnly ? `${model.invSv}*` : model.invSv} />}
       <StatBox label="W" value={String(model.W)} />
       <StatBox label="LD" value={model.Ld} />
       <StatBox label="OC" value={String(model.OC)} />

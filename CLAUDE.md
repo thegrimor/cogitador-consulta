@@ -447,6 +447,14 @@ Assault Intercessor, Heavy Intercessor Squad) were missing those four and now ha
 the keyword, not the `Battleline` role, so Victrix, Jump Pack Assault Intercessors and Hellblasters (role only) are not
 included. Other Imperium factions' Battleline units were already covered.
 
+**Imperial Knights Imperial Armour datasheets (2027-01-02).** The Faction Pack v1.3 reprints them in full and
+`fp-apply` never compares reprinted datasheets that already exist (only "Rules Updates" errata), so Acheron,
+Castigator and both Acastus were stale until compared by eye against the PDF pages. Do that comparison for every
+pack that reprints datasheets; the other factions' packs have not been checked. A datasheet with the
+*A Class of Their Own* ability takes no Enhancement (`isBarredFromEnhancements`). `ModelProfile.invSvRangedOnly`
+marks an invulnerable save that only works against ranged attacks (shown "5*", ignored against melee weapons);
+set for Imperial Knights only (codex Knights checked against Wahapedia). Chaos Knights have not been checked.
+
 No general test suite: only the narrow `node:test` ones (`roster-test`, `strat-test`, `fp-test`, `ys-test`, `mh-test`, `chat-test`).
 
 ## Architecture
