@@ -137,17 +137,48 @@ function DamageStage({ snapshot, events, shown, step, fromRules }: {
   )
 }
 
+/** How this throw compares with every throw there could be, in words. */
+function Verdict({ pmf, value, unit }: { pmf: number[]; value: number; unit: 'bajas' | 'heridas' }) {
+  const more = atLeast(pmf, value + 1)
+  const same = pmf[value] ?? 0
+  const less = Math.max(0, 1 - more - same)
+  // The middle result: half of the throws do at least this much.
+  let usual = 0
+  while (usual + 1 < pmf.length && atLeast(pmf, usual + 1) >= 0.5) usual++
+  const verb = unit === 'bajas' ? 'Matas' : 'Haces'
+  const title = more >= 0.6 ? 'Mala tirada' : less >= 0.6 ? 'Buena tirada' : 'Tirada normal'
+  const rows = [
+    { label: `${verb} más de ${value}`, p: more },
+    { label: `${verb} justo ${value}`, p: same, yours: true },
+    { label: `${verb} menos de ${value}`, p: less },
+  ].filter(r => r.yours || r.p > 0)
+  return (
+    <div className="tray">
+      <div className="felt felt-short">
+        <div className="w-full flex flex-col gap-3 px-1">
+          <p className="text-xl font-bold text-center">{title}</p>
+          {rows.map(r => (
+            <div key={r.label} className={r.yours ? 'text-gold-bright font-bold' : ''}>
+              <p className="flex justify-between text-sm">
+                <span>{r.label}{r.yours && ' (tu tirada)'}</span>
+                <span>{pct(r.p)}</span>
+              </p>
+              <span className="block h-2.5 mt-1 rounded bg-black/30">
+                <span className={`block h-full rounded ${r.yours ? 'bg-gold-bright' : 'bg-white/40'}`} style={{ width: `${r.p * 100}%` }} />
+              </span>
+            </div>
+          ))}
+          <p className="text-[13px] text-center opacity-80">Lo normal son {usual} {usual === 1 ? unit.slice(0, -1) : unit}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Summary({ snapshot }: { snapshot: SimulationSnapshot }) {
   const { kills, totalLost, skipped, weapons } = snapshot.result
+  // Against a lone model the question is how many wounds, not how many models.
   const single = snapshot.kills.length === 2
-  // Every result from one end to the other, without gaps: the likely ones and what came up.
-  const likely = snapshot.kills.flatMap((p, k) => (p >= 0.01 ? [k] : []))
-  const from = Math.min(kills, ...likely), to = Math.max(kills, ...likely)
-  const bars = Array.from({ length: to - from + 1 }, (_, i) => from + i)
-  const most = Math.max(...bars.map(k => snapshot.kills[k]), 1e-9)
-  // A wide range keeps only the figures that matter, and numbers every few bars.
-  const crowded = bars.length > 6
-  const every = Math.ceil(bars.length / 10)
   return (
     <>
       <div className="text-center pt-2">
@@ -161,29 +192,9 @@ function Summary({ snapshot }: { snapshot: SimulationSnapshot }) {
         </p>
       </div>
       <Skipped weapons={skipped.weapons} wounds={skipped.wounds} />
-      {!single && (
-        <div className="tray">
-          <div className="felt felt-short" style={{ gap: 2 }}>
-            <div className="flex items-end justify-center w-full" style={{ gap: crowded ? 3 : 10 }}>
-              {bars.map(k => (
-                <div key={k} className={`flex flex-col items-center flex-1 min-w-0 max-w-11 text-[13px] ${k === kills ? 'text-gold-bright font-bold' : ''}`}>
-                  <span className="mb-1 h-5 whitespace-nowrap">
-                    {(!crowded || k === kills || snapshot.kills[k] === most) && pct(snapshot.kills[k])}
-                  </span>
-                  <span className={`w-full rounded-t ${k === kills ? 'bg-gold-bright' : 'bg-white/20'}`} style={{ height: Math.max(3, (snapshot.kills[k] / most) * 74) }} />
-                  <span className="pt-1.5 h-6 whitespace-nowrap">{(k - from) % every === 0 && k}</span>
-                </div>
-              ))}
-            </div>
-            <span className="text-[13px] opacity-70">bajas</span>
-          </div>
-        </div>
-      )}
-      <p className="text-base text-center">
-        {kills > 0 ? <>Matar al menos {kills} pasa un <b>{pct(atLeast(snapshot.kills, kills))}</b> de las veces</>
-          : totalLost > 0 ? <>Hacer al menos {plural(totalLost, 'herida', 'heridas')} pasa un <b>{pct(atLeast(snapshot.damage, totalLost))}</b> de las veces</>
-          : <>No hacer nada pasa un <b>{pct(snapshot.damage[0])}</b> de las veces</>}
-      </p>
+      {single
+        ? <Verdict pmf={snapshot.damage} value={totalLost} unit="heridas" />
+        : <Verdict pmf={snapshot.kills} value={kills} unit="bajas" />}
     </>
   )
 }
