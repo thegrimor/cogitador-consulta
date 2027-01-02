@@ -1,3 +1,4 @@
+import { INV_RANGED_ONLY_NOTE } from '@/core/constants/invulnerable'
 import { useState } from 'react'
 import { UnitImage } from '@/shared/components/UnitImage'
 import { useParams, NavLink, useNavigate, useLocation } from 'react-router-dom'
@@ -166,6 +167,9 @@ function ModelStats({ model }: { model: ModelProfile }) {
       <StatBox label="OC" value={String(model.OC)} />
       {model.baseSize && (
         <StatBox label="Base" value={model.baseSize} />
+      )}
+      {model.invSv && model.invSvRangedOnly && (
+        <p className="w-full pt-1.5 text-[11px] font-mono text-parchment-dim">{INV_RANGED_ONLY_NOTE}</p>
       )}
     </div>
   )

@@ -1,3 +1,4 @@
+import { INV_RANGED_ONLY_NOTE } from '@/core/constants/invulnerable'
 import { useState } from 'react'
 import type { ModelProfile } from '@/types'
 
@@ -51,6 +52,9 @@ export function StatsBar({ models }: Props) {
         <StatCell label="Ld"  value={m.Ld} />
         <StatCell label="OC"  value={m.OC} />
       </div>
+      {m.invSv && m.invSvRangedOnly && (
+        <p className="mt-1.5 text-[12px] font-mono text-parchment-dim">{INV_RANGED_ONLY_NOTE}</p>
+      )}
     </div>
   )
 }

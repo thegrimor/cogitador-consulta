@@ -5,6 +5,7 @@
 // Everything here ends up inside Lua code on the table, and a list can arrive in someone else's QR,
 // so every string goes through one of the cleaners below. The server repeats it
 // (server/src/lib/yellowscribeArmy.js): keep both in step.
+import { INV_RANGED_ONLY_NOTE } from '@/core/constants/invulnerable'
 import type { Datasheet, DetachmentAbility, Enhancement, ModelProfile, RosterEntry, RosterList, WargearCost, Weapon, WeaponGrant } from '@/types'
 import {
   attachmentKind, getRuleSelection, resolveWarlord, resolveWeaponQuantities, squadBossRole, weaponKeyResolver,
@@ -239,6 +240,8 @@ function buildUnit(
     if (abilities.Core) abilities.Core.desc += `, ${tag}`
   } else if (damaged) add('Damaged', damaged)
   for (const a of extraAbilities) add(a.name, a.desc)
+  // The data card prints the save as "5+*"; this is what the asterisk means.
+  if (datasheet.models.some(m => m.invSv && m.invSvRangedOnly)) add('Invulnerable*', INV_RANGED_ONLY_NOTE)
   if (extras.length > 0) add('Equipo', extras.map(e => `${e.qty}x ${e.name}`).join(', '))
 
   // Weapons: every profile of every weapon someone carries, under one unambiguous name each.
@@ -279,7 +282,7 @@ function buildUnit(
     modelProfiles[profileName] = {
       name: profileName,
       m: cleanStat(profile.M), t: cleanName(String(profile.T)), sv: cleanName(profile.Sv), w: cleanName(String(profile.W)),
-      ld: cleanName(profile.Ld), oc: cleanName(String(profile.OC)), insv: invulnerable(profile.invSv ?? ''),
+      ld: cleanName(profile.Ld), oc: cleanName(String(profile.OC)), insv: invulnerable(profile.invSv ?? '') + (profile.invSv && profile.invSvRangedOnly ? '*' : ''),
     }
     const carried = [...m.weapons]
       .flatMap(([k, n]) => (namesByKey.get(k) ?? []).map(weapon => ({ name: weapon, number: n })))

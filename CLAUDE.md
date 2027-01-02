@@ -454,7 +454,9 @@ included. Other Imperium factions' Battleline units were already covered.
 Castigator and both Acastus were stale until compared by eye against the PDF pages. Do that comparison for every
 pack that reprints datasheets; the other factions' packs have not been checked. A datasheet with the
 *A Class of Their Own* ability takes no Enhancement (`isBarredFromEnhancements`). `ModelProfile.invSvRangedOnly`
-marks an invulnerable save that only works against ranged attacks (shown "5*", ignored against melee weapons);
+marks an invulnerable save that only works against ranged attacks (shown "5*" with the footnote
+`INV_RANGED_ONLY_NOTE`, ignored against melee weapons; the Tabletop Simulator export sends "5+*" plus an
+"Invulnerable*" ability saying so);
 set for Imperial Knights (codex Knights checked against Wahapedia), the six non-Legends Titans (Titanicus and
 Aeldari, per their packs) and the Chaos Knights Imperial Armour sheets; Chaos codex Knights have not been checked.
 
